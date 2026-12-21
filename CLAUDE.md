@@ -18,10 +18,27 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 2. Change data with a small script or Edit, never by retyping a file.
 3. Never read images with a tool that displays them: each one costs context. Check images by sha256 only.
 4. Before publishing: no page errors in headless Chrome, every click target exists, no new "No way in" gaps.
-5. T codes are stable: new journeys go at the end (next is T14). The plan doc links to them.
-6. After any change to screens, links or tags, regenerate the screen list and run the drift check against the plan doc (when added).
+5. T codes are positional (group letter, journey number, screen number): inserting or removing a screen or journey shifts every code after it, and the plan doc quotes them. So new journeys go at the end (next is T14), new screens are appended to a journey where possible, and any change that shifts codes must be followed by a doc update. The stable key is the screen id.
+6. After any change to screens, links, tags or page questions: run the scope-auditor agent (see Doc sync below).
 7. One commit per change, with a short message. Publish from a clean commit.
 
 ## Conventions
 See the working notes in the Product Marketing project (`claude/clickthrough-working-notes.md`) for image ids,
 click area format `[x, y, w, h, targetId, label]`, `LIVE[id].l` link lists, tips wording and tags.
+
+## Tools (`tools/`, need playwright)
+- `node tools/check.js`: page errors, new broken links, new "No way in" gaps (baseline in `tools/baseline.json`; `--update-baseline` only when a gap is accepted on purpose).
+- `node tools/manifest.js`: writes `manifest.json` (code, id, name, tags, links, questions per screen) from the page itself.
+- `node tools/doc-parse.js ...` then `node tools/drift.js`: compare manifest with the plan doc and with `sync.json`.
+- `node tools/sync.js "<doc note>"`: records that doc and clickthrough match. Refuses while drift.js has hard errors.
+
+## Agents (`.claude/agents/`)
+- `verifier`: fresh read-only check after each change (runs check.js, reviews the diff). Give it the diff only.
+- `scope-auditor`: compares the plan doc with the clickthrough and proposes doc edits. Run per batch and before publishing.
+The main session builds. It never marks its own work as checked.
+
+## Doc sync
+The clickthrough owns screens, codes, titles, links and tags. The plan doc owns scope decisions and answers to open questions.
+Flow: change -> verifier -> commit -> scope-auditor -> apply the proposed doc edits as suggestions (user confirms) -> re-run auditor until drift.js has 0 hard errors -> `node tools/sync.js` -> commit sync.json -> publish.
+Commit messages end with `Doc: synced` or `Doc: none`. `none` is only valid if drift.js shows no doc impact.
+Never publish while drift.js shows hard errors or doc impact that has not been synced.

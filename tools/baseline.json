@@ -1,0 +1,17 @@
+{
+ "note": "Known gaps keyed by screen id (codes shift). Only NEW ones fail the check.",
+ "noWayIn": [
+  "new-03w [T1-13 Welcome email]",
+  "new-t3 [T1-44 Later: 3 days left]",
+  "new-06z [T1-47 Out of AI actions]",
+  "new-q3 [T4-02 Questions asked again after a skip]",
+  "new-17 [T4-09 Larger firm: setup call (in the app)]",
+  "new-14 [T4-10 Trial already used]",
+  "mac-u2 [T13-21 AI Tools: 2 free AI actions left]"
+ ],
+ "broken": [
+  "new-ca1 -> new-09 (Open Lumion) [T4-03 Web home: trial not activated yet]",
+  "new-13 -> new-04 (Start for free (header)) [T4-06 Partner country (trial page)]",
+  "new-17 -> new-06 (Not now, back to my render) [T4-09 Larger firm: setup call (in the app)]"
+ ]
+}

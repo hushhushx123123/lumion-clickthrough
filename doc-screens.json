@@ -1,0 +1,1023 @@
+{
+ "tabs": [
+  "Dev scope",
+  "Event tracking"
+ ],
+ "screens": [
+  {
+   "tab": "Dev scope",
+   "code": "T1-01",
+   "title": "Homepage"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-02",
+   "title": "Pricing (optional stop)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-03",
+   "title": "Pricing, 3 years (optional stop)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-04",
+   "title": "Download page"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T9-01",
+   "title": "Checking your system performance"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T9-02",
+   "title": "Benchmark: device is ready"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T9-03",
+   "title": "Benchmark: device may not be ready"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-05",
+   "title": "Create account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-06",
+   "title": "Form filled in"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-07",
+   "title": "Verify your email"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-08",
+   "title": "Email with the code"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-09",
+   "title": "Code entered"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T2-02",
+   "title": "Google: choose account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T2-03",
+   "title": "Finish creating your account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T3-02",
+   "title": "Microsoft: choose account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T3-03",
+   "title": "Finish creating your account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-01",
+   "title": "Wrong or expired code"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-04",
+   "title": "Existing account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-05",
+   "title": "Student or educator"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-10",
+   "title": "Trial already used"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T6-01",
+   "title": "Code screen: resend available"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T6-02",
+   "title": "New code sent"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T6-03",
+   "title": "Wrong code, resend in 19 s"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T6-04",
+   "title": "Wrong three times: ask for a new code"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T6-05",
+   "title": "Too many wrong codes: wait 60 minutes"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T7-01",
+   "title": "Sign-up: email already registered"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T7-02",
+   "title": "Sign in with email and password"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T7-03",
+   "title": "Wrong email or password"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T8-01",
+   "title": "Reset password: ask for the link"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T8-02",
+   "title": "Check your email"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T8-03",
+   "title": "Create new password"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T8-04",
+   "title": "Password updated"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T8-05",
+   "title": "Link expired"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T10-01",
+   "title": "Sign-up with a school email"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T10-02",
+   "title": "Check your inbox (school email); T10-03 is T4-05"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T11-05",
+   "title": "Disposable email refused"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-10",
+   "title": "Questions step 1: field, company size"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-11",
+   "title": "Questions step 2: role, tools"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-12",
+   "title": "You are all set"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-13",
+   "title": "Welcome email"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-02",
+   "title": "Questions asked again after a skip"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-14",
+   "title": "Desktop: install, no code"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-15",
+   "title": "Sign in to Lumion Pro"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-16",
+   "title": "Web: connecting Lumion Pro to your account"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-17",
+   "title": "Web: not signed in, sign in"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-18",
+   "title": "Web: signed in, success"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-03",
+   "title": "Web home: trial not activated yet"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-19",
+   "title": "Welcome: choose how to start"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-20",
+   "title": "Pro opens on Home"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-21",
+   "title": "Pick the example project"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-22",
+   "title": "Place a tree: open the tools"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-23",
+   "title": "Place a tree: pick a tree"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-24",
+   "title": "Add a person: open the tools"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-25",
+   "title": "Add a person: pick the man with the dog"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-26",
+   "title": "Model view: open Photo mode"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-27",
+   "title": "Photo mode: pick a look, render"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-28",
+   "title": "Render photos: size, upload to web"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-29",
+   "title": "Rendering"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-30",
+   "title": "Rendering complete, uploading"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-31",
+   "title": "Rendering complete: Open cloud"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-32",
+   "title": "Web: the render has arrived"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-33",
+   "title": "Web: choose an AI edit"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-34",
+   "title": "Web: image compatibility"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-35",
+   "title": "Web: enhancement settings"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-36",
+   "title": "Web: enhancement in progress"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-37",
+   "title": "Web: add a comment"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-38",
+   "title": "Web: comment added"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-39",
+   "title": "Web: share the render"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-40",
+   "title": "You are all set: keep building"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-41",
+   "title": "Pricing with the trial offer (optional stop)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-42",
+   "title": "Pricing with the trial offer, 3 years (optional stop)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-43",
+   "title": "Web: trial pill stays in the header"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-44",
+   "title": "Later: 3 days left"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-45",
+   "title": "Trial status"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-46",
+   "title": "Compare plans"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T1-47",
+   "title": "Out of AI actions"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-11",
+   "title": "Trial ended"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T12-01",
+   "title": "Home: trial has started"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T12-02",
+   "title": "Home: 7 days left, upgrade offer"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T12-03",
+   "title": "Home: expired, can extend"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T12-04",
+   "title": "Home: expired, no extension left"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-06",
+   "title": "Partner country (trial page)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-09",
+   "title": "Larger firm: setup call (in the app)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T11-01",
+   "title": "Sign-up: country chosen"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T11-02",
+   "title": "Partner country: inline message"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T11-03",
+   "title": "Local partner pop-up"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T11-04",
+   "title": "Country not available"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-07",
+   "title": "Mac or phone: download page"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T4-08",
+   "title": "Mac or phone: start free"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-02",
+   "title": "Mac or phone: verify your email (T13-01 is T4-08)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-03",
+   "title": "Mac or phone: email with the code"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-04",
+   "title": "Mac or phone: code entered"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-05",
+   "title": "Mac or phone: questions step 1: field, company size"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-06",
+   "title": "Mac or phone: questions step 2: role, tools"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-07",
+   "title": "Welcome to Lumion AI (Mac or phone route)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-08",
+   "title": "Guide 1: open a sample render"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-09",
+   "title": "Guide 2: open AI Edits"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-10",
+   "title": "Guide 3: choose Enhance"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-11",
+   "title": "Guide 4: check the image"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-12",
+   "title": "Guide 5: settings, then Enhance"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-13",
+   "title": "Guide: enhancing, while you wait"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-14",
+   "title": "Guide 6: your first AI edit is ready"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-15",
+   "title": "Guide 7: share it"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-16",
+   "title": "First AI edit guide complete"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-17",
+   "title": "Web home, signed in (Alpha capture, free plan prompts)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-18",
+   "title": "AI Tools (Alpha capture, free plan prompts)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-19",
+   "title": "AI Tools: Image Generator (Alpha capture)"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-20",
+   "title": "Usage: Lumion AI Free"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-21",
+   "title": "AI Tools: 2 free AI actions left"
+  },
+  {
+   "tab": "Dev scope",
+   "code": "T13-22",
+   "title": "Out of free AI actions: upgrade to Lumion AI"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-01",
+   "title": "Homepage"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-02",
+   "title": "Pricing (optional stop)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-03",
+   "title": "Pricing, 3 years (optional stop)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-04",
+   "title": "Download page"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-05",
+   "title": "Create account: fires when the page opens after Download for Windows"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-06",
+   "title": "Form filled in"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T2-03",
+   "title": "Finish creating your account"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T3-03",
+   "title": "Finish creating your account"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-09",
+   "title": "Code entered"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-10",
+   "title": "Questions step 1: field, company size"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-11",
+   "title": "Questions step 2: role, tools (same screens in T2 and T3)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-02",
+   "title": "Questions asked again after a skip"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-12",
+   "title": "You are all set"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-13",
+   "title": "Welcome email"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-18",
+   "title": "Web: signed in, success"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-03",
+   "title": "Web home: trial not activated yet"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-19",
+   "title": "Welcome: choose how to start"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-20",
+   "title": "Pro opens on Home"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-21",
+   "title": "Pick the example project"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-23",
+   "title": "Place a tree: pick a tree"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-25",
+   "title": "Add a person: pick the man with the dog"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-26",
+   "title": "Model view: open Photo mode"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-27",
+   "title": "Photo mode: pick a look, render"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-28",
+   "title": "Render photos: size, upload to web"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-29",
+   "title": "Rendering"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-30",
+   "title": "Rendering complete, uploading"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-31",
+   "title": "Rendering complete: Open cloud"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-32",
+   "title": "Web: the render has arrived"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-33",
+   "title": "Web: choose an AI edit"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-35",
+   "title": "Web: enhancement settings"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-36",
+   "title": "Web: enhancement in progress"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-37",
+   "title": "Web: add a comment"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-39",
+   "title": "Web: share the render"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-40",
+   "title": "You are all set: keep building"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-41",
+   "title": "Pricing with the trial offer (optional stop)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-42",
+   "title": "Pricing with the trial offer, 3 years (optional stop)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-43",
+   "title": "Web: trial pill stays in the header"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-44",
+   "title": "Later: 3 days left"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-45",
+   "title": "Trial status"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-46",
+   "title": "Compare plans"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T1-47",
+   "title": "Out of AI actions"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-11",
+   "title": "Trial ended"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-07",
+   "title": "Mac or phone: download page"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-08",
+   "title": "Mac or phone: start free"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T4-09",
+   "title": "Larger firm: setup call (in the app)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T6-01",
+   "title": "Code screen: resend available"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T6-02",
+   "title": "New code sent"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T6-03",
+   "title": "Wrong code, resend in 19 s"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T6-04",
+   "title": "Wrong three times: ask for a new code"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T6-05",
+   "title": "Too many wrong codes: wait 60 minutes"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T7-01",
+   "title": "Sign-up: email already registered"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T7-02",
+   "title": "Sign in with email and password"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T7-03",
+   "title": "Wrong email or password"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T8-01",
+   "title": "Reset password: ask for the link"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T8-02",
+   "title": "Check your email"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T8-03",
+   "title": "Create new password"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T8-04",
+   "title": "Password updated"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T8-05",
+   "title": "Link expired"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T9-01",
+   "title": "Checking your system performance"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T9-02",
+   "title": "Benchmark: device is ready"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T9-03",
+   "title": "Benchmark: device may not be ready"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T10-01",
+   "title": "Sign-up with a school email"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T10-02",
+   "title": "Check your inbox (school email)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T10-03",
+   "title": "Student or educator"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T11-01",
+   "title": "Sign-up: country chosen"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T11-02",
+   "title": "Partner country: inline message"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T11-03",
+   "title": "Local partner pop-up"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T11-04",
+   "title": "Country not available"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T11-05",
+   "title": "Disposable email refused"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T12-01",
+   "title": "Home: trial has started"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T12-02",
+   "title": "Home: 7 days left, upgrade offer"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T12-03",
+   "title": "Home: expired, can extend"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T12-04",
+   "title": "Home: expired, no extension left"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T5-01",
+   "title": "Pricing: floating seat, 1 year"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T5-02",
+   "title": "Pricing: floating seat, 3 years"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T5-03",
+   "title": "Pricing: floating seat, 1 year, trial offer"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T5-04",
+   "title": "Pricing: floating seat, 3 years, trial offer"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-17",
+   "title": "Web home, signed in (Alpha capture, free plan prompts)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-18",
+   "title": "AI Tools (Alpha capture, free plan prompts)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-19",
+   "title": "AI Tools: Image Generator (Alpha capture)"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-20",
+   "title": "Usage: Lumion AI Free"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-21",
+   "title": "AI Tools: 2 free AI actions left"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-22",
+   "title": "Out of free AI actions: upgrade to Lumion AI"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-07",
+   "title": "Welcome to Lumion AI"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-08",
+   "title": "Guide 1: open a sample render"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-09",
+   "title": "Guide 2: open AI Edits"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-10",
+   "title": "Guide 3: choose Enhance"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-11",
+   "title": "Guide 4: check the image"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-12",
+   "title": "Guide 5: settings, then Enhance"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-13",
+   "title": "Guide: enhancing, while you wait"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-14",
+   "title": "Guide 6: your first AI edit is ready"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-15",
+   "title": "Guide 7: share it"
+  },
+  {
+   "tab": "Event tracking",
+   "code": "T13-16",
+   "title": "Guide complete"
+  }
+ ]
+}

@@ -1,0 +1,3911 @@
+{
+ "generated": "by tools/manifest.js",
+ "count": 113,
+ "errors": [],
+ "screens": [
+  {
+   "code": "T1-01",
+   "alias": [],
+   "id": "new-00",
+   "name": "Homepage",
+   "purpose": "discover",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start for free",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Buy Lumion Pro",
+     "to": "new-15",
+     "kind": "seq"
+    },
+    {
+     "label": "Get Lumion Pro, AI included",
+     "to": "new-15",
+     "kind": "seq"
+    },
+    {
+     "label": "Pricing",
+     "to": "new-15",
+     "kind": "seq"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Where does Buy Lumion Pro go: pricing or straight to the cart?"
+   ],
+   "gaps": [],
+   "questionsHash": "058bda015b",
+   "rulesHash": "0dcd85c20d",
+   "linksHash": "1371d129bb"
+  },
+  {
+   "code": "T1-02",
+   "alias": [],
+   "id": "new-15",
+   "name": "Pricing (optional stop)",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start 14-day free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Start free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "3 years",
+     "to": "new-15f",
+     "kind": "seq"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Floating seat",
+     "to": "new-15x1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Billing period for Pro: per year?",
+    "Do other regions need local currencies at launch?"
+   ],
+   "gaps": [],
+   "questionsHash": "99ccfa7ce0",
+   "rulesHash": "b16741b1b2",
+   "linksHash": "aa5499aa39"
+  },
+  {
+   "code": "T1-03",
+   "alias": [],
+   "id": "new-15f",
+   "name": "Pricing, 3 years (optional stop)",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start 14-day free trial",
+     "to": "new-01",
+     "kind": "seq"
+    },
+    {
+     "label": "Start free trial",
+     "to": "new-01",
+     "kind": "seq"
+    },
+    {
+     "label": "1 year",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "seq"
+    },
+    {
+     "label": "Floating seat",
+     "to": "new-15x3",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Billing period for Pro: per year?",
+    "Do other regions need local currencies at launch?"
+   ],
+   "gaps": [],
+   "questionsHash": "99ccfa7ce0",
+   "rulesHash": "b16741b1b2",
+   "linksHash": "c15a9d5d40"
+  },
+  {
+   "code": "T1-04",
+   "alias": [],
+   "id": "new-01",
+   "name": "Download page",
+   "purpose": "install",
+   "source": "site",
+   "links": [
+    {
+     "label": "Download for Windows",
+     "to": "new-04a",
+     "kind": "seq"
+    },
+    {
+     "label": "Mac or phone",
+     "to": "new-04m",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free",
+     "to": "new-04a",
+     "kind": "seq"
+    },
+    {
+     "label": "Pricing",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion home",
+     "to": "new-00",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Where do the partner and education routes start now?"
+   ],
+   "gaps": [
+    "Device warning"
+   ],
+   "questionsHash": "13d15700c5",
+   "rulesHash": "f02f2e667d",
+   "linksHash": "e4f53ebc0d"
+  },
+  {
+   "code": "T1-05",
+   "alias": [
+    "T2-01",
+    "T3-01"
+   ],
+   "id": "new-04a",
+   "name": "Create account",
+   "purpose": "signup",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "you@company.com",
+     "to": "new-04f",
+     "kind": "seq"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is country needed before the code step, or can it be asked in the questions?",
+    "The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?"
+   ],
+   "gaps": [],
+   "questionsHash": "cfb2f026b4",
+   "rulesHash": "30e5f2dac8",
+   "linksHash": "fd69dc9318"
+  },
+  {
+   "code": "T1-06",
+   "alias": [],
+   "id": "new-04f",
+   "name": "Form filled in",
+   "purpose": "signup",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "new-03a",
+     "kind": "seq"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Email already registered",
+     "to": "tn-108-22973",
+     "kind": "x"
+    },
+    {
+     "label": "School email (student)",
+     "to": "tn-108-23406",
+     "kind": "x"
+    },
+    {
+     "label": "Disposable email",
+     "to": "tn-108-23026",
+     "kind": "x"
+    },
+    {
+     "label": "Country with a local partner",
+     "to": "tn-108-23310",
+     "kind": "x"
+    },
+    {
+     "label": "Country not available",
+     "to": "tn-108-23079",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is country needed before the code step, or can it be asked in the questions?",
+    "The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?"
+   ],
+   "gaps": [],
+   "questionsHash": "cfb2f026b4",
+   "rulesHash": "30e5f2dac8",
+   "linksHash": "ed4fa9bbfb"
+  },
+  {
+   "code": "T1-07",
+   "alias": [],
+   "id": "new-03a",
+   "name": "Verify your email",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Check your inbox",
+     "to": "new-03e",
+     "kind": "seq"
+    },
+    {
+     "label": "Send a new code",
+     "to": "tn-462-10277",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [
+    "From the notes",
+    "Change email leads nowhere",
+    "Coming back before verifying"
+   ],
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962",
+   "linksHash": "b031695c62"
+  },
+  {
+   "code": "T1-08",
+   "alias": [],
+   "id": "new-03e",
+   "name": "Email with the code",
+   "purpose": "verify",
+   "source": "email",
+   "links": [
+    {
+     "label": "Verify my email",
+     "to": "new-03",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [],
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962",
+   "linksHash": "a056cbb141"
+  },
+  {
+   "code": "T1-09",
+   "alias": [],
+   "id": "new-03",
+   "name": "Code entered",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Verify email",
+     "to": "chk-code",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [],
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962",
+   "linksHash": "63b0f0f49b"
+  },
+  {
+   "code": "T1-10",
+   "alias": [],
+   "id": "new-q1",
+   "name": "Questions step 1: field, company size",
+   "purpose": "about",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue",
+     "to": "new-q2",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip for now",
+     "to": "new-q2",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
+   ],
+   "gaps": [],
+   "questionsHash": "b6a650db83",
+   "rulesHash": "4425948af1",
+   "linksHash": "e123137044"
+  },
+  {
+   "code": "T1-11",
+   "alias": [],
+   "id": "new-q2",
+   "name": "Questions step 2: role, tools",
+   "purpose": "about",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back",
+     "to": "new-q1",
+     "kind": "x"
+    },
+    {
+     "label": "Finish",
+     "to": "new-04d",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip for now",
+     "to": "new-04d",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
+   ],
+   "gaps": [],
+   "questionsHash": "b6a650db83",
+   "rulesHash": "4425948af1",
+   "linksHash": "7d1d9e6666"
+  },
+  {
+   "code": "T1-12",
+   "alias": [],
+   "id": "new-04d",
+   "name": "You are all set",
+   "purpose": "onboard",
+   "source": "account",
+   "links": [
+    {
+     "label": "Open Lumion Pro",
+     "to": "new-07",
+     "kind": "x"
+    },
+    {
+     "label": "Send the link to my PC",
+     "to": "new-07",
+     "kind": "x"
+    },
+    {
+     "label": "Open Lumion",
+     "to": "new-ca1",
+     "kind": "x"
+    },
+    {
+     "label": "Run the benchmark",
+     "to": "tn-108-22372",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Can the browser detect that the lumion:// link failed, so it can fall back to Downloads?"
+   ],
+   "gaps": [
+    "Download again page",
+    "Send the link to my PC email"
+   ],
+   "questionsHash": "1cb1748edf",
+   "rulesHash": "3d04d79bd3",
+   "linksHash": "7dce564a79"
+  },
+  {
+   "code": "T1-13",
+   "alias": [],
+   "id": "new-03w",
+   "name": "Welcome email",
+   "purpose": "onboard",
+   "source": "email",
+   "links": [
+    {
+     "label": "Download Lumion Pro",
+     "to": "new-07",
+     "kind": "seq"
+    },
+    {
+     "label": "Open Lumion",
+     "to": "new-ca1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Should the guide link open a short video or the knowledge-base article?"
+   ],
+   "gaps": [
+    "No way in",
+    "Welcome email links"
+   ],
+   "questionsHash": "7049f955ee",
+   "rulesHash": "2978fa081b",
+   "linksHash": "c667b641ff"
+  },
+  {
+   "code": "T1-14",
+   "alias": [],
+   "id": "new-07",
+   "name": "Desktop: install, no code",
+   "purpose": "install",
+   "source": "installer",
+   "links": [
+    {
+     "label": "Installing Lumion Pro",
+     "to": "new-07s",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Can the browser hand the sign-in back to the app without asking again?",
+    "What happens if an older Lumion is already installed?",
+    "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+    "Should a user who is not signed in see Create account as well as Sign in?"
+   ],
+   "gaps": [
+    "Installer errors"
+   ],
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb",
+   "linksHash": "7e2c93885b"
+  },
+  {
+   "code": "T1-15",
+   "alias": [],
+   "id": "new-07s",
+   "name": "Sign in to Lumion Pro",
+   "purpose": "signin",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Sign in",
+     "to": "new-07c",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Can the browser hand the sign-in back to the app without asking again?",
+    "What happens if an older Lumion is already installed?",
+    "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+    "Should a user who is not signed in see Create account as well as Sign in?"
+   ],
+   "gaps": [],
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb",
+   "linksHash": "ae530bc9db"
+  },
+  {
+   "code": "T1-16",
+   "alias": [],
+   "id": "new-07c",
+   "name": "Web: connecting Lumion Pro to your account",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Signed in on this browser",
+     "to": "new-07d",
+     "kind": "x"
+    },
+    {
+     "label": "Not signed in",
+     "to": "new-07e",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Can the browser hand the sign-in back to the app without asking again?",
+    "What happens if an older Lumion is already installed?",
+    "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+    "Should a user who is not signed in see Create account as well as Sign in?"
+   ],
+   "gaps": [
+    "Other account in the browser",
+    "Hand-off fails"
+   ],
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb",
+   "linksHash": "2a650ffc70"
+  },
+  {
+   "code": "T1-17",
+   "alias": [],
+   "id": "new-07e",
+   "name": "Web: not signed in, sign in",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Sign in",
+     "to": "new-07d",
+     "kind": "seq"
+    },
+    {
+     "label": "Continue with Google",
+     "to": "new-07d",
+     "kind": "seq"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-07d",
+     "kind": "seq"
+    },
+    {
+     "label": "Create account",
+     "to": "new-04a",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Can the browser hand the sign-in back to the app without asking again?",
+    "What happens if an older Lumion is already installed?",
+    "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+    "Should a user who is not signed in see Create account as well as Sign in?"
+   ],
+   "gaps": [],
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb",
+   "linksHash": "2faafaeace"
+  },
+  {
+   "code": "T1-18",
+   "alias": [],
+   "id": "new-07d",
+   "name": "Web: signed in, success",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back to Lumion Pro",
+     "to": "new-w0",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Can the browser hand the sign-in back to the app without asking again?",
+    "What happens if an older Lumion is already installed?",
+    "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+    "Should a user who is not signed in see Create account as well as Sign in?"
+   ],
+   "gaps": [],
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb",
+   "linksHash": "871836d78d"
+  },
+  {
+   "code": "T1-19",
+   "alias": [],
+   "id": "new-w0",
+   "name": "Welcome: choose how to start",
+   "purpose": "onboard",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Start with an example",
+     "to": "new-h1",
+     "kind": "seq"
+    },
+    {
+     "label": "Go to Home",
+     "to": "new-h1",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the answers to the onboarding questions (tools, role) change this screen later, for example for someone who said Revit?",
+    "Is Not now needed, or should everyone go through the guide once?",
+    "The guide now places a tree and a person. Is About 5 min still the right estimate?"
+   ],
+   "gaps": [
+    "Guide skipped"
+   ],
+   "questionsHash": "0992c02ca3",
+   "rulesHash": "368e72ea5c",
+   "linksHash": "1712144fe2"
+  },
+  {
+   "code": "T1-20",
+   "alias": [],
+   "id": "new-h1",
+   "name": "Pro opens on Home",
+   "purpose": "onboard",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Use example project",
+     "to": "new-h2",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade plan",
+     "to": "new-19",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does Pro show a first-run guide today, or is it new work?",
+    "Which example gives the best first render in the least time? High Rise Development is our guess.",
+    "Can Home greet by the account first name?",
+    "Should Upgrade plan open the plan picker in the browser, or inside the app?"
+   ],
+   "gaps": [],
+   "questionsHash": "1be5144851",
+   "rulesHash": "f7f92f44e7",
+   "linksHash": "98e1aa8af3"
+  },
+  {
+   "code": "T1-21",
+   "alias": [],
+   "id": "new-h2",
+   "name": "Pick the example project",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "High Rise Development",
+     "to": "new-o1",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade plan",
+     "to": "new-19",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does Pro show a first-run guide today, or is it new work?",
+    "Which example gives the best first render in the least time? High Rise Development is our guess.",
+    "Can Home greet by the account first name?",
+    "Should Upgrade plan open the plan picker in the browser, or inside the app?"
+   ],
+   "gaps": [],
+   "questionsHash": "1be5144851",
+   "rulesHash": "f7f92f44e7",
+   "linksHash": "f4e99a192d"
+  },
+  {
+   "code": "T1-22",
+   "alias": [],
+   "id": "new-o1",
+   "name": "Place a tree: open the tools",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Tree tool",
+     "to": "new-o2",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the two placing steps be required, or can the user skip to Photo mode?",
+    "Are a tree and a person the best pair, or would a car or a piece of furniture show off more?",
+    "The library list order differs a little between the two screenshots. Which one is the real first-open state?",
+    "Is About 5 min on the Welcome screen still right with two more steps?"
+   ],
+   "gaps": [],
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf",
+   "linksHash": "ed66f9e12f"
+  },
+  {
+   "code": "T1-23",
+   "alias": [],
+   "id": "new-o2",
+   "name": "Place a tree: pick a tree",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "American Elm",
+     "to": "new-o3",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the two placing steps be required, or can the user skip to Photo mode?",
+    "Are a tree and a person the best pair, or would a car or a piece of furniture show off more?",
+    "The library list order differs a little between the two screenshots. Which one is the real first-open state?",
+    "Is About 5 min on the Welcome screen still right with two more steps?"
+   ],
+   "gaps": [],
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf",
+   "linksHash": "df43d5ab13"
+  },
+  {
+   "code": "T1-24",
+   "alias": [],
+   "id": "new-o3",
+   "name": "Add a person: open the tools",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "People and animals tool",
+     "to": "new-o4",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the two placing steps be required, or can the user skip to Photo mode?",
+    "Are a tree and a person the best pair, or would a car or a piece of furniture show off more?",
+    "The library list order differs a little between the two screenshots. Which one is the real first-open state?",
+    "Is About 5 min on the Welcome screen still right with two more steps?"
+   ],
+   "gaps": [],
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf",
+   "linksHash": "a4258c69b6"
+  },
+  {
+   "code": "T1-25",
+   "alias": [],
+   "id": "new-o4",
+   "name": "Add a person: pick the man with the dog",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Man Caucasian 0024 Dog",
+     "to": "new-h3",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the two placing steps be required, or can the user skip to Photo mode?",
+    "Are a tree and a person the best pair, or would a car or a piece of furniture show off more?",
+    "The library list order differs a little between the two screenshots. Which one is the real first-open state?",
+    "Is About 5 min on the Welcome screen still right with two more steps?"
+   ],
+   "gaps": [],
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf",
+   "linksHash": "e8c2be2ea6"
+  },
+  {
+   "code": "T1-26",
+   "alias": [],
+   "id": "new-h3",
+   "name": "Model view: open Photo mode",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Photo mode",
+     "to": "new-p1",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is Upload to Lumion on by default in the trial, or only for this first render?",
+    "Which look should the guide suggest first?",
+    "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
+   ],
+   "gaps": [],
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240",
+   "linksHash": "54db20c58d"
+  },
+  {
+   "code": "T1-27",
+   "alias": [],
+   "id": "new-p1",
+   "name": "Photo mode: pick a look, render",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Render",
+     "to": "new-p2",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is Upload to Lumion on by default in the trial, or only for this first render?",
+    "Which look should the guide suggest first?",
+    "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
+   ],
+   "gaps": [],
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240",
+   "linksHash": "3de5b414b2"
+  },
+  {
+   "code": "T1-28",
+   "alias": [],
+   "id": "new-p2",
+   "name": "Render photos: size, upload to web",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Desktop 1920x1080",
+     "to": "new-p3",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is Upload to Lumion on by default in the trial, or only for this first render?",
+    "Which look should the guide suggest first?",
+    "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
+   ],
+   "gaps": [],
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240",
+   "linksHash": "5df9788b4a"
+  },
+  {
+   "code": "T1-29",
+   "alias": [],
+   "id": "new-p3",
+   "name": "Rendering",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Render finishes",
+     "to": "new-p4",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is Upload to Lumion on by default in the trial, or only for this first render?",
+    "Which look should the guide suggest first?",
+    "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
+   ],
+   "gaps": [
+    "Render fails"
+   ],
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240",
+   "linksHash": "0666e19af6"
+  },
+  {
+   "code": "T1-30",
+   "alias": [],
+   "id": "new-p4",
+   "name": "Rendering complete, uploading",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Upload finishes",
+     "to": "new-p5",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should Open cloud be the highlighted button on a first render?"
+   ],
+   "gaps": [
+    "Upload fails"
+   ],
+   "questionsHash": "7ee6c8e25c",
+   "rulesHash": "585ebd04b9",
+   "linksHash": "516134e3c8"
+  },
+  {
+   "code": "T1-31",
+   "alias": [],
+   "id": "new-p5",
+   "name": "Rendering complete: Open cloud",
+   "purpose": "build",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Open cloud",
+     "to": "new-k1",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should Open cloud be the highlighted button on a first render?"
+   ],
+   "gaps": [],
+   "questionsHash": "7ee6c8e25c",
+   "rulesHash": "585ebd04b9",
+   "linksHash": "880291bc65"
+  },
+  {
+   "code": "T1-32",
+   "alias": [],
+   "id": "new-k1",
+   "name": "Web: the render has arrived",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "AI Edits",
+     "to": "new-k2",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is the user already signed in to web when it opens?",
+    "The Pro guide cards show 3 dashes. Should they also count to 5, so the whole guide reads as one?",
+    "Should the same card follow on the AI edit, comment and share steps?"
+   ],
+   "gaps": [
+    "Not signed in on the web"
+   ],
+   "questionsHash": "36489fdc23",
+   "rulesHash": "5d0907b269",
+   "linksHash": "5af6adc02e"
+  },
+  {
+   "code": "T1-33",
+   "alias": [],
+   "id": "new-k2",
+   "name": "Web: choose an AI edit",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Enhance",
+     "to": "new-k3",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Does an AI edit use the trial allowance of 10 AI actions?",
+    "What does the user see when the enhancement is ready?"
+   ],
+   "gaps": [],
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b",
+   "linksHash": "de3a4fd897"
+  },
+  {
+   "code": "T1-34",
+   "alias": [],
+   "id": "new-k3",
+   "name": "Web: image compatibility",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Continue",
+     "to": "new-k4",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Does an AI edit use the trial allowance of 10 AI actions?",
+    "What does the user see when the enhancement is ready?"
+   ],
+   "gaps": [],
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b",
+   "linksHash": "09afbd7735"
+  },
+  {
+   "code": "T1-35",
+   "alias": [],
+   "id": "new-k4",
+   "name": "Web: enhancement settings",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Enhance",
+     "to": "new-k5",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Does an AI edit use the trial allowance of 10 AI actions?",
+    "What does the user see when the enhancement is ready?"
+   ],
+   "gaps": [],
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b",
+   "linksHash": "ff07c1fd3c"
+  },
+  {
+   "code": "T1-36",
+   "alias": [],
+   "id": "new-k5",
+   "name": "Web: enhancement in progress",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Continue in background",
+     "to": "new-k6",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Does an AI edit use the trial allowance of 10 AI actions?",
+    "What does the user see when the enhancement is ready?"
+   ],
+   "gaps": [
+    "Enhancement ready",
+    "AI actions left going down"
+   ],
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b",
+   "linksHash": "fcfe211f5c"
+  },
+  {
+   "code": "T1-37",
+   "alias": [],
+   "id": "new-k6",
+   "name": "Web: add a comment",
+   "purpose": "share",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Send comment",
+     "to": "new-k7",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the trial default to a link anyone can open, so the first share needs no account?"
+   ],
+   "gaps": [],
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938",
+   "linksHash": "63729b1a1f"
+  },
+  {
+   "code": "T1-38",
+   "alias": [],
+   "id": "new-k7",
+   "name": "Web: comment added",
+   "purpose": "share",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Share",
+     "to": "new-k8",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the trial default to a link anyone can open, so the first share needs no account?"
+   ],
+   "gaps": [],
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938",
+   "linksHash": "1bd94fbb40"
+  },
+  {
+   "code": "T1-39",
+   "alias": [],
+   "id": "new-k8",
+   "name": "Web: share the render",
+   "purpose": "share",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Copy link",
+     "to": "new-t1",
+     "kind": "seq"
+    },
+    {
+     "label": "Send invitation",
+     "to": "new-t1",
+     "kind": "seq"
+    },
+    {
+     "label": "Close",
+     "to": "new-t1",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the trial default to a link anyone can open, so the first share needs no account?"
+   ],
+   "gaps": [
+    "Invitee side"
+   ],
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938",
+   "linksHash": "8693a921d8"
+  },
+  {
+   "code": "T1-40",
+   "alias": [],
+   "id": "new-t1",
+   "name": "You are all set: keep building",
+   "purpose": "onboard",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Open Lumion Pro",
+     "to": "new-t2",
+     "kind": "x"
+    },
+    {
+     "label": "Buy Pro",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Close",
+     "to": "new-t2",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is €799 (20% off €999) the right offer price, and does it need a code at checkout or is it applied to the account?",
+    "Does the offer end with the trial, or does it stay for some days after expiry?",
+    "The trial status page (new-18) and the plan picker (new-19) still show €999. Should they show the trial price too?",
+    "Should Open Lumion Pro launch the desktop app through a lumion:// link, as on the web home?"
+   ],
+   "gaps": [
+    "Buy Pro skips the offer page",
+    "Open Lumion Pro opens the web"
+   ],
+   "questionsHash": "93834f47ec",
+   "rulesHash": "080dfb6482",
+   "linksHash": "45d1f56aa4"
+  },
+  {
+   "code": "T1-41",
+   "alias": [],
+   "id": "new-15d",
+   "name": "Pricing with the trial offer (optional stop)",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "3 years",
+     "to": "new-15e",
+     "kind": "seq"
+    },
+    {
+     "label": "Buy Lumion Pro · €799 (checkout not drawn)",
+     "to": "new-t2",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Floating seat",
+     "to": "new-15x1t",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the 3-year list price, and does the trial 20% stack with the 3-year 20%?",
+    "If a holiday code (e.g. XMAS26, 25%) runs at the same time, the checkout should apply the better of the two. Agreed?"
+   ],
+   "gaps": [
+    "Not drawn: checkout not drawn",
+    "From the notes",
+    "Decision: where does buying happen?",
+    "Checkout",
+    "Trial becomes paid"
+   ],
+   "questionsHash": "099df1484c",
+   "rulesHash": "3b6232f0af",
+   "linksHash": "474cec4020"
+  },
+  {
+   "code": "T1-42",
+   "alias": [],
+   "id": "new-15e",
+   "name": "Pricing with the trial offer, 3 years (optional stop)",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "1 year",
+     "to": "new-15d",
+     "kind": "x"
+    },
+    {
+     "label": "Buy Lumion Pro · €1,918 (checkout not drawn)",
+     "to": "new-t2",
+     "kind": "seq"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Floating seat",
+     "to": "new-15x3t",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the 3-year list price, and does the trial 20% stack with the 3-year 20%?",
+    "If a holiday code (e.g. XMAS26, 25%) runs at the same time, the checkout should apply the better of the two. Agreed?"
+   ],
+   "gaps": [
+    "Not drawn: checkout not drawn"
+   ],
+   "questionsHash": "099df1484c",
+   "rulesHash": "3b6232f0af",
+   "linksHash": "7353527ab5"
+  },
+  {
+   "code": "T1-43",
+   "alias": [],
+   "id": "new-t2",
+   "name": "Web: trial pill stays in the header",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Pro trial",
+     "to": "new-18",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Where does the pill go on smaller screens? The header is crowded next to the thumbnails.",
+    "Should the AI actions part only appear once AI has been used?"
+   ],
+   "gaps": [],
+   "questionsHash": "80491fdcc4",
+   "rulesHash": "1cc06d7864",
+   "linksHash": "bf30696180"
+  },
+  {
+   "code": "T1-44",
+   "alias": [],
+   "id": "new-t3",
+   "name": "Later: 3 days left",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Buy Pro",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Remind me later",
+     "to": "new-18",
+     "kind": "seq"
+    },
+    {
+     "label": "Close",
+     "to": "new-18",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Is it true that renders stay viewable on web after the trial?",
+    "Send the same message by email on the same day?"
+   ],
+   "gaps": [
+    "No way in",
+    "Shown at 3 days left"
+   ],
+   "questionsHash": "540a72c502",
+   "rulesHash": "ed125fbde3",
+   "linksHash": "3d4cdf9fc7"
+  },
+  {
+   "code": "T1-45",
+   "alias": [],
+   "id": "new-18",
+   "name": "Trial status",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Buy Pro",
+     "to": "new-19",
+     "kind": "seq"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade plan",
+     "to": "new-19",
+     "kind": "seq"
+    },
+    {
+     "label": "Home",
+     "to": "rival-ca-01",
+     "kind": "out"
+    },
+    {
+     "label": "Projects",
+     "to": "rival-ca-02",
+     "kind": "out"
+    },
+    {
+     "label": "Renders",
+     "to": "rival-ca-04",
+     "kind": "out"
+    },
+    {
+     "label": "Shared with me",
+     "to": "rival-ca-08",
+     "kind": "out"
+    },
+    {
+     "label": "Recent",
+     "to": "rival-ca-09",
+     "kind": "out"
+    },
+    {
+     "label": "AI Tools",
+     "to": "rival-ca-05",
+     "kind": "out"
+    },
+    {
+     "label": "All AI Creations",
+     "to": "rival-ca-07",
+     "kind": "out"
+    },
+    {
+     "label": "What's new",
+     "to": "rival-ca-10",
+     "kind": "out"
+    },
+    {
+     "label": "Download",
+     "to": "rival-ca-13",
+     "kind": "out"
+    },
+    {
+     "label": "Home: trial banner",
+     "to": "tn-108-22059",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does this page also show the practice model progress?"
+   ],
+   "gaps": [
+    "Buy goes to the €999 page"
+   ],
+   "questionsHash": "fe5975772a",
+   "rulesHash": "2cd8e2aa03",
+   "linksHash": "6f16e40342"
+  },
+  {
+   "code": "T1-46",
+   "alias": [],
+   "id": "new-19",
+   "name": "Compare plans",
+   "purpose": "plans",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Buy Pro",
+     "to": "new-15d",
+     "kind": "x"
+    },
+    {
+     "label": "Buy Lumion AI",
+     "to": "new-15d",
+     "kind": "x"
+    },
+    {
+     "label": "×",
+     "to": "new-18",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Should the monthly and yearly toggle for Lumion AI appear here?"
+   ],
+   "gaps": [
+    "Teams: contact sales"
+   ],
+   "questionsHash": "d2c0f5bbfc",
+   "rulesHash": "951b1e952a",
+   "linksHash": "5cd447e20b"
+  },
+  {
+   "code": "T1-47",
+   "alias": [],
+   "id": "new-06z",
+   "name": "Out of AI actions",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Buy Pro, 20% off",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Keep rendering",
+     "to": "new-18",
+     "kind": "x"
+    },
+    {
+     "label": "Close",
+     "to": "new-18",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is 10 AI actions the right trial allowance, or should the trial get more than a free account?",
+    "Should the AI actions left count also show in the trial pill in the header?"
+   ],
+   "gaps": [
+    "No way in",
+    "Shown at 0 AI actions"
+   ],
+   "questionsHash": "b32dec2cc3",
+   "rulesHash": "a09ebc8ff8",
+   "linksHash": "5533306482"
+  },
+  {
+   "code": "T2-02",
+   "alias": [],
+   "id": "new-02g",
+   "name": "Google: choose account",
+   "purpose": "signup",
+   "source": "provider",
+   "links": [
+    {
+     "label": "Choose account",
+     "to": "new-02h",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "What happens if the same email already has a password account?",
+    "Should the Finish page also ask company size, so sales routing does not wait for the questions?"
+   ],
+   "gaps": [
+    "Provider window cancelled"
+   ],
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15",
+   "linksHash": "a6b422e4a6"
+  },
+  {
+   "code": "T2-03",
+   "alias": [],
+   "id": "new-02h",
+   "name": "Finish creating your account",
+   "purpose": "signup",
+   "source": "account",
+   "links": [
+    {
+     "label": "Create account",
+     "to": "new-q1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What happens if the same email already has a password account?",
+    "Should the Finish page also ask company size, so sales routing does not wait for the questions?"
+   ],
+   "gaps": [
+    "Same email has a password account"
+   ],
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15",
+   "linksHash": "9b474eab86"
+  },
+  {
+   "code": "T3-02",
+   "alias": [],
+   "id": "new-02m",
+   "name": "Microsoft: choose account",
+   "purpose": "signup",
+   "source": "provider",
+   "links": [
+    {
+     "label": "Choose account",
+     "to": "new-02h",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What happens if the same email already has a password account?",
+    "Should the Finish page also ask company size, so sales routing does not wait for the questions?"
+   ],
+   "gaps": [],
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15",
+   "linksHash": "3ebc232fde"
+  },
+  {
+   "code": "T4-01",
+   "alias": [],
+   "id": "new-03x",
+   "name": "Wrong or expired code",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Send a new code",
+     "to": "new-03e",
+     "kind": "x"
+    },
+    {
+     "label": "Verify email (code wrong again)",
+     "to": "tn-462-10686",
+     "kind": "x"
+    },
+    {
+     "label": "Verify email",
+     "to": "chk-code",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [],
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962",
+   "linksHash": "45adcde071"
+  },
+  {
+   "code": "T4-02",
+   "alias": [],
+   "id": "new-q3",
+   "name": "Questions asked again after a skip",
+   "purpose": "about",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Skip for now",
+     "to": "new-04d",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "When is it shown again: next sign-in, or after the first render?",
+    "First and last name are now collected at sign-up. Should this screen drop the name fields?"
+   ],
+   "gaps": [
+    "No way in",
+    "When the questions are asked again"
+   ],
+   "questionsHash": "8547242f4a",
+   "rulesHash": "129a31a3c9",
+   "linksHash": "289dfe9a9b"
+  },
+  {
+   "code": "T4-03",
+   "alias": [],
+   "id": "new-ca1",
+   "name": "Web home: trial not activated yet",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Open Lumion",
+     "to": "new-09",
+     "kind": "bad"
+    },
+    {
+     "label": "Download again",
+     "to": "rival-ca-13",
+     "kind": "out"
+    },
+    {
+     "label": "Download",
+     "to": "rival-ca-13",
+     "kind": "out"
+    }
+   ],
+   "questions": [
+    "How does Lumion know the trial is not activated yet? It needs a flag from the licensing service.",
+    "Can the browser open the desktop app directly, for example through a lumion:// link?",
+    "If the app is not installed, should Open Lumion fall back to the Downloads page?"
+   ],
+   "gaps": [
+    "No real link out",
+    "Broken link: Open Lumion"
+   ],
+   "questionsHash": "a14ad11ab1",
+   "rulesHash": "a44f9db332",
+   "linksHash": "a63e24f74b"
+  },
+  {
+   "code": "T4-04",
+   "alias": [],
+   "id": "new-11",
+   "name": "Existing account",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Wrong password",
+     "to": "tn-471-11382",
+     "kind": "x"
+    },
+    {
+     "label": "Forgot password",
+     "to": "tn-471-11521",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "new-04a",
+     "kind": "x"
+    }
+   ],
+   "questions": [],
+   "gaps": [
+    "Route by account state"
+   ],
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e",
+   "linksHash": "3f776133c8"
+  },
+  {
+   "code": "T4-05",
+   "alias": [
+    "T10-03"
+   ],
+   "id": "new-12",
+   "name": "Student or educator",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with the trial",
+     "to": "new-q1",
+     "kind": "x"
+    }
+   ],
+   "questions": [],
+   "gaps": [
+    "How a student is recognised",
+    "Education licence check"
+   ],
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e",
+   "linksHash": "46ed15331e"
+  },
+  {
+   "code": "T4-06",
+   "alias": [],
+   "id": "new-13",
+   "name": "Partner country (trial page)",
+   "purpose": "eligibility",
+   "source": "site",
+   "links": [
+    {
+     "label": "Buy Lumion Pro",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Start free trial",
+     "to": "new-04a",
+     "kind": "x"
+    },
+    {
+     "label": "Pricing",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-04",
+     "kind": "bad"
+    }
+   ],
+   "questions": [
+    "Is an online Lumion AI upgrade in a partner country credited to the partner?"
+   ],
+   "gaps": [
+    "Broken link: Start for free (header)",
+    "Partner country before sign-up",
+    "Partner trial request"
+   ],
+   "questionsHash": "87e588142f",
+   "rulesHash": "671155ddfb",
+   "linksHash": "e0405caafb"
+  },
+  {
+   "code": "T4-07",
+   "alias": [],
+   "id": "new-01m",
+   "name": "Mac or phone: download page",
+   "purpose": "discover",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start Lumion AI free",
+     "to": "ai-g0",
+     "kind": "x"
+    },
+    {
+     "label": "Email me the Pro link",
+     "to": "ai-g0",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free",
+     "to": "ai-g0",
+     "kind": "x"
+    },
+    {
+     "label": "Pricing",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion home",
+     "to": "new-00",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Do we recognise Windows running in a virtual machine?",
+    "Should the Pro link also be sent by text message?"
+   ],
+   "gaps": [],
+   "questionsHash": "4d44ccbbf8",
+   "rulesHash": "99689c92f3",
+   "linksHash": "fc0e3afe54"
+  },
+  {
+   "code": "T4-08",
+   "alias": [
+    "T13-01"
+   ],
+   "id": "new-04m",
+   "name": "Mac or phone: start free",
+   "purpose": "signup",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "mac-q1",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "mac-q1",
+     "kind": "x"
+    },
+    {
+     "label": "you@company.com",
+     "to": "mac-03a",
+     "kind": "x"
+    },
+    {
+     "label": "Start free",
+     "to": "mac-03a",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Do we recognise Windows running in a virtual machine?",
+    "Should the Pro link also be sent by text message?"
+   ],
+   "gaps": [],
+   "questionsHash": "4d44ccbbf8",
+   "rulesHash": "99689c92f3",
+   "linksHash": "7867f18e42"
+  },
+  {
+   "code": "T4-09",
+   "alias": [],
+   "id": "new-17",
+   "name": "Larger firm: setup call (in the app)",
+   "purpose": "about",
+   "source": "desktop",
+   "links": [
+    {
+     "label": "Not now, back to my render",
+     "to": "new-06",
+     "kind": "bad"
+    }
+   ],
+   "questions": [
+    "Which tools or industries should skip the call?"
+   ],
+   "gaps": [
+    "No real link out",
+    "Broken link: Not now, back to my render",
+    "No way in",
+    "Company size 21 or more",
+    "Booking the call"
+   ],
+   "questionsHash": "661b8483f4",
+   "rulesHash": "a9e55e31ae",
+   "linksHash": "fae73b8295"
+  },
+  {
+   "code": "T4-10",
+   "alias": [],
+   "id": "new-14",
+   "name": "Trial already used",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Buy Lumion Pro",
+     "to": "new-15",
+     "kind": "x"
+    }
+   ],
+   "questions": [],
+   "gaps": [
+    "No way in",
+    "How a used trial is detected",
+    "Extension and Lumion AI free"
+   ],
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e",
+   "linksHash": "0f7fb0ed28"
+  },
+  {
+   "code": "T4-11",
+   "alias": [],
+   "id": "new-16",
+   "name": "Trial ended",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Buy Lumion Pro",
+     "to": "new-15",
+     "kind": "x"
+    }
+   ],
+   "questions": [],
+   "gaps": [
+    "Shown when the trial ends",
+    "Extension, Lumion AI from day 17",
+    "Lumion Pro after expiry"
+   ],
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "2592612a0c",
+   "linksHash": "0f7fb0ed28"
+  },
+  {
+   "code": "T5-01",
+   "alias": [],
+   "id": "new-15x1",
+   "name": "Pricing: floating seat, 1 year",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start 14-day free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Start free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "3 years",
+     "to": "new-15x3",
+     "kind": "seq"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Named-user",
+     "to": "new-15",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does the trial offer apply to a floating seat? These screens assume it does, at the same percentage.",
+    "The line \"Shared across your team, one person at a time.\" is draft copy. Is that how we describe a floating seat?",
+    "Should the purchase steps ask how many floating seats to buy?"
+   ],
+   "gaps": [],
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6",
+   "linksHash": "31e47b953d"
+  },
+  {
+   "code": "T5-02",
+   "alias": [],
+   "id": "new-15x3",
+   "name": "Pricing: floating seat, 3 years",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "Start 14-day free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Start free trial",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "1 year",
+     "to": "new-15x1",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Named-user",
+     "to": "new-15f",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does the trial offer apply to a floating seat? These screens assume it does, at the same percentage.",
+    "The line \"Shared across your team, one person at a time.\" is draft copy. Is that how we describe a floating seat?",
+    "Should the purchase steps ask how many floating seats to buy?"
+   ],
+   "gaps": [],
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6",
+   "linksHash": "69747d71c3"
+  },
+  {
+   "code": "T5-03",
+   "alias": [],
+   "id": "new-15x1t",
+   "name": "Pricing: floating seat, 1 year, trial offer",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "3 years",
+     "to": "new-15x3t",
+     "kind": "seq"
+    },
+    {
+     "label": "Buy Lumion Pro · €799 (checkout not drawn)",
+     "to": "new-t2",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Named-user",
+     "to": "new-15d",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does the trial offer apply to a floating seat? These screens assume it does, at the same percentage.",
+    "The line \"Shared across your team, one person at a time.\" is draft copy. Is that how we describe a floating seat?",
+    "Should the purchase steps ask how many floating seats to buy?"
+   ],
+   "gaps": [
+    "Not drawn: checkout not drawn"
+   ],
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6",
+   "linksHash": "7fcc14235c"
+  },
+  {
+   "code": "T5-04",
+   "alias": [],
+   "id": "new-15x3t",
+   "name": "Pricing: floating seat, 3 years, trial offer",
+   "purpose": "plans",
+   "source": "site",
+   "links": [
+    {
+     "label": "1 year",
+     "to": "new-15x1t",
+     "kind": "x"
+    },
+    {
+     "label": "Buy Lumion Pro · €1,918 (checkout not drawn)",
+     "to": "new-t2",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion logo: homepage",
+     "to": "new-00",
+     "kind": "x"
+    },
+    {
+     "label": "Login",
+     "to": "new-11",
+     "kind": "x"
+    },
+    {
+     "label": "Start for free (header)",
+     "to": "new-01",
+     "kind": "x"
+    },
+    {
+     "label": "Named-user",
+     "to": "new-15e",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Does the trial offer apply to a floating seat? These screens assume it does, at the same percentage.",
+    "The line \"Shared across your team, one person at a time.\" is draft copy. Is that how we describe a floating seat?",
+    "Should the purchase steps ask how many floating seats to buy?"
+   ],
+   "gaps": [
+    "Not drawn: checkout not drawn"
+   ],
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6",
+   "linksHash": "299b8764b8"
+  },
+  {
+   "code": "T6-01",
+   "alias": [],
+   "id": "tn-462-10277",
+   "name": "Code screen: resend available",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Verify email",
+     "to": "new-q1",
+     "kind": "x"
+    },
+    {
+     "label": "Resend code",
+     "to": "tn-462-10771",
+     "kind": "seq"
+    },
+    {
+     "label": "‹ Back",
+     "to": "new-04f",
+     "kind": "x"
+    },
+    {
+     "label": "Prototype: enter a wrong code",
+     "to": "tn-462-10686",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Which countdown is right, 19 s or 60 s?",
+    "Do wrong-code attempts reset when a new code is sent?",
+    "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+    "The proposed mockup says a code works for 15 minutes. Confirm."
+   ],
+   "gaps": [],
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483",
+   "linksHash": "0c19d1da84"
+  },
+  {
+   "code": "T6-02",
+   "alias": [],
+   "id": "tn-462-10771",
+   "name": "New code sent",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Verify email",
+     "to": "new-q1",
+     "kind": "x"
+    },
+    {
+     "label": "‹ Back",
+     "to": "new-04f",
+     "kind": "x"
+    },
+    {
+     "label": "Prototype: enter a wrong code",
+     "to": "tn-462-10686",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Which countdown is right, 19 s or 60 s?",
+    "Do wrong-code attempts reset when a new code is sent?",
+    "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+    "The proposed mockup says a code works for 15 minutes. Confirm."
+   ],
+   "gaps": [],
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483",
+   "linksHash": "7973d8221c"
+  },
+  {
+   "code": "T6-03",
+   "alias": [],
+   "id": "tn-462-10686",
+   "name": "Wrong code, resend in 19 s",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "‹ Back",
+     "to": "new-04f",
+     "kind": "x"
+    },
+    {
+     "label": "Prototype: enter another wrong code",
+     "to": "tn-462-10609",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Which countdown is right, 19 s or 60 s?",
+    "Do wrong-code attempts reset when a new code is sent?",
+    "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+    "The proposed mockup says a code works for 15 minutes. Confirm."
+   ],
+   "gaps": [],
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483",
+   "linksHash": "408bdceb6a"
+  },
+  {
+   "code": "T6-04",
+   "alias": [],
+   "id": "tn-462-10609",
+   "name": "Wrong three times: ask for a new code",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "‹ Back",
+     "to": "new-04f",
+     "kind": "x"
+    },
+    {
+     "label": "Resend code",
+     "to": "tn-462-10771",
+     "kind": "x"
+    },
+    {
+     "label": "Prototype: keep entering wrong codes",
+     "to": "tn-462-10478",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Which countdown is right, 19 s or 60 s?",
+    "Do wrong-code attempts reset when a new code is sent?",
+    "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+    "The proposed mockup says a code works for 15 minutes. Confirm."
+   ],
+   "gaps": [],
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483",
+   "linksHash": "567e43ff5a"
+  },
+  {
+   "code": "T6-05",
+   "alias": [],
+   "id": "tn-462-10478",
+   "name": "Too many wrong codes: wait 60 minutes",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "‹ Back",
+     "to": "new-04f",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Which countdown is right, 19 s or 60 s?",
+    "Do wrong-code attempts reset when a new code is sent?",
+    "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+    "The proposed mockup says a code works for 15 minutes. Confirm."
+   ],
+   "gaps": [],
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483",
+   "linksHash": "92b1988d25"
+  },
+  {
+   "code": "T7-01",
+   "alias": [],
+   "id": "tn-108-22973",
+   "name": "Sign-up: email already registered",
+   "purpose": "signup",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "tn-108-22925",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "An email already registered with a password, then the user taps Google or Microsoft with that email: link the accounts or block?",
+    "Does a user who signs in keep the status of that account (trial used, expired)?"
+   ],
+   "gaps": [],
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab",
+   "linksHash": "2cc353dd82"
+  },
+  {
+   "code": "T7-02",
+   "alias": [],
+   "id": "tn-108-22925",
+   "name": "Sign in with email and password",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Forgot password",
+     "to": "tn-471-11521",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "new-04a",
+     "kind": "x"
+    },
+    {
+     "label": "Type a wrong password",
+     "to": "tn-471-11382",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "An email already registered with a password, then the user taps Google or Microsoft with that email: link the accounts or block?",
+    "Does a user who signs in keep the status of that account (trial used, expired)?"
+   ],
+   "gaps": [],
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab",
+   "linksHash": "49efed7c9f"
+  },
+  {
+   "code": "T7-03",
+   "alias": [],
+   "id": "tn-471-11382",
+   "name": "Wrong email or password",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Forgot password",
+     "to": "tn-471-11521",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "new-04a",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "An email already registered with a password, then the user taps Google or Microsoft with that email: link the accounts or block?",
+    "Does a user who signs in keep the status of that account (trial used, expired)?"
+   ],
+   "gaps": [],
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab",
+   "linksHash": "f829f825f1"
+  },
+  {
+   "code": "T8-01",
+   "alias": [],
+   "id": "tn-471-11521",
+   "name": "Reset password: ask for the link",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Send password reset link",
+     "to": "tn-471-11584",
+     "kind": "seq"
+    },
+    {
+     "label": "Back to Sign In",
+     "to": "tn-108-22925",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+    "Are devices that are signed in signed out after a reset?"
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220",
+   "linksHash": "a79252e538"
+  },
+  {
+   "code": "T8-02",
+   "alias": [],
+   "id": "tn-471-11584",
+   "name": "Check your email",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Open the link in the email",
+     "to": "tn-471-11616",
+     "kind": "seq"
+    },
+    {
+     "label": "Link opened after 30 minutes",
+     "to": "tn-471-11781",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+    "Are devices that are signed in signed out after a reset?"
+   ],
+   "gaps": [],
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220",
+   "linksHash": "1d990ddd73"
+  },
+  {
+   "code": "T8-03",
+   "alias": [],
+   "id": "tn-471-11616",
+   "name": "Create new password",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Reset password",
+     "to": "tn-471-11809",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+    "Are devices that are signed in signed out after a reset?"
+   ],
+   "gaps": [],
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220",
+   "linksHash": "3ca3ceafe5"
+  },
+  {
+   "code": "T8-04",
+   "alias": [],
+   "id": "tn-471-11809",
+   "name": "Password updated",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue to Sign In",
+     "to": "tn-108-22925",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+    "Are devices that are signed in signed out after a reset?"
+   ],
+   "gaps": [],
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220",
+   "linksHash": "7dcba7fdb3"
+  },
+  {
+   "code": "T8-05",
+   "alias": [],
+   "id": "tn-471-11781",
+   "name": "Link expired",
+   "purpose": "signin",
+   "source": "account",
+   "links": [
+    {
+     "label": "Request new link",
+     "to": "tn-471-11521",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+    "Are devices that are signed in signed out after a reset?"
+   ],
+   "gaps": [],
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220",
+   "linksHash": "069df6b899"
+  },
+  {
+   "code": "T9-01",
+   "alias": [],
+   "id": "tn-108-22372",
+   "name": "Checking your system performance",
+   "purpose": "install",
+   "source": "account",
+   "links": [
+    {
+     "label": "Cancel benchmark",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Result: device ready",
+     "to": "tn-108-22468",
+     "kind": "seq"
+    },
+    {
+     "label": "Result: may not be ready",
+     "to": "tn-108-22405",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Virtual machine options and Contact support are not drawn.",
+    "Where does the benchmark run, in the browser or in a small helper download?",
+    "Is the result stored on the account so support and the partner team can see it?"
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec",
+   "linksHash": "fd64b672ac"
+  },
+  {
+   "code": "T9-02",
+   "alias": [],
+   "id": "tn-108-22468",
+   "name": "Benchmark: device is ready",
+   "purpose": "install",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back to download page",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Go to Lumion Cloud",
+     "to": "new-ca1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Virtual machine options and Contact support are not drawn.",
+    "Where does the benchmark run, in the browser or in a small helper download?",
+    "Is the result stored on the account so support and the partner team can see it?"
+   ],
+   "gaps": [],
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec",
+   "linksHash": "222cb40058"
+  },
+  {
+   "code": "T9-03",
+   "alias": [],
+   "id": "tn-108-22405",
+   "name": "Benchmark: device may not be ready",
+   "purpose": "install",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back to download page",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Explore virtual machine options (not drawn)",
+     "to": "new-04d",
+     "kind": "x"
+    },
+    {
+     "label": "Contact support (not drawn)",
+     "to": "new-04d",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Virtual machine options and Contact support are not drawn.",
+    "Where does the benchmark run, in the browser or in a small helper download?",
+    "Is the result stored on the account so support and the partner team can see it?"
+   ],
+   "gaps": [
+    "Not drawn: not drawn",
+    "Not drawn: not drawn"
+   ],
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec",
+   "linksHash": "827feafcb9"
+  },
+  {
+   "code": "T10-01",
+   "alias": [],
+   "id": "tn-108-23406",
+   "name": "Sign-up with a school email",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "tn-108-23459",
+     "kind": "seq"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Which email domains count as education, and who keeps the list?",
+    "The licence application and review are not designed.",
+    "Does the student keep the Pro trial while the licence is pending?"
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "90cca9dadd",
+   "rulesHash": "541209a2d2",
+   "linksHash": "2a24266f29"
+  },
+  {
+   "code": "T10-02",
+   "alias": [],
+   "id": "tn-108-23459",
+   "name": "Check your inbox (school email)",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Verify email",
+     "to": "new-12",
+     "kind": "seq"
+    },
+    {
+     "label": "‹ Back",
+     "to": "tn-108-23406",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Which email domains count as education, and who keeps the list?",
+    "The licence application and review are not designed.",
+    "Does the student keep the Pro trial while the licence is pending?"
+   ],
+   "gaps": [],
+   "questionsHash": "90cca9dadd",
+   "rulesHash": "541209a2d2",
+   "linksHash": "4086be0d6d"
+  },
+  {
+   "code": "T11-01",
+   "alias": [],
+   "id": "tn-108-23310",
+   "name": "Sign-up: country chosen",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "France",
+     "to": "tn-108-23132",
+     "kind": "seq"
+    },
+    {
+     "label": "Create account",
+     "to": "tn-108-23185",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the final list of partner countries and unavailable countries?",
+    "Does the partner pop-up apply to the free Lumion AI account too?",
+    "Who owns and updates the disposable domain list?"
+   ],
+   "gaps": [],
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa",
+   "linksHash": "8a472e1834"
+  },
+  {
+   "code": "T11-02",
+   "alias": [],
+   "id": "tn-108-23132",
+   "name": "Partner country: inline message",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Go to Partners",
+     "to": "new-13",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "tn-108-23185",
+     "kind": "seq"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the final list of partner countries and unavailable countries?",
+    "Does the partner pop-up apply to the free Lumion AI account too?",
+    "Who owns and updates the disposable domain list?"
+   ],
+   "gaps": [],
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa",
+   "linksHash": "787c6f1656"
+  },
+  {
+   "code": "T11-03",
+   "alias": [],
+   "id": "tn-108-23185",
+   "name": "Local partner pop-up",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back",
+     "to": "tn-108-23310",
+     "kind": "x"
+    },
+    {
+     "label": "Find my local partner",
+     "to": "new-13",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the final list of partner countries and unavailable countries?",
+    "Does the partner pop-up apply to the free Lumion AI account too?",
+    "Who owns and updates the disposable domain list?"
+   ],
+   "gaps": [],
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa",
+   "linksHash": "90fcd42115"
+  },
+  {
+   "code": "T11-04",
+   "alias": [],
+   "id": "tn-108-23079",
+   "name": "Country not available",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Sign in",
+     "to": "new-11",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the final list of partner countries and unavailable countries?",
+    "Does the partner pop-up apply to the free Lumion AI account too?",
+    "Who owns and updates the disposable domain list?"
+   ],
+   "gaps": [],
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa",
+   "linksHash": "cced49d71c"
+  },
+  {
+   "code": "T11-05",
+   "alias": [],
+   "id": "tn-108-23026",
+   "name": "Disposable email refused",
+   "purpose": "eligibility",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue with Google",
+     "to": "new-02g",
+     "kind": "x"
+    },
+    {
+     "label": "Continue with Microsoft",
+     "to": "new-02m",
+     "kind": "x"
+    },
+    {
+     "label": "Create account",
+     "to": "new-04f",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "What is the final list of partner countries and unavailable countries?",
+    "Does the partner pop-up apply to the free Lumion AI account too?",
+    "Who owns and updates the disposable domain list?"
+   ],
+   "gaps": [],
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa",
+   "linksHash": "f194bdb3d4"
+  },
+  {
+   "code": "T12-01",
+   "alias": [],
+   "id": "tn-108-22059",
+   "name": "Home: trial has started",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Later: 7 days left",
+     "to": "tn-108-22093",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade subscription",
+     "to": "new-15",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "The extension confirmation and its email are not drawn.",
+    "Who may extend? The trial-used screen says trials with at least one render.",
+    "Is the 3-days-left pop-up (T1) sent again after the extension?"
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a",
+   "linksHash": "4e7102b0cd"
+  },
+  {
+   "code": "T12-02",
+   "alias": [],
+   "id": "tn-108-22093",
+   "name": "Home: 7 days left, upgrade offer",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Later: trial expired",
+     "to": "tn-108-22127",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade with 20% off",
+     "to": "new-19",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "The extension confirmation and its email are not drawn.",
+    "Who may extend? The trial-used screen says trials with at least one render.",
+    "Is the 3-days-left pop-up (T1) sent again after the extension?"
+   ],
+   "gaps": [],
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a",
+   "linksHash": "1cf262b99a"
+  },
+  {
+   "code": "T12-03",
+   "alias": [],
+   "id": "tn-108-22127",
+   "name": "Home: expired, can extend",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Later: extension used up",
+     "to": "tn-462-11171",
+     "kind": "seq"
+    },
+    {
+     "label": "Upgrade subscription",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Extend my free trial with 7 days (confirmation not drawn)",
+     "to": "new-18",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "The extension confirmation and its email are not drawn.",
+    "Who may extend? The trial-used screen says trials with at least one render.",
+    "Is the 3-days-left pop-up (T1) sent again after the extension?"
+   ],
+   "gaps": [
+    "Not drawn: confirmation not drawn"
+   ],
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a",
+   "linksHash": "411f8f4712"
+  },
+  {
+   "code": "T12-04",
+   "alias": [],
+   "id": "tn-462-11171",
+   "name": "Home: expired, no extension left",
+   "purpose": "trial",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Upgrade subscription",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Contact support (not drawn)",
+     "to": "new-16",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "The extension confirmation and its email are not drawn.",
+    "Who may extend? The trial-used screen says trials with at least one render.",
+    "Is the 3-days-left pop-up (T1) sent again after the extension?"
+   ],
+   "gaps": [
+    "Not drawn: not drawn"
+   ],
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a",
+   "linksHash": "9a8b6d4f31"
+  },
+  {
+   "code": "T13-02",
+   "alias": [],
+   "id": "mac-03a",
+   "name": "Verify your email",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Check your inbox",
+     "to": "mac-03e",
+     "kind": "seq"
+    },
+    {
+     "label": "Send a new code",
+     "to": "tn-462-10277",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f",
+   "linksHash": "50768a7528"
+  },
+  {
+   "code": "T13-03",
+   "alias": [],
+   "id": "mac-03e",
+   "name": "Email with the code",
+   "purpose": "verify",
+   "source": "email",
+   "links": [
+    {
+     "label": "Verify my email",
+     "to": "mac-03",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f",
+   "linksHash": "1863ac17ca"
+  },
+  {
+   "code": "T13-04",
+   "alias": [],
+   "id": "mac-03",
+   "name": "Code entered",
+   "purpose": "verify",
+   "source": "account",
+   "links": [
+    {
+     "label": "Verify email",
+     "to": "mac-q1",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Code, link or both? The email shows both.",
+    "Is 15 minutes the right expiry?",
+    "Do student and educator licences need a separate school-email check? Not designed yet."
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f",
+   "linksHash": "9957aecfb3"
+  },
+  {
+   "code": "T13-05",
+   "alias": [],
+   "id": "mac-q1",
+   "name": "Questions step 1: field, company size",
+   "purpose": "about",
+   "source": "account",
+   "links": [
+    {
+     "label": "Continue",
+     "to": "mac-q2",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip for now",
+     "to": "mac-q2",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
+   ],
+   "gaps": [],
+   "questionsHash": "b6a650db83",
+   "rulesHash": "bb8cecfcc6",
+   "linksHash": "0d6fa0cc12"
+  },
+  {
+   "code": "T13-06",
+   "alias": [],
+   "id": "mac-q2",
+   "name": "Questions step 2: role, tools",
+   "purpose": "about",
+   "source": "account",
+   "links": [
+    {
+     "label": "Back",
+     "to": "mac-q1",
+     "kind": "x"
+    },
+    {
+     "label": "Finish",
+     "to": "ai-g0",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip for now",
+     "to": "ai-g0",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
+   ],
+   "gaps": [],
+   "questionsHash": "b6a650db83",
+   "rulesHash": "bb8cecfcc6",
+   "linksHash": "7bb0eabc2c"
+  },
+  {
+   "code": "T13-07",
+   "alias": [],
+   "id": "ai-g0",
+   "name": "Welcome to Lumion AI",
+   "purpose": "onboard",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Start with a sample image",
+     "to": "ai-g1",
+     "kind": "seq"
+    },
+    {
+     "label": "Not now, go to Home",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "The welcome only offers the samples. The guide card on step 1 says the user can add their own image; should the welcome say it too?",
+    "Does the sample image use one of the 10 free AI actions? Proposal: yes, so the user learns what an action costs."
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "22c98e6f48",
+   "rulesHash": "c0ead424df",
+   "linksHash": "4cd1a4ba3c"
+  },
+  {
+   "code": "T13-08",
+   "alias": [],
+   "id": "ai-g1",
+   "name": "Guide 1: open a sample render",
+   "purpose": "onboard",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Sunset towers (sample render)",
+     "to": "ai-g2",
+     "kind": "seq"
+    },
+    {
+     "label": "Exterior at dusk (sample render)",
+     "to": "ai-g2",
+     "kind": "seq"
+    },
+    {
+     "label": "Living room (sample render)",
+     "to": "ai-g2",
+     "kind": "seq"
+    },
+    {
+     "label": "Add render: your own image (file picker not drawn)",
+     "to": "ai-g2",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [
+    "Not drawn: file picker not drawn"
+   ],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "eb2b8c69c1"
+  },
+  {
+   "code": "T13-09",
+   "alias": [],
+   "id": "ai-g2",
+   "name": "Guide 2: open AI Edits",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "AI Edits",
+     "to": "ai-g3",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "e55ec3c64c"
+  },
+  {
+   "code": "T13-10",
+   "alias": [],
+   "id": "ai-g3",
+   "name": "Guide 3: choose Enhance",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Enhance",
+     "to": "ai-g4",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "318b49bb01"
+  },
+  {
+   "code": "T13-11",
+   "alias": [],
+   "id": "ai-g4",
+   "name": "Guide 4: check the image",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Continue",
+     "to": "ai-g5",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "6f128bb5a2"
+  },
+  {
+   "code": "T13-12",
+   "alias": [],
+   "id": "ai-g5",
+   "name": "Guide 5: settings, then Enhance",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Enhance",
+     "to": "ai-g6",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "addb6b313c"
+  },
+  {
+   "code": "T13-13",
+   "alias": [],
+   "id": "ai-g6",
+   "name": "Guide: enhancing, while you wait",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Continue in background",
+     "to": "ai-g7",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "cc1e94a24d"
+  },
+  {
+   "code": "T13-14",
+   "alias": [],
+   "id": "ai-g7",
+   "name": "Guide 6: your first AI edit is ready",
+   "purpose": "ai",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Share",
+     "to": "ai-g8",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "A before and after compare is not drawn. Should the result open in compare mode?"
+   ],
+   "gaps": [
+    "From the notes"
+   ],
+   "questionsHash": "a249d92dfe",
+   "rulesHash": "6bbb0459d9",
+   "linksHash": "25f7bc9d59"
+  },
+  {
+   "code": "T13-15",
+   "alias": [],
+   "id": "ai-g8",
+   "name": "Guide 7: share it",
+   "purpose": "share",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Copy link",
+     "to": "ai-g9",
+     "kind": "seq"
+    },
+    {
+     "label": "Send invitation",
+     "to": "ai-g9",
+     "kind": "seq"
+    },
+    {
+     "label": "Close",
+     "to": "ai-g9",
+     "kind": "seq"
+    },
+    {
+     "label": "Skip guide",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is Fix it on the image check shown or skipped in the guide?",
+    "Does the guide run on phones and tablets?"
+   ],
+   "gaps": [],
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1",
+   "linksHash": "27e1665516"
+  },
+  {
+   "code": "T13-16",
+   "alias": [],
+   "id": "ai-g9",
+   "name": "Guide complete",
+   "purpose": "onboard",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Open AI Tools",
+     "to": "mac-ca-05",
+     "kind": "x"
+    },
+    {
+     "label": "Email me the Pro link",
+     "to": "new-01m",
+     "kind": "x"
+    },
+    {
+     "label": "Go to Home",
+     "to": "mac-ca-01",
+     "kind": "seq"
+    },
+    {
+     "label": "Close",
+     "to": "mac-ca-01",
+     "kind": "seq"
+    }
+   ],
+   "questions": [
+    "Should the Pro offer show here at all, or only later by email?"
+   ],
+   "gaps": [],
+   "questionsHash": "95d57f9545",
+   "rulesHash": "3846b7288b",
+   "linksHash": "622dd5d72c"
+  },
+  {
+   "code": "T13-17",
+   "alias": [],
+   "id": "mac-ca-01",
+   "name": "Web home, signed in (Alpha capture, free plan prompts)",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Projects",
+     "to": "rival-ca-02",
+     "kind": "out"
+    },
+    {
+     "label": "Renders",
+     "to": "rival-ca-03",
+     "kind": "out"
+    },
+    {
+     "label": "Shared with me",
+     "to": "rival-ca-08",
+     "kind": "out"
+    },
+    {
+     "label": "Recent",
+     "to": "rival-ca-09",
+     "kind": "out"
+    },
+    {
+     "label": "AI Tools",
+     "to": "mac-ca-05",
+     "kind": "seq"
+    },
+    {
+     "label": "All AI Creations",
+     "to": "rival-ca-07",
+     "kind": "out"
+    },
+    {
+     "label": "What's new",
+     "to": "rival-ca-10",
+     "kind": "out"
+    },
+    {
+     "label": "Download",
+     "to": "rival-ca-13",
+     "kind": "out"
+    },
+    {
+     "label": "Profile menu",
+     "to": "rival-ca-11",
+     "kind": "out"
+    },
+    {
+     "label": "Lumion AI Free card",
+     "to": "mac-u1",
+     "kind": "x"
+    },
+    {
+     "label": "Upgrade to Lumion AI",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion AI Free pill",
+     "to": "mac-u1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "On this test account the banner says \"You have an active Lumion Pro license\", but Manage Licenses says no licenses are available. Which one is right for a free-trial user?",
+    "Do we want a \"make your first render\" card on this page?"
+   ],
+   "gaps": [],
+   "questionsHash": "a7fc1bf578",
+   "rulesHash": "238eda2e6f",
+   "linksHash": "bc515fdfa0"
+  },
+  {
+   "code": "T13-18",
+   "alias": [],
+   "id": "mac-ca-05",
+   "name": "AI Tools (Alpha capture, free plan prompts)",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Home",
+     "to": "mac-ca-01",
+     "kind": "x"
+    },
+    {
+     "label": "Projects",
+     "to": "rival-ca-02",
+     "kind": "out"
+    },
+    {
+     "label": "Renders",
+     "to": "rival-ca-03",
+     "kind": "out"
+    },
+    {
+     "label": "Shared with me",
+     "to": "rival-ca-08",
+     "kind": "out"
+    },
+    {
+     "label": "Recent",
+     "to": "rival-ca-09",
+     "kind": "out"
+    },
+    {
+     "label": "All AI Creations",
+     "to": "rival-ca-07",
+     "kind": "out"
+    },
+    {
+     "label": "What's new",
+     "to": "rival-ca-10",
+     "kind": "out"
+    },
+    {
+     "label": "Download",
+     "to": "rival-ca-13",
+     "kind": "out"
+    },
+    {
+     "label": "Profile menu",
+     "to": "rival-ca-11",
+     "kind": "out"
+    },
+    {
+     "label": "Image Generator",
+     "to": "mac-ca-06",
+     "kind": "seq"
+    },
+    {
+     "label": "Lumion AI Free card",
+     "to": "mac-u1",
+     "kind": "x"
+    },
+    {
+     "label": "Upgrade to Lumion AI",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion AI Free pill",
+     "to": "mac-u1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot."
+   ],
+   "gaps": [],
+   "questionsHash": "2f3c630df0",
+   "rulesHash": "0d340e5df9",
+   "linksHash": "1d6e84165a"
+  },
+  {
+   "code": "T13-19",
+   "alias": [],
+   "id": "mac-ca-06",
+   "name": "AI Tools: Image Generator (Alpha capture)",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Close",
+     "to": "mac-ca-05",
+     "kind": "x"
+    },
+    {
+     "label": "Generate (no free AI actions left)",
+     "to": "mac-u3",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot."
+   ],
+   "gaps": [],
+   "questionsHash": "2f3c630df0",
+   "rulesHash": "dc00ac88fd",
+   "linksHash": "1d2c23d8b2"
+  },
+  {
+   "code": "T13-20",
+   "alias": [],
+   "id": "mac-u1",
+   "name": "Usage: Lumion AI Free",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Upgrade to Lumion AI",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Not now",
+     "to": "mac-ca-01",
+     "kind": "x"
+    },
+    {
+     "label": "Close",
+     "to": "mac-ca-01",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Compare plans reuses T1-46, which highlights the Pro trial plan. It should highlight Lumion AI Free for this user.",
+    "Does Upgrade go to the pricing page or straight to checkout?"
+   ],
+   "gaps": [],
+   "questionsHash": "950c249049",
+   "rulesHash": "c57a642390",
+   "linksHash": "e482f416d1"
+  },
+  {
+   "code": "T13-21",
+   "alias": [],
+   "id": "mac-u2",
+   "name": "AI Tools: 2 free AI actions left",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Upgrade to Lumion AI",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Dismiss",
+     "to": "mac-ca-05",
+     "kind": "x"
+    },
+    {
+     "label": "Lumion AI Free card",
+     "to": "mac-u1",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Is 2 the right threshold?"
+   ],
+   "gaps": [
+    "No way in"
+   ],
+   "questionsHash": "0cfd2f5c45",
+   "rulesHash": "2792816549",
+   "linksHash": "a2b44ed5f7"
+  },
+  {
+   "code": "T13-22",
+   "alias": [],
+   "id": "mac-u3",
+   "name": "Out of free AI actions: upgrade to Lumion AI",
+   "purpose": "explore",
+   "source": "webapp",
+   "links": [
+    {
+     "label": "Upgrade to Lumion AI",
+     "to": "new-15",
+     "kind": "x"
+    },
+    {
+     "label": "Compare plans",
+     "to": "new-19",
+     "kind": "x"
+    },
+    {
+     "label": "Keep exploring",
+     "to": "mac-ca-05",
+     "kind": "x"
+    },
+    {
+     "label": "Close",
+     "to": "mac-ca-05",
+     "kind": "x"
+    }
+   ],
+   "questions": [
+    "Should Upgrade offer a Pro trial to people on a Windows PC here, as the guide-complete screen does?"
+   ],
+   "gaps": [],
+   "questionsHash": "9034196e0a",
+   "rulesHash": "2a0c3b1d2a",
+   "linksHash": "8a8607a3ac"
+  }
+ ]
+}
