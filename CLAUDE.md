@@ -1,0 +1,27 @@
+# Lumion clickthrough: working rules
+
+Source for the artifact "Lumion Free Trial clickthrough" (slug deb09cac-e9f6-480b-a2e3-a4e909fe051e).
+The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen codes (T1-04 etc.).
+
+## Layout
+- `index.html`: page shell only (about 100 KB). Never read it whole, grep it.
+- `live/data.js`: journeys (`D.flows`), click areas (`D.hot`), side notes (`D.topics`), numbers.
+- `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
+- `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
+- `live/fonts.css`: base64 font. Never open it.
+- Images are NOT in this repo. They live in the published artifact (`live/img/*.webp`, `live/*.jpg`).
+  Publishing with `publish_files` in patch mode leaves them untouched, so publish only changed files.
+  A new image made locally goes up with the same publish call.
+
+## Rules
+1. Grep, do not read whole files. Cap command output (`head -c`).
+2. Change data with a small script or Edit, never by retyping a file.
+3. Never read images with a tool that displays them: each one costs context. Check images by sha256 only.
+4. Before publishing: no page errors in headless Chrome, every click target exists, no new "No way in" gaps.
+5. T codes are stable: new journeys go at the end (next is T14). The plan doc links to them.
+6. After any change to screens, links or tags, regenerate the screen list and run the drift check against the plan doc (when added).
+7. One commit per change, with a short message. Publish from a clean commit.
+
+## Conventions
+See the working notes in the Product Marketing project (`claude/clickthrough-working-notes.md`) for image ids,
+click area format `[x, y, w, h, targetId, label]`, `LIVE[id].l` link lists, tips wording and tags.

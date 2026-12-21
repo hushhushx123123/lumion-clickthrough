@@ -1,0 +1,5 @@
+live/img/
+live/*.jpg
+live/*.png
+live/*.webp
+node_modules/

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumion Free Trial clickthrough</title><meta name="claude:search" content="Clickable walkthrough of product design screens with side notes on data collected, figures, rules and open questions. Pick a flow and click through it. The main journeys show their click areas from the start, with the expected golden path in gold, and each has its own shareable link. Every screen has a readable page code such as T1-04, shown in the left menu and above the screen.">
+<link rel="stylesheet" href="live/fonts.css">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--mut:#656b76;--line:#dfe2e7;--acc:#2563d9;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#101114;--card:#191b20;--ink:#eceef2;--mut:#9aa0ab;--line:#2c2f37;--acc:#6e9bff;--warn:#e3b35a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 14px/1.45 'Sohne','Helvetica Neue',Arial,sans-serif}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+h1,h2,.bar b{font-family:'Oldschool Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:500}h1{font-size:15px;margin:0 auto 0 0}select,button{font:inherit;font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+main{display:grid;grid-template-columns:220px minmax(0,1fr) 340px;gap:16px;padding:16px;align-items:start}
+nav{max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:12px}nav h3{font-size:11px;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:4px 8px}nav button.on{background:var(--acc);color:#fff}
+nav .steps button{padding-left:20px;color:var(--mut);font-size:13px}nav .steps button.on{color:#fff}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}.bar b{margin-right:auto}
+.stage{position:relative;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:1100px}
+.stage img{display:block;width:100%}.hs{position:absolute;border:0;padding:0;background:transparent;border-radius:5px;outline:2px solid transparent}
+.hs:hover,.hs:focus-visible,.show .hs{outline-color:#4d8dff;background:rgba(77,141,255,.22)}
+#nums{max-width:1100px;margin:0 auto 10px;display:grid;gap:8px}#nums table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+#nums th,#nums td{padding:4px 8px;border-top:1px solid var(--line);text-align:right}#nums th:first-child,#nums td:first-child{text-align:left}#nums caption{text-align:left;font-weight:600;padding:2px 0}#nums thead th{color:var(--mut);font-weight:500}#nums td:last-child{font-weight:600}
+.badge{position:absolute;transform:translate(-50%,-110%);background:#111;color:#fff;border:1px solid #fff;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none}
+.badge.low{transform:translate(-90%,0)}
+@media(max-width:600px){#nums table{font-size:11px}#nums th,#nums td{padding:3px 4px}.badge{font-size:9px;padding:0 4px}}
+.hint{color:var(--mut);font-size:12px;margin-top:6px}
+.show .hs.gold,.hs.gold:hover{outline:3px solid #f5b301;background:rgba(245,179,1,.38)}
+.show .hs.gold{animation:jrpulse 2.2s ease-in-out infinite}
+@keyframes jrpulse{50%{box-shadow:0 0 0 7px rgba(245,179,1,.35)}}
+@media (prefers-reduced-motion:reduce){.show .hs.gold{animation:none}}
+.hs.full{outline-offset:-5px}
+.show .hs.full{background:transparent}
+.show .hs.full.gold{background:rgba(245,179,1,.1)}
+.show .hs.full::after{content:"Click anywhere to continue";position:absolute;right:14px;bottom:14px;background:#111;color:#fff;border:1px solid #fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.show .hs.full.gold::after{background:#f5b301;color:#111;border-color:#111}
+#legend{display:none;flex-wrap:wrap;gap:6px 18px;align-items:center;max-width:1100px;margin:8px auto 0;font-size:12px;color:var(--mut)}
+#legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+#legend .g{background:rgba(245,179,1,.5);outline:2px solid #f5b301}
+#legend .b{background:rgba(77,141,255,.25);outline:2px solid #4d8dff}
+.share{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 8px;max-width:900px}
+.shareh{font-weight:600;font-size:15px}.sharep{color:var(--mut);font-size:12px;margin:2px 0 6px}
+.share .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.share .row b{flex:1 1 100%}.share .row code{flex:1;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+aside{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 30px);overflow:auto}
+aside h2{font-size:16px;margin:0 0 4px}aside h4{margin:16px 0 6px;font-size:11px;text-transform:uppercase;color:var(--mut)}
+aside ul{margin:0;padding-left:18px}aside li{margin-bottom:6px}.field{border-top:1px solid var(--line);padding:6px 0}.field span{display:block;color:var(--mut);font-size:13px}
+.q li{color:var(--warn)}
+[hidden]{display:none!important}main.wide{grid-template-columns:220px minmax(0,1fr)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:6px}
+#panel h2{margin:20px 0 10px;font-size:17px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#panel .card{text-align:left;padding:0;overflow:hidden;border-top:5px solid var(--g);border-radius:10px}.card img{display:block;width:100%;aspect-ratio:1440/930;object-fit:cover;object-position:top;background:#000}
+.card div{padding:10px 12px}.card small{display:block;color:var(--mut)}
+.cover{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--g);border-radius:12px;padding:24px;max-width:760px;margin:0 auto}
+.cover h2{margin:4px 0 16px;font-size:30px;line-height:1.15}.cover dl{display:grid;grid-template-columns:90px 1fr;gap:8px;margin:0 0 18px}.cover dt{color:var(--mut)}.cover dd{margin:0}
+.cover img{display:block;width:100%;border-radius:8px;margin-top:18px}#panel .go{background:var(--g);border-color:var(--g);color:#fff;padding:9px 18px}
+#pick{display:none}
+@media(max-width:1000px){main{display:block;padding:10px}nav{display:none}#pick{display:block;width:100%}aside{position:static;max-height:none;margin-top:12px}}
+</style></head><body>
+<header><h1>Lumion clickthrough · internal</h1><select id="pick" aria-label="Flow"></select><button id="home">All journeys</button><button id="all">Show click areas</button></header>
+<main><nav id="nav"></nav><section><div class="bar"><b id="title"></b><button id="back" title="Previous screen you saw">Back</button><button id="prev">‹ Prev</button><button id="next">Next ›</button></div>
+<div id="panel"></div><div id="screen"><div id="nums"></div><div class="stage" id="stage"><img id="img" alt=""></div><div class="hint">Click buttons inside the screen, or use Prev / Next (arrow keys). Clicking elsewhere flashes what is clickable. <span id="src"></span></div></div></section>
+<aside id="side"></aside></main>
+<script src="live/data.js"></script>
+<script src="live/tips.js"></script>
+<script src="live/screens-r5.js"></script>
+<script src="live/screens-r6.js"></script>
+<script src="live/ca-flow.js"></script>
+<script src="live/screens-r7.js"></script>
+<script src="live/screens-r8.js"></script>
+<script src="live/screens-r9.js"></script>
+<script src="live/screens-r10.js"></script>
+<script src="live/screens-r11.js"></script>
+<script src="live/tags.js"></script>
+<script>
+const $=id=>document.getElementById(id);let f=-1,s=-1,hist=[],pin=false;
+function mailSrc(id){const m=MAIL[id],W=1440,out=[];let y=70;
+const line=(t,size,col,bold,x)=>{out.push('<text x="'+(x||250)+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+col+'"'+(bold?' font-weight="700"':'')+'>'+esc(t)+'</text>')};
+const wrap=(t,n)=>{const r=[];let c='';for(const w of t.split(' ')){if(c&&(c+' '+w).length>n){r.push(c);c=w}else c=c?c+' '+w:w}r.push(c);return r};
+line(m.from,22,'#656b76');y+=48;for(const l of wrap(m.subject,56)){line(l,34,'#16181d',true);y+=44}
+if(m.preview)for(const l of wrap(m.preview,80)){line(l,22,'#656b76');y+=32}
+y+=10;out.push('<path d="M250 '+y+'H1190" stroke="#dfe2e7" stroke-width="2"/>');y+=52;
+for(const p of m.body.split('\n')){if(!p){y+=18;continue}const btn=/^\[ .* \]$/.test(p);if(btn){const t=p.slice(2,-2);y+=8;out.push('<rect x="250" y="'+(y-32)+'" width="'+(t.length*13+60)+'" height="48" rx="6" fill="#2563d9"/>');line(t,23,'#fff',true,280);y+=50;continue}
+for(const l of wrap(p,74)){line(l,25,'#16181d');y+=37}}
+const H=Math.max(930,y+60);
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="#eef0f3"/><rect x="200" y="20" width="1040" height="'+(H-40)+'" rx="14" fill="#fff"/>'+out.join('')+'</svg>')}
+const GC=g=>g.startsWith('Competitor')?'#0e7490':g.startsWith('Trial emails')?'#b0306b':g.startsWith('Website')?'#0f8a6a':g.startsWith('Free')?'#2563d9':g.startsWith('Purchase')?'#b4531f':g.startsWith('Subscription')?'#7a4bc4':'#5b6472';
+const src=id=>(window.IMGALIAS&&IMGALIAS[id])?src(IMGALIAS[id]):/^mail-[0-7]$/.test(id)?'live/'+id+'.jpg':id.startsWith('mail-')?mailSrc(id):id.startsWith('tn-')?'live/img/'+id.slice(3)+'.webp':id.startsWith('new-')||id.startsWith('rival-')?'live/'+id+'.jpg':id.startsWith('web-live-')?'live/'+id.slice(9)+'.jpg':'live/img/'+id+'.webp';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function find(id){if(id==='web-trial'&&f>=0&&D.flows[f].name==='Visitor to first render (live test)')id='web-live-01-form';if(f>=0&&D.flows[f].steps.some(x=>x.id===id))return [f,D.flows[f].steps.findIndex(x=>x.id===id)];for(let i=0;i<D.flows.length;i++){const j=D.flows[i].steps.findIndex(x=>x.id===id);if(j>=0)return [i,j]}}
+function go(nf,ns,push=true){if(push)hist.push([f,s]);f=nf;s=ns;draw();try{history.replaceState(null,'','#'+jrHash(f,s))}catch(e){}}
+function draw(){const home=f<0,cov=!home&&s<0,pl=home||cov;
+$('panel').hidden=!pl;$('screen').hidden=pl;$('side').hidden=pl;document.querySelector('main').classList.toggle('wide',pl);
+['back','prev','next'].forEach(i=>$(i).hidden=home);$('all').hidden=pl;
+if(home)drawHome();else if(cov)drawCover();else drawStep();drawNav();scrollTo(0,0)}
+function drawHome(){$('title').textContent='All journeys';const P=$('panel');P.innerHTML='';let g,box;D.flows.forEach((x,i)=>{if(x.group!==g){g=x.group;const h=document.createElement('h2');h.style.setProperty('--g',GC(g));h.innerHTML='<span class="dot"></span>'+esc(g);box=document.createElement('div');box.className='cards';P.append(h,box)}
+const c=document.createElement('button');c.className='card';c.style.setProperty('--g',GC(g));c.innerHTML='<img loading="lazy" alt="" src="'+src(x.steps[0].id)+'"><div><b>'+esc(x.name)+'</b><small>'+esc(x.cover[0])+' · '+x.steps.length+' screens</small></div>';c.onclick=()=>go(i,-1);box.appendChild(c)})}
+function drawCover(){const x=D.flows[f];$('title').textContent=x.name+' · Cover';const P=$('panel');P.innerHTML='<div class="cover" style="--g:'+GC(x.group)+'"><div><span class="dot"></span>'+esc(x.group)+'</div><h2>'+esc(x.name)+'</h2><dl><dt>For</dt><dd>'+esc(x.cover[0])+'</dd><dt>Starts at</dt><dd>'+esc(x.cover[1])+'</dd><dt>Goal</dt><dd>'+esc(x.cover[2])+'</dd><dt>Length</dt><dd>'+x.steps.length+' screens</dd></dl><button class="go">Start journey ›</button><img alt="First screen" src="'+src(x.steps[0].id)+'"></div>';P.querySelector('.go').onclick=()=>go(f,0)}
+function drawStep(){const fl=D.flows[f],st=fl.steps[s],t=D.topics[st.topic];
+$('src').textContent=st.id.startsWith('rival-')?'Competitor D5 Render, screenshots taken by hand on 15 Dec 2026. Page content only.':st.id==='new-ca1'?'Copy of the real web alpha home screen with the Lumion Pro banner replaced by a proposed message. Not the live product.':/^new-h[123]$/.test(st.id)?'Real Lumion Pro 2027 screenshot with a proposed guide card added. Not the live product.':/^new-[pk][1-8]$/.test(st.id)?'Real screenshot of Lumion Pro 2027 or Lumion, taken 15 Dec 2026. Browser tabs cropped out and an email address blurred.':/^new-q[123]$/.test(st.id)?'Adapted from the Figma onboarding questions (Step 1, Step 2, Asked again after skip), changed for this journey. Not the live site.':st.id.startsWith('new-')?'Proposed mockup, redrawn 15 Dec 2026 to match the free trial plan. Not from Figma or the live site.':/^web-live-(37|38|39|40|41)-/.test(st.id)?'Lumion Pro 2026 trial, captured 14 Dec 2026.':/^mail-[0-7]$/.test(st.id)?'Screenshot of the email as designed.':st.id.startsWith('mail-')?'Email text from HubSpot, 14 Dec 2026. Layout is simplified.':st.id.startsWith('web-')?'Live lumion.com, captured 14 Dec 2026.':'Designs from Figma, not the live site.';
+$('title').textContent=fl.name+' · '+st.name+' ('+(s+1)+'/'+fl.steps.length+')';
+$('img').src=src(st.id);$('img').alt=st.name;
+$('stage').querySelectorAll('.hs,.badge').forEach(e=>e.remove());
+$('nums').innerHTML=(D.num[st.id]||[]).map(b=>'<table><caption>'+esc(b.title)+'</caption><thead><tr><th></th><th>Sep</th><th>Oct</th><th>Nov</th><th>Sep–Nov</th></tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table>').join('');
+for(const [x,y,text] of D.badge[st.id]||[]){const b=document.createElement('span');b.className='badge'+(y<80?' low':'');b.textContent=text;b.style.left=x/14.4+'%';b.style.top=y/9.29+'%';$('stage').appendChild(b)}
+for(const [x,y,w,h,to,label] of D.hot[st.id]||[]){if(to===st.id)continue;const b=document.createElement('button');b.className='hs';b.dataset.tip=1;b.dataset.to=to;b.dataset.lab=label;b.setAttribute('aria-label',label);
+Object.assign(b.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});b.onclick=e=>{e.stopPropagation();go(...find(to))};$('stage').appendChild(b)}
+const ul=(a,c)=>a.length?'<ul class="'+(c||'')+'">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div style="color:var(--mut)">None noted.</div>';
+$('side').innerHTML='<h2>'+esc(t.title)+'</h2><h4>Data collected · where it goes</h4>'+t.data.map(d=>'<div class="field">'+esc(d[0])+'<span>'+esc(d[1])+'</span></div>').join('')+'<h4>Conversion numbers</h4>'+ul(t.numbers)+'<h4>Business rules</h4>'+ul(t.rules)+'<h4>Open questions</h4>'+ul(t.questions,'q');
+}
+function drawNav(){$('nav').innerHTML='';let g='';D.flows.forEach((x,i)=>{if(x.group!==g){g=x.group;const h=document.createElement('h3');h.style.setProperty('--g',GC(g));h.innerHTML='<span class="dot"></span>'+esc(g);$('nav').appendChild(h)}
+const b=document.createElement('button');b.textContent=x.name;if(i===f)b.className='on';b.onclick=()=>go(i,-1);$('nav').appendChild(b);
+if(i===f){const d=document.createElement('div');d.className='steps';[{name:'Cover'},...x.steps].forEach((y,j)=>{const c=document.createElement('button');c.textContent=y.name;if(j-1===s)c.className='on';c.onclick=()=>go(f,j-1);d.appendChild(c)});$('nav').appendChild(d)}});
+$('pick').value=f}
+/* Collapsible groups: click a group heading in the navigation or on All journeys to fold it. Remembered in this browser */
+{let C={};try{C=JSON.parse(localStorage.getItem('fold')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fold',JSON.stringify(C))}catch(e){}};
+const st=document.createElement('style');st.textContent='.fold{cursor:pointer;user-select:none}.fold:after{content:"▾";margin-left:6px;opacity:.6;display:inline-block;transition:transform .15s}.fold.shut:after{transform:rotate(-90deg)}';document.head.appendChild(st);
+function wire(box,tag){let h=null,items=[];const groups=[];for(const el of [...box.children]){if(el.tagName===tag){h={el,items:[]};groups.push(h)}else if(h)h.items.push(el)}
+for(const g of groups){const name=g.el.textContent.trim(),cur=f>=0&&D.flows[f]&&D.flows[f].group===name;const shut=!!C[name]&&!(tag==='H3'&&cur);
+g.el.classList.add('fold');g.el.classList.toggle('shut',shut);g.items.forEach(i=>i.hidden=shut);
+g.el.onclick=()=>{const s=!g.el.classList.contains('shut');C[name]=s;save();g.el.classList.toggle('shut',s);g.items.forEach(i=>i.hidden=s)}}}
+const _dn=drawNav;drawNav=function(){_dn();wire($('nav'),'H3')};
+const _dh=drawHome;drawHome=function(){_dh();wire($('panel'),'H2')};}
+$('pick').add(new Option('All journeys',-1));D.flows.forEach((x,i)=>$('pick').add(new Option(x.group+' – '+x.name,i)));$('pick').onchange=e=>go(+e.target.value,-1);
+$('home').onclick=()=>go(-1,-1);
+$('next').onclick=()=>f<0?0:s<D.flows[f].steps.length-1?go(f,s+1):go((f+1)%D.flows.length,-1);
+$('prev').onclick=()=>f<0?0:s>=0?go(f,s-1):go(-1,-1);
+$('back').onclick=()=>{const p=hist.pop();if(p)go(p[0],p[1],false)};
+$('all').onclick=()=>{pin=!pin;$('stage').classList.toggle('show',pin);$('all').textContent=pin?'Hide click areas':'Show click areas'};
+$('stage').onclick=()=>{$('stage').classList.add('show');setTimeout(()=>{if(!pin)$('stage').classList.remove('show')},700)};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+/* Live HTML screens: the proposed screens in live/screens.js are drawn as code in an isolated frame. The JPEG stays underneath as layout and fallback. */
+{const lcss='[data-to]{cursor:pointer;outline:2px solid transparent;border-radius:4px}[data-to]:hover,.lv-show [data-to]{outline-color:#4d8dff;background-color:rgba(77,141,255,.25)!important}';
+const absU=h=>h.replace(/(src="|url\()(live\/)/g,(m,a,b)=>{try{return a+new URL(b,document.baseURI).href}catch(e){return m}});const fixImg=h=>absU(h.replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||''));
+const _ds=drawStep;let cur=null;
+drawStep=function(){_ds();liveMount()};
+function fit(){if(cur)cur.fr.style.transform='scale('+$('stage').clientWidth/1440+')'}
+new ResizeObserver(fit).observe($('stage'));
+new MutationObserver(()=>{try{cur&&cur.fr.contentDocument.body.classList.toggle('lv-show',$('stage').classList.contains('show'))}catch(e){}}).observe($('stage'),{attributes:true,attributeFilter:['class']});
+function liveMount(){const stg=$('stage');stg.querySelectorAll('.lvw').forEach(e=>e.remove());cur=null;$('img').style.visibility='';
+const st=D.flows[f].steps[s],L=window.LIVE&&LIVE[st.id];if(!L)return;
+const w=document.createElement('div');w.className='lvw';w.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;visibility:hidden';
+const fr=document.createElement('iframe');fr.title=st.name;fr.style.cssText='border:0;width:1440px;height:'+(L.H||978)+'px;transform-origin:0 0;display:block';
+w.appendChild(fr);stg.appendChild(w);cur={fr};fit();
+fr.onload=()=>{try{if(stg.querySelector('.lvw')!==w)return;const d=fr.contentDocument;if(!d||!d.body)return;
+const sty=d.createElement('style');sty.textContent=lcss;d.head.appendChild(sty);
+const els=[...d.querySelectorAll('.btn,.chip,.lk,.f,.sub,span,.b1,.shb,u,.hx-nav .sf,.hx-nav .lg,.hx-nav a')];
+for(const [lab,to] of L.l){let best=null;for(const e of els){const t=e.textContent.trim();if(t.startsWith(lab)&&(!best||t.length<best.textContent.trim().length))best=e}
+if(best){best.setAttribute('data-to',to);best.addEventListener('click',ev=>{ev.stopPropagation();const a=find(to);if(a)go(...a)})}}
+d.body.classList.toggle('lv-show',stg.classList.contains('show'));
+w.style.visibility='visible';$('img').style.visibility='hidden';if(d.querySelector('[data-to]'))stg.querySelectorAll('.hs').forEach(e=>e.remove());else stg.querySelectorAll('.hs').forEach(e=>e.style.zIndex=5)}catch(e){}};
+fr.srcdoc=fixImg(L.h)}}
+/* Every screen has something to click: a screen with no click areas and no live links gets one that covers the screen and opens the next step */
+{const _d=drawStep;drawStep=function(){try{const fl=D.flows[f],st=fl&&fl.steps[s],nx=fl&&fl.steps[s+1];if(st&&nx){const own=(D.hot[st.id]||[]).filter(a=>a[4]!==st.id&&!(a[5]==='Next screen'&&a[0]===0&&a[1]===0));const L=window.LIVE&&LIVE[st.id];const live=L&&L.l&&L.l.length;if(!own.length&&!live)D.hot[st.id]=[[0,0,1,1,nx.id,'Next screen']];}}catch(e){}_d()}}
+/* 16 Dec 2026: one share link per main journey, click areas on by default for those journeys, golden path in gold */
+const BASE='https://claude.ai/artifact/UVvcnVsc8Urc97NbRRij6m';
+const JOURNEYS=[
+{alias:'trial-proposed',name:'Trial page to first render',title:'Free Trial · Proposed · Trial page to first render',end:'new-19'},
+{alias:'signup-email',name:'Sign up by email',title:'Free Trial · New Design · Sign up by email'},
+{alias:'website-today',name:'Homepage to free trial',title:'Website today · Lumion.com · Homepage to free trial',only:{'web-hero':['Try Pro free']}},
+{alias:'d5-render',name:'D5 Render: homepage to account',title:'Competitor · D5 Render · Homepage to account',end:'rival-11'},
+{name:'Free trial page'}];
+const JR_OPT=/optional|asked again|education licen|edge case|already|wrong|invalid|expired|blocked|unavailable|disposable|limit reached|failed|out of ai|^later:/i;
+let jrHL=true;
+function jrOf(i){const fl=D.flows[i];return fl?JOURNEYS.find(j=>j.name===fl.name):null}
+function jrAlias(h){const j=JOURNEYS.find(j=>j.alias&&j.alias===h);return j?D.flows.findIndex(x=>x.name===j.name):-1}
+function jrHash(fi,si){if(fi<0)return 'home';const j=jrOf(fi);if(si<0)return j&&j.alias?j.alias:'cover-'+fi;return D.flows[fi].steps[si].id}
+function jrLater(fi,si){const fl=D.flows[fi],j=jrOf(fi),out=[];for(let k=0;k<fl.steps.length;k++){const x=fl.steps[k];if(k>si&&!JR_OPT.test(x.name))out.push(x.id);if(j.end&&x.id===j.end)break}return out}
+function jrPrep(){const fi=f,si=s;if(fi<0||si<0)return;const j=jrOf(fi);if(!j||j.only)return;const fl=D.flows[fi],st=fl.steps[si],nx=fl.steps[si+1];if(!nx)return;
+const L=window.LIVE&&LIVE[st.id];if(L&&L.l&&L.l.length)return;
+const own=(D.hot[st.id]||[]).filter(a=>a[4]!==st.id&&!(a[5]==='Next screen'&&a[0]===0&&a[1]===0));if(own.length)return;
+const g=jrLater(fi,si)[0];if(g&&g!==nx.id)D.hot[st.id]=[[0,0,1,1,g,'Continue']]}
+const jrLg=document.createElement('div');jrLg.id='legend';
+jrLg.innerHTML='<span><i class="sw g"></i>Golden path: the route most users are expected to take</span><span><i class="sw b"></i>Other clickable areas</span><span id="lgnote"></span>';
+$('screen').insertBefore(jrLg,document.querySelector('#screen .hint'));
+function jrPost(){const fi=f,si=s;if(fi<0||si<0)return;const stg=$('stage'),j=jrOf(fi);
+const on=jrHL!==null?jrHL:!!j;pin=on;stg.classList.toggle('show',on);$('all').textContent=on?'Hide click areas':'Show click areas';
+const st=D.flows[fi].steps[si],hs=(D.hot[st.id]||[]).filter(a=>a[4]!==st.id),btns=[...stg.querySelectorAll('.hs')];
+if(btns.length===hs.length)hs.forEach((a,i)=>{if(a[2]>=.98&&a[3]>=.98)btns[i].classList.add('full')});
+let gold=false,later=[];
+if(j){let gi=-1;
+if(j.only){const labs=j.only[st.id]||[];gi=hs.findIndex(a=>labs.includes(a[5]))}
+else{later=jrLater(fi,si);for(const t of later){gi=hs.findIndex(a=>a[4]===t);if(gi>=0)break}}
+if(gi>=0&&btns.length===hs.length){btns[gi].classList.add('gold');gold=true}
+const L=window.LIVE&&LIVE[st.id];
+if(!j.only&&L&&L.l&&L.l.length){const t=later.find(t=>L.l.some(p=>p[1]===t));
+if(t){gold=true;const fr=stg.querySelector('.lvw iframe');
+if(fr)fr.addEventListener('load',()=>{try{const d=fr.contentDocument,sy=d.createElement('style');sy.textContent='.lv-show [data-to].gold-hs{outline:3px solid #f5b301!important;background-color:rgba(245,179,1,.4)!important}[data-to].gold-hs:hover{outline:3px solid #f5b301!important;background-color:rgba(245,179,1,.4)!important}';d.head.appendChild(sy);const es=[...d.querySelectorAll('[data-to="'+t+'"]')],e=es.find(x=>x.closest('.hero,.mban'))||es[0];if(e)e.classList.add('gold-hs')}catch(x){}})}}}
+jrLg.style.display=(on&&j)?'flex':'none';
+$('lgnote').textContent=gold?'':(j&&!j.only&&!later.length?'· End of the golden path':'· This screen is off the golden path')}
+{const _d=drawStep;drawStep=function(){try{jrPrep()}catch(e){console.error(e)}_d();try{jrPost()}catch(e){console.error(e)}}}
+$('all').addEventListener('click',()=>{jrHL=pin});
+function jrCopy(txt,btn){const done=()=>{const o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent='Copied';setTimeout(()=>{btn.textContent=o},1500)};
+const manual=()=>{let i=btn.parentNode.querySelector('.manual');if(!i){i=document.createElement('input');i.className='manual';i.readOnly=true;i.style.cssText='flex:1 1 100%;font:12px monospace;padding:4px';btn.parentNode.appendChild(i)}i.value=txt;i.select()};
+try{navigator.clipboard.writeText(txt).then(done,manual)}catch(e){manual()}}
+{const cb=document.createElement('button');cb.id='copy';cb.textContent='Copy link';$('all').after(cb);cb.onclick=()=>jrCopy(f<0?BASE:BASE+'#'+jrHash(f,s),cb)}
+{const _dh=drawHome;drawHome=function(){_dh();const P=$('panel'),box=document.createElement('div');box.className='share';
+box.innerHTML='<div class="shareh">Share a journey</div><div class="sharep">Each link opens that journey at its cover. Anyone you send it to needs access to this artifact.</div>';
+for(const j of JOURNEYS){if(!j.alias)continue;const r=document.createElement('div');r.className='row';const url=BASE+'#'+j.alias;
+r.innerHTML='<b></b><code></code><button>Copy link</button>';r.querySelector('b').textContent=j.title;r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.appendChild(r)}
+P.insertBefore(box,P.firstChild)}}
+/* 16 Dec 2026: Download for Windows goes straight to Create account, which says the download is starting. The Download starts page (new-04) is no longer in the journey */
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');if(fl)fl.steps=fl.steps.filter(s=>s.id!=='new-04');
+for(const id of Object.keys(D.hot)){if(id==='new-04')continue;D.hot[id]=D.hot[id].map(a=>a[4]==='new-04'?[a[0],a[1],a[2],a[3],id==='new-11'?'new-04d':'new-04a',a[5]]:a)}
+delete D.hot['new-04'];
+const P=D.topics.newpage;if(P){P.rules=(P.rules||[]).concat(['Download for Windows starts the download and opens Create account at once. There is no separate Downloading page, so the visitor has one click less.']);P.questions=(P.questions||[]).filter(q=>!q.startsWith('Does the download start from this button'))}
+const A=D.topics.newacct;if(A){A.data=A.data.concat([['Event: download_started (source tag, device, country), fired when this page opens','GA4 and HubSpot']]);A.rules=A.rules.map(r=>r.startsWith('Its own page, opened from the download page')?'Opens straight from Download for Windows, with no Downloading page in between. The download starts at the same time.':r).concat(['A short notice at the top left says Your Lumion Pro download is starting, with one link: Download Lumion Pro for Windows again. It is kept to two lines so the page stays calm.','The file size (1.8 GB), the disk space to keep free (60 GB; Lumion grows to about 54 GB as assets load) and where to find the installer (the browser download bar or the Downloads folder) are not on this page. They belong on You are all set, where the visitor is about to install.']);A.questions=(A.questions||[]).concat(['The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?'])}
+const DN="<div id=dlnote class=abs style='left:48px;top:154px;width:648px;z-index:4;background:rgba(28,28,30,.94);border:1px solid #3a3a3c;border-radius:8px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start'><span style='flex:none;width:28px;height:28px;border-radius:50%;background:#2f6fe4;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff'>&#8595;</span><div><div class=h style='font-size:22px;line-height:28px'>Your Lumion Pro download is starting</div><div style='margin-top:6px;font-size:15px;line-height:22px;color:#c7c7cc'>Nothing happening? <u>Download Lumion Pro for Windows again</u></div></div></div>";
+let dlGone=false;
+function dlHtml(g){return g?"<span id=dlchip style='position:absolute;left:48px;top:154px;z-index:4;background:rgba(28,28,30,.94);border:1px solid #3a3a3c;border-radius:20px;padding:8px 16px;font-size:14px;line-height:20px;color:#fff'>Download didn't start? <u>Download again</u></span>":"<div id=dlmask class=abs style='left:0;top:48px;width:1440px;height:930px;background:rgba(0,0,0,.62);z-index:20'></div><div id=dlnote class=abs style='left:440px;top:290px;width:560px;z-index:21;background:#1c1c1e;border:1px solid #3a3a3c;border-radius:12px;padding:34px 36px 30px;text-align:center'><span id=dlx style='position:absolute;right:16px;top:12px;font-size:18px;color:#98989d;cursor:pointer'>&#10005;</span><span style='width:44px;height:44px;border-radius:50%;background:#2f6fe4;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff'>&#8595;</span><div class=h style='font-size:26px;line-height:32px;margin-top:16px'>Your Lumion Pro download is starting</div><div style='margin-top:10px;font-size:16px;line-height:24px;color:#c7c7cc'>Nothing happening? <u>Download Lumion Pro for Windows again</u></div><div id=dlgot class=btn style='margin:24px auto 0;width:240px;background:#2563eb;border:0;line-height:48px'>Got it</div></div>"}
+function dlPatch(){const L=window.LIVE;if(!L||!L['new-04a']||!L['new-01'])return;const a=L['new-04a'];
+if(a.h0===undefined){a.h0=a.h;a.l0=a.l.filter(p=>!/^download lumion pro/i.test(p[0]))}
+const DLBAR="<span id=dlbar style='position:absolute;left:0;top:106px;width:1440px;height:34px;z-index:20;background:#1f3250;border-bottom:1px solid #3a5a8c;color:#fff;font-size:14px;line-height:34px;text-align:center;cursor:pointer'>Your Lumion Pro download is starting. Nothing happening? <u>Download Lumion Pro for Windows again</u><span id=dlx style='position:absolute;right:18px;top:0;font-size:16px;line-height:34px;color:#c7c7cc'>&#10005;</span></span>";
+a.h=dlGone?a.h0:a.h0.replace('top:130px;width:696px;height:823px','top:150px;width:696px;height:803px').replace('left:828px;top:130px;width:480px;height:823px','left:828px;top:150px;width:480px;height:803px').replace('<div class=badge>',DLBAR+'<div class=badge>');
+a.l=a.l0.concat([['Your Lumion Pro download is starting','new-04a']]);
+L['new-01'].l=L['new-01'].l.map(p=>p[1]==='new-04'?[p[0],'new-04a']:p)}
+{const _d=drawStep;drawStep=function(){const cs=D.flows[f]&&D.flows[f].steps[s];const on=cs&&cs.id==='new-04a';if(!on)dlGone=false;try{dlPatch()}catch(e){console.error(e)}_d();try{const fr=document.querySelector('#stage iframe');if(on&&fr)fr.addEventListener('load',()=>{try{const d=fr.contentDocument;for(const id of ['dlgot','dlx']){const e=d.getElementById(id);if(e)e.addEventListener('click',()=>{dlGone=true},true)}}catch(e){}})}catch(e){}}}}
+/* 16 Dec 2026: no purchase offer on You are all set; it is too early to decide */
+{if(D.hot['new-04d'])D.hot['new-04d']=D.hot['new-04d'].filter(a=>a[5]!=='Compare plans');
+const t=D.topics.newready;if(t){t.rules=t.rules.filter(r=>!r.startsWith('To add to this screen')).map(r=>r.replace(', and the 20% trial offer with Compare plans.','. There is no purchase offer here: it is too early for the visitor to decide. The offer first shows after the first share (You are all set: keep building).'));t.questions=(t.questions||[]).concat(['The disk space note (60 GB free) is not on this screen yet. Add it to step 1?'])}}
+/* 16 Dec 2026: You are all set redrawn for less content: buttons moved, trial list centred on the right */
+{D.hot['new-04d']=[[0.2007,0.659,0.1254,0.0491,'new-07','Open Lumion Pro'],[0.3345,0.659,0.1534,0.0491,'new-07','Send the link to my PC'],[0.3859,0.749,0.091,0.0174,'new-ca1','Open Lumion']];
+const t=D.topics.newready;if(t){t.rules=t.rules.filter(r=>!r.startsWith('Layout:')).concat(['Layout: with the offer gone, the left side (three steps, two buttons, two small links) is centred in the card and the trial list sits centred on the right, so neither side looks empty.']);t.questions=(t.questions||[]).filter(q=>!q.startsWith('The disk space note'))}}
+/* 16 Dec 2026: the download notice is a pop-up that can be closed */
+{const A=D.topics.newacct;if(A)A.rules=A.rules.map(r=>r.startsWith('A short notice at the top left')?'A pop-up opens with the page: Your Lumion Pro download is starting, with one link, Download Lumion Pro for Windows again. Got it (or the cross) closes it and leaves the sign-up form clear.':r).concat(['After it is closed, a small chip stays at the top of the photo: Download didn\'t start? Download again. The pop-up shows again each time the page is opened.'])}
+/* 16 Dec 2026: the Welcome screen shows one onboarding path instead of three */
+{D.hot['new-w0']=[[0.3292,0.7157,0.3444,0.0491,'new-h1','Start with an example'],[0.4934,0.8456,0.0625,0.0204,'new-h1','Go to Home']];
+const t=D.topics.newwelcomechoice;if(t){t.title='Welcome: one guided start (proposed)';t.data=[['Event: welcome_start_clicked, welcome_skipped','Product telemetry and HubSpot']];t.rules=['Shown once, at the first launch after sign-in, before Home.','Greets by first name, says the 14-day trial has started and that the first render takes about 5 minutes.','One path only: Edit a scene, render and share. Open a ready-made example, change the look in Photo mode, render it and share it on Lumion.','Start with an example is the one main button. Not now goes to Home.','Importing your own model and the 2 minute tour are no longer offered here. They stay available from Home.'];t.questions=['Should the answers to the onboarding questions (tools, role) change this screen later, for example for someone who said Revit?','Is Not now needed, or should everyone go through the guide once?']}}
+/* 16 Dec 2026: the download notice is a clickable top bar, not a pop-up */
+{const A=D.topics.newacct;if(A)A.rules=A.rules.filter(r=>!r.startsWith('A pop-up opens with the page')&&!r.startsWith('After it is closed, a small chip')).concat(['A slim bar across the top of the page says Your Lumion Pro download is starting. Nothing happening? Download Lumion Pro for Windows again. The whole bar is a click area. It does not cover the form, so the visitor is not interrupted.'])}
+/* 16 Dec 2026: the guided start includes placing objects in the example */
+{const t=D.topics.newwelcomechoice;if(t){t.rules=t.rules.map(r=>r.startsWith('One path only')?'One path only: Edit a scene, render and share. Open a ready-made example, place a few objects, pick a look in Photo mode, render it and share it on Lumion.':r).concat(['The picture on the card is a crop of a finished render of High Rise Development, taken at full size from the web screen, so it stays sharp.']);t.questions=(t.questions||[]).concat(['Object placing comes after the example opens. It is not drawn yet: the clickthrough goes from the example straight to Photo mode. Which objects, and how many, should the guide ask for?','Does placing objects change the 5 minute estimate?'])}}
+/* 16 Dec 2026: the download bar has a close button */
+{const A=D.topics.newacct;if(A)A.rules=A.rules.map(r=>r.startsWith('A slim bar across the top')?'A slim bar across the top of the page says Your Lumion Pro download is starting. Nothing happening? Download Lumion Pro for Windows again. The whole bar is a click area. A cross at the right closes it, and the page moves back up. It does not cover the form, so the visitor is not interrupted. The bar shows again each time the page is opened.':r)}
+/* 16 Dec 2026: two guide steps place a tree and a person, between Pick High Rise Development and Open Photo mode. The guide now counts to 15 */
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');
+if(fl&&!fl.steps.some(s=>s.id==='new-o1')){let k=fl.steps.findIndex(s=>s.id==='new-h3');if(k<0){k=fl.steps.findIndex(s=>s.id==='new-h2');if(k>=0)k++}
+if(k>=0)fl.steps.splice(k,0,{id:'new-o1',name:'Place a tree: open the tools',topic:'newobjects'},{id:'new-o2',name:'Place a tree: pick a tree',topic:'newobjects'},{id:'new-o3',name:'Add a person: open the tools',topic:'newobjects'},{id:'new-o4',name:'Add a person: pick the man with the dog',topic:'newobjects'})}
+const h2=D.hot['new-h2']||[];let hit=false;
+D.hot['new-h2']=h2.map(a=>{if(a[4]==='new-h3'){hit=true;return [a[0],a[1],a[2],a[3],'new-o1',a[5]]}return a});
+if(!hit){const i=h2.findIndex(a=>/high rise/i.test(a[5]));if(i>=0)D.hot['new-h2'][i]=[h2[i][0],h2[i][1],h2[i][2],h2[i][3],'new-o1',h2[i][5]]}
+const ph=(D.hot['new-h3']||[]).find(a=>/photo/i.test(a[5]));
+D.hot['new-o1']=[[0.0472,0.7648,0.025,0.0368,'new-o2','Tree tool']];
+D.hot['new-o2']=[[0.3271,0.1953,0.0361,0.0532,'new-o3','American Elm']];
+D.hot['new-o3']=[[0.0694,0.7638,0.025,0.0368,'new-o4','People and animals tool']];
+D.hot['new-o4']=[[0.3271,0.2403,0.0361,0.0532,'new-h3','Man Caucasian 0024 Dog']];
+D.hot['new-h3']=[[0,0.1135,0.0222,0.0348,ph?ph[4]:'new-p1','Photo mode']];
+D.topics.newobjects={title:'Place a tree and a person (proposed)',data:[['Event: guide_step_completed (place_tree, add_person), object_placed (category)','Product telemetry and HubSpot'],['Number of objects placed in the first session','Product telemetry']],numbers:['Real Lumion Pro 2027 screenshots of the High Rise Development example. The guide cards and rings are proposed. The placed tree and person show on the Photo mode screen.'],rules:['Two guide steps sit between picking the example and Photo mode: 3 place a tree, 4 add a person. Each takes two screens: open the tools, then pick the object.','Same guide card and blue ring as the rest of the guide.','Step 3: the tree tool at the bottom left opens the nature library. Any tree works. A click in the scene places it.','Step 4: the people and animals tool, then a search for dog, then the man with the dog. A click in the scene places him.','Open Photo mode is now step 5. The guide counts to 15.','In this clickthrough the click on the thumbnail stands in for placing the object. The finished scene is drawn on the Photo mode screen.'],questions:['Should the two placing steps be required, or can the user skip to Photo mode?','Are a tree and a person the best pair, or would a car or a piece of furniture show off more?','The library list order differs a little between the two screenshots. Which one is the real first-open state?','Is About 5 min on the Welcome screen still right with two more steps?']};
+const G='The first render guide uses one card on every screen: white card next to the thing to use, with a blue ring on that thing. Header First render guide and Step n of 15, a title, one or two sentences, progress dashes and Skip guide. The first web screen adds a Continued from Lumion Pro chip.';
+const S='Guide steps: 1 Use example project, 2 pick High Rise Development, 3 place a tree, 4 add a person, 5 open Photo mode, 6 pick a look and Render, 7 choose a size, 8 Open cloud, 9 AI Edits, 10 choose Enhance, 11 image check and Continue, 12 keep what matters and Enhance, 13 leave a comment, 14 Share, 15 invite or copy a link. Steps 3 and 4 take two screens each. Rendering, uploading and enhancing show While you wait. You are all set says First render guide complete.';
+for(const k of ['newprohome','newprorender','newprodone','newcloudview','newcloudai','newcloudshare','newtrialnudge','newobjects']){const t=D.topics[k];if(t){t.rules=(t.rules||[]).filter(r=>!r.startsWith('Guide steps')&&!r.startsWith('The first render guide uses one card')).concat([G,S])}}
+const wc=D.topics.newwelcomechoice;if(wc&&wc.questions)wc.questions=wc.questions.filter(q=>!/objects/i.test(q)).concat(['The guide now places a tree and a person. Is About 5 min still the right estimate?'])}
+/* 16 Dec 2026: You are all set (first render done) loses the done badges; Try next is one Open Lumion Pro button with a short explanation */
+{const old=D.hot['new-t1']||[];const keep=old.filter(a=>a[5]==='Compare plans'||a[5]==='Close');
+D.hot['new-t1']=[[0.2688,0.5910,0.125,0.0409,'new-t2','Open Lumion Pro'],[0.2549,0.7517,0.1667,0.047,'new-19','Buy Pro']].concat(keep.length?keep:[[0.6732,0.7665,0.072,0.0174,'new-19','Compare plans'],[0.7326,0.1708,0.0264,0.0389,'new-t2','Close']]);
+const t=D.topics.newtrialnudge;if(t){t.rules=(t.rules||[]).filter(r=>!r.startsWith('Four done badges')&&!r.startsWith('Try next')).concat(['No done badges and no list of ideas. Try next is one block and one button, Open Lumion Pro.','The block says Lumion Pro opens with a more advanced tutorial, and names the three routes it covers: import your own model, start a new project from scratch, or explore other tutorials.','Under it: the 20% trial offer, Buy Pro and Compare plans. Keep building is gone, since Open Lumion Pro does the same job.']);t.questions=(t.questions||[]).concat(['Should Open Lumion Pro launch the desktop app through a lumion:// link, as on the web home?'])}}
+/* 16 Dec 2026: You are all set in two columns, Open Lumion Pro on the left and the trial offer on the right. No Try next label */
+{const cl=(D.hot['new-t1']||[]).filter(a=>a[5]==='Close');
+D.hot['new-t1']=[[0.2715,0.6871,0.2063,0.047,'new-t2','Open Lumion Pro'],[0.5222,0.6871,0.2063,0.047,'new-19','Buy Pro'],[0.5806,0.7628,0.0806,0.0204,'new-19','Compare plans']].concat(cl.length?cl:[[0.7326,0.1708,0.0264,0.0389,'new-t2','Close']]);
+const t=D.topics.newtrialnudge;if(t){t.rules=(t.rules||[]).filter(r=>!r.startsWith('No done badges')&&!r.startsWith('The block says')&&!r.startsWith('Under it:')).concat(['No done badges and no Try next label. Two columns under the headline.','Left: Get the most from Lumion Pro. It says Lumion Pro opens with a more advanced tutorial, and names the three routes: import your own model, start a new project from scratch, or explore other tutorials. One button, Open Lumion Pro.','Right: the 20% trial offer at €799 a seat, with the end date, Buy Pro and a Compare plans link.'])}}
+/* 16 Dec 2026: Compare plans is an inline link in the offer text; shorter copy on the left */
+{D.hot['new-t1']=(D.hot['new-t1']||[]).map(a=>a[5]==='Compare plans'?[0.5229,0.6247,0.0745,0.0194,a[4],a[5]]:a);
+const t=D.topics.newtrialnudge;if(t){t.rules=(t.rules||[]).map(r=>r.startsWith('Left: Get the most')?'Left: Get the most from Lumion Pro. Import your own model from your CAD/BIM tool, start a new project from scratch, or keep exploring our models. One button, Open Lumion Pro.':r.startsWith('Right: the 20%')?'Right: the 20% trial offer at €799 a seat, with the end date and Buy Pro. Compare plans is an inline link after the offer text.':r)}}
+/* 16 Dec 2026: a Sign in screen after installing. The installer cannot know the user's account, so it no longer shows the email */
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');
+if(fl&&!fl.steps.some(s=>s.id==='new-07s')){const k=fl.steps.findIndex(s=>s.id==='new-07');if(k>=0)fl.steps.splice(k+1,0,{id:'new-07s',name:'Sign in to Lumion Pro',topic:'newinst'})}
+D.hot['new-07']=(D.hot['new-07']||[]).map(a=>a[4]==='new-08'?[a[0],a[1],a[2],a[3],'new-07s',a[5]]:a);
+D.hot['new-07s']=[[0.534,0.4785,0.048,0.0368,'new-08','Sign in']];
+const t=D.topics.newinst;if(t){t.numbers=['The Sign in screen is a real screenshot of Lumion Pro 2027 at first launch. The installer and the Welcome, Alex screen are proposed drawings.'];t.rules=['The installer does not know who the user is, so it cannot show an email address. It says the trial needs no activation code.','After installing, Lumion Pro opens on its Sign in screen: Sign in with your Lumion account, with Help and Sign in.','Sign in opens the browser. A user who is already signed in there comes straight back to the app.','Then the Welcome screen greets the user by name and starts the 14-day trial.','No activation code and no folder prompt that waits.'];t.questions=['Can the browser hand the sign-in back to the app without asking again?','What happens if an older Lumion is already installed?','Does the Welcome, Alex screen still add anything once the user has signed in? It says they are already signed in from the browser.']}}
+/* 16 Dec 2026: the Welcome, Alex screen after sign in is removed, since it cannot happen. Sign in goes straight to first launch */
+{for(const f of D.flows)f.steps=f.steps.filter(s=>s.id!=='new-08');
+delete D.hot['new-08'];
+for(const id of Object.keys(D.hot))D.hot[id]=D.hot[id].map(a=>a[4]==='new-08'?[a[0],a[1],a[2],a[3],'new-09',a[5]]:a);
+const t=D.topics.newinst;if(t){t.rules=t.rules.filter(r=>!r.startsWith('Then the Welcome screen')).concat(['After sign in the app goes straight to first launch. There is no extra welcome screen: the installer cannot know the account, so a screen saying the user is already signed in could not happen.']);t.questions=t.questions.filter(q=>!q.startsWith('Does the Welcome, Alex'))}}
+/* 16 Dec 2026: Sign in opens Lumion in the browser, with two branches: signed in (success) or not signed in (web sign in, then success) */
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');
+if(fl&&!fl.steps.some(s=>s.id==='new-07c')){const k=fl.steps.findIndex(s=>s.id==='new-07s');if(k>=0)fl.steps.splice(k+1,0,{id:'new-07c',name:'Web: connecting Lumion Pro to your account',topic:'newinst'},{id:'new-07e',name:'Web: not signed in, sign in',topic:'newinst'},{id:'new-07d',name:'Web: signed in, success',topic:'newinst'})}
+D.hot['new-07s']=[[0.5583,0.547,0.0542,0.0337,'new-07c','Sign in']];
+D.hot['new-07c']=[[0.3549,0.5777,0.2903,0.047,'new-07d','I am signed in on this browser'],[0.3549,0.637,0.2903,0.047,'new-07e','I am not signed in']];
+D.hot['new-07e']=[[0.5951,0.5409,0.2931,0.0491,'new-07d','Sign in with email'],[0.5951,0.3773,0.2931,0.0491,'new-07d','Continue with Google'],[0.5951,0.4366,0.2931,0.0491,'new-07d','Continue with Microsoft']];
+D.hot['new-07d']=[[0.3549,0.5337,0.2903,0.047,'new-09','Back to Lumion Pro']];
+const t=D.topics.newinst;if(t){t.numbers=['The desktop Sign in screen is the real Lumion Pro 2027 screen, with the dialog redrawn at the size of the other desktop screens. The web pages are proposed drawings in the web style.'];t.rules=t.rules.filter(r=>!r.startsWith('After sign in the app goes')&&!r.startsWith('Sign in opens the browser')).concat(['Sign in opens Lumion in the browser, which checks whether the user is signed in there.','Signed in: a success page says Lumion Pro is connected and the trial has started. Back to Lumion Pro returns to the app, which goes straight to first launch.','Not signed in: the web sign in page opens (Google, Microsoft or email). After signing in the user gets the same success page.','The checking page has two buttons marked Prototype. They stand in for what the browser finds out by itself.']);t.questions=t.questions.concat(['Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?','Should a user who is not signed in see Create account as well as Sign in?'])}}
+/* 16 Dec 2026: the two prototype buttons sit in a dashed side panel, outside the design */
+{D.hot['new-07c']=[[0.7264,0.3845,0.2208,0.045,'new-07d','Signed in on this browser'],[0.7264,0.4397,0.2208,0.045,'new-07e','Not signed in']];
+const t=D.topics.newinst;if(t){t.rules=t.rules.map(r=>r.startsWith('The checking page has two buttons')?'The checking page has a dashed Prototype only panel at the side with two buttons. They are not part of the design: they stand in for what the browser finds out by itself.':r)}}
+/* 16 Dec 2026: sign-in screen aligned with Create account form */ {try{D.hot['new-07e']=[[0.5958,0.5787,0.2917,0.0491,'new-07d','Sign in'],[0.5958,0.2311,0.2917,0.0491,'new-07d','Continue with Google'],[0.5958,0.2904,0.2917,0.0491,'new-07d','Continue with Microsoft']];if(D.topics&&D.topics.newinst){D.topics.newinst.rules=(D.topics.newinst.rules||[]).concat(['The browser sign-in screen uses the same card, fonts and fields as Create your Lumion account (email and password filled in).']);}}catch(e){}}
+/* 16 Dec 2026: Create account link on sign-in screen opens the Create account page */ {try{if(D.hot['new-07e']&&D.hot['new-02'])D.hot['new-07e'].push([0.7444,0.6595,0.0708,0.0204,'new-02','Create account']);}catch(e){}}
+/* 16 Dec 2026: sign-in screen now matches the Create account page (left panel, taskbar); image is 1440x1024 so click areas are refit */ {try{D.hot['new-07e']=[[0.5958,0.5527,0.2917,0.0469,'new-07d','Sign in'],[0.5958,0.2207,0.2917,0.0469,'new-07d','Continue with Google'],[0.5958,0.2773,0.2917,0.0469,'new-07d','Continue with Microsoft']];if(D.hot['new-02'])D.hot['new-07e'].push([0.7444,0.6299,0.0708,0.0195,'new-02','Create account']);}catch(e){}}
+/* 16 Dec 2026: Create account link on the sign-in screen opens the Free trial (proposed) Create account step */ {try{const fl=D.flows.find(x=>x.name==='Trial page to first render');const st=fl&&fl.steps.find(s=>s.name==='Create account');if(st&&D.hot['new-07e']){D.hot['new-07e']=D.hot['new-07e'].filter(h=>h[5]!=='Create account');D.hot['new-07e'].push([0.7444,0.6299,0.0708,0.0195,st.id,'Create account']);}}catch(e){}}
+/* 16 Dec 2026: Back to Lumion Pro on the signed-in success screen opens Welcome: choose how to start */ {try{const fl=D.flows.find(x=>x.name==='Trial page to first render');const st=fl&&(fl.steps.find(s=>s.name==='Welcome: choose how to start')||fl.steps.find(s=>s.id==='new-w0'));if(st&&D.hot['new-07d']){D.hot['new-07d']=D.hot['new-07d'].map(h=>h[5]==='Back to Lumion Pro'?[h[0],h[1],h[2],h[3],st.id,h[5]]:h);}}catch(e){}}
+/* 16 Dec 2026: the sign-in screen is back to screen height (the taskbar now comes from the Windows frame), click areas refit */ {try{const fl=D.flows.find(x=>x.name==='Trial page to first render');const st=fl&&fl.steps.find(s=>s.name==='Create account');D.hot['new-07e']=[[0.5958,0.5787,0.2917,0.0491,'new-07d','Sign in'],[0.5958,0.2311,0.2917,0.0491,'new-07d','Continue with Google'],[0.5958,0.2904,0.2917,0.0491,'new-07d','Continue with Microsoft']];if(st)D.hot['new-07e'].push([0.7444,0.6595,0.0708,0.0204,st.id,'Create account']);}catch(e){}}
+/* 16 Dec 2026: Google and Microsoft sign-up follow the current flow: provider window over the new Create account page, Finish creating your account, the two onboarding questions, then You are all set */
+{try{
+for(const [n,id] of [['Google','new-02g'],['Microsoft','new-02m']]){const g=D.flows.find(x=>x.name==='Sign up with '+n);if(!g)continue;
+g.steps=[{id:'new-04a',name:'Create account',topic:'newacct'},{id,name:n+': choose account',topic:'newsso'},...(n==='Google'?[{id:'new-02h',name:'Finish creating your account',topic:'newsso'}]:[])];}
+D.hot['new-02h']=[[0.5951,0.5450,0.2931,0.0491,'new-q1','Create account']];
+if(D.hot['new-19'])D.hot['new-19']=D.hot['new-19'].map(a=>/^Buy/.test(a[5])?[a[0],a[1],a[2],a[3],'new-15d',a[5]]:a);
+if(D.hot['new-11'])D.hot['new-11']=D.hot['new-11'].map(a=>a[5]==='Continue with Google'?[a[0],a[1],a[2],a[3],'new-02g',a[5]]:a[5]==='Continue with Microsoft'?[a[0],a[1],a[2],a[3],'new-02m',a[5]]:a);
+const t=D.topics.newsso;if(t){t.rules=['The Continue with Google and Continue with Microsoft buttons are on the Create account page. The provider window opens over that page.','The provider verifies the email, so there is no code step. Name and email come from the provider.','Finish creating your account asks only for the country, with the terms sentence and the optional news box.','Then the same two onboarding question screens as the email route, then You are all set.','The provider windows are simplified placeholders. Google and Microsoft control the real ones.'];t.questions=['What happens if the same email already has a password account?','Should the Finish page also ask company size, so sales routing does not wait for the questions?']}
+const GL='<svg width=40 height=40 viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+const MS='<svg width=40 height=40 viewBox="0 0 18 18"><rect width=8.5 height=8.5 fill="#f25022"/><rect x=9.5 width=8.5 height=8.5 fill="#7fba00"/><rect y=9.5 width=8.5 height=8.5 fill="#00a4ef"/><rect x=9.5 y=9.5 width=8.5 height=8.5 fill="#ffb900"/></svg>';
+const win=(name,logo)=>'<div class=abs style="left:0;top:48px;width:1440px;height:930px;background:rgba(0,0,0,.62);z-index:30"></div><div class=abs style="left:470px;top:228px;width:500px;height:540px;z-index:31;background:#fff;border-radius:8px;color:#202124;font-family:Inter,sans-serif;overflow:hidden"><div style="height:40px;background:#f1f3f4;font-size:13px;font-weight:600;line-height:40px;padding:0 16px">'+name+' sign-in window · simplified placeholder</div><div style="padding:28px 36px">'+logo+'<div style="font-size:26px;font-weight:600;margin-top:22px">Choose an account</div><div style="font-size:16px;color:#5f6368;margin-top:8px">to continue to Lumion</div><div class=chip style="background:#fff;border:1px solid #dadce0;border-radius:8px;height:82px;margin-top:28px;display:flex;align-items:center;gap:16px;padding:0 16px;color:#202124"><i style="width:40px;height:40px;border-radius:50%;background:#2a5486;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-style:normal"><u style="text-decoration:none"></u>A</i><span style="display:block;line-height:24px"><b style="display:block;font-size:16px;font-weight:600">Alex</b><span style="font-size:15px;color:#5f6368">alex@studio.com</span></span></div><div class=chip style="background:#fff;border:1px solid #dadce0;border-radius:8px;height:52px;line-height:50px;margin-top:10px;color:#202124">Use another account</div><div style="font-size:14px;color:#5f6368;margin-top:34px">'+name+' will share your name and email address with Lumion.</div></div></div>';
+const build=()=>{const L=window.LIVE;if(L&&L['new-02h'])L['new-02h'].l=[['Create account','new-q1']];if(L&&L['new-19']&&L['new-19'].l)L['new-19'].l=L['new-19'].l.map(q=>/^Buy/.test(q[0])?[q[0],'new-15d']:q);if(!L||!L['new-04a']||L['new-02g'])return;const a=L['new-04a'];const base=a.h0!==undefined?a.h0:a.h;
+L['new-02g']={h:base.replace('</body>',win('Google',GL)+'</body>'),l:[['Alex','new-02h'],['Use another account','new-02h']]};
+L['new-02m']={h:base.replace('</body>',win('Microsoft',MS)+'</body>'),l:[['Alex','new-02h'],['Use another account','new-02h']]};
+if(L['new-02h'])L['new-02h'].l=[['Create account','new-q1']];};
+const _d=drawStep;drawStep=function(){try{build()}catch(e){console.error(e)}_d()};
+}catch(e){console.error(e)}}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)return;if(h==='home'){go(-1,-1,false);return}const a=jrAlias(h);if(a>=0){go(a,-1,false);return}const m=h.match(/^cover-(\d+)$/);if(m&&D.flows[+m[1]]){go(+m[1],-1,false);return}const x=find(h);if(x)go(x[0],x[1],false)});
+for(const k of Object.keys(D.hot))D.hot[k]=D.hot[k].filter(a=>a[5]!=='Verify without a valid code');
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');if(fl&&!fl.steps.some(s=>s.id==='new-15e')){const k=fl.steps.findIndex(s=>s.id==='new-15d');if(k>=0)fl.steps.splice(k+1,0,{id:'new-15e',name:'Pricing with the trial offer, 3 years (optional stop)',topic:'newprice20'})}
+const y1=[0.75,0.071,0.0543,0.0094],y3=[0.8041,0.071,0.1105,0.0094],buy=[0.3896,0.2264,0.2229,0.0122];
+D.hot['new-15d']=[[...y3,'new-15e','3 years'],[...buy,'new-t2','Buy Lumion Pro · €799 (checkout not drawn)']].concat((D.hot['new-15d']||[]).filter(a=>!/^Buy Lumion Pro|^3 years/.test(a[5])));
+D.hot['new-15e']=[[...y1,'new-15d','1 year'],[...buy,'new-t2','Buy Lumion Pro · €1,918 (checkout not drawn)']].concat((D.hot['new-15d']||[]).filter(a=>!/^Buy Lumion Pro|^3 years|^1 year/.test(a[5])));}
+{const fl=D.flows.find(x=>x.name==='Trial page to first render');if(fl&&!fl.steps.some(s=>s.id==='new-15f')){const k=fl.steps.findIndex(s=>s.id==='new-15');if(k>=0)fl.steps.splice(k+1,0,{id:'new-15f',name:'Pricing, 3 years (optional stop)',topic:'newprice'})}
+const y1=[0.75,0.071,0.0543,0.0094],y3=[0.8041,0.071,0.1105,0.0094];
+const base=(D.hot['new-15']||[]).filter(a=>!/^(1 year|3 years)$/.test(a[5]));
+D.hot['new-15']=base.concat([[...y3,'new-15f','3 years']]);D.hot['new-15f']=base.concat([[...y1,'new-15','1 year']]);
+const t=D.topics.newprice;if(t){t.rules=(t.rules||[]).filter(r=>!r.startsWith('Billing period toggle')&&!r.startsWith('Plans on this page')).concat(['Billing period toggle: 1 year | 3 years · save 20%, the same words as the live buy page. 3 years opens its own screen.','Plans on this page, list prices with no trial offer: Lumion AI €29 a month (€348 for 1 year; 3 years €835, €1,044 struck). Lumion Pro named-user €83 a month (€999 for 1 year; 3 years €2,398, €2,997 struck, €67 a month). Floating €108 a month (€1,299; 3 years €3,118, €87 a month).'])}}
+{const t=D.topics.newprice20;if(t){t.rules=['Opened from Buy Pro on the You are all set pop-up, while the trial runs.','One Billing period toggle for the page: 1 year | 3 years · save 20%, the same words as the live buy page. Shown here on 1 year.','Prices lead with the per-month figure, with Billed upfront at €X for 1 year right under it, as on the live buy page.','Lumion AI: €29 a month, billed €348 for 1 year. No trial offer on this plan.','Lumion Pro: Named-user | Floating seat toggle. Named-user €67 (€83 struck) a month, billed €799 (€999 struck) for 1 year. Floating €87 a month, billed €1,039 (€1,299 struck). One Trial offer −20% badge and Renews at €999 a year.','The trial offer covers named-user and floating seats, and is applied without a code.','On 3 years (separate screen), Pro shows €53 a month, billed €1,918 with €2,997 (3 × €999) struck, two badges 3-year −20% and Trial offer −20%, and You save €1,079 (36%). Renews at €2,398 for 3 years. Floating: €69 a month, billed €2,494 (€3,897 struck).','Lumion AI on 3 years: 20% off 3 × €348 (€1,044), so €835 billed (€1,044 struck), €23.20 a month.','Assumption: the trial 20% applies on top of the 3-year price.','The checkout itself is not drawn yet.'];t.questions=['What is the 3-year list price, and does the trial 20% stack with the 3-year 20%?','If a holiday code (e.g. XMAS26, 25%) runs at the same time, the checkout should apply the better of the two. Agreed?']}}
+/* 16 Dec 2026: Free trial · proposed screens are shown on a Windows desktop: a Windows 11 taskbar under the screen, the active app (Chrome or Lumion) highlighted, and tall web pages cut off at screen height and scrollable */
+{const st=document.createElement('style');st.textContent=`
+#winwrap{max-width:1100px;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000;container-type:inline-size;position:relative}
+#winwrap .vp{position:relative;aspect-ratio:1440/978;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9aa0a6 #f1f1f1}
+#winwrap .vp::-webkit-scrollbar{width:10px}#winwrap .vp::-webkit-scrollbar-track{background:#f1f1f1}#winwrap .vp::-webkit-scrollbar-thumb{background:#9aa0a6;border-radius:5px;border:2px solid #f1f1f1}
+#winwrap .stage{max-width:none;border:0;border-radius:0;margin:0}
+#winwrap .scr{position:absolute;right:calc(18*var(--u));bottom:calc(66*var(--u));background:rgba(17,17,17,.82);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:calc(4*var(--u)) calc(12*var(--u));font:600 calc(13*var(--u))/1.3 system-ui,sans-serif;pointer-events:none;transition:opacity .3s;z-index:6}
+#winwrap{--u:calc(100cqw/1440)}
+.tb{position:relative;height:calc(48*var(--u));background:rgba(238,241,246,.97);border-top:1px solid #cfd5de;display:flex;align-items:center;font:calc(12*var(--u))/1.2 'Segoe UI',system-ui,sans-serif;color:#1b1b1b}
+.tb .wx{position:absolute;left:calc(12*var(--u));display:flex;align-items:center;gap:calc(8*var(--u))}
+.tb .wx i{width:calc(26*var(--u));height:calc(18*var(--u));border-radius:50%;background:radial-gradient(circle at 35% 55%,#fff 0 40%,#b8cde6 41% 70%,transparent 71%),radial-gradient(circle at 65% 40%,#dfe8f3 0 45%,transparent 46%)}
+.tb .wx b{display:block;font-weight:600}
+.tb .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:calc(4*var(--u))}
+.tb .ic{position:relative;width:calc(40*var(--u));height:calc(40*var(--u));border-radius:calc(5*var(--u));display:flex;align-items:center;justify-content:center}
+.tb .ic.on{background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.tb .ic::after{content:"";position:absolute;bottom:calc(2*var(--u));left:50%;transform:translateX(-50%);width:calc(6*var(--u));height:calc(3*var(--u));border-radius:2px;background:#8a8f98;opacity:0}
+.tb .ic.run::after{opacity:1}.tb .ic.on::after{opacity:1;width:calc(16*var(--u));background:#0067c0}
+.tb .win{display:grid;grid-template-columns:1fr 1fr;gap:calc(2*var(--u));width:calc(22*var(--u));height:calc(22*var(--u))}.tb .win span{background:linear-gradient(135deg,#3fc1ff,#0078d4)}
+.tb .srch{display:flex;align-items:center;gap:calc(8*var(--u));width:calc(220*var(--u));height:calc(32*var(--u));border-radius:calc(16*var(--u));background:#fff;border:1px solid #d6dbe3;padding:0 calc(12*var(--u));color:#555;font-size:calc(14*var(--u));margin:0 calc(6*var(--u))}
+.tb .srch i{width:calc(12*var(--u));height:calc(12*var(--u));border:calc(2*var(--u)) solid #333;border-radius:50%;position:relative}
+.tb .fold{width:calc(26*var(--u));height:calc(20*var(--u));border-radius:calc(3*var(--u));background:linear-gradient(180deg,#ffd75e 0 35%,#ffc83d 35%);box-shadow:inset 0 calc(-6*var(--u)) 0 #f0b429}
+.tb .chr{width:calc(26*var(--u));height:calc(26*var(--u));border-radius:50%;background:conic-gradient(from -60deg,#ea4335 0 120deg,#fbbc04 120deg 240deg,#34a853 240deg 360deg);display:flex;align-items:center;justify-content:center}
+.tb .chr i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:#4285f4;box-shadow:0 0 0 calc(2.5*var(--u)) #fff}
+.tb .lum{width:calc(26*var(--u));height:calc(26*var(--u));border-radius:calc(5*var(--u));background:#1f3a66;display:flex;align-items:center;justify-content:center;color:#fff;font:800 calc(17*var(--u))/1 'DM Sans',system-ui,sans-serif}
+.tb .tip{position:absolute;bottom:calc(46*var(--u));left:50%;transform:translateX(-50%);white-space:nowrap;background:#1f1f1f;color:#fff;font-size:calc(11*var(--u));padding:calc(3*var(--u)) calc(8*var(--u));border-radius:calc(4*var(--u));opacity:0;pointer-events:none}
+.tb .ic.on .tip{opacity:1}
+.tb .tray{position:absolute;right:calc(14*var(--u));display:flex;align-items:center;gap:calc(14*var(--u))}
+.tb .tray .t{text-align:right;line-height:1.35}
+.tb svg{width:calc(16*var(--u));height:calc(16*var(--u))}
+.wmode #legend{max-width:1100px}`;document.head.appendChild(st);
+const LUM=/^new-(w0|h\d|p\d|07|08|09b?|10|05|17)$/;
+const svg=p=>'<svg viewBox="0 0 16 16" fill="none" stroke="#222" stroke-width="1.3" stroke-linecap="round">'+p+'</svg>';
+const wrap=document.createElement('div');wrap.id='winwrap';wrap.style.display='none';
+wrap.innerHTML='<div class="vp"></div><div class="scr">Scroll to see the whole page &darr;</div><div class="tb"><div class="wx"><i></i><div><b>9&deg;C</b>Cloudy</div></div><div class="mid"><div class="ic"><div class="win"><span></span><span></span><span></span><span></span></div></div><div class="srch"><i></i>Search</div><div class="ic run"><div class="fold"></div></div><div class="ic run" data-app="chrome"><div class="chr"><i></i></div><span class="tip">Google Chrome</span></div><div class="ic" data-app="lumion"><div class="lum">L</div><span class="tip">Lumion Pro 2027</span></div></div><div class="tray">'+svg('<path d="M4 10l4-4 4 4"/>')+svg('<path d="M2 6.5a9 9 0 0 1 12 0M4 9a5.5 5.5 0 0 1 8 0M6.3 11.4a2 2 0 0 1 3.4 0"/>')+svg('<path d="M3 6h2l3-3v10l-3-3H3zM11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"/>')+svg('<rect x="1.5" y="5" width="12" height="6" rx="1.2"/><path d="M14.5 7v2"/><rect x="3" y="6.5" width="7" height="3" fill="#222" stroke="none"/>')+'<div class="t">10:27<br>16/12/2026</div></div></div>';
+const scr=$('screen'),stg=$('stage'),vp=wrap.querySelector('.vp'),scrEl=wrap.querySelector('.scr');
+scr.insertBefore(wrap,stg);
+vp.addEventListener('scroll',()=>{scrEl.style.opacity=vp.scrollTop>40?'0':'1'});
+const tall=()=>{const im=$('img');return im.naturalWidth&&im.naturalHeight/im.naturalWidth>978/1440+.01};
+const upd=()=>{scrEl.style.display=wrap.style.display!=='none'&&!stg.querySelector('.lvw')&&tall()?'block':'none'};
+$('img').addEventListener('load',upd);
+const _d=drawStep;drawStep=function(){_d();try{
+ const fl=D.flows[f],st=fl&&fl.steps[s],on=!!(st&&fl.group==='Free trial · proposed');
+ if(on){if(stg.parentNode!==vp)vp.appendChild(stg);wrap.style.display='';vp.scrollTop=0;
+  const app=LUM.test(st.id)?'lumion':'chrome';
+  wrap.querySelectorAll('.ic[data-app]').forEach(e=>{e.classList.toggle('on',e.dataset.app===app);e.classList.toggle('run',e.dataset.app==='chrome'||e.dataset.app===app||/^new-(w0|h\d|p\d|k|t|c)/.test(st.id))});
+  scrEl.style.opacity='1';upd()}
+ else{if(stg.parentNode!==scr)scr.insertBefore(stg,wrap);wrap.style.display='none'}
+ document.body.classList.toggle('wmode',on)}catch(e){console.error(e)}}}
+/* 16 Dec 2026: every screen gets a readable page code: group letter + journey number within the group + screen number, e.g. T1-04. Shown in the left menu and the screen title; #CODE in the address also opens the screen. Numbers follow the current order, so they shift if screens are inserted */
+{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const GL=g=>/proposed/i.test(g)?'T':/new design/i.test(g)?'N':/^Website/.test(g)?'W':/^Purchase/.test(g)?'P':/^Subscription/.test(g)?'S':/^Other plan/.test(g)?'V':/^Competitor/.test(g)?'C':/^Trial emails/.test(g)?'E':/alpha/i.test(g)?'A':(g[0]||'X').toUpperCase();
+window.pcAt=function(fi,si){const fl=D.flows[fi];if(!fl)return '';let n=0;for(let i=0;i<=fi;i++)if(D.flows[i].group===fl.group)n++;return GL(fl.group)+n+'-'+String(si+1).padStart(2,'0')};
+window.pgCode=function(id){let fi=f;if(fi<0||!D.flows[fi]||!D.flows[fi].steps.some(y=>y.id===id))fi=D.flows.findIndex(x=>x.steps.some(y=>y.id===id));if(fi<0)return '';return pcAt(fi,D.flows[fi].steps.findIndex(y=>y.id===id))};
+const st=document.createElement('style');st.textContent='.pc{display:inline-block;font:600 10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:0 5px;margin-right:6px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--mut);vertical-align:1px}#title .pc{margin:0 0 0 6px;font-size:12px}nav .steps button.on .pc{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);color:#fff}';document.head.appendChild(st);
+const _dn=drawNav;drawNav=function(){_dn();try{const fl=D.flows[f];if(!fl)return;$('nav').querySelectorAll('.steps button').forEach((b,j)=>{if(j<1)return;const y=fl.steps[j-1];if(y)b.insertAdjacentHTML('afterbegin','<span class="pc">'+pgCode(y.id)+'</span>')})}catch(e){console.error(e)}};
+const _ds=drawStep;drawStep=function(){_ds();try{const y=D.flows[f].steps[s];$('title').insertAdjacentHTML('beforeend',' <span class="pc">'+pgCode(y.id)+'</span>')}catch(e){console.error(e)}};
+const _find=find;find=function(h){const r=_find(h);if(r)return r;const c=String(h||'').toUpperCase();if(!/^[A-Z]\d+-\d+$/.test(c))return r;for(let i=0;i<D.flows.length;i++)for(let k=0;k<D.flows[i].steps.length;k++)if(pcAt(i,k)===c)return [i,k];return r}}
+/* 17 Dec 2026: T1-40 buttons: click areas sat 20 px above the two buttons */
+D.hot['new-t1']=(D.hot['new-t1']||[]).map(a=>(a[5]==='Open Lumion Pro'||a[5]==='Buy Pro')?[a[0],692/978,a[2],46/978,a[4],a[5]]:a);
+/* 17 Dec 2026: one header, one set of click areas. Header boxes are in px on the 1440 canvas (header = y 48 to 120, below the 48 px browser bar), converted to fractions of each screen's height. */
+{const HH={'new-00':9518,'new-15':3931,'new-15f':3931,'new-15d':3931,'new-15e':3931,'new-01':978,'new-01m':978,'new-04':978,'new-13':2010};
+const START={'new-00':'new-01','new-15':'new-01','new-15f':'new-01','new-15d':'new-01','new-15e':'new-01','new-01':'new-04a','new-01m':'new-04m2','new-13':'new-04'};
+const SHIFT={'new-01':1,'new-01m':1,'new-04':1};
+for(const [id,H] of Object.entries(HH)){
+ let a=(D.hot[id]||[]).filter(b=>b[1]*H>=119);
+ if(SHIFT[id])a=a.map(b=>b[1]*H>=119&&b[1]*H<700?[b[0],b[1]+14/H,b[2],b[3],b[4],b[5]]:b);
+ const bx=(x,y,w,h,t,l)=>[x/1440,y/H,w/1440,h/H,t,l];
+ if(id!=='new-15'&&id!=='new-15f'&&id!=='new-15d'&&id!=='new-15e')a.push(bx(215,48,50,71,'new-15','Pricing'));
+ if(id!=='new-00')a.push(bx(650,48,140,71,'new-00','Lumion logo: homepage'));
+ a.push(bx(1242,48,40,71,'new-11','Login'));
+ if(START[id])a.push(bx(1308,48,132,71,START[id],'Start for free (header)'));
+ D.hot[id]=a}}
+/* 18 Dec 2026: Journey map. A canvas of the Free trial · proposed journeys, drawn from the same screens and click areas as the clickthrough, so it follows every change. Open it with the Map button or #map. Hover a screen for a preview, click it to open it. Gaps are found two ways: by checking the links (broken links, screens with no way in, screens with no real way out, links marked not drawn, words in the screen notes), and from the review list MAP_GAPS below, which is kept by hand. Remove a line from MAP_GAPS once its screen or state is drawn. */
+const MAP_GROUP='Free trial · proposed';
+// System checks: where the system, not the user, decides the route. [id, screen it follows, the user's action, question, [correct screen, label], [other screen, label], [[screen that goes back to the check, its action]]]
+// Screens added to the end of the golden path, after the journey's own last screen
+const MAP_TAIL=['new-15d'];
+const MAP_CHECKS=[
+['chk-code','new-03','Verify email','Code correct?',['new-q1','Correct code'],['new-03x','Wrong or expired code'],[['new-03x','Verify email']]]
+];
+const MAP_GAPS=[
+// [screen id, kind, title, detail]. kind: missing = a screen or state to draw · trigger = a rule that opens a screen, not set yet · link = a link that should go elsewhere
+['new-01','missing','Device warning','Weak graphics card, Windows in a virtual machine, Windows on ARM'],
+['new-04a','missing','Email already registered','Someone signs up with an email that has an account'],
+['new-02h','missing','Same email has a password account','Google or Microsoft sign-up for an existing email'],
+['new-02g','missing','Provider window cancelled','The user closes or refuses the Google or Microsoft window'],
+['new-15d','decide','Decision: where does buying happen?','Keep this Lumion website pricing page as the purchase flow, or move all buying into the Lumion web app (now Cloud) and off the website'],
+['new-03x','missing','Too many wrong codes','No limit or lockout on attempts is designed'],
+['new-03x','missing','Resend code feedback','Send a new code goes back to the email screen, with no sign that a new code was sent and no wait time'],
+['new-03a','link','Change email leads nowhere','The link is on the screen, with no screen behind it'],
+['new-03a','missing','Coming back before verifying','The tab was closed before the code was typed'],
+['new-04d','missing','Download again page','Where Download again and the lumion:// fallback land'],
+['new-04d','missing','Send the link to my PC email','The email itself is not drawn'],
+['new-03w','missing','Welcome email links','The guide link and installer link lead nowhere'],
+['new-07','missing','Installer errors','Graphics card too weak, disk full, older Lumion installed, Windows blocks the installer'],
+['new-07c','missing','Other account in the browser','The browser is signed in to a different Lumion account'],
+['new-07c','missing','Hand-off fails','The browser cannot hand the sign-in back to the app'],
+['new-07e','missing','Forgot password','No reset route on the web sign-in'],
+['new-w0','missing','Guide skipped','Home without the guide, and a way to resume it. The offer then waits until 3 days left'],
+['new-p3','missing','Render fails','No error state while rendering'],
+['new-p4','missing','Upload fails','No error state while uploading to Lumion'],
+['new-k1','missing','Not signed in on the web','Open cloud when the browser has no Lumion session'],
+['new-k5','missing','Enhancement ready','What the user sees when the AI edit finishes'],
+['new-k5','missing','AI actions left going down','The count after an AI edit is not shown'],
+['new-k8','missing','Invitee side','Invitation email, landing page, sign-up from a shared link'],
+['new-t1','link','Buy Pro skips the offer page','Should open T1-41 Pricing with the trial offer, not Compare plans'],
+['new-t1','link','Open Lumion Pro opens the web','Should open the desktop app, not the web trial pill'],
+['new-18','link','Buy goes to the €999 page','Trial status sends Buy to list-price pricing'],
+['new-19','missing','Teams: contact sales','No page behind Contact sales'],
+['new-15d','missing','Checkout','Payment, VAT, company details'],
+['new-15d','missing','Trial becomes paid','Confirmation; the pill and offers disappear in web and app'],
+['new-t3','trigger','Shown at 3 days left','The rule is in the notes, nothing in the flow opens it'],
+['new-t3','missing','7 days left','In Figma, not in the clickthrough'],
+['new-06z','trigger','Shown at 0 AI actions','The rule is in the notes, nothing in the flow opens it'],
+['new-16','trigger','Shown when the trial ends','Nothing in the flow opens it'],
+['new-16','missing','Extension, Lumion AI from day 17','Both are named on the screen but not drawn'],
+['new-16','missing','Lumion Pro after expiry','What the desktop app shows on launch'],
+['new-q3','trigger','When the questions are asked again','Next sign-in or after the first render'],
+['new-11','missing','Route by account state','Paid Pro, Lumion AI user and used trial all land on You are all set'],
+['new-12','trigger','How a student is recognised','No rule opens this screen'],
+['new-12','missing','Education licence check','School email or licence check'],
+['new-13','trigger','Partner country before sign-up','Country is only asked at sign-up'],
+['new-13','missing','Partner trial request','The partner form or contact page'],
+['new-17','trigger','Company size 21 or more','Never shown when the questions were skipped'],
+['new-17','missing','Booking the call','Calendar and confirmation'],
+['new-14','trigger','How a used trial is detected','For example a new email on the same PC'],
+['new-14','missing','Extension and Lumion AI free','Named in the notes, not drawn'],
+['new-04m2','missing','Pro link email','And the first sign-in on a Windows PC after it'],
+];
+let MAPON=false;
+{
+const st=document.createElement('style');st.textContent=`
+main.mapmode{display:block}main.mapmode nav{display:none}
+#map{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;height:calc(100vh - 120px);min-height:520px}
+#map .cv{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:grab;touch-action:none}
+#map .cv.drag{cursor:grabbing}
+#map .wd{position:absolute;left:0;top:0;transform-origin:0 0}
+#map .tools{position:absolute;left:10px;top:10px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;max-width:calc(100% - 20px)}
+#map .tools button{padding:3px 9px}#map .tools label{display:flex;gap:4px;align-items:center;color:var(--mut);cursor:pointer}
+#map .lane{position:absolute;font:500 16px 'Oldschool Grotesk','Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+#map .lane small{display:block;font:300 12px 'Sohne','Helvetica Neue',Arial,sans-serif;color:var(--mut)}
+#map .nd{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:var(--ink);font-weight:300}
+#map .nd img{display:block;width:100%;height:100px;object-fit:cover;object-position:top;background:#000;pointer-events:none}
+#map .nd div{padding:5px 8px 6px;font-size:12px;line-height:1.3;height:44px;overflow:hidden}
+#map .nd b{font:600 10.5px/1.4 ui-monospace,Menlo,monospace;color:var(--mut);margin-right:4px}
+#map .nd:hover,#map .nd.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,217,.25)}
+#map .nd.noway{border-color:#d99a00;border-width:2px}#map .nd.broken{border-color:#d33;border-width:2px}
+#map .nd .tag{position:absolute;right:4px;top:4px;font:600 10px/1 system-ui,sans-serif;padding:3px 6px;border-radius:99px;background:#d99a00;color:#111}
+#map .nd .tag.r{background:#d33;color:#fff}
+#map .gp{position:absolute;width:168px;border:1.5px dashed #d99a00;background:rgba(217,154,0,.08);border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.3;color:var(--ink);cursor:pointer}
+#map .gp b{display:block;font-weight:600}#map .gp span{color:var(--mut)}
+#map .gp.decide{border-color:#0d9488;background:rgba(13,148,136,.08)}#map .gp.trigger{border-color:var(--mut);background:transparent}#map .gp.link,#map .gp.auto-broken{border-color:#d33;background:rgba(221,51,51,.06)}
+#map .gp i{font-style:normal;font:600 9.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);display:block}
+#map svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#map svg path{fill:none;stroke-width:1.5}
+#map .e-seq{stroke:#8a919c}#map .e-x{stroke:#8a919c;opacity:.45}#map .e-gold{stroke:#f5b301;stroke-width:4;opacity:1}#map .e-goldmiss{stroke:#f5b301;stroke-width:3;stroke-dasharray:7 6;opacity:1}#map .nd.gold{border-color:#f5b301;border-width:2.5px}#map .nd .br{position:absolute;left:4px;top:4px;font:600 10px/1 system-ui,sans-serif;padding:3px 6px;border-radius:99px;background:#2563d9;color:#fff}#map .el{position:absolute;font:500 10.5px/1.25 system-ui,sans-serif;color:var(--mut);text-align:center;pointer-events:none}#map .el.s{display:flex;align-items:flex-end;justify-content:center;height:40px;overflow:hidden}#map .el.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,-50%)}#map .el.g{color:var(--ink);font-weight:700}#map .el.c.g{border-color:#f5b301}#map .wd:not(.near) .el.x{display:none}#map .wd.focus .el{opacity:.12}#map .wd.focus .el.hl{opacity:1;display:block}#map .wd.focus .el.s.hl{display:flex}#map .wd.goldonly path:not(.e-gold):not(.e-goldmiss){opacity:.05}#map .wd.goldonly .nd:not(.gold),#map .wd.goldonly .gp{opacity:.3}#map .wd.goldonly .el:not(.g){display:none}#map .e-auto{stroke:#8a919c;stroke-dasharray:4 4}#map .e-bad{stroke:#d33;stroke-dasharray:5 4}#map .e-fork{stroke:#2563d9;stroke-width:2.5;opacity:1}#map .jn{fill:#fff;stroke:#2563d9;stroke-width:3}#map .jt{font:700 11px system-ui,sans-serif;fill:#2563d9}#map .nd.fork{box-shadow:0 0 0 3px rgba(37,99,217,.18)}#map .el.tr{color:#2563d9;border-color:#2563d9;font-weight:600;z-index:2}#map path.far{opacity:.14}#map .dm{fill:#fff;stroke:#2563d9;stroke-width:2.5}#map .dt{font:700 12px system-ui,sans-serif;fill:#2563d9}#map .nd.dec{box-shadow:0 0 0 3px rgba(37,99,217,.16)}#map .el.s.r{justify-content:flex-end;text-align:right}#map .dm.sys{fill:#f5f3ff;stroke:#7c3aed}#map .dt.sys{font:600 12px system-ui,sans-serif;fill:#5b21b6}#map .dtag{font:700 9.5px system-ui,sans-serif;letter-spacing:.05em;fill:#7c3aed}#map .chkhit{position:absolute;width:120px;height:120px;border-radius:50%}#map .nd .lvt{position:absolute;left:0;top:0;width:100%;height:100px;padding:0;overflow:hidden;background:#000;pointer-events:none}#map .e-gap{stroke:#d99a00;stroke-dasharray:4 4;stroke-width:1.2}
+#map .wd.focus path{opacity:.08}#map .wd.focus path.hl{opacity:1;stroke:var(--acc);stroke-width:2.5}#map .wd.focus path.hl.e-bad{stroke:#d33}
+#map .side{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+#map .side h3{margin:4px 0 2px;font-size:15px}#map .side h4{margin:14px 0 4px;font-size:11px;text-transform:uppercase;color:var(--mut)}
+#map .side p{margin:0 0 6px;color:var(--mut);font-size:12px}
+#map .side button.g{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 2px;font-weight:300;background:none}
+#map .side button.g:hover{background:var(--bg)}#map .side button.g b{font:600 10.5px ui-monospace,Menlo,monospace;color:var(--mut);margin-right:6px}
+#map .side .sw{display:inline-block;width:18px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#mapprev{position:fixed;z-index:50;width:420px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;pointer-events:none;font-size:12.5px}
+#mapprev img{display:block;width:100%;max-height:300px;object-fit:cover;object-position:top;background:#000}
+#mapprev .t{padding:8px 12px 10px}#mapprev .t b{font-size:14px}#mapprev .t small{display:block;color:var(--mut);margin-top:2px}
+#mapprev ul{margin:6px 0 0;padding-left:16px}#mapprev li{margin:1px 0}#mapprev li.bad{color:#d33}#mapprev li.gap{color:var(--warn)}
+#map .tg{position:absolute;width:168px;height:18px;display:flex;gap:3px;overflow:hidden;z-index:2}
+#map .tg i{font:600 9.5px/18px system-ui,sans-serif;font-style:normal;padding:0 6px;border-radius:9px;white-space:nowrap;cursor:pointer;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#map .tg .tp{color:#fff}#map .tg .ts{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px 0 4px}
+#map .tg u,.tgrow u{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
+#map .nd.dim,#map .tg.dim{opacity:.16}#map .nd.dim{filter:grayscale(1)}#map .nd.hit{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.35)}
+#map .wd.tagf .gp{opacity:.25}#map .wd.tagf path{opacity:.12}
+#map .tools select{font-size:12px;padding:2px 4px;max-width:150px}#map .tools .cnt{font-weight:600;color:#7c3aed}
+.tgrow{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.tgrow i{white-space:nowrap;font:600 11px/20px system-ui,sans-serif;font-style:normal;padding:0 8px;border-radius:10px}.tgrow .tp{color:#fff}.tgrow .ts{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tgw{font-size:12px;color:var(--mut);margin:2px 0 4px;overflow-wrap:anywhere}
+#title .tgrow{display:inline-flex;margin:0 0 0 8px;vertical-align:1px}
+.tgpage{max-width:1100px;margin:0 auto}.tgpage h2{margin:18px 0 6px}.tgpage p{color:var(--mut);margin:0 0 8px}
+.tgpage table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:13px}.tgpage th,.tgpage td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.tgpage th{color:var(--mut);font-weight:500;border-top:0}
+.tgpage td.n,.tgpage th.n{text-align:right;font-variant-numeric:tabular-nums}.tgpage .tgrow{margin:0}.tgpage button.mp{padding:2px 8px;font-size:12px}
+.tgpage .mx td,.tgpage .mx th{padding:3px 4px;text-align:center;font-size:12px}.tgpage .mx td button{border:0;background:none;padding:2px 6px;min-width:26px;font-weight:600;color:var(--ink);border-radius:4px}.tgpage .mx td button:hover{background:var(--acc);color:#fff}.tgpage .mx td.z{color:var(--line)}.tgpage .mx th.l{text-align:left;white-space:nowrap}.tgpage .mxw{overflow:auto}
+@media(max-width:1000px){#map{grid-template-columns:1fr;height:auto}#map .cv{height:70vh}}`;document.head.appendChild(st);
+const mb=document.createElement('button');mb.id='mapbtn';mb.textContent='Map';$('home').after(mb);
+const W=168,H=152,GX=150,PER=12,LX=190,ROWGAP=64,LANEGAP=70,GH=14;
+const HEAD=/header|logo|^login$|^pricing$|lumion home|^×$|^close$|^back$/i;
+let view={x:20,y:20,k:.6},opt={head:false,gaps:true,goldonly:false,tags:true,fp:'',fs:''},M=null,mapRestore=null;
+window.mapView=()=>({x:view.x,y:view.y,k:view.k,sy:window.scrollY});window.setMapOpt=(p,q)=>{opt.fp=p||'';opt.fs=q||''};
+function build(){
+ // Run one hidden screen draw so the clickthrough's own late fixes to links are applied, as they are when someone clicks through
+ const of=f,os=s;try{const fi=D.flows.findIndex(x=>x.group===MAP_GROUP);if(fi>=0){f=fi;s=0;drawStep()}}catch(e){}f=of;s=os;
+ const lanes=D.flows.map((x,i)=>[x,i]).filter(a=>a[0].group===MAP_GROUP);
+ const nodes=[],byKey={},occ={};
+ lanes.forEach(([fl,fi])=>fl.steps.forEach((st,si)=>{const k=fi+':'+si,n={k,fi,si,id:st.id,name:st.name,topic:st.topic,code:(window.pcAt?pcAt(fi,si):st.id),out:[],inn:[],gaps:[],tag:(window.TAGS?TAGS.of(st.id):{p:'',s:''})};nodes.push(n);byKey[k]=n;(occ[st.id]=occ[st.id]||[]).push(n)}));
+ const where={};D.flows.forEach((fl,i)=>fl.steps.forEach((st,j)=>{if(!where[st.id])where[st.id]=[i,j]}));
+ const edges=[];
+ for(const n of nodes){const seen=new Set();const add=(to,label,src)=>{if(to===n.id||seen.has(to+'|'+label))return;seen.add(to+'|'+label);
+   const t=(occ[to]||[]).find(m=>m.fi===n.fi)||(occ[to]||[])[0];
+   const e={from:n,label,src,head:HEAD.test(label)};
+   if(t){e.to=t;e.kind=(t.fi===n.fi&&t.si===n.si+1)?'seq':'x';t.inn.push(e)}
+   else if(where[to]){e.kind='out';e.outside=to;e.outName=D.flows[where[to][0]].name}
+   else{e.kind='bad';e.missing=to}
+   if(/not drawn/i.test(label))e.notdrawn=true;
+   n.out.push(e);edges.push(e)};
+  const own=(D.hot[n.id]||[]).filter(a=>!(a[5]==='Next screen'&&a[0]===0&&a[1]===0&&a[2]===1)&&!(a[5]==='Continue'&&a[0]===0&&a[1]===0&&a[2]===1));
+  const L=window.LIVE&&LIVE[n.id];
+  if(L&&L.l&&L.l.length)L.l.forEach(p=>add(p[1],p[0],'live'));else own.forEach(a=>add(a[4],a[5],'hot'));
+ }
+ // One ecosystem: a screen that appears in several journeys is drawn once, carrying the links of every journey
+ {const canon={},keep=[];
+  for(const n of nodes){const c=canon[n.id];if(c){byKey[n.k]=c;c.alias.push(n.code)}else{n.alias=[];canon[n.id]=n;keep.push(n)}}
+  const all=edges.splice(0),seenE=new Set();keep.forEach(n=>{n.out=[];n.inn=[]});
+  for(const e of all){e.from=canon[e.from.id];if(e.to)e.to=canon[e.to.id];if(e.to===e.from)continue;
+   const key=e.from.k+'>'+(e.to?e.to.k:e.kind+(e.missing||e.outside||''))+'|'+e.label;if(seenE.has(key))continue;seenE.add(key);
+   e.from.out.push(e);if(e.to)e.to.inn.push(e);edges.push(e)}
+  nodes.splice(0,nodes.length,...keep)}
+ // Gaps found by checking the links
+ for(const n of nodes){
+  const real=n.out.filter(e=>e.to);
+  if(!real.length){const nx=byKey[n.fi+':'+(n.si+1)];if(nx){const e={from:n,to:nx,kind:'auto',label:'Next screen (added by the prototype)'};n.out.push(e);nx.inn.push(e);edges.push(e)}
+   if(n.si<D.flows[n.fi].steps.length-1||!n.out.length)n.gaps.push({kind:'auto',title:'No real link out',detail:n.out.some(e=>e.kind==='out')?'Only leads to other journeys':'The prototype adds Next screen. Nothing on the screen does'})}
+  for(const e of n.out){if(e.kind==='bad')n.gaps.push({kind:'auto-broken',title:'Broken link: '+e.label,detail:'Points to '+e.missing+', which is not in any journey'});
+   if(e.kind==='out'&&/^Competitor/.test(D.flows[where[e.outside][0]].group)){n.broken=true;n.gaps.push({kind:'auto-broken',title:'Links to a competitor screen: '+e.label,detail:'Opens '+e.outName})}
+   if(e.notdrawn)n.gaps.push({kind:'auto',title:'Not drawn: '+e.label.replace(/^.*\(|\)$/g,''),detail:'Click area '+e.label.replace(/\s*\(.*$/,'')})}
+  const ins=n.inn.filter(e=>e.from!==n&&e.kind!=='auto');
+  const shared=n.si===0&&(occ[n.id]||[]).length>1,entry=n.si===0&&(n.fi===lanes[0][1]||shared);
+  if(!ins.length&&!entry){n.noway=true;n.gaps.push({kind:'auto',title:'No way in',detail:'No screen in these journeys links here'})}
+  if(n.out.some(e=>e.kind==='bad'))n.broken=true;
+ }
+ // System checks: a diamond where the system decides. It sits between the screen and the outcomes and takes over the direct link
+ const checks=[];
+ for(const [cid,afterId,act,q,yes,no,back] of MAP_CHECKS){const from=nodes.find(n=>n.id===afterId),yn=nodes.find(n=>n.id===yes[0]),nn=nodes.find(n=>n.id===no[0]);if(!from||!yn||!nn)continue;
+  const c={k:'chk:'+cid,id:cid,type:'check',name:q,code:'Check',topic:null,fi:-1,si:-1,out:[],inn:[],gaps:[],alias:[],yes:yn,no:nn,after:from,act};
+  const drop=from.out.filter(e=>e.to===yn);if(!drop.length)continue;
+  from.out=from.out.filter(e=>e.to!==yn);yn.inn=yn.inn.filter(e=>e.from!==from);drop.forEach(e=>{const i=edges.indexOf(e);if(i>=0)edges.splice(i,1)});
+  const mk=(f,t,label)=>{const e={from:f,to:t,label,kind:'x',head:false};f.out.push(e);t.inn.push(e);edges.push(e);return e};
+  mk(from,c,act);mk(c,yn,yes[1]);mk(c,nn,no[1]);for(const [bid,bl] of back){const bn=nodes.find(n=>n.id===bid);if(bn){const e=mk(bn,c,bl);e.loop=true}}
+  nn.noway=false;nn.gaps=nn.gaps.filter(g=>g.title!=='No way in');
+  nodes.splice(nodes.indexOf(from)+1,0,c);checks.push(c);byKey[c.k]=c}
+ const goldSeq=[];
+ // Golden path: the clickthrough's own rule for its main journeys (optional, later and edge-case screens are left out)
+ for(const [fl,fi] of lanes){let j=null;try{j=JOURNEYS.find(x=>x.name===fl.name)}catch(e){}if(!j||j.only)continue;const chain=[];
+  for(let k=0;k<fl.steps.length;k++){const x=fl.steps[k];if(!JR_OPT.test(x.name)&&!/not signed in/i.test(x.name))chain.push(byKey[fi+':'+k]);if(j.end&&x.id===j.end)break}
+  for(const id of MAP_TAIL){const t=nodes.find(n=>n.id===id);if(t&&!chain.includes(t))chain.push(t)}
+  for(const c of checks){const i=chain.indexOf(c.after);if(i>=0&&chain[i+1]===c.yes)chain.splice(i+1,0,c)}
+  // A screen the path can step over (such as an email that arrives on the side) is left off when the screen before links straight past it
+  for(let i=0;i<chain.length;i++){const a=chain[i];a.gold=true;goldSeq.push(a);let b=chain[i+1];if(!b)break;let hit=a.out.filter(e=>e.to===b);
+   const c=chain[i+2];if(!hit.length&&c){const skip=a.out.filter(e=>e.to===c);if(skip.length){chain.splice(i+1,1);b=c;hit=skip}}
+   if(hit.length)hit.forEach(e=>e.gold=true);
+   else{const e={from:a,to:b,kind:'goldmiss',seqlike:b.si===a.si+1,label:'No link',gold:true};a.out.push(e);b.inn.push(e);edges.push(e);
+    a.gaps.push({kind:'link',title:'Golden path breaks here',detail:'Nothing on this screen leads to '+b.code+' '+b.name})}}}
+ // Branches: screens where the user can go two or more ways (header and close links left out)
+ for(const n of nodes){const t=new Set(n.out.filter(e=>e.to&&!e.head&&e.kind!=='auto').map(e=>e.to.k));n.choices=t.size;n.branch=t.size>1}
+ // Gaps found in the screen notes
+ const seenT=new Set();for(const n of nodes){if(seenT.has(n.topic))continue;seenT.add(n.topic);const t=D.topics[n.topic];if(!t)continue;
+  for(const x of [...(t.rules||[]),...(t.questions||[])])if(/not drawn|not designed/i.test(x))n.gaps.push({kind:'notes',title:'From the notes',detail:x})}
+ // Gaps from the review list
+ for(const [id,kind,title,detail] of MAP_GAPS){const n=(occ[id]||[])[0];if(n)n.gaps.push({kind,title,detail,listed:true})}
+ // Layout: one ecosystem. The golden path is a straight line along the top. Every other route hangs below it and reads left to right, in the order the user meets the screens
+ const TG=opt.tags?24:0;
+ const gapBox=(t,d)=>14+Math.max(1,Math.ceil(t.length*6.6/150))*15+Math.max(1,Math.ceil(d.length*6/150))*15;
+ const gapsOf=n=>opt.gaps?n.gaps:[],gapH=n=>{const g=gapsOf(n).reduce((t,x)=>t+gapBox(x.title,x.detail)+8,0);return g?g+GH:0};
+ const gl=goldSeq.filter((n,i,a)=>a.indexOf(n)===i),seen=new Set(gl),roots=[];
+ const grow=(list)=>{for(let i=0;i<list.length;i++){const a=list[i];for(const e of a.out){const t=e.to;if(!t||e.head||e.kind==='auto'||e.kind==='bad'||seen.has(t))continue;seen.add(t);t.par=a;t.depth=a.depth+1;t.kidsL=[];a.kidsL.push(t);list.push(t)}}};
+ gl.forEach(g=>{g.depth=0;g.kidsL=[]});const pre=[];for(const c of checks){const t=c.no;if(seen.has(t))continue;seen.add(t);t.par=c;t.depth=1;t.kidsL=[];c.kidsL.push(t);pre.push(t)}grow([...gl,...pre]);
+ for(const n of nodes){if(seen.has(n))continue;seen.add(n);n.par=null;n.depth=0;n.kidsL=[];roots.push(n);grow([n])}
+ for(const n of nodes)n.hasD=n.choices>1&&n.type!=='check';
+ const col=v=>[v,...v.kidsL.flatMap(col)];
+ const place=(v,slot,row)=>{v.slot=slot;if(!v.kidsL.length){v.row=row;return row+1}let r=row;v.kidsL.forEach(c=>{r=place(c,v.type==='check'?slot:slot+1,r)});v.row=v.kidsL[0].row;return r};
+ const rowY=(mem,base)=>{const hs={};mem.forEach(n=>{hs[n.row]=Math.max(hs[n.row]||0,H+gapH(n))});let y0=base;const ys={};Object.keys(hs).map(Number).sort((a,b)=>a-b).forEach(r=>{ys[r]=y0;y0+=hs[r]+56});mem.forEach(n=>{n.y=ys[n.row]});return y0};
+ let above=0;for(const g of gl)above=Math.max(above,gapH(g)+TG);
+ const sy=30+above;let slot=0,bottom=sy+H;
+ for(const g of gl){g.slot=slot;g.row=0;g.y=sy;let r=1;g.kidsL.forEach(c=>{r=place(c,g.type==='check'?slot:slot+1,r)});
+  const mem=g.kidsL.flatMap(col);let reach=0;
+  if(mem.length){reach=Math.max(...mem.map(m=>m.slot-slot));bottom=Math.max(bottom,rowY(mem,sy+H+64))}
+  slot+=1+reach}
+ let by=bottom+110;
+ for(const r of roots){place(r,0,0);by=rowY(col(r),by)+30}
+ for(const n of nodes){n.x=LX+n.slot*(W+GX);let q;
+  if(n.gold){q=n.y-GH-TG;n.gpos=gapsOf(n).map(x=>{const h=gapBox(x.title,x.detail);q-=h;const r=[q,h];q-=8;return r})}
+  else{q=n.y+H+GH;n.gpos=gapsOf(n).map(x=>{const h=gapBox(x.title,x.detail);const r=[q,h];q+=h+8;return r})}}
+ const lanePos=[],y=Math.max(by,bottom)+20;
+ M={nodes,edges,lanePos,h:y,w:Math.max(...nodes.map(n=>n.x))+W+60};
+}
+const gname={decide:'Decision to make',missing:'Missing screen or state',trigger:'Rule not set',link:'Wrong link',auto:'Found in the links','auto-broken':'Broken link',notes:'From the screen notes'};
+function render(){const P=$('panel');P.innerHTML='';const box=document.createElement('div');box.id='map';P.appendChild(box);
+ const cv=document.createElement('div');cv.className='cv';const wd=document.createElement('div');wd.className='wd'+(opt.goldonly?' goldonly':'');cv.appendChild(wd);box.appendChild(cv);
+ const tools=document.createElement('div');tools.className='tools';tools.innerHTML='<button data-z="in">+</button><button data-z="out">−</button><button data-z="fit">Fit</button><label><input type="checkbox" id="ma"'+(opt.goldonly?' checked':'')+'> Golden path only</label><label><input type="checkbox" id="mh"'+(opt.head?' checked':'')+'> Header and close links</label><label><input type="checkbox" id="mg"'+(opt.gaps?' checked':'')+'> Missing boxes</label><label><input type="checkbox" id="mt"'+(opt.tags?' checked':'')+'> Tags</label><label>Purpose <select id="mfp"><option value="">All</option>'+Object.keys(TAGS.stages).map(k=>'<optgroup label="'+TAGS.stages[k].label+'">'+TAGS.purposes.filter(p=>p.stage===k).map(p=>'<option value="'+p.id+'"'+(opt.fp===p.id?' selected':'')+'>'+p.label+'</option>').join('')+'</optgroup>').join('')+'</select></label><label>Source <select id="mfs"><option value="">All</option>'+TAGS.sources.map(p=>'<option value="'+p.id+'"'+(opt.fs===p.id?' selected':'')+'>'+p.label+'</option>').join('')+'</select></label><button id="mfx">Clear</button><span class="cnt" id="mfc"></span>';cv.appendChild(tools);
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('width',M.w);svg.setAttribute('height',M.h);
+ svg.innerHTML='<defs>'+[['a','#8a919c'],['r','#d33'],['b','#2563d9'],['g','#f5b301']].map(([i,c])=>'<marker id="mk'+i+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+c+'" style="stroke:none;opacity:1"/></marker>').join('')+'</defs>';
+ wd.appendChild(svg);wd.style.width=M.w+'px';wd.style.height=M.h+'px';
+ const pairs=new Map();for(const e of M.edges){if(!e.to||(e.head&&!opt.head))continue;const k=e.from.k+'>'+e.to.k;const g=pairs.get(k);if(g){if(!g.labels.includes(e.label))g.labels.push(e.label);g.gold=g.gold||e.gold;if(e.kind==='seq')g.e=e}else pairs.set(k,{e,labels:[e.label],gold:!!e.gold})}
+ const list=[...pairs.values()].sort((x,y)=>(x.gold?1:0)-(y.gold?1:0));
+ const DH=23,DOFF=30,CS=60,Dc=n=>({x:n.x+W+DOFF,y:n.y+H/2}),start=n=>n.type==='check'?[n.x+W/2+CS,n.y+H/2]:n.hasD?[n.x+W+DOFF+DH,n.y+H/2]:[n.x+W,n.y+H/2];
+ for(const {e,labels,gold} of list){const a=e.from,b=e.to,tree=b.par===a&&!e.head&&e.kind!=='auto',[sx,sy]=start(a),tx=b.type==='check'?b.x+W/2-CS-4:b.x-4,ty=b.y+H/2;
+  let d,mode,lw,mx=0,my=0,lx0=0,ly0=0;
+  if(e.loop&&b.type==='check'){const lx=a.x-46,ay=a.y+H/2,cy=b.y+H/2;d=`M${a.x} ${ay} L${lx} ${ay} L${lx} ${cy} L${b.x+W/2-CS-4} ${cy}`;mode='loop';lx0=lx-6;ly0=(ay+cy)/2}
+  else if(a.type==='check'&&tree&&b.y>a.y){const cx=a.x+W/2;d=`M${cx} ${a.y+H/2+CS} L${cx} ${b.y-4}`;mode='down';lx0=cx+8;ly0=(a.y+H/2+CS+b.y)/2}
+  else if(a.y===b.y&&b.x>a.x&&(gold||tree)){d=`M${sx} ${sy} L${tx} ${ty}`;mode='line';lw=Math.min(tx-sx-12,gold?240:100)}
+  else if(tree&&a.hasD){const c=Dc(a);d=`M${c.x} ${c.y+DH} L${c.x} ${ty} L${tx} ${ty}`;mode='rail';lw=tx-c.x-12}
+  else if(tree){const rx=a.x+W+DOFF;d=`M${a.x+W} ${sy} L${rx} ${sy} L${rx} ${ty} L${tx} ${ty}`;mode='rail';lw=tx-rx-12}
+  else{const c=Dc(a),x0=a.hasD?c.x:a.x+W,y0=a.hasD?c.y+DH:sy;d=`M${x0} ${y0} C${x0+90} ${y0+(a.hasD?60:0)} ${tx-90} ${ty} ${tx} ${ty}`;mode='cross';mx=(x0+tx)/2;my=(y0+ty)/2+(a.hasD?20:0)}
+  const fork=tree&&(a.hasD||a.type==='check');
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);
+  p.setAttribute('class',e.kind==='goldmiss'?'e-goldmiss':gold?'e-gold':(fork||mode==='loop')?'e-fork':tree?'e-seq':e.kind==='auto'?'e-auto':'e-x');
+  p.setAttribute('marker-end',gold?'url(#mkg)':fork?'url(#mkb)':'url(#mka)');p.dataset.a=a.k;p.dataset.b=b.k;
+  if(mode==='cross'&&(Math.abs(b.x-a.x)>900||Math.abs(b.y-a.y)>700))p.classList.add('far');svg.appendChild(p);
+  const t=e.kind==='auto'?'Next (prototype only)':e.kind==='goldmiss'?'No link yet':labels.map(l=>l.replace(/\s*\((?:optional|header)\)/i,'')).join(' / ');
+  const lb=document.createElement('div');lb.dataset.a=a.k;lb.dataset.b=b.k;lb.textContent=t;lb.title=t;
+  if(mode==='cross'){lb.className='el c x';lb.style.left=mx+'px';lb.style.top=my+'px'}
+  else if(mode==='loop'){lb.className='el c';lb.style.left=lx0+'px';lb.style.top=ly0+'px';lb.style.transform='translate(-100%,-50%)'}
+  else if(mode==='down'){lb.className='el c';lb.style.left=lx0+'px';lb.style.top=ly0+'px';lb.style.transform='translate(0,-50%)'}
+  else{lb.className='el s r'+(gold?' g':' x');lb.style.left=(tx-8-Math.max(40,lw))+'px';lb.style.top=(ty-44)+'px';lb.style.width=Math.max(40,lw)+'px'}
+  wd.appendChild(lb)}
+ for(const n of M.nodes)if(n.type==='check'){const cx=n.x+W/2,cy=n.y+H/2;
+  const dm=document.createElementNS(NS,'path');dm.setAttribute('d',`M${cx} ${cy-CS} L${cx+CS} ${cy} L${cx} ${cy+CS} L${cx-CS} ${cy}Z`);dm.setAttribute('class','dm sys');svg.appendChild(dm);
+  const words=n.name.split(' ');words.forEach((w,i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+(i-(words.length-1)/2)*15+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','dt sys');t.textContent=w;svg.appendChild(t)});
+  const tg=document.createElementNS(NS,'text');tg.setAttribute('x',cx);tg.setAttribute('y',cy-CS-8);tg.setAttribute('text-anchor','middle');tg.setAttribute('class','dtag');tg.textContent='SYSTEM CHECK';svg.appendChild(tg);
+  const hit=document.createElement('div');hit.className='chkhit';hit.style.left=(cx-CS)+'px';hit.style.top=(cy-CS)+'px';hit.title='System check: '+n.name+' Yes: '+n.yes.code+' '+n.yes.name+'. No: '+n.no.code+' '+n.no.name+', then the user enters the code again.';wd.appendChild(hit)}
+ for(const n of M.nodes)if(n.hasD){const c=Dc(n);
+  const cn=document.createElementNS(NS,'path');cn.setAttribute('d',`M${n.x+W} ${c.y} L${c.x-DH} ${c.y}`);cn.setAttribute('class',n.gold?'e-gold':'e-seq');svg.appendChild(cn);
+  const dm=document.createElementNS(NS,'path');dm.setAttribute('d',`M${c.x} ${c.y-DH} L${c.x+DH} ${c.y} L${c.x} ${c.y+DH} L${c.x-DH} ${c.y}Z`);dm.setAttribute('class','dm');svg.appendChild(dm);
+  const t=document.createElementNS(NS,'text');t.setAttribute('x',c.x);t.setAttribute('y',c.y+4.5);t.setAttribute('text-anchor','middle');t.setAttribute('class','dt');t.textContent=n.choices;svg.appendChild(t)}
+ for(const n of M.nodes){if(n.type==='check')continue;const b=document.createElement('button');b.className='nd'+(n.hasD?' dec':'')+(n.noway?' noway':'')+(n.broken?' broken':'')+(n.gold?' gold':'');b.style.left=n.x+'px';b.style.top=n.y+'px';b.dataset.k=n.k;
+  b.innerHTML='<img loading="lazy" alt="" src="'+src(n.id)+'"><div><b>'+esc(n.code)+'</b>'+esc(n.name)+'</div>'+(n.broken?'<span class="tag r">Broken link</span>':n.noway?'<span class="tag">No way in</span>':'')+'';
+  b.onclick=ev=>{if(cv.moved)return;hist.push(['map',{x:view.x,y:view.y,k:view.k,sy:window.scrollY}]);MAPON=false;hidePrev();go(n.fi,n.si,false)};
+  b.onmouseenter=ev=>{wd.classList.add('focus');svg.querySelectorAll('path[data-a="'+n.k+'"],path[data-b="'+n.k+'"]').forEach(p=>{p.classList.add('hl');p.setAttribute('marker-end','url(#mkb)')});wd.querySelectorAll('.el[data-a="'+n.k+'"],.el[data-b="'+n.k+'"]').forEach(x=>x.classList.add('hl'));showPrev(n,ev)};
+  b.onmousemove=ev=>placePrev(ev);
+  b.onmouseleave=()=>{wd.classList.remove('focus');svg.querySelectorAll('path.hl').forEach(p=>{p.classList.remove('hl');p.setAttribute('marker-end',p.classList.contains('e-gold')||p.classList.contains('e-goldmiss')?'url(#mkg)':p.classList.contains('e-fork')?'url(#mkb)':'url(#mka)')});wd.querySelectorAll('.el.hl').forEach(x=>x.classList.remove('hl'));hidePrev()};
+  wd.appendChild(b);
+  if(opt.tags&&n.tag&&n.tag.p){const tg=document.createElement('div');tg.className='tg';tg.dataset.k=n.k;tg.style.left=n.x+'px';tg.style.top=(n.y-22)+'px';tg.innerHTML=TAGS.chip('p',n.tag.p)+TAGS.chip('s',n.tag.s);
+   const tpc=tg.querySelector('.tp'),tsc=tg.querySelector('.ts');tpc.title='Purpose: '+TAGS.purpose(n.tag.p).label+'. Click to show only this purpose';tsc.title='Source: '+TAGS.source(n.tag.s).label+'. Click to show only this source';
+   tpc.onclick=ev=>{ev.stopPropagation();if(cv.moved)return;opt.fp=opt.fp===n.tag.p?'':n.tag.p;render()};tsc.onclick=ev=>{ev.stopPropagation();if(cv.moved)return;opt.fs=opt.fs===n.tag.s?'':n.tag.s;render()};wd.appendChild(tg)}
+  if(opt.gaps)n.gaps.forEach((g,i)=>{const [gy,gh]=n.gpos[i];const d=document.createElement('div');d.className='gp '+g.kind;d.style.left=n.x+'px';d.style.top=gy+'px';d.style.minHeight=gh+'px';
+   d.innerHTML='<i>'+esc(gname[g.kind]||g.kind)+'</i><b>'+esc(g.title)+'</b><span>'+esc(g.detail)+'</span>';d.title=g.title+': '+g.detail;wd.appendChild(d);
+   if(i===0){const p=document.createElementNS(NS,'path');p.setAttribute('d',n.gold?`M${n.x+W/2} ${n.y} L${n.x+W/2} ${gy+gh}`:`M${n.x+W/2} ${n.y+H} L${n.x+W/2} ${gy}`);p.setAttribute('class','e-gap');svg.appendChild(p)}})}
+ // Side list
+ const side=document.createElement('div');side.className='side';const all=M.nodes.flatMap(n=>n.gaps.map(g=>[n,g]));
+ const cnt=k=>all.filter(a=>a[1].kind===k).length;
+ side.innerHTML='<h3>Journey map</h3><p>All the proposed journeys as one connected flow. A screen that appears in several journeys is drawn once. Built from the clickthrough each time it opens, so new screens and links show up here. Hover a screen for a preview and its links, click to open it. Drag or scroll to move, pinch or Ctrl + scroll to zoom.</p><h4>Tags</h4><p>Above each screen: its purpose (colour shows the stage) and its source. Use the Purpose and Source filters, or click a chip, to highlight matching screens.</p><button id="tgopen">Open the tag list</button><h4>Key</h4><p><span class="sw" style="border:1.5px dashed #d99a00;background:rgba(217,154,0,.08)"></span>Missing screen or state<br><span class="sw" style="border:1.5px dashed #8a919c"></span>Rule that opens a screen, not set<br><span class="sw" style="border:1.5px dashed #d33"></span>Broken or wrong link<br><span class="sw" style="border:2px solid #d99a00"></span>Screen with no way in<br><svg width="18" height="8" style="position:static;vertical-align:1px;margin-right:6px"><path d="M0 4H18" stroke="#8a919c" stroke-dasharray="4 4" stroke-width="1.5"/></svg>Next screen added by the prototype, no real link<br><svg width="18" height="8" style="position:static;vertical-align:1px;margin-right:6px"><path d="M0 4H18" stroke="#f5b301" stroke-width="4"/></svg>Golden path: the route most users are expected to take<br><svg width="18" height="18" style="position:static;vertical-align:-5px;margin-right:6px"><path d="M9 1L17 9L9 17L1 9Z" fill="#fff" stroke="#2563d9" stroke-width="2.5"/></svg>Decision: the user chooses. The number is how many ways they can go. Blue lines are the outcomes<br><span class="sw" style="border:1.5px solid #8a919c;background:#fff"></span>Screen (a box with its picture)<br><svg width="18" height="18" style="position:static;vertical-align:-5px;margin-right:6px"><path d="M9 1L17 9L9 17L1 9Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/></svg>System check: the system decides, not the user, such as a correct or wrong code</p><p>The words on each line are what the user clicks. Labels on side routes show when you zoom in. Screens that nothing links to sit in the bottom area.</p>'+
+ '<h4>Gaps · '+all.length+'</h4><p>'+cnt('missing')+' missing screens or states, '+cnt('trigger')+' rules not set, '+(cnt('link')+cnt('auto-broken'))+' broken or wrong links, '+(cnt('auto')+cnt('notes'))+' found in the links and notes, '+cnt('decide')+' to decide.</p><button id="mapcopy">Copy the gap list</button>';
+ for(const [n,g] of all){const b=document.createElement('button');b.className='g';b.innerHTML='<b>'+esc(n.code)+'</b>'+esc(g.title)+'<br><span style="color:var(--mut);font-size:12px">'+esc(gname[g.kind]||g.kind)+'</span>';b.onclick=()=>focusNode(n);side.appendChild(b)}
+ box.appendChild(side);
+ side.querySelector('#tgopen').onclick=()=>$('tagbtn').click();
+ side.querySelector('#mapcopy').onclick=e=>jrCopy(all.map(([n,g])=>n.code+' '+n.name+' | '+(gname[g.kind]||g.kind)+' | '+g.title+': '+g.detail).join('\n'),e.target);
+ // Pan and zoom
+ const byk={};M.nodes.forEach(n=>byk[n.k]=n);
+ const tagHit=n=>(!opt.fp||(n.tag&&n.tag.p===opt.fp))&&(!opt.fs||(n.tag&&n.tag.s===opt.fs));
+ const applyTF=()=>{const on=!!(opt.fp||opt.fs);wd.classList.toggle('tagf',on);let c=0,tot=0;wd.querySelectorAll('.nd[data-k]').forEach(el=>{const n=byk[el.dataset.k];tot++;const hit=tagHit(n);el.classList.toggle('dim',on&&!hit);el.classList.toggle('hit',on&&hit);if(on&&hit)c++});
+  wd.querySelectorAll('.tg[data-k]').forEach(el=>el.classList.toggle('dim',on&&!tagHit(byk[el.dataset.k])));
+  const o=tools.querySelector('#mfc');if(o)o.textContent=on?c+' of '+tot+' screens':'';const fp=tools.querySelector('#mfp'),fs=tools.querySelector('#mfs');if(fp)fp.value=opt.fp;if(fs)fs.value=opt.fs};
+ tools.querySelector('#mfp').onchange=e=>{opt.fp=e.target.value;render()};tools.querySelector('#mfs').onchange=e=>{opt.fs=e.target.value;render()};tools.querySelector('#mfx').onclick=()=>{opt.fp='';opt.fs='';render()};
+ tools.querySelector('#mt').onchange=e=>{opt.tags=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()};
+ applyTF();const fixI=h=>absU(h.replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||''));let lt=0;
+ // Screens are drawn from their live code once you zoom in, so the map always shows the current version of each screen. The saved picture is used when zoomed out
+ const syncLive=()=>{cancelAnimationFrame(lt);lt=requestAnimationFrame(()=>{const r=cv.getBoundingClientRect(),on=view.k>=.3,cand=[];
+  wd.querySelectorAll('.nd[data-k]').forEach(el=>{const n=byk[el.dataset.k],L=window.LIVE&&LIVE[n.id];if(!n)return;const x=view.x+n.x*view.k,y=view.y+n.y*view.k;
+   const vis=!!(on&&L&&x+W*view.k>-150&&x<r.width+150&&y+H*view.k>-150&&y<r.height+150),m=el.querySelector('.lvt');
+   if(vis&&!m)cand.push([Math.hypot(x+W*view.k/2-r.width/2,y+H*view.k/2-r.height/2),el,L]);
+   else if(!vis&&m){m.remove();const im=el.querySelector('img');if(im)im.style.visibility=''}});
+  cand.sort((a,b)=>a[0]-b[0]).slice(0,30).forEach(([d,el,L])=>{const w=document.createElement('div');w.className='lvt';const f=document.createElement('iframe');f.style.cssText='border:0;width:1440px;height:'+(L.H||978)+'px;transform:scale('+(W/1440)+');transform-origin:0 0;pointer-events:none';f.srcdoc=fixI(L.h);w.appendChild(f);el.insertBefore(w,el.firstChild);const im=el.querySelector('img');if(im)im.style.visibility='hidden'})})};
+ const apply=()=>{wd.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;wd.classList.toggle('near',view.k>=.55);syncLive()};
+ const zoom=(k,cx,cy)=>{k=Math.max(.05,Math.min(2,k));view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;apply()};
+ const fitAll=()=>{const r=cv.getBoundingClientRect();const k=(r.width-20)/M.w;view={x:10,y:60,k:Math.max(.05,Math.min(1,k))};apply()};
+ function focusNode(n){const r=cv.getBoundingClientRect();view.k=Math.max(view.k,.8);view.x=r.width/2-(n.x+W/2)*view.k;view.y=r.height/2-(n.y+H/2)*view.k;apply();
+  const el=wd.querySelector('.nd[data-k="'+n.k+'"]');if(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600)}}
+ tools.onclick=e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;const r=cv.getBoundingClientRect();if(z==='fit')fitAll();else zoom(view.k*(z==='in'?1.25:.8),r.width/2,r.height/2)};
+ tools.querySelector('#ma').onchange=e=>{opt.goldonly=e.target.checked;wd.classList.toggle('goldonly',opt.goldonly)};tools.querySelector('#mh').onchange=e=>{opt.head=e.target.checked;render()};tools.querySelector('#mg').onchange=e=>{opt.gaps=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()};
+ cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(view.k*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top);else{view.x-=e.deltaX;view.y-=e.deltaY;apply()}},{passive:false});
+ let d0=null;cv.onpointerdown=e=>{if(e.target.closest('.tools'))return;d0={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};cv.moved=false};
+ cv.onpointermove=e=>{if(!d0)return;const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(!cv.moved&&Math.hypot(dx,dy)<5)return;if(!cv.moved){cv.moved=true;cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(x){}hidePrev()}view.x=d0.vx+dx;view.y=d0.vy+dy;apply()};
+ cv.onpointerup=cv.onpointercancel=()=>{d0=null;cv.classList.remove('drag');setTimeout(()=>{cv.moved=false},0)};
+ if(mapRestore){view={x:mapRestore.x,y:mapRestore.y,k:mapRestore.k};render.first=false}
+ if(render.first!==false){render.first=false;requestAnimationFrame(fitAll)}else apply();
+}
+let pv=null;
+function showPrev(n,ev){if(!pv){pv=document.createElement('div');pv.id='mapprev';document.body.appendChild(pv)}
+ const t=D.topics[n.topic];const li=n.out.filter(e=>opt.head||!e.head).map(e=>{const to=e.to?e.to.code+' '+e.to.name:e.kind==='out'?e.outName+' (other journey)':e.missing+' (not found)';return '<li class="'+(e.kind==='bad'?'bad':'')+'"'+(e.gold?' style="font-weight:600"':'')+'>'+(e.gold?'★ ':'')+esc(e.label)+' → '+esc(to)+'</li>'}).join('');
+ const gl=n.gaps.map(g=>'<li class="gap">'+esc(g.title)+'</li>').join('');
+ pv.innerHTML='<div class="pvp"></div><div class="t"><b>'+esc(n.code)+' '+esc(n.name)+'</b><small>'+(t?esc(t.title):'')+(n.alias&&n.alias.length?(t?' · ':'')+'also '+esc(n.alias.join(', ')):'')+(n.gold?' · On the golden path':'')+(n.hasD?' · decision: '+n.choices+' ways':'')+(n.tag&&n.tag.p?'<br>Purpose: '+esc(TAGS.purpose(n.tag.p).label)+' · Source: '+esc(TAGS.source(n.tag.s).label)+'<br>'+esc(TAGS.where(n.id)):'')+'</small>'+(li?'<ul>'+li+'</ul>':'')+(gl?'<ul>'+gl+'</ul>':'')+'</div>';const hold=pv.querySelector('.pvp'),LV=window.LIVE&&LIVE[n.id];
+ if(LV){hold.style.cssText='width:420px;height:'+Math.min(300,Math.round(420*(LV.H||978)/1440))+'px;overflow:hidden;background:#000';const f=document.createElement('iframe');f.style.cssText='border:0;width:1440px;height:'+(LV.H||978)+'px;transform:scale('+(420/1440)+');transform-origin:0 0;pointer-events:none;display:block';f.srcdoc=(LV.h).replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||'');hold.appendChild(f)}
+ else hold.innerHTML='<img alt="" src="'+src(n.id)+'">';
+ pv.hidden=false;placePrev(ev)}
+function placePrev(ev){if(!pv)return;const w=420,h=pv.offsetHeight||360;let x=ev.clientX+24,y=ev.clientY-40;if(x+w>innerWidth-10)x=ev.clientX-w-24;if(y+h>innerHeight-10)y=innerHeight-h-10;pv.style.left=Math.max(10,x)+'px';pv.style.top=Math.max(10,y)+'px'}
+function hidePrev(){if(pv)pv.hidden=true}
+function drawMap(){$('panel').hidden=false;$('screen').hidden=true;$('side').hidden=true;
+ const mn=document.querySelector('main');mn.classList.add('wide','mapmode');['prev','next','all'].forEach(i=>$(i).hidden=true);$('back').hidden=false;
+ build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()}
+window.drawMap=drawMap;
+const _draw=draw;draw=function(){document.querySelector('main').classList.remove('mapmode');if($('copy'))$('copy').hidden=false;hidePrev();if(MAPON){drawMap();return}_draw()};
+const _go=go;go=function(nf,ns,push){MAPON=false;return _go(nf,ns,push)};
+mb.onclick=()=>{hist.push([f,s]);MAPON=true;render.first=true;draw();try{history.replaceState(null,'','#map')}catch(e){}};
+/* Back from a screen opened on the map returns to the map at the same pan and zoom */
+$('back').onclick=()=>{const p=hist.pop();if(!p)return;if(p[0]==='map'){MAPON=true;mapRestore=p[1];draw();mapRestore=null;try{scrollTo(0,p[1].sy||0)}catch(e){}try{history.replaceState(null,'','#map')}catch(e){}}else go(p[0],p[1],false)};
+addEventListener('hashchange',()=>{if(location.hash==='#map'&&!MAPON){MAPON=true;render.first=true;draw()}});
+if(location.hash==='#map')MAPON=true;
+{const _dh=drawHome;drawHome=function(){_dh();const box=$('panel').querySelector('.share');if(box){const r=document.createElement('div');r.className='row';const url=BASE+'#map';r.innerHTML='<b>Journey map: the proposed journeys on one canvas, with the gaps</b><code></code><button>Copy link</button>';r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.insertBefore(r,box.querySelector('.row'))}}}
+}
+
+/* 21 Dec 2026: tags. Purpose and source on every screen: chips in the clickthrough, a Tags page with the whole system, chips and filters on the journey map */
+{let TAGSON=false;
+const tb=document.createElement('button');tb.id='tagbtn';tb.textContent='Tags';$('mapbtn').after(tb);
+const row=id=>{const t=TAGS.of(id);return t.p?'<span class="tgrow">'+TAGS.chip('p',t.p)+TAGS.chip('s',t.s)+'</span>':''};
+{const _ds=drawStep;drawStep=function(){_ds();try{const y=D.flows[f].steps[s],t=TAGS.of(y.id);if(!t.p)return;
+ $('title').insertAdjacentHTML('beforeend',row(y.id));
+ const h=$('side').querySelector('h2'),P=TAGS.purpose(t.p),S=TAGS.source(t.s);
+ if(h)h.insertAdjacentHTML('afterend','<h4>Tags</h4><div class="tgrow">'+TAGS.chip('p',t.p)+TAGS.chip('s',t.s)+'</div><div class="tgw"><b>Purpose:</b> '+esc(P.d)+'</div><div class="tgw"><b>Where:</b> '+esc(TAGS.where(y.id))+'</div>')}catch(e){console.error(e)}}}
+function drawTags(){$('panel').hidden=false;$('screen').hidden=true;$('side').hidden=true;hidePrev();
+ const mn=document.querySelector('main');mn.classList.add('wide','mapmode');['prev','next','all'].forEach(i=>$(i).hidden=true);$('back').hidden=false;if($('copy'))$('copy').hidden=true;$('title').textContent='Tagging system';
+ const sc=TAGS.screens(),cp={},cs={},mx={};sc.forEach(x=>{if(!x.tag.p)return;cp[x.tag.p]=(cp[x.tag.p]||0)+1;cs[x.tag.s]=(cs[x.tag.s]||0)+1;const k=x.tag.p+'|'+x.tag.s;mx[k]=(mx[k]||0)+1});
+ const miss=TAGS.missing();
+ let h='<div class="tgpage"><h2>Tagging system</h2><p>Every screen has two tags. <b>Purpose</b> says what the screen is for, in 14 values grouped in 5 stages (the stage sets the colour). <b>Source</b> says where the visitor is when they see it, in 8 values, with the exact address where the screen shows one. Counts are screens, each screen id once, across all journeys ('+sc.length+' screens). On the journey map the two tags sit above each screen, and the Purpose and Source filters highlight the matching screens. The tags are kept in one table, live/tags.js.</p>';
+ if(miss.length)h+='<p style="color:var(--warn)"><b>'+miss.length+' screens have no tag yet:</b> '+miss.slice(0,12).map(x=>esc(x.id)).join(', ')+'</p>';
+ h+='<h2>Purpose</h2><table><thead><tr><th>Stage</th><th>Purpose</th><th>What it covers</th><th class="n">Screens</th><th></th></tr></thead><tbody>';
+ for(const p of TAGS.purposes)h+='<tr><td>'+esc(TAGS.stages[p.stage].label)+'</td><td><span class="tgrow">'+TAGS.chip('p',p.id)+'</span></td><td>'+esc(p.d)+'</td><td class="n">'+(cp[p.id]||0)+'</td><td><button class="mp" data-p="'+p.id+'">Show on map</button></td></tr>';
+ h+='</tbody></table><h2>Source</h2><table><thead><tr><th>Source</th><th>Where exactly</th><th class="n">Screens</th><th></th></tr></thead><tbody>';
+ for(const q of TAGS.sources)h+='<tr><td><span class="tgrow">'+TAGS.chip('s',q.id)+'</span></td><td>'+esc(q.where)+'</td><td class="n">'+(cs[q.id]||0)+'</td><td><button class="mp" data-s="'+q.id+'">Show on map</button></td></tr>';
+ h+='</tbody></table><h2>Purpose by source</h2><p>Click a number to see those screens on the map.</p><div class="mxw"><table class="mx"><thead><tr><th></th>'+TAGS.sources.map(q=>'<th>'+esc(q.label)+'</th>').join('')+'</tr></thead><tbody>';
+ for(const p of TAGS.purposes){h+='<tr><th class="l"><span class="tgrow">'+TAGS.chip('p',p.id)+'</span></th>';for(const q of TAGS.sources){const n=mx[p.id+'|'+q.id]||0;h+=n?'<td><button data-p="'+p.id+'" data-s="'+q.id+'">'+n+'</button></td>':'<td class="z">·</td>'}h+='</tr>'}
+ h+='</tbody></table></div></div>';
+ $('panel').innerHTML=h;
+ $('panel').querySelectorAll('button[data-p],button[data-s]').forEach(b=>b.onclick=()=>{setMapOpt(b.dataset.p,b.dataset.s);$('mapbtn').click()});scrollTo(0,0)}
+{const _d=draw;draw=function(){if(TAGSON){drawTags();return}_d()}}
+{const _g=go;go=function(nf,ns,push){TAGSON=false;return _g(nf,ns,push)}}
+$('mapbtn').addEventListener('click',()=>{TAGSON=false},true);$('back').addEventListener('click',()=>{TAGSON=false},true);
+tb.onclick=()=>{hist.push(MAPON?['map',window.mapView()]:[f,s]);TAGSON=true;MAPON=false;draw();try{history.replaceState(null,'','#tags')}catch(e){}};
+addEventListener('hashchange',()=>{if(location.hash==='#tags'&&!TAGSON){TAGSON=true;MAPON=false;draw()}});
+if(location.hash==='#tags'){TAGSON=true;MAPON=false}}
+const h=location.hash.slice(1),m=h.match(/^cover-(\d+)$/),at=h&&h!=='home'&&!m&&find(h),jv=jrAlias(h);
+if(jv>=0){f=jv;s=-1}else if(m&&D.flows[+m[1]]){f=+m[1];s=-1}else if(at){f=at[0];s=at[1]}else{f=-1;s=-1}draw();
+</script></body></html>
