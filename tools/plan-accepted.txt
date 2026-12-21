@@ -1,0 +1,15 @@
+# Drift the team has accepted: one code per line, then a reason. These are not reported.
+T2-01 Google sign-up start: same screen as T1-05, listed once under C
+T3-01 Microsoft sign-up start: same screen as T1-05, listed once under C
+T5-01 Floating seat pricing, 4 screens: counted in the intro of the doc, not listed in the slice table
+T5-02 see T5-01
+T5-03 see T5-01
+T5-04 see T5-01
+T10-02 The doc adds a note about T10-03 to the name
+T10-03 Same screen as T4-05, listed there
+T13-01 Same screen as T4-08, listed there
+T13-02 The doc adds the "Mac or phone:" prefix to the name
+T13-03 see T13-02
+T13-04 see T13-02
+T13-05 see T13-02
+T13-06 see T13-02

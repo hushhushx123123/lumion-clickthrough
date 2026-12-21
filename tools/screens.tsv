@@ -1,0 +1,125 @@
+T1-01	new-00	Homepage	Trial page to first render
+T1-02	new-15	Pricing (optional stop)	Trial page to first render
+T1-03	new-15f	Pricing, 3 years (optional stop)	Trial page to first render
+T1-04	new-01	Download page	Trial page to first render
+T1-05	new-04a	Create account	Trial page to first render
+T1-06	new-04f	Form filled in	Trial page to first render
+T1-07	new-03a	Verify your email	Trial page to first render
+T1-08	new-03e	Email with the code	Trial page to first render
+T1-09	new-03	Code entered	Trial page to first render
+T1-10	new-q1	Questions step 1: field, company size	Trial page to first render
+T1-11	new-q2	Questions step 2: role, tools	Trial page to first render
+T1-12	new-04d	You are all set	Trial page to first render
+T1-13	new-03w	Welcome email	Trial page to first render
+T1-14	new-07	Desktop: install, no code	Trial page to first render
+T1-15	new-07s	Sign in to Lumion Pro	Trial page to first render
+T1-16	new-07c	Web: connecting Lumion Pro to your account	Trial page to first render
+T1-17	new-07e	Web: not signed in, sign in	Trial page to first render
+T1-18	new-07d	Web: signed in, success	Trial page to first render
+T1-19	new-w0	Welcome: choose how to start	Trial page to first render
+T1-20	new-h1	Pro opens on Home	Trial page to first render
+T1-21	new-h2	Pick the example project	Trial page to first render
+T1-22	new-o1	Place a tree: open the tools	Trial page to first render
+T1-23	new-o2	Place a tree: pick a tree	Trial page to first render
+T1-24	new-o3	Add a person: open the tools	Trial page to first render
+T1-25	new-o4	Add a person: pick the man with the dog	Trial page to first render
+T1-26	new-h3	Model view: open Photo mode	Trial page to first render
+T1-27	new-p1	Photo mode: pick a look, render	Trial page to first render
+T1-28	new-p2	Render photos: size, upload to web	Trial page to first render
+T1-29	new-p3	Rendering	Trial page to first render
+T1-30	new-p4	Rendering complete, uploading	Trial page to first render
+T1-31	new-p5	Rendering complete: Open cloud	Trial page to first render
+T1-32	new-k1	Web: the render has arrived	Trial page to first render
+T1-33	new-k2	Web: choose an AI edit	Trial page to first render
+T1-34	new-k3	Web: image compatibility	Trial page to first render
+T1-35	new-k4	Web: enhancement settings	Trial page to first render
+T1-36	new-k5	Web: enhancement in progress	Trial page to first render
+T1-37	new-k6	Web: add a comment	Trial page to first render
+T1-38	new-k7	Web: comment added	Trial page to first render
+T1-39	new-k8	Web: share the render	Trial page to first render
+T1-40	new-t1	You are all set: keep building	Trial page to first render
+T1-41	new-15d	Pricing with the trial offer (optional stop)	Trial page to first render
+T1-42	new-15e	Pricing with the trial offer, 3 years (optional stop)	Trial page to first render
+T1-43	new-t2	Web: trial pill stays in the header	Trial page to first render
+T1-44	new-t3	Later: 3 days left	Trial page to first render
+T1-45	new-18	Trial status	Trial page to first render
+T1-46	new-19	Compare plans	Trial page to first render
+T1-47	new-06z	Out of AI actions	Trial page to first render
+T2-01	new-04a	Create account	Sign up with Google
+T2-02	new-02g	Google: choose account	Sign up with Google
+T2-03	new-02h	Finish creating your account	Sign up with Google
+T3-01	new-04a	Create account	Sign up with Microsoft
+T3-02	new-02m	Microsoft: choose account	Sign up with Microsoft
+T4-01	new-03x	Wrong or expired code	Side branches
+T4-02	new-q3	Questions asked again after a skip	Side branches
+T4-03	new-ca1	Web home: trial not activated yet	Side branches
+T4-04	new-11	Existing account	Side branches
+T4-05	new-12	Student or educator	Side branches
+T4-06	new-13	Partner country (trial page)	Side branches
+T4-07	new-01m	Mac or phone: download page	Side branches
+T4-08	new-04m	Mac or phone: start free	Side branches
+T4-09	new-17	Larger firm: setup call (in the app)	Side branches
+T4-10	new-14	Trial already used	Side branches
+T4-11	new-16	Trial ended	Side branches
+T5-01	new-15x1	Pricing: floating seat, 1 year	Pricing: floating seat
+T5-02	new-15x3	Pricing: floating seat, 3 years	Pricing: floating seat
+T5-03	new-15x1t	Pricing: floating seat, 1 year, trial offer	Pricing: floating seat
+T5-04	new-15x3t	Pricing: floating seat, 3 years, trial offer	Pricing: floating seat
+T6-01	tn-462-10277	Code screen: resend available	Verification code problems
+T6-02	tn-462-10771	New code sent	Verification code problems
+T6-03	tn-462-10686	Wrong code, resend in 19 s	Verification code problems
+T6-04	tn-462-10609	Wrong three times: ask for a new code	Verification code problems
+T6-05	tn-462-10478	Too many wrong codes: wait 60 minutes	Verification code problems
+T7-01	tn-108-22973	Sign-up: email already registered	Existing account and sign-in
+T7-02	tn-108-22925	Sign in with email and password	Existing account and sign-in
+T7-03	tn-471-11382	Wrong email or password	Existing account and sign-in
+T8-01	tn-471-11521	Reset password: ask for the link	Reset password
+T8-02	tn-471-11584	Check your email	Reset password
+T8-03	tn-471-11616	Create new password	Reset password
+T8-04	tn-471-11809	Password updated	Reset password
+T8-05	tn-471-11781	Link expired	Reset password
+T9-01	tn-108-22372	Checking your system performance	Device check before install
+T9-02	tn-108-22468	Benchmark: device is ready	Device check before install
+T9-03	tn-108-22405	Benchmark: device may not be ready	Device check before install
+T10-01	tn-108-23406	Sign-up with a school email	Student or educator route
+T10-02	tn-108-23459	Check your inbox (school email)	Student or educator route
+T10-03	new-12	Student or educator	Student or educator route
+T11-01	tn-108-23310	Sign-up: country chosen	Country and email rules
+T11-02	tn-108-23132	Partner country: inline message	Country and email rules
+T11-03	tn-108-23185	Local partner pop-up	Country and email rules
+T11-04	tn-108-23079	Country not available	Country and email rules
+T11-05	tn-108-23026	Disposable email refused	Country and email rules
+T12-01	tn-108-22059	Home: trial has started	Trial days left and expiry
+T12-02	tn-108-22093	Home: 7 days left, upgrade offer	Trial days left and expiry
+T12-03	tn-108-22127	Home: expired, can extend	Trial days left and expiry
+T12-04	tn-462-11171	Home: expired, no extension left	Trial days left and expiry
+T13-01	new-04m	Mac or phone: start free (T4-08)	Mac or phone: create the account and start
+T13-02	mac-03a	Verify your email	Mac or phone: create the account and start
+T13-03	mac-03e	Email with the code	Mac or phone: create the account and start
+T13-04	mac-03	Code entered	Mac or phone: create the account and start
+T13-05	mac-q1	Questions step 1: field, company size	Mac or phone: create the account and start
+T13-06	mac-q2	Questions step 2: role, tools	Mac or phone: create the account and start
+T13-07	ai-g0	Welcome to Lumion AI	Mac or phone: create the account and start
+T13-08	ai-g1	Guide 1: open a sample render	Mac or phone: create the account and start
+T13-09	ai-g2	Guide 2: open AI Edits	Mac or phone: create the account and start
+T13-10	ai-g3	Guide 3: choose Enhance	Mac or phone: create the account and start
+T13-11	ai-g4	Guide 4: check the image	Mac or phone: create the account and start
+T13-12	ai-g5	Guide 5: settings, then Enhance	Mac or phone: create the account and start
+T13-13	ai-g6	Guide: enhancing, while you wait	Mac or phone: create the account and start
+T13-14	ai-g7	Guide 6: your first AI edit is ready	Mac or phone: create the account and start
+T13-15	ai-g8	Guide 7: share it	Mac or phone: create the account and start
+T13-16	ai-g9	Guide complete	Mac or phone: create the account and start
+T13-17	mac-ca-01	Web home, signed in (Alpha capture, free plan prompts)	Mac or phone: create the account and start
+T13-18	mac-ca-05	AI Tools (Alpha capture, free plan prompts)	Mac or phone: create the account and start
+T13-19	mac-ca-06	AI Tools: Image Generator (Alpha capture)	Mac or phone: create the account and start
+T13-20	mac-u1	Usage: Lumion AI Free	Mac or phone: create the account and start
+T13-21	mac-u2	AI Tools: 2 free AI actions left	Mac or phone: create the account and start
+T13-22	mac-u3	Out of free AI actions: upgrade to Lumion AI	Mac or phone: create the account and start
+T14-01	buy-01	Checkout: your order	Buy: from the trial to a full licence
+T14-02	buy-02	Checkout: account	Buy: from the trial to a full licence
+T14-03	buy-03	Checkout: billing details	Buy: from the trial to a full licence
+T14-04	buy-04	Checkout: payment	Buy: from the trial to a full licence
+T14-05	buy-05	Order complete	Buy: from the trial to a full licence
+T15-01	em-d1	Email, day 1: no first sign-in	Trial emails: day 1, day 3 and day 7
+T15-02	em-d3	Email, day 3: no first render	Trial emails: day 1, day 3 and day 7
+T15-03	em-d7	Email, day 7: trial offer	Trial emails: day 1, day 3 and day 7

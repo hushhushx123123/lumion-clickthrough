@@ -7,7 +7,9 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `index.html`: page shell only (about 100 KB). Never read it whole, grep it.
 - `live/data.js`: journeys (`D.flows`), click areas (`D.hot`), side notes (`D.topics`), numbers.
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
+- `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
+- `tools/check-plan.cjs`: drift check against the plan doc (see rule 6). `tools/plan-codes.txt` = codes copied from the doc, `tools/plan-accepted.txt` = accepted drift.
 - `live/fonts.css`: base64 font. Never open it.
 - Images are NOT in this repo. They live in the published artifact (`live/img/*.webp`, `live/*.jpg`).
   Publishing with `publish_files` in patch mode leaves them untouched, so publish only changed files.
@@ -18,8 +20,8 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 2. Change data with a small script or Edit, never by retyping a file.
 3. Never read images with a tool that displays them: each one costs context. Check images by sha256 only.
 4. Before publishing: no page errors in headless Chrome, every click target exists, no new "No way in" gaps.
-5. T codes are stable: new journeys go at the end (next is T14). The plan doc links to them.
-6. After any change to screens, links or tags, regenerate the screen list and run the drift check against the plan doc (when added).
+5. T codes are stable: new journeys go at the end (next is T16). The plan doc links to them.
+6. After any change to screens, links or tags, run `node tools/check-plan.cjs`. It rewrites `tools/screens.tsv`, compares with `tools/plan-codes.txt`, and checks page errors, click targets, tags. Update the plan doc and `plan-codes.txt` for any new code.
 7. One commit per change, with a short message. Publish from a clean commit.
 
 ## Conventions
