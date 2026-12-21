@@ -23,16 +23,8 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 7. One commit per change, with a short message. Publish from a clean commit.
 
 ## Conventions
-See `claude/clickthrough-working-notes.md` (in this repo) for image ids, click area format `[x, y, w, h, targetId, label]`,
-`LIVE[id].l` link lists, tips wording, tags and what each layer file adds.
-
-The notes were written before the tools in `tools/` existed. Where they differ, this file wins:
-- They mention `npm run check`, `data/images.txt`, `data/screens.json`, `data/plan-synced.json`, `data/slices.json` and `build.js`. None of these are in the repo. The equivalents are `tools/check.js`, `manifest.json`, `sync.json` and `qids.json`.
-- Their file map stops at r7; the repo also has `screens-r8..r11.js` (sign-up kit, tags in `tags.js`, T13 Mac or phone route, First AI edit guide, Lumion AI alpha screens).
-- "New journeys go at the end (T13 next)": T13 now exists, so the next is T14.
-- Codes are numbered per group, so a new journey at the end of T never renumbers the others, but inserting a screen or journey in the middle does. Keep that in mind for the plan doc.
-- The notes say the doc lists T3-03; that was fixed in the doc on 21 Dec and the doc is synced (`sync.json`).
-- Their open list of pre-existing broken links matches the 3 in `tools/baseline.json`.
+See `claude/clickthrough-working-notes.md` for the file map, the layer files, click area format, `LIVE[id].l` link lists,
+tips wording, tags and the sign-up and T13 notes. It was checked against the repo on 21 Dec 2026; keep it current when a layer changes.
 
 ## Tools (`tools/`, need playwright)
 - `node tools/check.js`: page errors, new broken links, new "No way in" gaps (baseline in `tools/baseline.json`; `--update-baseline` only when a gap is accepted on purpose).
