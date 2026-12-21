@@ -26,21 +26,9 @@
   var SC = {}, HT = {};
   function def(id, h, hot) { SC[id] = { H: H, l: [], h: doc(h) }; HT[id] = hot; }
 
-  def('buy-01', URLB('/checkout') + STEPS(1) +
-    '<div class=c style="left:40px;top:150px;width:820px;height:520px"><h2>Your order</h2><p>Lumion Pro, with the trial offer applied to your account.</p>' +
-    '<div class=row><span><b>Product</b></span><span>Lumion Pro</span></div><div class=row><span><b>Seat type</b></span><span>Named-user</span></div><div class=row><span><b>Seats</b></span><span>1</span></div><div class=row><span><b>Plan length</b></span><span>1 year</span></div>' +
-    '<div class=lb style="margin-top:22px">Discount code (one per cart)</div><div class=f style="width:340px;color:#8a97ac">Enter a code</div></div>' +
-    '<div class=c style="left:890px;top:150px;width:510px;height:380px"><h2>Summary</h2>' + SUM + '</div>' +
-    '<div class=btn style="left:890px;top:560px;width:510px;height:52px;line-height:52px">Continue</div><div class=sec style="left:40px;top:690px">&larr; Back to pricing</div>' + TAG,
-    [R(890, 560, 510, 52, 'buy-02', 'Continue'), R(40, 690, 160, 24, 'new-15', 'Back to pricing')]);
-
-  def('buy-02', URLB('/checkout/account') + STEPS(2) +
-    '<div class=c style="left:40px;top:150px;width:820px;height:520px"><h2>Your Lumion account</h2><p>Signed in as the account that started the trial, so the licence lands on the same account.</p>' +
-    '<div class=lb>Email</div><div class=f>maria.lopez@studio.example</div><div class=lb>Password</div><div class=f style="color:#8a97ac">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>' +
-    '<div class=two><div class=sso>Continue with Google</div><div class=sso>Continue with Microsoft</div></div><p style="margin-top:6px">New here? Create an account first: the 6-digit email code applies.</p></div>' +
-    '<div class=c style="left:890px;top:150px;width:510px;height:380px"><h2>Summary</h2>' + SUM + '</div>' +
-    '<div class=btn style="left:890px;top:560px;width:510px;height:52px;line-height:52px">Continue</div><div class=sec style="left:40px;top:690px">&larr; Back to order</div>' + TAG,
-    [R(890, 560, 510, 52, 'buy-03', 'Continue'), R(40, 690, 160, 24, 'buy-01', 'Back to order')]);
+  /* buy-01 and buy-02 are real captures of lumion.com (21 Dec 2026): pictures live/img/buy-01.webp and buy-02.webp, no drawn layer. */
+  HT['buy-01'] = [R(457, 862, 526, 40, 'buy-02', 'Continue'), R(58, 27, 82, 18, 'new-15', 'Back to store (pricing)')];
+  HT['buy-02'] = [R(249, 649, 430, 40, 'buy-03', 'Sign in'), R(249, 195, 55, 18, 'buy-01', 'Back to order')];
 
   def('buy-03', URLB('/checkout/billing') + STEPS(3) +
     '<div class=c style="left:40px;top:150px;width:820px;height:600px"><h2>Billing details</h2><p>Personal or company. Company purchases add a Tax ID or VAT number.</p>' +
@@ -68,12 +56,12 @@
     [R(520, 640, 400, 52, 'new-t2', 'Open Lumion (the web app)')]);
 
   var TP = {
-    buy_01: { title: 'Checkout: your order (today, schematic)', data: [['Seats, product, plan length', 'Cart'], ['Discount code (one per cart)', 'Cart'], ['Event: checkout_started (source: trial)', 'GA4 and HubSpot']],
-      numbers: ['Schematic, not a capture. The website checkout is used as it works today.'],
-      rules: ['Every Buy Lumion Pro button in the trial journey opens the pricing page, and its Buy button opens this order.', 'The trial offer (20% off, EUR 799) shows as a line on the order. A holiday code is a separate code field: one code per cart.'],
+    buy_01: { title: 'Checkout: your order (live capture)', data: [['Seats, licence type, plan length (1 or 3 years)', 'Cart'], ['Discount code field, Apply', 'Cart'], ['Price shown in the visitor\'s currency, taxes line', 'Paddle pricing preview']],
+      numbers: ['Real capture of lumion.com/checkout on 21 Dec 2026, 1 seat, Lumion Pro, 1-year plan, no code.'],
+      rules: ['The Buy button on the pricing page adds the plan to a cart drawer, and the drawer\'s Checkout button opens this order.', 'There is no trial-offer line today: a code (for example the holiday code) goes in the Discount field, one per cart.'],
       questions: ['Keep the website checkout for the first subscription, or move it into the web app? The web app today only adds seats and extra licences.', 'Is the trial offer applied to the account automatically, or does it need a code?'] },
-    buy_02: { title: 'Checkout: account (today, schematic)', data: [['Email, password or Google / Microsoft sign-in', 'Lumion account'], ['6-digit email code (new accounts only)', 'Sendgrid']],
-      numbers: ['Schematic, not a capture.'], rules: ['A trial user is already signed in, so this step only confirms the account. The licence must land on the account that started the trial.', 'Country can redirect to a partner or be blocked at account creation.'],
+    buy_02: { title: 'Checkout: account (live capture)', data: [['Email and password, Google or Microsoft sign-in', 'Lumion account'], ['Create one: new account', 'Lumion account']],
+      numbers: ['Real capture of lumion.com/checkout?step=account, signed out.'], rules: ['The step asks every buyer to sign in. A trial user who is already signed in should skip it: confirm this on a signed-in capture.', 'Country can redirect to a partner or be blocked at account creation.'],
       questions: ['If the buyer uses another email than the trial account, is the trial licence replaced or does a second account get created?'] },
     buy_03: { title: 'Checkout: billing details (today, schematic)', data: [['First and last name, billing email', 'Billing profile / Paddle'], ['Company name, Tax ID / VAT', 'Company purchases'], ['Address, city, ZIP, country', 'Billing profile / Paddle']],
       numbers: ['Schematic, not a capture.'], rules: ['Company or personal. Saved billing info is prefilled when it exists.'], questions: ['Can billing details be prefilled from the onboarding answers (company, country)?'] },
