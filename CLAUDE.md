@@ -23,6 +23,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 5. T codes are stable: new journeys go at the end (next is T16). The plan doc links to them.
 6. After any change to screens, links or tags, run `node tools/check-plan.cjs`. It rewrites `tools/screens.tsv`, compares with `tools/plan-codes.txt`, and checks page errors, click targets, tags. Update the plan doc and `plan-codes.txt` for any new code.
 7. One commit per change, with a short message. Publish from a clean commit.
+8. Publish to staging first (see `STAGING.md`), publish to the shared artifact only after Hush has tested it.
 
 ## Conventions
 See the working notes in the Product Marketing project (`claude/clickthrough-working-notes.md`) for image ids,
