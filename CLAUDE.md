@@ -30,6 +30,7 @@ click area format `[x, y, w, h, targetId, label]`, `LIVE[id].l` link lists, tips
 - `node tools/check.js`: page errors, new broken links, new "No way in" gaps (baseline in `tools/baseline.json`; `--update-baseline` only when a gap is accepted on purpose).
 - `node tools/manifest.js`: writes `manifest.json` (code, id, name, tags, links, questions per screen) from the page itself.
 - `node tools/doc-parse.js ...` then `node tools/drift.js`: compare manifest with the plan doc and with `sync.json`.
+- `node tools/qids.js`: gives page questions stable ids (`Q-<topic>-NN`, registry `qids.json`, readable list `questions.md`). Run after manifest.js whenever questions are added, answered or reworded. To reword a question and keep its id: `node tools/qids.js rename Q-x-01 "new wording"` first.
 - `node tools/sync.js "<doc note>"`: records that doc and clickthrough match. Refuses while drift.js has hard errors.
 
 ## Agents (`.claude/agents/`)
@@ -40,5 +41,6 @@ The main session builds. It never marks its own work as checked.
 ## Doc sync
 The clickthrough owns screens, codes, titles, links and tags. The plan doc owns scope decisions and answers to open questions.
 Flow: change -> verifier -> commit -> scope-auditor -> apply the proposed doc edits as suggestions (user confirms) -> re-run auditor until drift.js has 0 hard errors -> `node tools/sync.js` -> commit sync.json -> publish.
+Questions: refer to them by id (`Q-newhome-01`) in the plan doc and in comments. An answered question leaves the page list, so its id turns "retired" and drift.js asks for the answer to be recorded in the doc. The doc may only mention ids that exist.
 Commit messages end with `Doc: synced` or `Doc: none`. `none` is only valid if drift.js shows no doc impact.
 Never publish while drift.js shows hard errors or doc impact that has not been synced.

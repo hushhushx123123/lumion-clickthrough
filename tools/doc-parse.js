@@ -22,14 +22,15 @@ function lines(xml) {
   }
   return out;
 }
-const res = []; const sources = [];
+const res = []; const sources = []; const qrefs = [];
 for (const a of process.argv.slice(2)) {
   const i = a.indexOf('='); const tab = a.slice(0, i), file = a.slice(i + 1);
   for (const l of lines(xmlOf(file))) {
+    for (const q of l.matchAll(/\bQ-[a-z0-9_]+-\d{2}\b/gi)) qrefs.push({ tab, id: q[0] });
     const m = l.match(/^(T\d+-\d{2})\s+(.+)$/);
     if (m) res.push({ tab, code: m[1], title: m[2] });
   }
   sources.push(tab);
 }
-fs.writeFileSync(path.join(__dirname, '..', 'doc-screens.json'), JSON.stringify({ tabs: sources, screens: res }, null, 1) + '\n');
-console.log('doc-screens.json:', res.length, 'lines from', sources.join(', '));
+fs.writeFileSync(path.join(__dirname, '..', 'doc-screens.json'), JSON.stringify({ tabs: sources, screens: res, questionRefs: qrefs }, null, 1) + '\n');
+console.log('doc-screens.json:', res.length, 'screen lines,', qrefs.length, 'question ids from', sources.join(', '));

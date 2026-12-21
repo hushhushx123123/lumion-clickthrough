@@ -13,6 +13,6 @@ Steps:
 1. `node tools/manifest.js` (rebuilds manifest.json from the page).
 2. Read both doc tabs. Large results are saved to a file: pass those paths to
    `node tools/doc-parse.js "Dev scope=<path>" "Event tracking=<path>"` (writes doc-screens.json).
-3. `node tools/drift.js`. It lists hard errors (doc names a code or title that does not match) and "doc impact" (tags, links, questions or rules changed since sync.json).
-4. For every line, say exactly which doc text must change and to what. For a question that was answered or removed, check the doc's wording on that screen too.
+3. `node tools/qids.js` (question ids), then `node tools/drift.js`. It lists hard errors (doc names a code or title that does not match) and "doc impact" (tags, links, questions or rules changed since sync.json).
+4. For every line, say exactly which doc text must change and to what. For a retired question id, say where the doc should record the answer; for a new id, where it should be listed. Refer to questions by id.
 5. Report as a numbered list of proposed doc edits (tab, current text, new text), then the drift.js result. Do not edit the doc and do not run tools/sync.js: the main session applies the edits (as suggestions) after the user agrees, then re-runs this check and runs sync.js.

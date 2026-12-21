@@ -8,6 +8,7 @@ const hard = /Hard errors: (\d+)/.exec(r.stdout);
 if (!hard || hard[1] !== '0') { console.log(r.stdout); console.error('Not syncing: fix the hard errors first.'); process.exit(1); }
 const man = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const keep = ['code', 'name', 'id', 'purpose', 'source', 'linksHash', 'questionsHash', 'rulesHash'];
-const out = { syncedAt: new Date().toISOString().slice(0, 10), docNote: process.argv[2] || '', screens: man.screens.map(s => Object.fromEntries(keep.map(k => [k, s[k]]))) };
+let qs = {}; try { const r = JSON.parse(fs.readFileSync(path.join(root, 'qids.json'), 'utf8')); Object.entries(r.questions).forEach(([id, q]) => qs[id] = q.status); } catch (e) {}
+const out = { syncedAt: new Date().toISOString().slice(0, 10), docNote: process.argv[2] || '', questions: qs, screens: man.screens.map(s => Object.fromEntries(keep.map(k => [k, s[k]]))) };
 fs.writeFileSync(path.join(root, 'sync.json'), JSON.stringify(out, null, 1) + '\n');
 console.log('sync.json written for', out.screens.length, 'screens');

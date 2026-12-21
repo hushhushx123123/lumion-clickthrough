@@ -8,6 +8,7 @@
    "alias": [],
    "id": "new-00",
    "name": "Homepage",
+   "topic": "newhome",
    "purpose": "discover",
    "source": "site",
    "links": [
@@ -46,6 +47,9 @@
     "Where does Buy Lumion Pro go: pricing or straight to the cart?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newhome-01"
+   ],
    "questionsHash": "058bda015b",
    "rulesHash": "0dcd85c20d",
    "linksHash": "1371d129bb"
@@ -55,6 +59,7 @@
    "alias": [],
    "id": "new-15",
    "name": "Pricing (optional stop)",
+   "topic": "newprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -99,6 +104,10 @@
     "Do other regions need local currencies at launch?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprice-01",
+    "Q-newprice-02"
+   ],
    "questionsHash": "99ccfa7ce0",
    "rulesHash": "b16741b1b2",
    "linksHash": "aa5499aa39"
@@ -108,6 +117,7 @@
    "alias": [],
    "id": "new-15f",
    "name": "Pricing, 3 years (optional stop)",
+   "topic": "newprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -152,6 +162,10 @@
     "Do other regions need local currencies at launch?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprice-01",
+    "Q-newprice-02"
+   ],
    "questionsHash": "99ccfa7ce0",
    "rulesHash": "b16741b1b2",
    "linksHash": "c15a9d5d40"
@@ -161,6 +175,7 @@
    "alias": [],
    "id": "new-01",
    "name": "Download page",
+   "topic": "newpage",
    "purpose": "install",
    "source": "site",
    "links": [
@@ -201,6 +216,9 @@
    "gaps": [
     "Device warning"
    ],
+   "questionIds": [
+    "Q-newpage-01"
+   ],
    "questionsHash": "13d15700c5",
    "rulesHash": "f02f2e667d",
    "linksHash": "e4f53ebc0d"
@@ -213,6 +231,7 @@
    ],
    "id": "new-04a",
    "name": "Create account",
+   "topic": "newacct",
    "purpose": "signup",
    "source": "account",
    "links": [
@@ -242,6 +261,10 @@
     "The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newacct-01",
+    "Q-newacct-02"
+   ],
    "questionsHash": "cfb2f026b4",
    "rulesHash": "30e5f2dac8",
    "linksHash": "fd69dc9318"
@@ -251,6 +274,7 @@
    "alias": [],
    "id": "new-04f",
    "name": "Form filled in",
+   "topic": "newacct",
    "purpose": "signup",
    "source": "account",
    "links": [
@@ -305,6 +329,10 @@
     "The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newacct-01",
+    "Q-newacct-02"
+   ],
    "questionsHash": "cfb2f026b4",
    "rulesHash": "30e5f2dac8",
    "linksHash": "ed4fa9bbfb"
@@ -314,6 +342,7 @@
    "alias": [],
    "id": "new-03a",
    "name": "Verify your email",
+   "topic": "newverify",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -338,6 +367,11 @@
     "Change email leads nowhere",
     "Coming back before verifying"
    ],
+   "questionIds": [
+    "Q-newverify-01",
+    "Q-newverify-02",
+    "Q-newverify-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "22578c6962",
    "linksHash": "b031695c62"
@@ -347,6 +381,7 @@
    "alias": [],
    "id": "new-03e",
    "name": "Email with the code",
+   "topic": "newverify",
    "purpose": "verify",
    "source": "email",
    "links": [
@@ -362,6 +397,11 @@
     "Do student and educator licences need a separate school-email check? Not designed yet."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newverify-01",
+    "Q-newverify-02",
+    "Q-newverify-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "22578c6962",
    "linksHash": "a056cbb141"
@@ -371,6 +411,7 @@
    "alias": [],
    "id": "new-03",
    "name": "Code entered",
+   "topic": "newverify",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -386,6 +427,11 @@
     "Do student and educator licences need a separate school-email check? Not designed yet."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newverify-01",
+    "Q-newverify-02",
+    "Q-newverify-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "22578c6962",
    "linksHash": "63b0f0f49b"
@@ -395,6 +441,7 @@
    "alias": [],
    "id": "new-q1",
    "name": "Questions step 1: field, company size",
+   "topic": "newquest",
    "purpose": "about",
    "source": "account",
    "links": [
@@ -413,6 +460,9 @@
     "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newquest-01"
+   ],
    "questionsHash": "b6a650db83",
    "rulesHash": "4425948af1",
    "linksHash": "e123137044"
@@ -422,6 +472,7 @@
    "alias": [],
    "id": "new-q2",
    "name": "Questions step 2: role, tools",
+   "topic": "newquest",
    "purpose": "about",
    "source": "account",
    "links": [
@@ -445,6 +496,9 @@
     "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newquest-01"
+   ],
    "questionsHash": "b6a650db83",
    "rulesHash": "4425948af1",
    "linksHash": "7d1d9e6666"
@@ -454,6 +508,7 @@
    "alias": [],
    "id": "new-04d",
    "name": "You are all set",
+   "topic": "newready",
    "purpose": "onboard",
    "source": "account",
    "links": [
@@ -485,6 +540,9 @@
     "Download again page",
     "Send the link to my PC email"
    ],
+   "questionIds": [
+    "Q-newready-01"
+   ],
    "questionsHash": "1cb1748edf",
    "rulesHash": "3d04d79bd3",
    "linksHash": "7dce564a79"
@@ -494,6 +552,7 @@
    "alias": [],
    "id": "new-03w",
    "name": "Welcome email",
+   "topic": "newwelcome",
    "purpose": "onboard",
    "source": "email",
    "links": [
@@ -515,6 +574,9 @@
     "No way in",
     "Welcome email links"
    ],
+   "questionIds": [
+    "Q-newwelcome-01"
+   ],
    "questionsHash": "7049f955ee",
    "rulesHash": "2978fa081b",
    "linksHash": "c667b641ff"
@@ -524,6 +586,7 @@
    "alias": [],
    "id": "new-07",
    "name": "Desktop: install, no code",
+   "topic": "newinst",
    "purpose": "install",
    "source": "installer",
    "links": [
@@ -542,6 +605,12 @@
    "gaps": [
     "Installer errors"
    ],
+   "questionIds": [
+    "Q-newinst-01",
+    "Q-newinst-02",
+    "Q-newinst-03",
+    "Q-newinst-04"
+   ],
    "questionsHash": "72e98af192",
    "rulesHash": "3e594b1bfb",
    "linksHash": "7e2c93885b"
@@ -551,6 +620,7 @@
    "alias": [],
    "id": "new-07s",
    "name": "Sign in to Lumion Pro",
+   "topic": "newinst",
    "purpose": "signin",
    "source": "desktop",
    "links": [
@@ -567,6 +637,12 @@
     "Should a user who is not signed in see Create account as well as Sign in?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newinst-01",
+    "Q-newinst-02",
+    "Q-newinst-03",
+    "Q-newinst-04"
+   ],
    "questionsHash": "72e98af192",
    "rulesHash": "3e594b1bfb",
    "linksHash": "ae530bc9db"
@@ -576,6 +652,7 @@
    "alias": [],
    "id": "new-07c",
    "name": "Web: connecting Lumion Pro to your account",
+   "topic": "newinst",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -600,6 +677,12 @@
     "Other account in the browser",
     "Hand-off fails"
    ],
+   "questionIds": [
+    "Q-newinst-01",
+    "Q-newinst-02",
+    "Q-newinst-03",
+    "Q-newinst-04"
+   ],
    "questionsHash": "72e98af192",
    "rulesHash": "3e594b1bfb",
    "linksHash": "2a650ffc70"
@@ -609,6 +692,7 @@
    "alias": [],
    "id": "new-07e",
    "name": "Web: not signed in, sign in",
+   "topic": "newinst",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -640,6 +724,12 @@
     "Should a user who is not signed in see Create account as well as Sign in?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newinst-01",
+    "Q-newinst-02",
+    "Q-newinst-03",
+    "Q-newinst-04"
+   ],
    "questionsHash": "72e98af192",
    "rulesHash": "3e594b1bfb",
    "linksHash": "2faafaeace"
@@ -649,6 +739,7 @@
    "alias": [],
    "id": "new-07d",
    "name": "Web: signed in, success",
+   "topic": "newinst",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -665,6 +756,12 @@
     "Should a user who is not signed in see Create account as well as Sign in?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newinst-01",
+    "Q-newinst-02",
+    "Q-newinst-03",
+    "Q-newinst-04"
+   ],
    "questionsHash": "72e98af192",
    "rulesHash": "3e594b1bfb",
    "linksHash": "871836d78d"
@@ -674,6 +771,7 @@
    "alias": [],
    "id": "new-w0",
    "name": "Welcome: choose how to start",
+   "topic": "newwelcomechoice",
    "purpose": "onboard",
    "source": "desktop",
    "links": [
@@ -696,6 +794,11 @@
    "gaps": [
     "Guide skipped"
    ],
+   "questionIds": [
+    "Q-newwelcomechoice-01",
+    "Q-newwelcomechoice-02",
+    "Q-newwelcomechoice-03"
+   ],
    "questionsHash": "0992c02ca3",
    "rulesHash": "368e72ea5c",
    "linksHash": "1712144fe2"
@@ -705,6 +808,7 @@
    "alias": [],
    "id": "new-h1",
    "name": "Pro opens on Home",
+   "topic": "newprohome",
    "purpose": "onboard",
    "source": "desktop",
    "links": [
@@ -726,6 +830,12 @@
     "Should Upgrade plan open the plan picker in the browser, or inside the app?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprohome-01",
+    "Q-newprohome-02",
+    "Q-newprohome-03",
+    "Q-newprohome-04"
+   ],
    "questionsHash": "1be5144851",
    "rulesHash": "f7f92f44e7",
    "linksHash": "98e1aa8af3"
@@ -735,6 +845,7 @@
    "alias": [],
    "id": "new-h2",
    "name": "Pick the example project",
+   "topic": "newprohome",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -756,6 +867,12 @@
     "Should Upgrade plan open the plan picker in the browser, or inside the app?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprohome-01",
+    "Q-newprohome-02",
+    "Q-newprohome-03",
+    "Q-newprohome-04"
+   ],
    "questionsHash": "1be5144851",
    "rulesHash": "f7f92f44e7",
    "linksHash": "f4e99a192d"
@@ -765,6 +882,7 @@
    "alias": [],
    "id": "new-o1",
    "name": "Place a tree: open the tools",
+   "topic": "newobjects",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -781,6 +899,12 @@
     "Is About 5 min on the Welcome screen still right with two more steps?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newobjects-01",
+    "Q-newobjects-02",
+    "Q-newobjects-03",
+    "Q-newobjects-04"
+   ],
    "questionsHash": "195f0db515",
    "rulesHash": "392b4dbdaf",
    "linksHash": "ed66f9e12f"
@@ -790,6 +914,7 @@
    "alias": [],
    "id": "new-o2",
    "name": "Place a tree: pick a tree",
+   "topic": "newobjects",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -806,6 +931,12 @@
     "Is About 5 min on the Welcome screen still right with two more steps?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newobjects-01",
+    "Q-newobjects-02",
+    "Q-newobjects-03",
+    "Q-newobjects-04"
+   ],
    "questionsHash": "195f0db515",
    "rulesHash": "392b4dbdaf",
    "linksHash": "df43d5ab13"
@@ -815,6 +946,7 @@
    "alias": [],
    "id": "new-o3",
    "name": "Add a person: open the tools",
+   "topic": "newobjects",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -831,6 +963,12 @@
     "Is About 5 min on the Welcome screen still right with two more steps?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newobjects-01",
+    "Q-newobjects-02",
+    "Q-newobjects-03",
+    "Q-newobjects-04"
+   ],
    "questionsHash": "195f0db515",
    "rulesHash": "392b4dbdaf",
    "linksHash": "a4258c69b6"
@@ -840,6 +978,7 @@
    "alias": [],
    "id": "new-o4",
    "name": "Add a person: pick the man with the dog",
+   "topic": "newobjects",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -856,6 +995,12 @@
     "Is About 5 min on the Welcome screen still right with two more steps?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newobjects-01",
+    "Q-newobjects-02",
+    "Q-newobjects-03",
+    "Q-newobjects-04"
+   ],
    "questionsHash": "195f0db515",
    "rulesHash": "392b4dbdaf",
    "linksHash": "e8c2be2ea6"
@@ -865,6 +1010,7 @@
    "alias": [],
    "id": "new-h3",
    "name": "Model view: open Photo mode",
+   "topic": "newprorender",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -880,6 +1026,11 @@
     "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprorender-01",
+    "Q-newprorender-02",
+    "Q-newprorender-03"
+   ],
    "questionsHash": "c8b90b9abb",
    "rulesHash": "22bc3e0240",
    "linksHash": "54db20c58d"
@@ -889,6 +1040,7 @@
    "alias": [],
    "id": "new-p1",
    "name": "Photo mode: pick a look, render",
+   "topic": "newprorender",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -904,6 +1056,11 @@
     "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprorender-01",
+    "Q-newprorender-02",
+    "Q-newprorender-03"
+   ],
    "questionsHash": "c8b90b9abb",
    "rulesHash": "22bc3e0240",
    "linksHash": "3de5b414b2"
@@ -913,6 +1070,7 @@
    "alias": [],
    "id": "new-p2",
    "name": "Render photos: size, upload to web",
+   "topic": "newprorender",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -928,6 +1086,11 @@
     "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprorender-01",
+    "Q-newprorender-02",
+    "Q-newprorender-03"
+   ],
    "questionsHash": "c8b90b9abb",
    "rulesHash": "22bc3e0240",
    "linksHash": "5df9788b4a"
@@ -937,6 +1100,7 @@
    "alias": [],
    "id": "new-p3",
    "name": "Rendering",
+   "topic": "newprorender",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -954,6 +1118,11 @@
    "gaps": [
     "Render fails"
    ],
+   "questionIds": [
+    "Q-newprorender-01",
+    "Q-newprorender-02",
+    "Q-newprorender-03"
+   ],
    "questionsHash": "c8b90b9abb",
    "rulesHash": "22bc3e0240",
    "linksHash": "0666e19af6"
@@ -963,6 +1132,7 @@
    "alias": [],
    "id": "new-p4",
    "name": "Rendering complete, uploading",
+   "topic": "newprodone",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -978,6 +1148,9 @@
    "gaps": [
     "Upload fails"
    ],
+   "questionIds": [
+    "Q-newprodone-01"
+   ],
    "questionsHash": "7ee6c8e25c",
    "rulesHash": "585ebd04b9",
    "linksHash": "516134e3c8"
@@ -987,6 +1160,7 @@
    "alias": [],
    "id": "new-p5",
    "name": "Rendering complete: Open cloud",
+   "topic": "newprodone",
    "purpose": "build",
    "source": "desktop",
    "links": [
@@ -1000,6 +1174,9 @@
     "Should Open cloud be the highlighted button on a first render?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newprodone-01"
+   ],
    "questionsHash": "7ee6c8e25c",
    "rulesHash": "585ebd04b9",
    "linksHash": "880291bc65"
@@ -1009,6 +1186,7 @@
    "alias": [],
    "id": "new-k1",
    "name": "Web: the render has arrived",
+   "topic": "newcloudview",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -1026,6 +1204,11 @@
    "gaps": [
     "Not signed in on the web"
    ],
+   "questionIds": [
+    "Q-newcloudview-01",
+    "Q-newcloudview-02",
+    "Q-newcloudview-03"
+   ],
    "questionsHash": "36489fdc23",
    "rulesHash": "5d0907b269",
    "linksHash": "5af6adc02e"
@@ -1035,6 +1218,7 @@
    "alias": [],
    "id": "new-k2",
    "name": "Web: choose an AI edit",
+   "topic": "newcloudai",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -1049,6 +1233,10 @@
     "What does the user see when the enhancement is ready?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newcloudai-01",
+    "Q-newcloudai-02"
+   ],
    "questionsHash": "cf09e1cc08",
    "rulesHash": "3432b6178b",
    "linksHash": "de3a4fd897"
@@ -1058,6 +1246,7 @@
    "alias": [],
    "id": "new-k3",
    "name": "Web: image compatibility",
+   "topic": "newcloudai",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -1072,6 +1261,10 @@
     "What does the user see when the enhancement is ready?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newcloudai-01",
+    "Q-newcloudai-02"
+   ],
    "questionsHash": "cf09e1cc08",
    "rulesHash": "3432b6178b",
    "linksHash": "09afbd7735"
@@ -1081,6 +1274,7 @@
    "alias": [],
    "id": "new-k4",
    "name": "Web: enhancement settings",
+   "topic": "newcloudai",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -1095,6 +1289,10 @@
     "What does the user see when the enhancement is ready?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newcloudai-01",
+    "Q-newcloudai-02"
+   ],
    "questionsHash": "cf09e1cc08",
    "rulesHash": "3432b6178b",
    "linksHash": "ff07c1fd3c"
@@ -1104,6 +1302,7 @@
    "alias": [],
    "id": "new-k5",
    "name": "Web: enhancement in progress",
+   "topic": "newcloudai",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -1121,6 +1320,10 @@
     "Enhancement ready",
     "AI actions left going down"
    ],
+   "questionIds": [
+    "Q-newcloudai-01",
+    "Q-newcloudai-02"
+   ],
    "questionsHash": "cf09e1cc08",
    "rulesHash": "3432b6178b",
    "linksHash": "fcfe211f5c"
@@ -1130,6 +1333,7 @@
    "alias": [],
    "id": "new-k6",
    "name": "Web: add a comment",
+   "topic": "newcloudshare",
    "purpose": "share",
    "source": "webapp",
    "links": [
@@ -1143,6 +1347,9 @@
     "Should the trial default to a link anyone can open, so the first share needs no account?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newcloudshare-01"
+   ],
    "questionsHash": "e06d1188cd",
    "rulesHash": "f8a5191938",
    "linksHash": "63729b1a1f"
@@ -1152,6 +1359,7 @@
    "alias": [],
    "id": "new-k7",
    "name": "Web: comment added",
+   "topic": "newcloudshare",
    "purpose": "share",
    "source": "webapp",
    "links": [
@@ -1165,6 +1373,9 @@
     "Should the trial default to a link anyone can open, so the first share needs no account?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newcloudshare-01"
+   ],
    "questionsHash": "e06d1188cd",
    "rulesHash": "f8a5191938",
    "linksHash": "1bd94fbb40"
@@ -1174,6 +1385,7 @@
    "alias": [],
    "id": "new-k8",
    "name": "Web: share the render",
+   "topic": "newcloudshare",
    "purpose": "share",
    "source": "webapp",
    "links": [
@@ -1199,6 +1411,9 @@
    "gaps": [
     "Invitee side"
    ],
+   "questionIds": [
+    "Q-newcloudshare-01"
+   ],
    "questionsHash": "e06d1188cd",
    "rulesHash": "f8a5191938",
    "linksHash": "8693a921d8"
@@ -1208,6 +1423,7 @@
    "alias": [],
    "id": "new-t1",
    "name": "You are all set: keep building",
+   "topic": "newtrialnudge",
    "purpose": "onboard",
    "source": "webapp",
    "links": [
@@ -1242,6 +1458,12 @@
     "Buy Pro skips the offer page",
     "Open Lumion Pro opens the web"
    ],
+   "questionIds": [
+    "Q-newtrialnudge-01",
+    "Q-newtrialnudge-02",
+    "Q-newtrialnudge-03",
+    "Q-newtrialnudge-04"
+   ],
    "questionsHash": "93834f47ec",
    "rulesHash": "080dfb6482",
    "linksHash": "45d1f56aa4"
@@ -1251,6 +1473,7 @@
    "alias": [],
    "id": "new-15d",
    "name": "Pricing with the trial offer (optional stop)",
+   "topic": "newprice20",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -1296,6 +1519,10 @@
     "Checkout",
     "Trial becomes paid"
    ],
+   "questionIds": [
+    "Q-newprice20-01",
+    "Q-newprice20-02"
+   ],
    "questionsHash": "099df1484c",
    "rulesHash": "3b6232f0af",
    "linksHash": "474cec4020"
@@ -1305,6 +1532,7 @@
    "alias": [],
    "id": "new-15e",
    "name": "Pricing with the trial offer, 3 years (optional stop)",
+   "topic": "newprice20",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -1346,6 +1574,10 @@
    "gaps": [
     "Not drawn: checkout not drawn"
    ],
+   "questionIds": [
+    "Q-newprice20-01",
+    "Q-newprice20-02"
+   ],
    "questionsHash": "099df1484c",
    "rulesHash": "3b6232f0af",
    "linksHash": "7353527ab5"
@@ -1355,6 +1587,7 @@
    "alias": [],
    "id": "new-t2",
    "name": "Web: trial pill stays in the header",
+   "topic": "newtrialpill",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -1369,6 +1602,10 @@
     "Should the AI actions part only appear once AI has been used?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newtrialpill-01",
+    "Q-newtrialpill-02"
+   ],
    "questionsHash": "80491fdcc4",
    "rulesHash": "1cc06d7864",
    "linksHash": "bf30696180"
@@ -1378,6 +1615,7 @@
    "alias": [],
    "id": "new-t3",
    "name": "Later: 3 days left",
+   "topic": "newtriallast",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -1410,6 +1648,10 @@
     "No way in",
     "Shown at 3 days left"
    ],
+   "questionIds": [
+    "Q-newtriallast-01",
+    "Q-newtriallast-02"
+   ],
    "questionsHash": "540a72c502",
    "rulesHash": "ed125fbde3",
    "linksHash": "3d4cdf9fc7"
@@ -1419,6 +1661,7 @@
    "alias": [],
    "id": "new-18",
    "name": "Trial status",
+   "topic": "newusage",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -1494,6 +1737,9 @@
    "gaps": [
     "Buy goes to the €999 page"
    ],
+   "questionIds": [
+    "Q-newusage-01"
+   ],
    "questionsHash": "fe5975772a",
    "rulesHash": "2cd8e2aa03",
    "linksHash": "6f16e40342"
@@ -1503,6 +1749,7 @@
    "alias": [],
    "id": "new-19",
    "name": "Compare plans",
+   "topic": "newplans",
    "purpose": "plans",
    "source": "webapp",
    "links": [
@@ -1528,6 +1775,9 @@
    "gaps": [
     "Teams: contact sales"
    ],
+   "questionIds": [
+    "Q-newplans-01"
+   ],
    "questionsHash": "d2c0f5bbfc",
    "rulesHash": "951b1e952a",
    "linksHash": "5cd447e20b"
@@ -1537,6 +1787,7 @@
    "alias": [],
    "id": "new-06z",
    "name": "Out of AI actions",
+   "topic": "newaiout",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -1569,6 +1820,10 @@
     "No way in",
     "Shown at 0 AI actions"
    ],
+   "questionIds": [
+    "Q-newaiout-01",
+    "Q-newaiout-02"
+   ],
    "questionsHash": "b32dec2cc3",
    "rulesHash": "a09ebc8ff8",
    "linksHash": "5533306482"
@@ -1578,6 +1833,7 @@
    "alias": [],
    "id": "new-02g",
    "name": "Google: choose account",
+   "topic": "newsso",
    "purpose": "signup",
    "source": "provider",
    "links": [
@@ -1594,6 +1850,10 @@
    "gaps": [
     "Provider window cancelled"
    ],
+   "questionIds": [
+    "Q-newsso-01",
+    "Q-newsso-02"
+   ],
    "questionsHash": "8e335cf426",
    "rulesHash": "0164037c15",
    "linksHash": "a6b422e4a6"
@@ -1603,6 +1863,7 @@
    "alias": [],
    "id": "new-02h",
    "name": "Finish creating your account",
+   "topic": "newsso",
    "purpose": "signup",
    "source": "account",
    "links": [
@@ -1619,6 +1880,10 @@
    "gaps": [
     "Same email has a password account"
    ],
+   "questionIds": [
+    "Q-newsso-01",
+    "Q-newsso-02"
+   ],
    "questionsHash": "8e335cf426",
    "rulesHash": "0164037c15",
    "linksHash": "9b474eab86"
@@ -1628,6 +1893,7 @@
    "alias": [],
    "id": "new-02m",
    "name": "Microsoft: choose account",
+   "topic": "newsso",
    "purpose": "signup",
    "source": "provider",
    "links": [
@@ -1642,6 +1908,10 @@
     "Should the Finish page also ask company size, so sales routing does not wait for the questions?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newsso-01",
+    "Q-newsso-02"
+   ],
    "questionsHash": "8e335cf426",
    "rulesHash": "0164037c15",
    "linksHash": "3ebc232fde"
@@ -1651,6 +1921,7 @@
    "alias": [],
    "id": "new-03x",
    "name": "Wrong or expired code",
+   "topic": "newverify",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -1676,6 +1947,11 @@
     "Do student and educator licences need a separate school-email check? Not designed yet."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newverify-01",
+    "Q-newverify-02",
+    "Q-newverify-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "22578c6962",
    "linksHash": "45adcde071"
@@ -1685,6 +1961,7 @@
    "alias": [],
    "id": "new-q3",
    "name": "Questions asked again after a skip",
+   "topic": "newquest3",
    "purpose": "about",
    "source": "account",
    "links": [
@@ -1707,6 +1984,10 @@
     "No way in",
     "When the questions are asked again"
    ],
+   "questionIds": [
+    "Q-newquest3-01",
+    "Q-newquest3-02"
+   ],
    "questionsHash": "8547242f4a",
    "rulesHash": "129a31a3c9",
    "linksHash": "289dfe9a9b"
@@ -1716,6 +1997,7 @@
    "alias": [],
    "id": "new-ca1",
    "name": "Web home: trial not activated yet",
+   "topic": "newalmost",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -1744,6 +2026,11 @@
     "No real link out",
     "Broken link: Open Lumion"
    ],
+   "questionIds": [
+    "Q-newalmost-01",
+    "Q-newalmost-02",
+    "Q-newalmost-03"
+   ],
    "questionsHash": "a14ad11ab1",
    "rulesHash": "a44f9db332",
    "linksHash": "a63e24f74b"
@@ -1753,6 +2040,7 @@
    "alias": [],
    "id": "new-11",
    "name": "Existing account",
+   "topic": "newside",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -1791,6 +2079,7 @@
    "gaps": [
     "Route by account state"
    ],
+   "questionIds": [],
    "questionsHash": "4f53cda18c",
    "rulesHash": "c34678483e",
    "linksHash": "3f776133c8"
@@ -1802,6 +2091,7 @@
    ],
    "id": "new-12",
    "name": "Student or educator",
+   "topic": "newside",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -1816,6 +2106,7 @@
     "How a student is recognised",
     "Education licence check"
    ],
+   "questionIds": [],
    "questionsHash": "4f53cda18c",
    "rulesHash": "c34678483e",
    "linksHash": "46ed15331e"
@@ -1825,6 +2116,7 @@
    "alias": [],
    "id": "new-13",
    "name": "Partner country (trial page)",
+   "topic": "newpartner",
    "purpose": "eligibility",
    "source": "site",
    "links": [
@@ -1867,6 +2159,9 @@
     "Partner country before sign-up",
     "Partner trial request"
    ],
+   "questionIds": [
+    "Q-newpartner-01"
+   ],
    "questionsHash": "87e588142f",
    "rulesHash": "671155ddfb",
    "linksHash": "e0405caafb"
@@ -1876,6 +2171,7 @@
    "alias": [],
    "id": "new-01m",
    "name": "Mac or phone: download page",
+   "topic": "newfallback",
    "purpose": "discover",
    "source": "site",
    "links": [
@@ -1915,6 +2211,10 @@
     "Should the Pro link also be sent by text message?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newfallback-01",
+    "Q-newfallback-02"
+   ],
    "questionsHash": "4d44ccbbf8",
    "rulesHash": "99689c92f3",
    "linksHash": "fc0e3afe54"
@@ -1926,6 +2226,7 @@
    ],
    "id": "new-04m",
    "name": "Mac or phone: start free",
+   "topic": "newfallback",
    "purpose": "signup",
    "source": "account",
    "links": [
@@ -1960,6 +2261,10 @@
     "Should the Pro link also be sent by text message?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-newfallback-01",
+    "Q-newfallback-02"
+   ],
    "questionsHash": "4d44ccbbf8",
    "rulesHash": "99689c92f3",
    "linksHash": "7867f18e42"
@@ -1969,6 +2274,7 @@
    "alias": [],
    "id": "new-17",
    "name": "Larger firm: setup call (in the app)",
+   "topic": "newsales",
    "purpose": "about",
    "source": "desktop",
    "links": [
@@ -1988,6 +2294,9 @@
     "Company size 21 or more",
     "Booking the call"
    ],
+   "questionIds": [
+    "Q-newsales-01"
+   ],
    "questionsHash": "661b8483f4",
    "rulesHash": "a9e55e31ae",
    "linksHash": "fae73b8295"
@@ -1997,6 +2306,7 @@
    "alias": [],
    "id": "new-14",
    "name": "Trial already used",
+   "topic": "newside",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2012,6 +2322,7 @@
     "How a used trial is detected",
     "Extension and Lumion AI free"
    ],
+   "questionIds": [],
    "questionsHash": "4f53cda18c",
    "rulesHash": "c34678483e",
    "linksHash": "0f7fb0ed28"
@@ -2021,6 +2332,7 @@
    "alias": [],
    "id": "new-16",
    "name": "Trial ended",
+   "topic": "newexpired",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -2036,6 +2348,7 @@
     "Extension, Lumion AI from day 17",
     "Lumion Pro after expiry"
    ],
+   "questionIds": [],
    "questionsHash": "4f53cda18c",
    "rulesHash": "2592612a0c",
    "linksHash": "0f7fb0ed28"
@@ -2045,6 +2358,7 @@
    "alias": [],
    "id": "new-15x1",
    "name": "Pricing: floating seat, 1 year",
+   "topic": "flprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -2090,6 +2404,11 @@
     "Should the purchase steps ask how many floating seats to buy?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-flprice-01",
+    "Q-flprice-02",
+    "Q-flprice-03"
+   ],
    "questionsHash": "71933bae0e",
    "rulesHash": "b36de436f6",
    "linksHash": "31e47b953d"
@@ -2099,6 +2418,7 @@
    "alias": [],
    "id": "new-15x3",
    "name": "Pricing: floating seat, 3 years",
+   "topic": "flprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -2144,6 +2464,11 @@
     "Should the purchase steps ask how many floating seats to buy?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-flprice-01",
+    "Q-flprice-02",
+    "Q-flprice-03"
+   ],
    "questionsHash": "71933bae0e",
    "rulesHash": "b36de436f6",
    "linksHash": "69747d71c3"
@@ -2153,6 +2478,7 @@
    "alias": [],
    "id": "new-15x1t",
    "name": "Pricing: floating seat, 1 year, trial offer",
+   "topic": "flprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -2195,6 +2521,11 @@
    "gaps": [
     "Not drawn: checkout not drawn"
    ],
+   "questionIds": [
+    "Q-flprice-01",
+    "Q-flprice-02",
+    "Q-flprice-03"
+   ],
    "questionsHash": "71933bae0e",
    "rulesHash": "b36de436f6",
    "linksHash": "7fcc14235c"
@@ -2204,6 +2535,7 @@
    "alias": [],
    "id": "new-15x3t",
    "name": "Pricing: floating seat, 3 years, trial offer",
+   "topic": "flprice",
    "purpose": "plans",
    "source": "site",
    "links": [
@@ -2246,6 +2578,11 @@
    "gaps": [
     "Not drawn: checkout not drawn"
    ],
+   "questionIds": [
+    "Q-flprice-01",
+    "Q-flprice-02",
+    "Q-flprice-03"
+   ],
    "questionsHash": "71933bae0e",
    "rulesHash": "b36de436f6",
    "linksHash": "299b8764b8"
@@ -2255,6 +2592,7 @@
    "alias": [],
    "id": "tn-462-10277",
    "name": "Code screen: resend available",
+   "topic": "br6",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2286,6 +2624,12 @@
     "The proposed mockup says a code works for 15 minutes. Confirm."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br6-01",
+    "Q-br6-02",
+    "Q-br6-03",
+    "Q-br6-04"
+   ],
    "questionsHash": "deb45c2007",
    "rulesHash": "5f6c8d2483",
    "linksHash": "0c19d1da84"
@@ -2295,6 +2639,7 @@
    "alias": [],
    "id": "tn-462-10771",
    "name": "New code sent",
+   "topic": "br6",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2321,6 +2666,12 @@
     "The proposed mockup says a code works for 15 minutes. Confirm."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br6-01",
+    "Q-br6-02",
+    "Q-br6-03",
+    "Q-br6-04"
+   ],
    "questionsHash": "deb45c2007",
    "rulesHash": "5f6c8d2483",
    "linksHash": "7973d8221c"
@@ -2330,6 +2681,7 @@
    "alias": [],
    "id": "tn-462-10686",
    "name": "Wrong code, resend in 19 s",
+   "topic": "br6",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2351,6 +2703,12 @@
     "The proposed mockup says a code works for 15 minutes. Confirm."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br6-01",
+    "Q-br6-02",
+    "Q-br6-03",
+    "Q-br6-04"
+   ],
    "questionsHash": "deb45c2007",
    "rulesHash": "5f6c8d2483",
    "linksHash": "408bdceb6a"
@@ -2360,6 +2718,7 @@
    "alias": [],
    "id": "tn-462-10609",
    "name": "Wrong three times: ask for a new code",
+   "topic": "br6",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2386,6 +2745,12 @@
     "The proposed mockup says a code works for 15 minutes. Confirm."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br6-01",
+    "Q-br6-02",
+    "Q-br6-03",
+    "Q-br6-04"
+   ],
    "questionsHash": "deb45c2007",
    "rulesHash": "5f6c8d2483",
    "linksHash": "567e43ff5a"
@@ -2395,6 +2760,7 @@
    "alias": [],
    "id": "tn-462-10478",
    "name": "Too many wrong codes: wait 60 minutes",
+   "topic": "br6",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2411,6 +2777,12 @@
     "The proposed mockup says a code works for 15 minutes. Confirm."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br6-01",
+    "Q-br6-02",
+    "Q-br6-03",
+    "Q-br6-04"
+   ],
    "questionsHash": "deb45c2007",
    "rulesHash": "5f6c8d2483",
    "linksHash": "92b1988d25"
@@ -2420,6 +2792,7 @@
    "alias": [],
    "id": "tn-108-22973",
    "name": "Sign-up: email already registered",
+   "topic": "br7",
    "purpose": "signup",
    "source": "account",
    "links": [
@@ -2444,6 +2817,10 @@
     "Does a user who signs in keep the status of that account (trial used, expired)?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br7-01",
+    "Q-br7-02"
+   ],
    "questionsHash": "393714d8a8",
    "rulesHash": "43e73548ab",
    "linksHash": "2cc353dd82"
@@ -2453,6 +2830,7 @@
    "alias": [],
    "id": "tn-108-22925",
    "name": "Sign in with email and password",
+   "topic": "br7",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2492,6 +2870,10 @@
     "Does a user who signs in keep the status of that account (trial used, expired)?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br7-01",
+    "Q-br7-02"
+   ],
    "questionsHash": "393714d8a8",
    "rulesHash": "43e73548ab",
    "linksHash": "49efed7c9f"
@@ -2501,6 +2883,7 @@
    "alias": [],
    "id": "tn-471-11382",
    "name": "Wrong email or password",
+   "topic": "br7",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2535,6 +2918,10 @@
     "Does a user who signs in keep the status of that account (trial used, expired)?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br7-01",
+    "Q-br7-02"
+   ],
    "questionsHash": "393714d8a8",
    "rulesHash": "43e73548ab",
    "linksHash": "f829f825f1"
@@ -2544,6 +2931,7 @@
    "alias": [],
    "id": "tn-471-11521",
    "name": "Reset password: ask for the link",
+   "topic": "br8",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2565,6 +2953,10 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-br8-01",
+    "Q-br8-02"
+   ],
    "questionsHash": "48906bc418",
    "rulesHash": "8dd9f94220",
    "linksHash": "a79252e538"
@@ -2574,6 +2966,7 @@
    "alias": [],
    "id": "tn-471-11584",
    "name": "Check your email",
+   "topic": "br8",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2593,6 +2986,10 @@
     "Are devices that are signed in signed out after a reset?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br8-01",
+    "Q-br8-02"
+   ],
    "questionsHash": "48906bc418",
    "rulesHash": "8dd9f94220",
    "linksHash": "1d990ddd73"
@@ -2602,6 +2999,7 @@
    "alias": [],
    "id": "tn-471-11616",
    "name": "Create new password",
+   "topic": "br8",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2616,6 +3014,10 @@
     "Are devices that are signed in signed out after a reset?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br8-01",
+    "Q-br8-02"
+   ],
    "questionsHash": "48906bc418",
    "rulesHash": "8dd9f94220",
    "linksHash": "3ca3ceafe5"
@@ -2625,6 +3027,7 @@
    "alias": [],
    "id": "tn-471-11809",
    "name": "Password updated",
+   "topic": "br8",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2639,6 +3042,10 @@
     "Are devices that are signed in signed out after a reset?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br8-01",
+    "Q-br8-02"
+   ],
    "questionsHash": "48906bc418",
    "rulesHash": "8dd9f94220",
    "linksHash": "7dcba7fdb3"
@@ -2648,6 +3055,7 @@
    "alias": [],
    "id": "tn-471-11781",
    "name": "Link expired",
+   "topic": "br8",
    "purpose": "signin",
    "source": "account",
    "links": [
@@ -2662,6 +3070,10 @@
     "Are devices that are signed in signed out after a reset?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br8-01",
+    "Q-br8-02"
+   ],
    "questionsHash": "48906bc418",
    "rulesHash": "8dd9f94220",
    "linksHash": "069df6b899"
@@ -2671,6 +3083,7 @@
    "alias": [],
    "id": "tn-108-22372",
    "name": "Checking your system performance",
+   "topic": "br9",
    "purpose": "install",
    "source": "account",
    "links": [
@@ -2698,6 +3111,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-br9-01",
+    "Q-br9-02",
+    "Q-br9-03"
+   ],
    "questionsHash": "5f563025e1",
    "rulesHash": "9b65b12dec",
    "linksHash": "fd64b672ac"
@@ -2707,6 +3125,7 @@
    "alias": [],
    "id": "tn-108-22468",
    "name": "Benchmark: device is ready",
+   "topic": "br9",
    "purpose": "install",
    "source": "account",
    "links": [
@@ -2727,6 +3146,11 @@
     "Is the result stored on the account so support and the partner team can see it?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br9-01",
+    "Q-br9-02",
+    "Q-br9-03"
+   ],
    "questionsHash": "5f563025e1",
    "rulesHash": "9b65b12dec",
    "linksHash": "222cb40058"
@@ -2736,6 +3160,7 @@
    "alias": [],
    "id": "tn-108-22405",
    "name": "Benchmark: device may not be ready",
+   "topic": "br9",
    "purpose": "install",
    "source": "account",
    "links": [
@@ -2764,6 +3189,11 @@
     "Not drawn: not drawn",
     "Not drawn: not drawn"
    ],
+   "questionIds": [
+    "Q-br9-01",
+    "Q-br9-02",
+    "Q-br9-03"
+   ],
    "questionsHash": "5f563025e1",
    "rulesHash": "9b65b12dec",
    "linksHash": "827feafcb9"
@@ -2773,6 +3203,7 @@
    "alias": [],
    "id": "tn-108-23406",
    "name": "Sign-up with a school email",
+   "topic": "br10",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2805,6 +3236,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-br10-01",
+    "Q-br10-02",
+    "Q-br10-03"
+   ],
    "questionsHash": "90cca9dadd",
    "rulesHash": "541209a2d2",
    "linksHash": "2a24266f29"
@@ -2814,6 +3250,7 @@
    "alias": [],
    "id": "tn-108-23459",
    "name": "Check your inbox (school email)",
+   "topic": "br10",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -2834,6 +3271,11 @@
     "Does the student keep the Pro trial while the licence is pending?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br10-01",
+    "Q-br10-02",
+    "Q-br10-03"
+   ],
    "questionsHash": "90cca9dadd",
    "rulesHash": "541209a2d2",
    "linksHash": "4086be0d6d"
@@ -2843,6 +3285,7 @@
    "alias": [],
    "id": "tn-108-23310",
    "name": "Sign-up: country chosen",
+   "topic": "br11",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2878,6 +3321,11 @@
     "Who owns and updates the disposable domain list?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br11-01",
+    "Q-br11-02",
+    "Q-br11-03"
+   ],
    "questionsHash": "e8d89f3928",
    "rulesHash": "a98127e6fa",
    "linksHash": "8a472e1834"
@@ -2887,6 +3335,7 @@
    "alias": [],
    "id": "tn-108-23132",
    "name": "Partner country: inline message",
+   "topic": "br11",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2922,6 +3371,11 @@
     "Who owns and updates the disposable domain list?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br11-01",
+    "Q-br11-02",
+    "Q-br11-03"
+   ],
    "questionsHash": "e8d89f3928",
    "rulesHash": "a98127e6fa",
    "linksHash": "787c6f1656"
@@ -2931,6 +3385,7 @@
    "alias": [],
    "id": "tn-108-23185",
    "name": "Local partner pop-up",
+   "topic": "br11",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2951,6 +3406,11 @@
     "Who owns and updates the disposable domain list?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br11-01",
+    "Q-br11-02",
+    "Q-br11-03"
+   ],
    "questionsHash": "e8d89f3928",
    "rulesHash": "a98127e6fa",
    "linksHash": "90fcd42115"
@@ -2960,6 +3420,7 @@
    "alias": [],
    "id": "tn-108-23079",
    "name": "Country not available",
+   "topic": "br11",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -2985,6 +3446,11 @@
     "Who owns and updates the disposable domain list?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br11-01",
+    "Q-br11-02",
+    "Q-br11-03"
+   ],
    "questionsHash": "e8d89f3928",
    "rulesHash": "a98127e6fa",
    "linksHash": "cced49d71c"
@@ -2994,6 +3460,7 @@
    "alias": [],
    "id": "tn-108-23026",
    "name": "Disposable email refused",
+   "topic": "br11",
    "purpose": "eligibility",
    "source": "account",
    "links": [
@@ -3019,6 +3486,11 @@
     "Who owns and updates the disposable domain list?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br11-01",
+    "Q-br11-02",
+    "Q-br11-03"
+   ],
    "questionsHash": "e8d89f3928",
    "rulesHash": "a98127e6fa",
    "linksHash": "f194bdb3d4"
@@ -3028,6 +3500,7 @@
    "alias": [],
    "id": "tn-108-22059",
    "name": "Home: trial has started",
+   "topic": "br12",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -3050,6 +3523,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-br12-01",
+    "Q-br12-02",
+    "Q-br12-03"
+   ],
    "questionsHash": "bd7e5bc31d",
    "rulesHash": "cbc389729a",
    "linksHash": "4e7102b0cd"
@@ -3059,6 +3537,7 @@
    "alias": [],
    "id": "tn-108-22093",
    "name": "Home: 7 days left, upgrade offer",
+   "topic": "br12",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -3079,6 +3558,11 @@
     "Is the 3-days-left pop-up (T1) sent again after the extension?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-br12-01",
+    "Q-br12-02",
+    "Q-br12-03"
+   ],
    "questionsHash": "bd7e5bc31d",
    "rulesHash": "cbc389729a",
    "linksHash": "1cf262b99a"
@@ -3088,6 +3572,7 @@
    "alias": [],
    "id": "tn-108-22127",
    "name": "Home: expired, can extend",
+   "topic": "br12",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -3115,6 +3600,11 @@
    "gaps": [
     "Not drawn: confirmation not drawn"
    ],
+   "questionIds": [
+    "Q-br12-01",
+    "Q-br12-02",
+    "Q-br12-03"
+   ],
    "questionsHash": "bd7e5bc31d",
    "rulesHash": "cbc389729a",
    "linksHash": "411f8f4712"
@@ -3124,6 +3614,7 @@
    "alias": [],
    "id": "tn-462-11171",
    "name": "Home: expired, no extension left",
+   "topic": "br12",
    "purpose": "trial",
    "source": "webapp",
    "links": [
@@ -3146,6 +3637,11 @@
    "gaps": [
     "Not drawn: not drawn"
    ],
+   "questionIds": [
+    "Q-br12-01",
+    "Q-br12-02",
+    "Q-br12-03"
+   ],
    "questionsHash": "bd7e5bc31d",
    "rulesHash": "cbc389729a",
    "linksHash": "9a8b6d4f31"
@@ -3155,6 +3651,7 @@
    "alias": [],
    "id": "mac-03a",
    "name": "Verify your email",
+   "topic": "mac_03a",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -3177,6 +3674,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-mac_03a-01",
+    "Q-mac_03a-02",
+    "Q-mac_03a-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "52c5d60d5f",
    "linksHash": "50768a7528"
@@ -3186,6 +3688,7 @@
    "alias": [],
    "id": "mac-03e",
    "name": "Email with the code",
+   "topic": "mac_03e",
    "purpose": "verify",
    "source": "email",
    "links": [
@@ -3203,6 +3706,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-mac_03e-01",
+    "Q-mac_03e-02",
+    "Q-mac_03e-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "52c5d60d5f",
    "linksHash": "1863ac17ca"
@@ -3212,6 +3720,7 @@
    "alias": [],
    "id": "mac-03",
    "name": "Code entered",
+   "topic": "mac_03",
    "purpose": "verify",
    "source": "account",
    "links": [
@@ -3229,6 +3738,11 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-mac_03-01",
+    "Q-mac_03-02",
+    "Q-mac_03-03"
+   ],
    "questionsHash": "31a773638c",
    "rulesHash": "52c5d60d5f",
    "linksHash": "9957aecfb3"
@@ -3238,6 +3752,7 @@
    "alias": [],
    "id": "mac-q1",
    "name": "Questions step 1: field, company size",
+   "topic": "mac_q1",
    "purpose": "about",
    "source": "account",
    "links": [
@@ -3256,6 +3771,9 @@
     "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_q1-01"
+   ],
    "questionsHash": "b6a650db83",
    "rulesHash": "bb8cecfcc6",
    "linksHash": "0d6fa0cc12"
@@ -3265,6 +3783,7 @@
    "alias": [],
    "id": "mac-q2",
    "name": "Questions step 2: role, tools",
+   "topic": "mac_q2",
    "purpose": "about",
    "source": "account",
    "links": [
@@ -3288,6 +3807,9 @@
     "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_q2-01"
+   ],
    "questionsHash": "b6a650db83",
    "rulesHash": "bb8cecfcc6",
    "linksHash": "7bb0eabc2c"
@@ -3297,6 +3819,7 @@
    "alias": [],
    "id": "ai-g0",
    "name": "Welcome to Lumion AI",
+   "topic": "aig_welcome",
    "purpose": "onboard",
    "source": "webapp",
    "links": [
@@ -3318,6 +3841,10 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-aig_welcome-01",
+    "Q-aig_welcome-02"
+   ],
    "questionsHash": "22c98e6f48",
    "rulesHash": "c0ead424df",
    "linksHash": "4cd1a4ba3c"
@@ -3327,6 +3854,7 @@
    "alias": [],
    "id": "ai-g1",
    "name": "Guide 1: open a sample render",
+   "topic": "aig_steps",
    "purpose": "onboard",
    "source": "webapp",
    "links": [
@@ -3363,6 +3891,10 @@
    "gaps": [
     "Not drawn: file picker not drawn"
    ],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "eb2b8c69c1"
@@ -3372,6 +3904,7 @@
    "alias": [],
    "id": "ai-g2",
    "name": "Guide 2: open AI Edits",
+   "topic": "aig_steps",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3391,6 +3924,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "e55ec3c64c"
@@ -3400,6 +3937,7 @@
    "alias": [],
    "id": "ai-g3",
    "name": "Guide 3: choose Enhance",
+   "topic": "aig_steps",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3419,6 +3957,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "318b49bb01"
@@ -3428,6 +3970,7 @@
    "alias": [],
    "id": "ai-g4",
    "name": "Guide 4: check the image",
+   "topic": "aig_steps",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3447,6 +3990,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "6f128bb5a2"
@@ -3456,6 +4003,7 @@
    "alias": [],
    "id": "ai-g5",
    "name": "Guide 5: settings, then Enhance",
+   "topic": "aig_steps",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3475,6 +4023,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "addb6b313c"
@@ -3484,6 +4036,7 @@
    "alias": [],
    "id": "ai-g6",
    "name": "Guide: enhancing, while you wait",
+   "topic": "aig_steps",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3503,6 +4056,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "cc1e94a24d"
@@ -3512,6 +4069,7 @@
    "alias": [],
    "id": "ai-g7",
    "name": "Guide 6: your first AI edit is ready",
+   "topic": "aig_value",
    "purpose": "ai",
    "source": "webapp",
    "links": [
@@ -3532,6 +4090,9 @@
    "gaps": [
     "From the notes"
    ],
+   "questionIds": [
+    "Q-aig_value-01"
+   ],
    "questionsHash": "a249d92dfe",
    "rulesHash": "6bbb0459d9",
    "linksHash": "25f7bc9d59"
@@ -3541,6 +4102,7 @@
    "alias": [],
    "id": "ai-g8",
    "name": "Guide 7: share it",
+   "topic": "aig_steps",
    "purpose": "share",
    "source": "webapp",
    "links": [
@@ -3570,6 +4132,10 @@
     "Does the guide run on phones and tablets?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_steps-01",
+    "Q-aig_steps-02"
+   ],
    "questionsHash": "bbb87104f4",
    "rulesHash": "687b70bce1",
    "linksHash": "27e1665516"
@@ -3579,6 +4145,7 @@
    "alias": [],
    "id": "ai-g9",
    "name": "Guide complete",
+   "topic": "aig_done",
    "purpose": "onboard",
    "source": "webapp",
    "links": [
@@ -3607,6 +4174,9 @@
     "Should the Pro offer show here at all, or only later by email?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-aig_done-01"
+   ],
    "questionsHash": "95d57f9545",
    "rulesHash": "3846b7288b",
    "linksHash": "622dd5d72c"
@@ -3616,6 +4186,7 @@
    "alias": [],
    "id": "mac-ca-01",
    "name": "Web home, signed in (Alpha capture, free plan prompts)",
+   "topic": "mac_ca-01",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3685,6 +4256,10 @@
     "Do we want a \"make your first render\" card on this page?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_ca-01-01",
+    "Q-mac_ca-01-02"
+   ],
    "questionsHash": "a7fc1bf578",
    "rulesHash": "238eda2e6f",
    "linksHash": "bc515fdfa0"
@@ -3694,6 +4269,7 @@
    "alias": [],
    "id": "mac-ca-05",
    "name": "AI Tools (Alpha capture, free plan prompts)",
+   "topic": "mac_ca-05",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3767,6 +4343,9 @@
     "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_ca-05-01"
+   ],
    "questionsHash": "2f3c630df0",
    "rulesHash": "0d340e5df9",
    "linksHash": "1d6e84165a"
@@ -3776,6 +4355,7 @@
    "alias": [],
    "id": "mac-ca-06",
    "name": "AI Tools: Image Generator (Alpha capture)",
+   "topic": "mac_ca-06",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3794,6 +4374,9 @@
     "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot."
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_ca-06-01"
+   ],
    "questionsHash": "2f3c630df0",
    "rulesHash": "dc00ac88fd",
    "linksHash": "1d2c23d8b2"
@@ -3803,6 +4386,7 @@
    "alias": [],
    "id": "mac-u1",
    "name": "Usage: Lumion AI Free",
+   "topic": "mac_u1",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3832,6 +4416,10 @@
     "Does Upgrade go to the pricing page or straight to checkout?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_u1-01",
+    "Q-mac_u1-02"
+   ],
    "questionsHash": "950c249049",
    "rulesHash": "c57a642390",
    "linksHash": "e482f416d1"
@@ -3841,6 +4429,7 @@
    "alias": [],
    "id": "mac-u2",
    "name": "AI Tools: 2 free AI actions left",
+   "topic": "mac_u2",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3866,6 +4455,9 @@
    "gaps": [
     "No way in"
    ],
+   "questionIds": [
+    "Q-mac_u2-01"
+   ],
    "questionsHash": "0cfd2f5c45",
    "rulesHash": "2792816549",
    "linksHash": "a2b44ed5f7"
@@ -3875,6 +4467,7 @@
    "alias": [],
    "id": "mac-u3",
    "name": "Out of free AI actions: upgrade to Lumion AI",
+   "topic": "mac_u3",
    "purpose": "explore",
    "source": "webapp",
    "links": [
@@ -3903,6 +4496,9 @@
     "Should Upgrade offer a Pro trial to people on a Windows PC here, as the guide-complete screen does?"
    ],
    "gaps": [],
+   "questionIds": [
+    "Q-mac_u3-01"
+   ],
    "questionsHash": "9034196e0a",
    "rulesHash": "2a0c3b1d2a",
    "linksHash": "8a8607a3ac"

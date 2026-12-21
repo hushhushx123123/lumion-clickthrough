@@ -1,0 +1,665 @@
+{
+ "note": "Question ids. Never renumber or reuse. Edit through tools/qids.js.",
+ "questions": {
+  "Q-newhome-01": {
+   "topic": "newhome",
+   "text": "Where does Buy Lumion Pro go: pricing or straight to the cart?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprice-01": {
+   "topic": "newprice",
+   "text": "Billing period for Pro: per year?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprice-02": {
+   "topic": "newprice",
+   "text": "Do other regions need local currencies at launch?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newpage-01": {
+   "topic": "newpage",
+   "text": "Where do the partner and education routes start now?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newacct-01": {
+   "topic": "newacct",
+   "text": "Is country needed before the code step, or can it be asked in the questions?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newacct-02": {
+   "topic": "newacct",
+   "text": "The page cannot tell whether the file arrived. Is the download again link enough if the browser blocks it?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newverify-01": {
+   "topic": "newverify",
+   "text": "Code, link or both? The email shows both.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newverify-02": {
+   "topic": "newverify",
+   "text": "Is 15 minutes the right expiry?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newverify-03": {
+   "topic": "newverify",
+   "text": "Do student and educator licences need a separate school-email check? Not designed yet.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newquest-01": {
+   "topic": "newquest",
+   "text": "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newready-01": {
+   "topic": "newready",
+   "text": "Can the browser detect that the lumion:// link failed, so it can fall back to Downloads?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newwelcome-01": {
+   "topic": "newwelcome",
+   "text": "Should the guide link open a short video or the knowledge-base article?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newinst-01": {
+   "topic": "newinst",
+   "text": "Can the browser hand the sign-in back to the app without asking again?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newinst-02": {
+   "topic": "newinst",
+   "text": "What happens if an older Lumion is already installed?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newinst-03": {
+   "topic": "newinst",
+   "text": "Does Lumion Pro open by itself when the browser sign in finishes, or does the user click Back to Lumion Pro?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newinst-04": {
+   "topic": "newinst",
+   "text": "Should a user who is not signed in see Create account as well as Sign in?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newwelcomechoice-01": {
+   "topic": "newwelcomechoice",
+   "text": "Should the answers to the onboarding questions (tools, role) change this screen later, for example for someone who said Revit?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newwelcomechoice-02": {
+   "topic": "newwelcomechoice",
+   "text": "Is Not now needed, or should everyone go through the guide once?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newwelcomechoice-03": {
+   "topic": "newwelcomechoice",
+   "text": "The guide now places a tree and a person. Is About 5 min still the right estimate?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprohome-01": {
+   "topic": "newprohome",
+   "text": "Does Pro show a first-run guide today, or is it new work?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprohome-02": {
+   "topic": "newprohome",
+   "text": "Which example gives the best first render in the least time? High Rise Development is our guess.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprohome-03": {
+   "topic": "newprohome",
+   "text": "Can Home greet by the account first name?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprohome-04": {
+   "topic": "newprohome",
+   "text": "Should Upgrade plan open the plan picker in the browser, or inside the app?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newobjects-01": {
+   "topic": "newobjects",
+   "text": "Should the two placing steps be required, or can the user skip to Photo mode?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newobjects-02": {
+   "topic": "newobjects",
+   "text": "Are a tree and a person the best pair, or would a car or a piece of furniture show off more?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newobjects-03": {
+   "topic": "newobjects",
+   "text": "The library list order differs a little between the two screenshots. Which one is the real first-open state?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newobjects-04": {
+   "topic": "newobjects",
+   "text": "Is About 5 min on the Welcome screen still right with two more steps?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprorender-01": {
+   "topic": "newprorender",
+   "text": "Is Upload to Lumion on by default in the trial, or only for this first render?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprorender-02": {
+   "topic": "newprorender",
+   "text": "Which look should the guide suggest first?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprorender-03": {
+   "topic": "newprorender",
+   "text": "The home screen says Welcome back. A new user has not been here before. Can the wording change for the first visit?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprodone-01": {
+   "topic": "newprodone",
+   "text": "Should Open cloud be the highlighted button on a first render?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudview-01": {
+   "topic": "newcloudview",
+   "text": "Is the user already signed in to web when it opens?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudview-02": {
+   "topic": "newcloudview",
+   "text": "The Pro guide cards show 3 dashes. Should they also count to 5, so the whole guide reads as one?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudview-03": {
+   "topic": "newcloudview",
+   "text": "Should the same card follow on the AI edit, comment and share steps?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudai-01": {
+   "topic": "newcloudai",
+   "text": "Does an AI edit use the trial allowance of 10 AI actions?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudai-02": {
+   "topic": "newcloudai",
+   "text": "What does the user see when the enhancement is ready?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newcloudshare-01": {
+   "topic": "newcloudshare",
+   "text": "Should the trial default to a link anyone can open, so the first share needs no account?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialnudge-01": {
+   "topic": "newtrialnudge",
+   "text": "Is €799 (20% off €999) the right offer price, and does it need a code at checkout or is it applied to the account?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialnudge-02": {
+   "topic": "newtrialnudge",
+   "text": "Does the offer end with the trial, or does it stay for some days after expiry?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialnudge-03": {
+   "topic": "newtrialnudge",
+   "text": "The trial status page (new-18) and the plan picker (new-19) still show €999. Should they show the trial price too?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialnudge-04": {
+   "topic": "newtrialnudge",
+   "text": "Should Open Lumion Pro launch the desktop app through a lumion:// link, as on the web home?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprice20-01": {
+   "topic": "newprice20",
+   "text": "What is the 3-year list price, and does the trial 20% stack with the 3-year 20%?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newprice20-02": {
+   "topic": "newprice20",
+   "text": "If a holiday code (e.g. XMAS26, 25%) runs at the same time, the checkout should apply the better of the two. Agreed?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialpill-01": {
+   "topic": "newtrialpill",
+   "text": "Where does the pill go on smaller screens? The header is crowded next to the thumbnails.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtrialpill-02": {
+   "topic": "newtrialpill",
+   "text": "Should the AI actions part only appear once AI has been used?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtriallast-01": {
+   "topic": "newtriallast",
+   "text": "Is it true that renders stay viewable on web after the trial?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newtriallast-02": {
+   "topic": "newtriallast",
+   "text": "Send the same message by email on the same day?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newusage-01": {
+   "topic": "newusage",
+   "text": "Does this page also show the practice model progress?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newplans-01": {
+   "topic": "newplans",
+   "text": "Should the monthly and yearly toggle for Lumion AI appear here?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newaiout-01": {
+   "topic": "newaiout",
+   "text": "Is 10 AI actions the right trial allowance, or should the trial get more than a free account?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newaiout-02": {
+   "topic": "newaiout",
+   "text": "Should the AI actions left count also show in the trial pill in the header?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newsso-01": {
+   "topic": "newsso",
+   "text": "What happens if the same email already has a password account?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newsso-02": {
+   "topic": "newsso",
+   "text": "Should the Finish page also ask company size, so sales routing does not wait for the questions?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newquest3-01": {
+   "topic": "newquest3",
+   "text": "When is it shown again: next sign-in, or after the first render?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newquest3-02": {
+   "topic": "newquest3",
+   "text": "First and last name are now collected at sign-up. Should this screen drop the name fields?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newalmost-01": {
+   "topic": "newalmost",
+   "text": "How does Lumion know the trial is not activated yet? It needs a flag from the licensing service.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newalmost-02": {
+   "topic": "newalmost",
+   "text": "Can the browser open the desktop app directly, for example through a lumion:// link?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newalmost-03": {
+   "topic": "newalmost",
+   "text": "If the app is not installed, should Open Lumion fall back to the Downloads page?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newpartner-01": {
+   "topic": "newpartner",
+   "text": "Is an online Lumion AI upgrade in a partner country credited to the partner?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newfallback-01": {
+   "topic": "newfallback",
+   "text": "Do we recognise Windows running in a virtual machine?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newfallback-02": {
+   "topic": "newfallback",
+   "text": "Should the Pro link also be sent by text message?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-newsales-01": {
+   "topic": "newsales",
+   "text": "Which tools or industries should skip the call?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-flprice-01": {
+   "topic": "flprice",
+   "text": "Does the trial offer apply to a floating seat? These screens assume it does, at the same percentage.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-flprice-02": {
+   "topic": "flprice",
+   "text": "The line \"Shared across your team, one person at a time.\" is draft copy. Is that how we describe a floating seat?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-flprice-03": {
+   "topic": "flprice",
+   "text": "Should the purchase steps ask how many floating seats to buy?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br6-01": {
+   "topic": "br6",
+   "text": "Which countdown is right, 19 s or 60 s?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br6-02": {
+   "topic": "br6",
+   "text": "Do wrong-code attempts reset when a new code is sent?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br6-03": {
+   "topic": "br6",
+   "text": "What can a locked-out user do during the 60 minutes: change email, use Google or Microsoft, contact support?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br6-04": {
+   "topic": "br6",
+   "text": "The proposed mockup says a code works for 15 minutes. Confirm.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br7-01": {
+   "topic": "br7",
+   "text": "An email already registered with a password, then the user taps Google or Microsoft with that email: link the accounts or block?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br7-02": {
+   "topic": "br7",
+   "text": "Does a user who signs in keep the status of that account (trial used, expired)?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br8-01": {
+   "topic": "br8",
+   "text": "Password rules (length, characters) are not shown on the new-password screen. Not drawn.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br8-02": {
+   "topic": "br8",
+   "text": "Are devices that are signed in signed out after a reset?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br9-01": {
+   "topic": "br9",
+   "text": "Virtual machine options and Contact support are not drawn.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br9-02": {
+   "topic": "br9",
+   "text": "Where does the benchmark run, in the browser or in a small helper download?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br9-03": {
+   "topic": "br9",
+   "text": "Is the result stored on the account so support and the partner team can see it?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br10-01": {
+   "topic": "br10",
+   "text": "Which email domains count as education, and who keeps the list?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br10-02": {
+   "topic": "br10",
+   "text": "The licence application and review are not designed.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br10-03": {
+   "topic": "br10",
+   "text": "Does the student keep the Pro trial while the licence is pending?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br11-01": {
+   "topic": "br11",
+   "text": "What is the final list of partner countries and unavailable countries?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br11-02": {
+   "topic": "br11",
+   "text": "Does the partner pop-up apply to the free Lumion AI account too?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br11-03": {
+   "topic": "br11",
+   "text": "Who owns and updates the disposable domain list?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br12-01": {
+   "topic": "br12",
+   "text": "The extension confirmation and its email are not drawn.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br12-02": {
+   "topic": "br12",
+   "text": "Who may extend? The trial-used screen says trials with at least one render.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-br12-03": {
+   "topic": "br12",
+   "text": "Is the 3-days-left pop-up (T1) sent again after the extension?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03a-01": {
+   "topic": "mac_03a",
+   "text": "Code, link or both? The email shows both.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03a-02": {
+   "topic": "mac_03a",
+   "text": "Is 15 minutes the right expiry?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03a-03": {
+   "topic": "mac_03a",
+   "text": "Do student and educator licences need a separate school-email check? Not designed yet.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03e-01": {
+   "topic": "mac_03e",
+   "text": "Code, link or both? The email shows both.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03e-02": {
+   "topic": "mac_03e",
+   "text": "Is 15 minutes the right expiry?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03e-03": {
+   "topic": "mac_03e",
+   "text": "Do student and educator licences need a separate school-email check? Not designed yet.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03-01": {
+   "topic": "mac_03",
+   "text": "Code, link or both? The email shows both.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03-02": {
+   "topic": "mac_03",
+   "text": "Is 15 minutes the right expiry?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_03-03": {
+   "topic": "mac_03",
+   "text": "Do student and educator licences need a separate school-email check? Not designed yet.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_q1-01": {
+   "topic": "mac_q1",
+   "text": "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_q2-01": {
+   "topic": "mac_q2",
+   "text": "Company size is now asked here and also in the app after the first render (Desktop: team size). Keep both?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_welcome-01": {
+   "topic": "aig_welcome",
+   "text": "The welcome only offers the samples. The guide card on step 1 says the user can add their own image; should the welcome say it too?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_welcome-02": {
+   "topic": "aig_welcome",
+   "text": "Does the sample image use one of the 10 free AI actions? Proposal: yes, so the user learns what an action costs.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_steps-01": {
+   "topic": "aig_steps",
+   "text": "Is Fix it on the image check shown or skipped in the guide?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_steps-02": {
+   "topic": "aig_steps",
+   "text": "Does the guide run on phones and tablets?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_value-01": {
+   "topic": "aig_value",
+   "text": "A before and after compare is not drawn. Should the result open in compare mode?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-aig_done-01": {
+   "topic": "aig_done",
+   "text": "Should the Pro offer show here at all, or only later by email?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_ca-01-01": {
+   "topic": "mac_ca-01",
+   "text": "On this test account the banner says \"You have an active Lumion Pro license\", but Manage Licenses says no licenses are available. Which one is right for a free-trial user?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_ca-01-02": {
+   "topic": "mac_ca-01",
+   "text": "Do we want a \"make your first render\" card on this page?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_ca-05-01": {
+   "topic": "mac_ca-05",
+   "text": "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_ca-06-01": {
+   "topic": "mac_ca-06",
+   "text": "Where would \"10 AI actions left\" show in this layout? Top bar next to the bell is the free spot.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_u1-01": {
+   "topic": "mac_u1",
+   "text": "Compare plans reuses T1-46, which highlights the Pro trial plan. It should highlight Lumion AI Free for this user.",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_u1-02": {
+   "topic": "mac_u1",
+   "text": "Does Upgrade go to the pricing page or straight to checkout?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_u2-01": {
+   "topic": "mac_u2",
+   "text": "Is 2 the right threshold?",
+   "status": "open",
+   "added": "2026-12-21"
+  },
+  "Q-mac_u3-01": {
+   "topic": "mac_u3",
+   "text": "Should Upgrade offer a Pro trial to people on a Windows PC here, as the guide-complete screen does?",
+   "status": "open",
+   "added": "2026-12-21"
+  }
+ }
+}
