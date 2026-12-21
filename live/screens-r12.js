@@ -27,8 +27,9 @@
   function def(id, h, hot) { SC[id] = { H: H, l: [], h: doc(h) }; HT[id] = hot; }
 
   /* buy-01 and buy-02 are real captures of lumion.com (21 Dec 2026): pictures live/img/buy-01.webp and buy-02.webp, no drawn layer. */
-  HT['buy-01'] = [R(457, 862, 526, 40, 'buy-02', 'Continue'), R(58, 27, 82, 18, 'new-15', 'Back to store (pricing)')];
-  HT['buy-02'] = [R(249, 649, 430, 40, 'buy-03', 'Sign in'), R(249, 195, 55, 18, 'buy-01', 'Back to order')];
+  var R2 = function (x, y, w, h, t, l) { return [x / W, y / 978, w / W, h / 978, t, l]; };
+  HT['buy-01'] = [R2(457, 862, 526, 40, 'buy-02', 'Continue'), R2(58, 27, 82, 18, 'new-15', 'Back to store (pricing)')];
+  HT['buy-02'] = [R2(249, 649, 430, 40, 'buy-03', 'Sign in'), R2(249, 195, 55, 18, 'buy-01', 'Back to order')];
 
   def('buy-03', URLB('/checkout/billing') + STEPS(3) +
     '<div class=c style="left:40px;top:150px;width:820px;height:600px"><h2>Billing details</h2><p>Personal or company. Company purchases add a Tax ID or VAT number.</p>' +
