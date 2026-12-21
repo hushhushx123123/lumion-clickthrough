@@ -81,11 +81,6 @@
   },
   {
    "tab": "Dev scope",
-   "code": "T3-03",
-   "title": "Finish creating your account"
-  },
-  {
-   "tab": "Dev scope",
    "code": "T4-01",
    "title": "Wrong or expired code"
   },
@@ -522,7 +517,7 @@
   {
    "tab": "Dev scope",
    "code": "T13-16",
-   "title": "First AI edit guide complete"
+   "title": "Guide complete"
   },
   {
    "tab": "Dev scope",
@@ -587,11 +582,6 @@
   {
    "tab": "Event tracking",
    "code": "T2-03",
-   "title": "Finish creating your account"
-  },
-  {
-   "tab": "Event tracking",
-   "code": "T3-03",
    "title": "Finish creating your account"
   },
   {

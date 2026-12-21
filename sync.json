@@ -1,0 +1,1136 @@
+{
+ "syncedAt": "2026-12-21",
+ "docNote": "plan doc dev scope rev 410 / event tracking rev 245",
+ "screens": [
+  {
+   "code": "T1-01",
+   "name": "Homepage",
+   "id": "new-00",
+   "purpose": "discover",
+   "source": "site",
+   "linksHash": "1371d129bb",
+   "questionsHash": "058bda015b",
+   "rulesHash": "0dcd85c20d"
+  },
+  {
+   "code": "T1-02",
+   "name": "Pricing (optional stop)",
+   "id": "new-15",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "aa5499aa39",
+   "questionsHash": "99ccfa7ce0",
+   "rulesHash": "b16741b1b2"
+  },
+  {
+   "code": "T1-03",
+   "name": "Pricing, 3 years (optional stop)",
+   "id": "new-15f",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "c15a9d5d40",
+   "questionsHash": "99ccfa7ce0",
+   "rulesHash": "b16741b1b2"
+  },
+  {
+   "code": "T1-04",
+   "name": "Download page",
+   "id": "new-01",
+   "purpose": "install",
+   "source": "site",
+   "linksHash": "e4f53ebc0d",
+   "questionsHash": "13d15700c5",
+   "rulesHash": "f02f2e667d"
+  },
+  {
+   "code": "T1-05",
+   "name": "Create account",
+   "id": "new-04a",
+   "purpose": "signup",
+   "source": "account",
+   "linksHash": "fd69dc9318",
+   "questionsHash": "cfb2f026b4",
+   "rulesHash": "30e5f2dac8"
+  },
+  {
+   "code": "T1-06",
+   "name": "Form filled in",
+   "id": "new-04f",
+   "purpose": "signup",
+   "source": "account",
+   "linksHash": "ed4fa9bbfb",
+   "questionsHash": "cfb2f026b4",
+   "rulesHash": "30e5f2dac8"
+  },
+  {
+   "code": "T1-07",
+   "name": "Verify your email",
+   "id": "new-03a",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "b031695c62",
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962"
+  },
+  {
+   "code": "T1-08",
+   "name": "Email with the code",
+   "id": "new-03e",
+   "purpose": "verify",
+   "source": "email",
+   "linksHash": "a056cbb141",
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962"
+  },
+  {
+   "code": "T1-09",
+   "name": "Code entered",
+   "id": "new-03",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "63b0f0f49b",
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962"
+  },
+  {
+   "code": "T1-10",
+   "name": "Questions step 1: field, company size",
+   "id": "new-q1",
+   "purpose": "about",
+   "source": "account",
+   "linksHash": "e123137044",
+   "questionsHash": "b6a650db83",
+   "rulesHash": "4425948af1"
+  },
+  {
+   "code": "T1-11",
+   "name": "Questions step 2: role, tools",
+   "id": "new-q2",
+   "purpose": "about",
+   "source": "account",
+   "linksHash": "7d1d9e6666",
+   "questionsHash": "b6a650db83",
+   "rulesHash": "4425948af1"
+  },
+  {
+   "code": "T1-12",
+   "name": "You are all set",
+   "id": "new-04d",
+   "purpose": "onboard",
+   "source": "account",
+   "linksHash": "7dce564a79",
+   "questionsHash": "1cb1748edf",
+   "rulesHash": "3d04d79bd3"
+  },
+  {
+   "code": "T1-13",
+   "name": "Welcome email",
+   "id": "new-03w",
+   "purpose": "onboard",
+   "source": "email",
+   "linksHash": "c667b641ff",
+   "questionsHash": "7049f955ee",
+   "rulesHash": "2978fa081b"
+  },
+  {
+   "code": "T1-14",
+   "name": "Desktop: install, no code",
+   "id": "new-07",
+   "purpose": "install",
+   "source": "installer",
+   "linksHash": "7e2c93885b",
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb"
+  },
+  {
+   "code": "T1-15",
+   "name": "Sign in to Lumion Pro",
+   "id": "new-07s",
+   "purpose": "signin",
+   "source": "desktop",
+   "linksHash": "ae530bc9db",
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb"
+  },
+  {
+   "code": "T1-16",
+   "name": "Web: connecting Lumion Pro to your account",
+   "id": "new-07c",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "2a650ffc70",
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb"
+  },
+  {
+   "code": "T1-17",
+   "name": "Web: not signed in, sign in",
+   "id": "new-07e",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "2faafaeace",
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb"
+  },
+  {
+   "code": "T1-18",
+   "name": "Web: signed in, success",
+   "id": "new-07d",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "871836d78d",
+   "questionsHash": "72e98af192",
+   "rulesHash": "3e594b1bfb"
+  },
+  {
+   "code": "T1-19",
+   "name": "Welcome: choose how to start",
+   "id": "new-w0",
+   "purpose": "onboard",
+   "source": "desktop",
+   "linksHash": "1712144fe2",
+   "questionsHash": "0992c02ca3",
+   "rulesHash": "368e72ea5c"
+  },
+  {
+   "code": "T1-20",
+   "name": "Pro opens on Home",
+   "id": "new-h1",
+   "purpose": "onboard",
+   "source": "desktop",
+   "linksHash": "98e1aa8af3",
+   "questionsHash": "1be5144851",
+   "rulesHash": "f7f92f44e7"
+  },
+  {
+   "code": "T1-21",
+   "name": "Pick the example project",
+   "id": "new-h2",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "f4e99a192d",
+   "questionsHash": "1be5144851",
+   "rulesHash": "f7f92f44e7"
+  },
+  {
+   "code": "T1-22",
+   "name": "Place a tree: open the tools",
+   "id": "new-o1",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "ed66f9e12f",
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf"
+  },
+  {
+   "code": "T1-23",
+   "name": "Place a tree: pick a tree",
+   "id": "new-o2",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "df43d5ab13",
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf"
+  },
+  {
+   "code": "T1-24",
+   "name": "Add a person: open the tools",
+   "id": "new-o3",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "a4258c69b6",
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf"
+  },
+  {
+   "code": "T1-25",
+   "name": "Add a person: pick the man with the dog",
+   "id": "new-o4",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "e8c2be2ea6",
+   "questionsHash": "195f0db515",
+   "rulesHash": "392b4dbdaf"
+  },
+  {
+   "code": "T1-26",
+   "name": "Model view: open Photo mode",
+   "id": "new-h3",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "54db20c58d",
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240"
+  },
+  {
+   "code": "T1-27",
+   "name": "Photo mode: pick a look, render",
+   "id": "new-p1",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "3de5b414b2",
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240"
+  },
+  {
+   "code": "T1-28",
+   "name": "Render photos: size, upload to web",
+   "id": "new-p2",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "5df9788b4a",
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240"
+  },
+  {
+   "code": "T1-29",
+   "name": "Rendering",
+   "id": "new-p3",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "0666e19af6",
+   "questionsHash": "c8b90b9abb",
+   "rulesHash": "22bc3e0240"
+  },
+  {
+   "code": "T1-30",
+   "name": "Rendering complete, uploading",
+   "id": "new-p4",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "516134e3c8",
+   "questionsHash": "7ee6c8e25c",
+   "rulesHash": "585ebd04b9"
+  },
+  {
+   "code": "T1-31",
+   "name": "Rendering complete: Open cloud",
+   "id": "new-p5",
+   "purpose": "build",
+   "source": "desktop",
+   "linksHash": "880291bc65",
+   "questionsHash": "7ee6c8e25c",
+   "rulesHash": "585ebd04b9"
+  },
+  {
+   "code": "T1-32",
+   "name": "Web: the render has arrived",
+   "id": "new-k1",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "5af6adc02e",
+   "questionsHash": "36489fdc23",
+   "rulesHash": "5d0907b269"
+  },
+  {
+   "code": "T1-33",
+   "name": "Web: choose an AI edit",
+   "id": "new-k2",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "de3a4fd897",
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b"
+  },
+  {
+   "code": "T1-34",
+   "name": "Web: image compatibility",
+   "id": "new-k3",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "09afbd7735",
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b"
+  },
+  {
+   "code": "T1-35",
+   "name": "Web: enhancement settings",
+   "id": "new-k4",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "ff07c1fd3c",
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b"
+  },
+  {
+   "code": "T1-36",
+   "name": "Web: enhancement in progress",
+   "id": "new-k5",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "fcfe211f5c",
+   "questionsHash": "cf09e1cc08",
+   "rulesHash": "3432b6178b"
+  },
+  {
+   "code": "T1-37",
+   "name": "Web: add a comment",
+   "id": "new-k6",
+   "purpose": "share",
+   "source": "webapp",
+   "linksHash": "63729b1a1f",
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938"
+  },
+  {
+   "code": "T1-38",
+   "name": "Web: comment added",
+   "id": "new-k7",
+   "purpose": "share",
+   "source": "webapp",
+   "linksHash": "1bd94fbb40",
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938"
+  },
+  {
+   "code": "T1-39",
+   "name": "Web: share the render",
+   "id": "new-k8",
+   "purpose": "share",
+   "source": "webapp",
+   "linksHash": "8693a921d8",
+   "questionsHash": "e06d1188cd",
+   "rulesHash": "f8a5191938"
+  },
+  {
+   "code": "T1-40",
+   "name": "You are all set: keep building",
+   "id": "new-t1",
+   "purpose": "onboard",
+   "source": "webapp",
+   "linksHash": "45d1f56aa4",
+   "questionsHash": "93834f47ec",
+   "rulesHash": "080dfb6482"
+  },
+  {
+   "code": "T1-41",
+   "name": "Pricing with the trial offer (optional stop)",
+   "id": "new-15d",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "474cec4020",
+   "questionsHash": "099df1484c",
+   "rulesHash": "3b6232f0af"
+  },
+  {
+   "code": "T1-42",
+   "name": "Pricing with the trial offer, 3 years (optional stop)",
+   "id": "new-15e",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "7353527ab5",
+   "questionsHash": "099df1484c",
+   "rulesHash": "3b6232f0af"
+  },
+  {
+   "code": "T1-43",
+   "name": "Web: trial pill stays in the header",
+   "id": "new-t2",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "bf30696180",
+   "questionsHash": "80491fdcc4",
+   "rulesHash": "1cc06d7864"
+  },
+  {
+   "code": "T1-44",
+   "name": "Later: 3 days left",
+   "id": "new-t3",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "3d4cdf9fc7",
+   "questionsHash": "540a72c502",
+   "rulesHash": "ed125fbde3"
+  },
+  {
+   "code": "T1-45",
+   "name": "Trial status",
+   "id": "new-18",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "6f16e40342",
+   "questionsHash": "fe5975772a",
+   "rulesHash": "2cd8e2aa03"
+  },
+  {
+   "code": "T1-46",
+   "name": "Compare plans",
+   "id": "new-19",
+   "purpose": "plans",
+   "source": "webapp",
+   "linksHash": "5cd447e20b",
+   "questionsHash": "d2c0f5bbfc",
+   "rulesHash": "951b1e952a"
+  },
+  {
+   "code": "T1-47",
+   "name": "Out of AI actions",
+   "id": "new-06z",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "5533306482",
+   "questionsHash": "b32dec2cc3",
+   "rulesHash": "a09ebc8ff8"
+  },
+  {
+   "code": "T2-02",
+   "name": "Google: choose account",
+   "id": "new-02g",
+   "purpose": "signup",
+   "source": "provider",
+   "linksHash": "a6b422e4a6",
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15"
+  },
+  {
+   "code": "T2-03",
+   "name": "Finish creating your account",
+   "id": "new-02h",
+   "purpose": "signup",
+   "source": "account",
+   "linksHash": "9b474eab86",
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15"
+  },
+  {
+   "code": "T3-02",
+   "name": "Microsoft: choose account",
+   "id": "new-02m",
+   "purpose": "signup",
+   "source": "provider",
+   "linksHash": "3ebc232fde",
+   "questionsHash": "8e335cf426",
+   "rulesHash": "0164037c15"
+  },
+  {
+   "code": "T4-01",
+   "name": "Wrong or expired code",
+   "id": "new-03x",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "45adcde071",
+   "questionsHash": "31a773638c",
+   "rulesHash": "22578c6962"
+  },
+  {
+   "code": "T4-02",
+   "name": "Questions asked again after a skip",
+   "id": "new-q3",
+   "purpose": "about",
+   "source": "account",
+   "linksHash": "289dfe9a9b",
+   "questionsHash": "8547242f4a",
+   "rulesHash": "129a31a3c9"
+  },
+  {
+   "code": "T4-03",
+   "name": "Web home: trial not activated yet",
+   "id": "new-ca1",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "a63e24f74b",
+   "questionsHash": "a14ad11ab1",
+   "rulesHash": "a44f9db332"
+  },
+  {
+   "code": "T4-04",
+   "name": "Existing account",
+   "id": "new-11",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "3f776133c8",
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e"
+  },
+  {
+   "code": "T4-05",
+   "name": "Student or educator",
+   "id": "new-12",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "46ed15331e",
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e"
+  },
+  {
+   "code": "T4-06",
+   "name": "Partner country (trial page)",
+   "id": "new-13",
+   "purpose": "eligibility",
+   "source": "site",
+   "linksHash": "e0405caafb",
+   "questionsHash": "87e588142f",
+   "rulesHash": "671155ddfb"
+  },
+  {
+   "code": "T4-07",
+   "name": "Mac or phone: download page",
+   "id": "new-01m",
+   "purpose": "discover",
+   "source": "site",
+   "linksHash": "fc0e3afe54",
+   "questionsHash": "4d44ccbbf8",
+   "rulesHash": "99689c92f3"
+  },
+  {
+   "code": "T4-08",
+   "name": "Mac or phone: start free",
+   "id": "new-04m",
+   "purpose": "signup",
+   "source": "account",
+   "linksHash": "7867f18e42",
+   "questionsHash": "4d44ccbbf8",
+   "rulesHash": "99689c92f3"
+  },
+  {
+   "code": "T4-09",
+   "name": "Larger firm: setup call (in the app)",
+   "id": "new-17",
+   "purpose": "about",
+   "source": "desktop",
+   "linksHash": "fae73b8295",
+   "questionsHash": "661b8483f4",
+   "rulesHash": "a9e55e31ae"
+  },
+  {
+   "code": "T4-10",
+   "name": "Trial already used",
+   "id": "new-14",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "0f7fb0ed28",
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "c34678483e"
+  },
+  {
+   "code": "T4-11",
+   "name": "Trial ended",
+   "id": "new-16",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "0f7fb0ed28",
+   "questionsHash": "4f53cda18c",
+   "rulesHash": "2592612a0c"
+  },
+  {
+   "code": "T5-01",
+   "name": "Pricing: floating seat, 1 year",
+   "id": "new-15x1",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "31e47b953d",
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6"
+  },
+  {
+   "code": "T5-02",
+   "name": "Pricing: floating seat, 3 years",
+   "id": "new-15x3",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "69747d71c3",
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6"
+  },
+  {
+   "code": "T5-03",
+   "name": "Pricing: floating seat, 1 year, trial offer",
+   "id": "new-15x1t",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "7fcc14235c",
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6"
+  },
+  {
+   "code": "T5-04",
+   "name": "Pricing: floating seat, 3 years, trial offer",
+   "id": "new-15x3t",
+   "purpose": "plans",
+   "source": "site",
+   "linksHash": "299b8764b8",
+   "questionsHash": "71933bae0e",
+   "rulesHash": "b36de436f6"
+  },
+  {
+   "code": "T6-01",
+   "name": "Code screen: resend available",
+   "id": "tn-462-10277",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "0c19d1da84",
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483"
+  },
+  {
+   "code": "T6-02",
+   "name": "New code sent",
+   "id": "tn-462-10771",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "7973d8221c",
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483"
+  },
+  {
+   "code": "T6-03",
+   "name": "Wrong code, resend in 19 s",
+   "id": "tn-462-10686",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "408bdceb6a",
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483"
+  },
+  {
+   "code": "T6-04",
+   "name": "Wrong three times: ask for a new code",
+   "id": "tn-462-10609",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "567e43ff5a",
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483"
+  },
+  {
+   "code": "T6-05",
+   "name": "Too many wrong codes: wait 60 minutes",
+   "id": "tn-462-10478",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "92b1988d25",
+   "questionsHash": "deb45c2007",
+   "rulesHash": "5f6c8d2483"
+  },
+  {
+   "code": "T7-01",
+   "name": "Sign-up: email already registered",
+   "id": "tn-108-22973",
+   "purpose": "signup",
+   "source": "account",
+   "linksHash": "2cc353dd82",
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab"
+  },
+  {
+   "code": "T7-02",
+   "name": "Sign in with email and password",
+   "id": "tn-108-22925",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "49efed7c9f",
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab"
+  },
+  {
+   "code": "T7-03",
+   "name": "Wrong email or password",
+   "id": "tn-471-11382",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "f829f825f1",
+   "questionsHash": "393714d8a8",
+   "rulesHash": "43e73548ab"
+  },
+  {
+   "code": "T8-01",
+   "name": "Reset password: ask for the link",
+   "id": "tn-471-11521",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "a79252e538",
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220"
+  },
+  {
+   "code": "T8-02",
+   "name": "Check your email",
+   "id": "tn-471-11584",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "1d990ddd73",
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220"
+  },
+  {
+   "code": "T8-03",
+   "name": "Create new password",
+   "id": "tn-471-11616",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "3ca3ceafe5",
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220"
+  },
+  {
+   "code": "T8-04",
+   "name": "Password updated",
+   "id": "tn-471-11809",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "7dcba7fdb3",
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220"
+  },
+  {
+   "code": "T8-05",
+   "name": "Link expired",
+   "id": "tn-471-11781",
+   "purpose": "signin",
+   "source": "account",
+   "linksHash": "069df6b899",
+   "questionsHash": "48906bc418",
+   "rulesHash": "8dd9f94220"
+  },
+  {
+   "code": "T9-01",
+   "name": "Checking your system performance",
+   "id": "tn-108-22372",
+   "purpose": "install",
+   "source": "account",
+   "linksHash": "fd64b672ac",
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec"
+  },
+  {
+   "code": "T9-02",
+   "name": "Benchmark: device is ready",
+   "id": "tn-108-22468",
+   "purpose": "install",
+   "source": "account",
+   "linksHash": "222cb40058",
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec"
+  },
+  {
+   "code": "T9-03",
+   "name": "Benchmark: device may not be ready",
+   "id": "tn-108-22405",
+   "purpose": "install",
+   "source": "account",
+   "linksHash": "827feafcb9",
+   "questionsHash": "5f563025e1",
+   "rulesHash": "9b65b12dec"
+  },
+  {
+   "code": "T10-01",
+   "name": "Sign-up with a school email",
+   "id": "tn-108-23406",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "2a24266f29",
+   "questionsHash": "90cca9dadd",
+   "rulesHash": "541209a2d2"
+  },
+  {
+   "code": "T10-02",
+   "name": "Check your inbox (school email)",
+   "id": "tn-108-23459",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "4086be0d6d",
+   "questionsHash": "90cca9dadd",
+   "rulesHash": "541209a2d2"
+  },
+  {
+   "code": "T11-01",
+   "name": "Sign-up: country chosen",
+   "id": "tn-108-23310",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "8a472e1834",
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa"
+  },
+  {
+   "code": "T11-02",
+   "name": "Partner country: inline message",
+   "id": "tn-108-23132",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "787c6f1656",
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa"
+  },
+  {
+   "code": "T11-03",
+   "name": "Local partner pop-up",
+   "id": "tn-108-23185",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "90fcd42115",
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa"
+  },
+  {
+   "code": "T11-04",
+   "name": "Country not available",
+   "id": "tn-108-23079",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "cced49d71c",
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa"
+  },
+  {
+   "code": "T11-05",
+   "name": "Disposable email refused",
+   "id": "tn-108-23026",
+   "purpose": "eligibility",
+   "source": "account",
+   "linksHash": "f194bdb3d4",
+   "questionsHash": "e8d89f3928",
+   "rulesHash": "a98127e6fa"
+  },
+  {
+   "code": "T12-01",
+   "name": "Home: trial has started",
+   "id": "tn-108-22059",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "4e7102b0cd",
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a"
+  },
+  {
+   "code": "T12-02",
+   "name": "Home: 7 days left, upgrade offer",
+   "id": "tn-108-22093",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "1cf262b99a",
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a"
+  },
+  {
+   "code": "T12-03",
+   "name": "Home: expired, can extend",
+   "id": "tn-108-22127",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "411f8f4712",
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a"
+  },
+  {
+   "code": "T12-04",
+   "name": "Home: expired, no extension left",
+   "id": "tn-462-11171",
+   "purpose": "trial",
+   "source": "webapp",
+   "linksHash": "9a8b6d4f31",
+   "questionsHash": "bd7e5bc31d",
+   "rulesHash": "cbc389729a"
+  },
+  {
+   "code": "T13-02",
+   "name": "Verify your email",
+   "id": "mac-03a",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "50768a7528",
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f"
+  },
+  {
+   "code": "T13-03",
+   "name": "Email with the code",
+   "id": "mac-03e",
+   "purpose": "verify",
+   "source": "email",
+   "linksHash": "1863ac17ca",
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f"
+  },
+  {
+   "code": "T13-04",
+   "name": "Code entered",
+   "id": "mac-03",
+   "purpose": "verify",
+   "source": "account",
+   "linksHash": "9957aecfb3",
+   "questionsHash": "31a773638c",
+   "rulesHash": "52c5d60d5f"
+  },
+  {
+   "code": "T13-05",
+   "name": "Questions step 1: field, company size",
+   "id": "mac-q1",
+   "purpose": "about",
+   "source": "account",
+   "linksHash": "0d6fa0cc12",
+   "questionsHash": "b6a650db83",
+   "rulesHash": "bb8cecfcc6"
+  },
+  {
+   "code": "T13-06",
+   "name": "Questions step 2: role, tools",
+   "id": "mac-q2",
+   "purpose": "about",
+   "source": "account",
+   "linksHash": "7bb0eabc2c",
+   "questionsHash": "b6a650db83",
+   "rulesHash": "bb8cecfcc6"
+  },
+  {
+   "code": "T13-07",
+   "name": "Welcome to Lumion AI",
+   "id": "ai-g0",
+   "purpose": "onboard",
+   "source": "webapp",
+   "linksHash": "4cd1a4ba3c",
+   "questionsHash": "22c98e6f48",
+   "rulesHash": "c0ead424df"
+  },
+  {
+   "code": "T13-08",
+   "name": "Guide 1: open a sample render",
+   "id": "ai-g1",
+   "purpose": "onboard",
+   "source": "webapp",
+   "linksHash": "eb2b8c69c1",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-09",
+   "name": "Guide 2: open AI Edits",
+   "id": "ai-g2",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "e55ec3c64c",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-10",
+   "name": "Guide 3: choose Enhance",
+   "id": "ai-g3",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "318b49bb01",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-11",
+   "name": "Guide 4: check the image",
+   "id": "ai-g4",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "6f128bb5a2",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-12",
+   "name": "Guide 5: settings, then Enhance",
+   "id": "ai-g5",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "addb6b313c",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-13",
+   "name": "Guide: enhancing, while you wait",
+   "id": "ai-g6",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "cc1e94a24d",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-14",
+   "name": "Guide 6: your first AI edit is ready",
+   "id": "ai-g7",
+   "purpose": "ai",
+   "source": "webapp",
+   "linksHash": "25f7bc9d59",
+   "questionsHash": "a249d92dfe",
+   "rulesHash": "6bbb0459d9"
+  },
+  {
+   "code": "T13-15",
+   "name": "Guide 7: share it",
+   "id": "ai-g8",
+   "purpose": "share",
+   "source": "webapp",
+   "linksHash": "27e1665516",
+   "questionsHash": "bbb87104f4",
+   "rulesHash": "687b70bce1"
+  },
+  {
+   "code": "T13-16",
+   "name": "Guide complete",
+   "id": "ai-g9",
+   "purpose": "onboard",
+   "source": "webapp",
+   "linksHash": "622dd5d72c",
+   "questionsHash": "95d57f9545",
+   "rulesHash": "3846b7288b"
+  },
+  {
+   "code": "T13-17",
+   "name": "Web home, signed in (Alpha capture, free plan prompts)",
+   "id": "mac-ca-01",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "bc515fdfa0",
+   "questionsHash": "a7fc1bf578",
+   "rulesHash": "238eda2e6f"
+  },
+  {
+   "code": "T13-18",
+   "name": "AI Tools (Alpha capture, free plan prompts)",
+   "id": "mac-ca-05",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "1d6e84165a",
+   "questionsHash": "2f3c630df0",
+   "rulesHash": "0d340e5df9"
+  },
+  {
+   "code": "T13-19",
+   "name": "AI Tools: Image Generator (Alpha capture)",
+   "id": "mac-ca-06",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "1d2c23d8b2",
+   "questionsHash": "2f3c630df0",
+   "rulesHash": "dc00ac88fd"
+  },
+  {
+   "code": "T13-20",
+   "name": "Usage: Lumion AI Free",
+   "id": "mac-u1",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "e482f416d1",
+   "questionsHash": "950c249049",
+   "rulesHash": "c57a642390"
+  },
+  {
+   "code": "T13-21",
+   "name": "AI Tools: 2 free AI actions left",
+   "id": "mac-u2",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "a2b44ed5f7",
+   "questionsHash": "0cfd2f5c45",
+   "rulesHash": "2792816549"
+  },
+  {
+   "code": "T13-22",
+   "name": "Out of free AI actions: upgrade to Lumion AI",
+   "id": "mac-u3",
+   "purpose": "explore",
+   "source": "webapp",
+   "linksHash": "8a8607a3ac",
+   "questionsHash": "9034196e0a",
+   "rulesHash": "2a0c3b1d2a"
+  }
+ ]
+}
