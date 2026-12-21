@@ -6,11 +6,14 @@
       Make it with:  node tools/render-live-images.cjs <out-dir>   then publish it with the code.
    3. a drawn (LIVE) screen renders empty, blank or all black; screens added after T13 must also fit 1440 px wide
    4. a screen that has click areas shows none on the page (hot area outside 0..1)
-   5. the stage is not tall enough when the picture is stubbed in (checked in the browser with a stub for every picture)
+   5. (screens matching NEW) the stage is not tall enough, the drawn screen leaves a black band in the frame (must be 1440 x 978),
+      or a click area does not sit over a button or link
    Never opens a picture to look at it: it measures them. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
 const root = path.resolve(__dirname, '..');
+/* Screens added after T13: checked in full. Add the id prefix of every new drawn journey here. */
+const NEW = /^(buy-|em-)/;
 const have = new Set(fs.readFileSync(path.join(__dirname, 'artifact-images.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#'));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 let stubFor = () => null;
@@ -31,7 +34,7 @@ const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.
   const real = errs.filter(e => !/Failed to load resource/.test(e)); real.forEach(e => fails.push('page error: ' + e));
   info.tagsMissing.forEach(i => fails.push('no tag: ' + i));
   // keep known old gaps out of the way: they are listed by check-plan.cjs. New ones are reported only for T14 and later journeys' screens.
-  info.bad.filter(x => /^(buy-|em-)/.test(x)).forEach(x => fails.push('click target: ' + x));
+  info.bad.filter(x => NEW.test(x)).forEach(x => fails.push('click target: ' + x));
   info.steps.forEach(s => { if (!have.has(s.src)) fails.push('picture missing in the artifact: ' + s.src + ' (' + s.id + ', ' + s.journey + ')'); });
   // render every drawn screen on its own and measure it
   const live = info.steps.filter(s => s.live);
@@ -52,12 +55,23 @@ const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.
   // in the browser, with every picture stubbed: the stage must have a real height on every screen of the new journeys
   const stubs = {};
   for (const H of new Set(info.steps.map(x => x.H || 978).concat([900, 978]))) stubs[H] = Buffer.from(await p.evaluate(async H => { const c = document.createElement('canvas'); c.width = 1440; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#ccc'; x.fillRect(0, 0, 1440, H); return c.toDataURL('image/png').split(',')[1]; }, H), 'base64');
-  stubFor = rel => { const s = info.steps.find(x => x.src === rel); return stubs[(s && s.H) || (/^(buy-|em-)/.test((s && s.id) || '') ? 900 : 978)] || stubs[978]; };
-  const check = info.steps.filter(s => /^(buy-|em-)/.test(s.id));
+  stubFor = rel => { const s = info.steps.find(x => x.src === rel); return stubs[(s && s.H) || (978)] || stubs[978]; };
+  const check = info.steps.filter(s => NEW.test(s.id));
   for (const s of check) {
     await p.goto(BASE + '/index.html#' + s.id); await p.waitForTimeout(2500);
-    const r = await p.evaluate(() => { const st = document.getElementById('stage'), f = document.querySelector('.lvw iframe'); return { h: st.clientHeight, ih: f ? f.getBoundingClientRect().height : 0 }; });
+    const r = await p.evaluate(() => {
+      const st = document.getElementById('stage'), f = document.querySelector('.lvw iframe'), vp = document.querySelector('.vp');
+      const out = { h: st.clientHeight, ih: f ? f.getBoundingClientRect().height : 0, vh: vp ? vp.getBoundingClientRect().height : 0, wrong: [] };
+      const d = f && f.contentDocument; const sc = f ? f.getBoundingClientRect().width / 1440 : 1;
+      if (d) (0, eval)('D').hot[(0, eval)('D').flows[(0, eval)('f')].steps[(0, eval)('s')].id].forEach(a => {
+        const x = (a[0] + a[2] / 2) * 1440, y = (a[1] + a[3] / 2) * (f.getBoundingClientRect().height / sc), e = d.elementFromPoint(x, y);
+        if (!e || !e.closest('.btn,.alt,.sec,.nx,.sso,u,a,button')) out.wrong.push(a[5] + ' -> ' + (e ? e.tagName + '.' + e.className : 'nothing'));
+      });
+      return out;
+    });
     if (r.h < 100) fails.push('stage collapsed to ' + r.h + ' px on ' + s.id + ': the picture does not size it (stubbed here, so this is a page problem)');
+    if (r.vh && r.ih && Math.abs(r.vh - r.ih) > 3) fails.push('black band on ' + s.id + ': the drawn screen is ' + Math.round(r.ih) + ' px high in a ' + Math.round(r.vh) + ' px frame (draw it at 1440 x 978)');
+    r.wrong.forEach(w => fails.push('click area not over a button or link on ' + s.id + ': ' + w));
   }
   await b.close(); server.close();
   console.log('screens checked:', info.steps.length, '| drawn screens measured:', live.length, '| new journey screens opened:', check.length);
