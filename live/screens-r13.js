@@ -4,7 +4,7 @@
    A Pro trial is only ever pointed at Lumion Pro. Proposed and drawn, not captures. Service-style emails, no tracking pixels drawn. */
 (function () {
   var G = 'Free trial · proposed', FLOW = 'Trial emails: day 1, day 3 and day 7';
-  var W = 1440, H = 900;
+  var W = 1440, H = 978; /* the page frame is 1440 x 978: a shorter screen leaves a black band under it */
   var R = function (x, y, w, h, t, l) { return [x / W, y / H, w / W, h / H, t, l]; };
   var CSS = '<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:' + W + 'px;height:' + H + 'px;position:relative;overflow:hidden;background:#eef1f6;color:#1b2a41}' +
     '.hd{position:absolute;left:300px;top:40px;width:840px;font-size:14px;line-height:24px;color:#5b6a82}.hd b{color:#1b2a41}.hd .s{font-size:22px;font-weight:700;color:#1b2a41;line-height:30px;margin-bottom:6px}' +
@@ -12,7 +12,7 @@
     '.m .lg{font-weight:800;font-size:20px;letter-spacing:.02em;margin-bottom:26px}.m h1{margin:0 0 14px;font-size:30px;line-height:38px}.m p{margin:0 0 14px;font-size:16.5px;line-height:25px;color:#3d4c66}' +
     '.btn{position:absolute;background:#2f6df0;color:#fff;font-weight:700;font-size:16px;text-align:center;border-radius:6px}.alt{position:absolute;color:#2f6df0;font-weight:600;font-size:15.5px}' +
     '.box{border:1px solid #cfe0ff;background:#f1f6ff;border-radius:8px;padding:14px 18px;font-size:15.5px;line-height:24px;color:#1b2a41;margin:6px 0 14px}.foot{position:absolute;left:56px;bottom:22px;font-size:12.5px;color:#8a97ac}' +
-    '.nx{position:absolute;left:300px;top:800px;width:840px;text-align:center;font-size:14px;color:#5b6a82}.nx u{color:#2f6df0;font-weight:600;text-decoration:none}' +
+    '.nx{position:absolute;left:300px;top:810px;width:840px;height:30px;line-height:30px;text-align:center;font-size:14px;color:#5b6a82}.nx u{color:#2f6df0;font-weight:600;text-decoration:none}' +
     '.tag{position:absolute;right:16px;bottom:14px;background:#fff7e0;color:#7a5600;font-weight:600;font-size:13px;padding:7px 11px;border-radius:5px;border:1px solid #f0d78a;z-index:9}</style>';
   var TAG = '<div class=tag>Proposed email, drawn. Not a capture.</div>';
   var hd = function (when, subj, sent) { return '<div class=hd><div class=s>' + subj + '</div><b>Lumion</b> &lt;hello@lumion.com&gt; &middot; to maria.lopez@studio.example<br>' + when + ' &middot; ' + sent + '</div>'; };
@@ -27,7 +27,7 @@
     '<p>Lumion Pro needs a Windows PC. Not sure yours is ready? Run the free system check first.</p>' + FOOT + '</div>' +
     '<div class=btn style="left:356px;top:600px;width:280px;height:50px;line-height:50px">Download Lumion Pro</div><div class=alt style="left:670px;top:614px">Check my PC first</div>' +
     '<div class=nx>Next, if there is still no first render on day 3: <u>Day 3 email</u></div>' + TAG,
-    [R(356, 600, 280, 50, 'new-01', 'Download Lumion Pro'), R(670, 610, 160, 26, 'new-04d', 'Check my PC first'), R(580, 795, 140, 28, 'em-d3', 'Later: day 3 email')]);
+    [R(356, 600, 280, 50, 'new-01', 'Download Lumion Pro'), R(670, 610, 160, 26, 'tn-108-22372', 'Check my PC first'), R(300, 810, 840, 30, 'em-d3', 'Later: day 3 email')]);
 
   def('em-d3', hd('Day 3', 'Make your first render in 5 minutes', 'Sent if the user signed in but has not made a first render yet') +
     '<div class=m><div class=lg>LUMION</div><h1>Your first render is a few clicks away</h1><p>You are signed in, so you are nearly there. The guide opens an example project, places a tree and a person, and takes your first photo.</p>' +
@@ -35,7 +35,7 @@
     '<p>When the render finishes it appears on the Lumion web app, where you can polish it with AI and share it.</p>' + FOOT + '</div>' +
     '<div class=btn style="left:356px;top:560px;width:280px;height:50px;line-height:50px">Start the guide</div>' +
     '<div class=nx>Next, on day 7: <u>Day 7 email</u></div>' + TAG,
-    [R(356, 560, 280, 50, 'new-w0', 'Start the guide'), R(640, 795, 110, 28, 'em-d7', 'Later: day 7 email')]);
+    [R(356, 560, 280, 50, 'new-w0', 'Start the guide'), R(300, 810, 840, 30, 'em-d7', 'Later: day 7 email')]);
 
   def('em-d7', hd('Day 7', '7 days left: your trial offer', 'Sent to every trial user on day 7, the same offer as the 7 days left screen in the app') +
     '<div class=m><div class=lg>LUMION</div><h1>7 days left in your Lumion Pro trial</h1><p>Keep what you have started. Buy Lumion Pro before your trial ends and get 20% off the first year.</p>' +
@@ -43,7 +43,7 @@
     '<p>Your renders stay on the Lumion web app. Your projects open in Lumion Pro for as long as you have a licence.</p>' + FOOT + '</div>' +
     '<div class=btn style="left:356px;top:572px;width:300px;height:50px;line-height:50px">Buy Lumion Pro, &euro;799</div><div class=alt style="left:690px;top:586px">Compare plans</div>' +
     '<div class=nx>Later, with 3 days left, the same offer appears in the app: <u>3 days left</u></div>' + TAG,
-    [R(356, 572, 300, 50, 'new-15d', 'Buy Lumion Pro, trial offer'), R(690, 582, 130, 26, 'new-19', 'Compare plans'), R(700, 795, 90, 28, 'new-t3', 'Later: 3 days left in the app')]);
+    [R(356, 572, 300, 50, 'new-15d', 'Buy Lumion Pro, trial offer'), R(690, 582, 130, 26, 'new-19', 'Compare plans'), R(300, 810, 840, 30, 'new-t3', 'Later: 3 days left in the app')]);
 
   var TP = {
     em_d1: { title: 'Day 1 email: no first sign-in yet (proposed)', data: [['Sent 24 hours after the code is verified, only if Lumion Pro has not been signed in', 'HubSpot workflow, licensing'], ['Event: email_sent, clicked (source: trial_day1)', 'HubSpot and GA4']],

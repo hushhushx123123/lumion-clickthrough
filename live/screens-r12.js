@@ -5,7 +5,7 @@
    Replace them with captures of the live checkout when they are available. */
 (function () {
   var G = 'Free trial · proposed', FLOW = 'Buy: from the trial to a full licence';
-  var W = 1440, H = 900;
+  var W = 1440, H = 978; /* the page frame is 1440 x 978: a shorter screen leaves a black band under it */
   var R = function (x, y, w, h, t, l) { return [x / W, y / H, w / W, h / H, t, l]; };
   var CSS = '<style>*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:' + W + 'px;height:' + H + 'px;position:relative;overflow:hidden;background:#f4f6fa;color:#1b2a41}' +
     '.top{position:absolute;left:0;top:0;width:100%;height:64px;background:#fff;border-bottom:1px solid #dde3ee;padding:0 40px;line-height:64px;font-size:15px;color:#5b6a82}.top .lg{font-weight:800;color:#1b2a41;font-size:22px;letter-spacing:.02em;margin-right:28px}' +
