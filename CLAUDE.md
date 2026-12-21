@@ -9,6 +9,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
 - `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
+- `tools/qa-screens.cjs`: the QA gate (rule 9). `tools/render-live-images.cjs`: makes pictures for drawn screens. `tools/artifact-images.txt`: every picture that exists in the published artifacts.
 - `tools/check-plan.cjs`: drift check against the plan doc (see rule 6). `tools/plan-codes.txt` = codes copied from the doc, `tools/plan-accepted.txt` = accepted drift.
 - `live/fonts.css`: base64 font. Never open it.
 - Images are NOT in this repo. They live in the published artifact (`live/img/*.webp`, `live/*.jpg`).
@@ -23,6 +24,11 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 5. T codes are stable: new journeys go at the end (next is T16). The plan doc links to them.
 6. After any change to screens, links or tags, run `node tools/check-plan.cjs`. It rewrites `tools/screens.tsv`, compares with `tools/plan-codes.txt`, and checks page errors, click targets, tags. Update the plan doc and `plan-codes.txt` for any new code.
 7. One commit per change, with a short message. Publish from a clean commit.
+9. QA gate, no exceptions: before any file goes to staging or is shown to Hush, run `node tools/qa-screens.cjs` and it must print "QA passed".
+   Every screen needs a picture: the page sizes the stage from it, and a screen without one shows as a big black box (this happened with T14 and T15).
+   A new drawn screen therefore ships with its picture: `node tools/render-live-images.cjs <dir>`, publish `<dir>/live/img/*` with the code, add the paths to `tools/artifact-images.txt`.
+   After each publish, `list_files` on the target and confirm every path QA needs is there. Report what QA ran; never say "done" on code alone.
+   For new or changed screens also get an independent review by one subagent that sees only the page and the QA output, not my conclusions.
 8. Publish to staging first (see `STAGING.md`), publish to the shared artifact only after Hush has tested it.
 
 ## Conventions
