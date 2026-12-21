@@ -1,0 +1,14 @@
+{
+  "name": "lumion-clickthrough",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node tools/export.js",
+    "test": "node tools/test.js",
+    "drift": "node tools/drift.js",
+    "check": "node tools/test.js && node tools/export.js && node tools/drift.js",
+    "images": "node tools/images.js",
+    "publish:plan": "node tools/publish-plan.js"
+  },
+  "devDependencies": { "puppeteer-core": "^23.0.0" }
+}

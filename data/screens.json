@@ -1,0 +1,5374 @@
+{
+ "flows": [
+  {
+   "index": 0,
+   "group": "Free trial · proposed",
+   "name": "Trial page to first render",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T1-01",
+     "id": "new-00",
+     "name": "Homepage",
+     "topic": "newhome",
+     "purpose": "discover",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start for free",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion Pro",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Get Lumion Pro, AI included",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Pricing",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T1-02",
+     "id": "new-15",
+     "name": "Pricing (optional stop)",
+     "topic": "newprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start 14-day free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "3 years",
+       "to": "new-15f",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Floating seat",
+       "to": "new-15x1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T1-03",
+     "id": "new-15f",
+     "name": "Pricing, 3 years (optional stop)",
+     "topic": "newprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start 14-day free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "1 year",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Floating seat",
+       "to": "new-15x3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T1-04",
+     "id": "new-01",
+     "name": "Download page",
+     "topic": "newpage",
+     "purpose": "install",
+     "source": "site",
+     "links": [
+      {
+       "label": "Download for Windows",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Mac or phone",
+       "to": "new-04m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Start for free",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Pricing",
+       "to": "new-15",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Lumion home",
+       "to": "new-00",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T1-05",
+     "id": "new-04a",
+     "name": "Create account",
+     "topic": "newacct",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "you@company.com",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Your Lumion Pro download is starting",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "T1-06",
+     "id": "new-04f",
+     "name": "Form filled in",
+     "topic": "newacct",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-03a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Email already registered",
+       "to": "tn-108-22973",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "School email (student)",
+       "to": "tn-108-23406",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Disposable email",
+       "to": "tn-108-23026",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Country with a local partner",
+       "to": "tn-108-23310",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Country not available",
+       "to": "tn-108-23079",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "T1-07",
+     "id": "new-03a",
+     "name": "Verify your email",
+     "topic": "newverify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Check your inbox",
+       "to": "new-03e",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Send a new code",
+       "to": "tn-462-10277",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "T1-08",
+     "id": "new-03e",
+     "name": "Email with the code",
+     "topic": "newverify",
+     "purpose": "verify",
+     "source": "email",
+     "links": [
+      {
+       "label": "Verify my email",
+       "to": "new-03",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "code": "T1-09",
+     "id": "new-03",
+     "name": "Code entered",
+     "topic": "newverify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Verify email",
+       "to": "new-q1",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "code": "T1-10",
+     "id": "new-q1",
+     "name": "Questions step 1: field, company size",
+     "topic": "newquest",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "new-q2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip for now",
+       "to": "new-q2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "code": "T1-11",
+     "id": "new-q2",
+     "name": "Questions step 2: role, tools",
+     "topic": "newquest",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back",
+       "to": "new-q1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Finish",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip for now",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "code": "T1-12",
+     "id": "new-04d",
+     "name": "You are all set",
+     "topic": "newready",
+     "purpose": "onboard",
+     "source": "account",
+     "links": [
+      {
+       "label": "Open Lumion Pro",
+       "to": "new-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Send the link to my PC",
+       "to": "new-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Open Lumion",
+       "to": "new-ca1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Run the benchmark",
+       "to": "tn-108-22372",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "code": "T1-13",
+     "id": "new-03w",
+     "name": "Welcome email",
+     "topic": "newwelcome",
+     "purpose": "onboard",
+     "source": "email",
+     "links": [
+      {
+       "label": "Download Lumion Pro",
+       "to": "new-07",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Open Lumion",
+       "to": "new-ca1",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "code": "T1-14",
+     "id": "new-07",
+     "name": "Desktop: install, no code",
+     "topic": "newinst",
+     "purpose": "install",
+     "source": "installer",
+     "links": [
+      {
+       "label": "Installing Lumion Pro",
+       "to": "new-07s",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "code": "T1-15",
+     "id": "new-07s",
+     "name": "Sign in to Lumion Pro",
+     "topic": "newinst",
+     "purpose": "signin",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Sign in",
+       "to": "new-07c",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "code": "T1-16",
+     "id": "new-07c",
+     "name": "Web: connecting Lumion Pro to your account",
+     "topic": "newinst",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Signed in on this browser",
+       "to": "new-07d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Not signed in",
+       "to": "new-07e",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "code": "T1-17",
+     "id": "new-07e",
+     "name": "Web: not signed in, sign in",
+     "topic": "newinst",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Sign in",
+       "to": "new-07d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Continue with Google",
+       "to": "new-07d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-07d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-04a",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "code": "T1-18",
+     "id": "new-07d",
+     "name": "Web: signed in, success",
+     "topic": "newinst",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back to Lumion Pro",
+       "to": "new-w0",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "code": "T1-19",
+     "id": "new-w0",
+     "name": "Welcome: choose how to start",
+     "topic": "newwelcomechoice",
+     "purpose": "onboard",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Start with an example",
+       "to": "new-h1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Go to Home",
+       "to": "new-h1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "code": "T1-20",
+     "id": "new-h1",
+     "name": "Pro opens on Home",
+     "topic": "newprohome",
+     "purpose": "onboard",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Use example project",
+       "to": "new-h2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade plan",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "code": "T1-21",
+     "id": "new-h2",
+     "name": "Pick the example project",
+     "topic": "newprohome",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "High Rise Development",
+       "to": "new-o1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade plan",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "code": "T1-22",
+     "id": "new-o1",
+     "name": "Place a tree: open the tools",
+     "topic": "newobjects",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Tree tool",
+       "to": "new-o2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "code": "T1-23",
+     "id": "new-o2",
+     "name": "Place a tree: pick a tree",
+     "topic": "newobjects",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "American Elm",
+       "to": "new-o3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "code": "T1-24",
+     "id": "new-o3",
+     "name": "Add a person: open the tools",
+     "topic": "newobjects",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "People and animals tool",
+       "to": "new-o4",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "code": "T1-25",
+     "id": "new-o4",
+     "name": "Add a person: pick the man with the dog",
+     "topic": "newobjects",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Man Caucasian 0024 Dog",
+       "to": "new-h3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "code": "T1-26",
+     "id": "new-h3",
+     "name": "Model view: open Photo mode",
+     "topic": "newprorender",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Photo mode",
+       "to": "new-p1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 27,
+     "code": "T1-27",
+     "id": "new-p1",
+     "name": "Photo mode: pick a look, render",
+     "topic": "newprorender",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Render",
+       "to": "new-p2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "code": "T1-28",
+     "id": "new-p2",
+     "name": "Render photos: size, upload to web",
+     "topic": "newprorender",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Desktop 1920x1080",
+       "to": "new-p3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 29,
+     "code": "T1-29",
+     "id": "new-p3",
+     "name": "Rendering",
+     "topic": "newprorender",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Render finishes",
+       "to": "new-p4",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "code": "T1-30",
+     "id": "new-p4",
+     "name": "Rendering complete, uploading",
+     "topic": "newprodone",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Upload finishes",
+       "to": "new-p5",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 31,
+     "code": "T1-31",
+     "id": "new-p5",
+     "name": "Rendering complete: Open cloud",
+     "topic": "newprodone",
+     "purpose": "build",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Open cloud",
+       "to": "new-k1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "code": "T1-32",
+     "id": "new-k1",
+     "name": "Web: the render has arrived",
+     "topic": "newcloudview",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "AI Edits",
+       "to": "new-k2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 33,
+     "code": "T1-33",
+     "id": "new-k2",
+     "name": "Web: choose an AI edit",
+     "topic": "newcloudai",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Enhance",
+       "to": "new-k3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "code": "T1-34",
+     "id": "new-k3",
+     "name": "Web: image compatibility",
+     "topic": "newcloudai",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "new-k4",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 35,
+     "code": "T1-35",
+     "id": "new-k4",
+     "name": "Web: enhancement settings",
+     "topic": "newcloudai",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Enhance",
+       "to": "new-k5",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "code": "T1-36",
+     "id": "new-k5",
+     "name": "Web: enhancement in progress",
+     "topic": "newcloudai",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Continue in background",
+       "to": "new-k6",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 37,
+     "code": "T1-37",
+     "id": "new-k6",
+     "name": "Web: add a comment",
+     "topic": "newcloudshare",
+     "purpose": "share",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Send comment",
+       "to": "new-k7",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "code": "T1-38",
+     "id": "new-k7",
+     "name": "Web: comment added",
+     "topic": "newcloudshare",
+     "purpose": "share",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Share",
+       "to": "new-k8",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 39,
+     "code": "T1-39",
+     "id": "new-k8",
+     "name": "Web: share the render",
+     "topic": "newcloudshare",
+     "purpose": "share",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Copy link",
+       "to": "new-t1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Send invitation",
+       "to": "new-t1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "new-t1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 40,
+     "code": "T1-40",
+     "id": "new-t1",
+     "name": "You are all set: keep building",
+     "topic": "newtrialnudge",
+     "purpose": "onboard",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Open Lumion Pro",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Pro",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 41,
+     "code": "T1-41",
+     "id": "new-15d",
+     "name": "Pricing with the trial offer (optional stop)",
+     "topic": "newprice20",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "3 years",
+       "to": "new-15e",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion Pro · €799 (checkout not drawn)",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Floating seat",
+       "to": "new-15x1t",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "code": "T1-42",
+     "id": "new-15e",
+     "name": "Pricing with the trial offer, 3 years (optional stop)",
+     "topic": "newprice20",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "1 year",
+       "to": "new-15d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion Pro · €1,918 (checkout not drawn)",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Floating seat",
+       "to": "new-15x3t",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 43,
+     "code": "T1-43",
+     "id": "new-t2",
+     "name": "Web: trial pill stays in the header",
+     "topic": "newtrialpill",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Pro trial",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "code": "T1-44",
+     "id": "new-t3",
+     "name": "Later: 3 days left",
+     "topic": "newtriallast",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Buy Pro",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Remind me later",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 45,
+     "code": "T1-45",
+     "id": "new-18",
+     "name": "Trial status",
+     "topic": "newusage",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Buy Pro",
+       "to": "new-19",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Upgrade plan",
+       "to": "new-19",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Pro trial",
+       "to": "new-18",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-04",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Home: trial banner",
+       "to": "tn-108-22059",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "code": "T1-46",
+     "id": "new-19",
+     "name": "Compare plans",
+     "topic": "newplans",
+     "purpose": "plans",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Buy Pro",
+       "to": "new-15d",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion AI",
+       "to": "new-15d",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "×",
+       "to": "new-18",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 47,
+     "code": "T1-47",
+     "id": "new-06z",
+     "name": "Out of AI actions",
+     "topic": "newaiout",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Buy Pro, 20% off",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Keep rendering",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "group": "Free trial · proposed",
+   "name": "Sign up with Google",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T2-01",
+     "id": "new-04a",
+     "name": "Create account",
+     "topic": "newacct",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "you@company.com",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Your Lumion Pro download is starting",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T2-02",
+     "id": "new-02g",
+     "name": "Google: choose account",
+     "topic": "newsso",
+     "purpose": "signup",
+     "source": "provider",
+     "links": [
+      {
+       "label": "Choose account",
+       "to": "new-02h",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T2-03",
+     "id": "new-02h",
+     "name": "Finish creating your account",
+     "topic": "newsso",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Create account",
+       "to": "new-q1",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "group": "Free trial · proposed",
+   "name": "Sign up with Microsoft",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T3-01",
+     "id": "new-04a",
+     "name": "Create account",
+     "topic": "newacct",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "you@company.com",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Your Lumion Pro download is starting",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T3-02",
+     "id": "new-02m",
+     "name": "Microsoft: choose account",
+     "topic": "newsso",
+     "purpose": "signup",
+     "source": "provider",
+     "links": [
+      {
+       "label": "Choose account",
+       "to": "new-02h",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "group": "Free trial · proposed",
+   "name": "Side branches",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T4-01",
+     "id": "new-03x",
+     "name": "Wrong or expired code",
+     "topic": "newverify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Send a new code",
+       "to": "new-03e",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Verify email (code wrong again)",
+       "to": "tn-462-10686",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T4-02",
+     "id": "new-q3",
+     "name": "Questions asked again after a skip",
+     "topic": "newquest3",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip for now",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T4-03",
+     "id": "new-ca1",
+     "name": "Web home: trial not activated yet",
+     "topic": "newalmost",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Open Lumion",
+       "to": "new-09",
+       "via": "hot",
+       "exists": false
+      },
+      {
+       "label": "Download again",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T4-04",
+     "id": "new-11",
+     "name": "Existing account",
+     "topic": "newside",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Wrong password",
+       "to": "tn-471-11382",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Forgot password",
+       "to": "tn-471-11521",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-04a",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T4-05",
+     "id": "new-12",
+     "name": "Student or educator",
+     "topic": "newside",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with the trial",
+       "to": "new-q1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "T4-06",
+     "id": "new-13",
+     "name": "Partner country (trial page)",
+     "topic": "newpartner",
+     "purpose": "eligibility",
+     "source": "site",
+     "links": [
+      {
+       "label": "Buy Lumion Pro",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start free trial",
+       "to": "new-04a",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Pricing",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-04",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "T4-07",
+     "id": "new-01m",
+     "name": "Mac or phone: download page",
+     "topic": "newfallback",
+     "purpose": "discover",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start Lumion AI free",
+       "to": "ai-g0",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Email me the Pro link",
+       "to": "ai-g0",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Start for free",
+       "to": "ai-g0",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Pricing",
+       "to": "new-15",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Lumion home",
+       "to": "new-00",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "T4-08",
+     "id": "new-04m",
+     "name": "Mac or phone: start free",
+     "topic": "newfallback",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "mac-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "mac-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "you@company.com",
+       "to": "mac-03a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Start free",
+       "to": "mac-03a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "code": "T4-09",
+     "id": "new-17",
+     "name": "Larger firm: setup call (in the app)",
+     "topic": "newsales",
+     "purpose": "about",
+     "source": "desktop",
+     "links": [
+      {
+       "label": "Not now, back to my render",
+       "to": "new-06",
+       "via": "live",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "code": "T4-10",
+     "id": "new-14",
+     "name": "Trial already used",
+     "topic": "newside",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Buy Lumion Pro",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "code": "T4-11",
+     "id": "new-16",
+     "name": "Trial ended",
+     "topic": "newexpired",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Buy Lumion Pro",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "group": "Free trial · new design",
+   "name": "Sign up by email",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N1-01",
+     "id": "108-21556",
+     "name": "Create account",
+     "topic": "register",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-21662",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Button",
+       "to": "108-21847",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N1-02",
+     "id": "108-21662",
+     "name": "Form filled in",
+     "topic": "register",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-21715",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Button",
+       "to": "108-21847",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N1-03",
+     "id": "108-21715",
+     "name": "Check your inbox",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-21800",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N1-04",
+     "id": "108-21800",
+     "name": "Code entry",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-22193",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N1-05",
+     "id": "108-22193",
+     "name": "Welcome questions",
+     "topic": "onboard",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "108-21849",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "N1-06",
+     "id": "471-11833",
+     "name": "Education licence offer",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-21849",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "N1-07",
+     "id": "108-21849",
+     "name": "Download the installer",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Download",
+       "to": "108-21919",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "N1-08",
+     "id": "108-21919",
+     "name": "Download started",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "group": "Free trial · new design",
+   "name": "Sign up with Google",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N2-01",
+     "id": "108-21609",
+     "name": "Create account",
+     "topic": "register",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-21847",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N2-02",
+     "id": "108-21847",
+     "name": "Google sign-in",
+     "topic": "google",
+     "purpose": "signup",
+     "source": "provider",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-21762",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N2-03",
+     "id": "108-21762",
+     "name": "Select country",
+     "topic": "google",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "462-9695",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N2-04",
+     "id": "462-9695",
+     "name": "Welcome questions",
+     "topic": "onboard",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-21884",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N2-05",
+     "id": "108-21884",
+     "name": "Download the installer",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Download",
+       "to": "543-23416",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "N2-06",
+     "id": "543-23416",
+     "name": "Download started",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "group": "Free trial · new design",
+   "name": "Onboarding questions",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N3-01",
+     "id": "543-23214",
+     "name": "Step 1 of 2",
+     "topic": "onboard",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "543-23281",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N3-02",
+     "id": "543-23281",
+     "name": "Step 2 of 2",
+     "topic": "onboard",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-21849",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N3-03",
+     "id": "462-10063",
+     "name": "Asked again after skip",
+     "topic": "onboard",
+     "purpose": "about",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "group": "Free trial · new design",
+   "name": "System benchmark",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N4-01",
+     "id": "108-22372",
+     "name": "Checking performance",
+     "topic": "benchmark",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-22405",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N4-02",
+     "id": "108-22405",
+     "name": "Not ready",
+     "topic": "benchmark",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-22468",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N4-03",
+     "id": "108-22468",
+     "name": "Ready",
+     "topic": "benchmark",
+     "purpose": "install",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "group": "Free trial · new design",
+   "name": "Trial status",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N5-01",
+     "id": "108-22005",
+     "name": "Not activated yet",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N5-02",
+     "id": "108-22059",
+     "name": "Trial started",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N5-03",
+     "id": "108-22093",
+     "name": "7 days left",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N5-04",
+     "id": "108-22127",
+     "name": "Expired, can extend",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N5-05",
+     "id": "462-11171",
+     "name": "Expired, no extension",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "N5-06",
+     "id": "108-22039",
+     "name": "New version for subscribers",
+     "topic": "trial",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "group": "Free trial · new design",
+   "name": "Existing account",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N6-01",
+     "id": "108-22872",
+     "name": "Registration",
+     "topic": "edge",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-22973",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Text Link",
+       "to": "108-22925",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N6-02",
+     "id": "108-22925",
+     "name": "Sign in",
+     "topic": "edge",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-22799",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N6-03",
+     "id": "108-22799",
+     "name": "Download page",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Download",
+       "to": "543-23485",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N6-04",
+     "id": "543-23485",
+     "name": "Download started",
+     "topic": "download",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-22973",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N6-05",
+     "id": "108-22973",
+     "name": "Email already used",
+     "topic": "edge",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11382",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "N6-06",
+     "id": "471-11382",
+     "name": "Wrong email or password",
+     "topic": "edge",
+     "purpose": "signin",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "group": "Free trial · new design",
+   "name": "Trial already used",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N7-01",
+     "id": "108-22697",
+     "name": "Registration",
+     "topic": "edge",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-23384",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Text Link",
+       "to": "108-22750",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N7-02",
+     "id": "108-22750",
+     "name": "Sign in",
+     "topic": "edge",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23384",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N7-03",
+     "id": "108-23384",
+     "name": "Already used a trial",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11967",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N7-04",
+     "id": "471-11967",
+     "name": "Expired dashboard",
+     "topic": "trial",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade",
+       "to": "905-4322",
+       "via": "hot",
+       "exists": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "group": "Free trial · new design",
+   "name": "Country, email and student rules",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N8-01",
+     "id": "108-23406",
+     "name": "Student-eligible sign-up",
+     "topic": "register",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-23459",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N8-02",
+     "id": "108-23459",
+     "name": "Verification",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Button",
+       "to": "108-22648",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N8-03",
+     "id": "108-22648",
+     "name": "Education licence offer",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23310",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N8-04",
+     "id": "108-23310",
+     "name": "Partner country",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23185",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N8-05",
+     "id": "108-23185",
+     "name": "Local partner pop-up",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23132",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "N8-06",
+     "id": "108-23132",
+     "name": "Partner country, inline error",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23079",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "N8-07",
+     "id": "108-23079",
+     "name": "Country unavailable",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "108-23026",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "N8-08",
+     "id": "108-23026",
+     "name": "Disposable email",
+     "topic": "edge",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "group": "Free trial · new design",
+   "name": "Verification code states",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N9-01",
+     "id": "462-10277",
+     "name": "Resend available",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "462-10771",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N9-02",
+     "id": "462-10771",
+     "name": "New code sent",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "462-10686",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N9-03",
+     "id": "462-10686",
+     "name": "Wrong code",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "462-10609",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N9-04",
+     "id": "462-10609",
+     "name": "Wrong 3 times",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "462-10478",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N9-05",
+     "id": "462-10478",
+     "name": "Limit reached",
+     "topic": "verify",
+     "purpose": "verify",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "group": "Free trial · new design",
+   "name": "Password reset",
+   "steps": [
+    {
+     "n": 1,
+     "code": "N10-01",
+     "id": "471-11521",
+     "name": "Request link",
+     "topic": "reset",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11584",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "N10-02",
+     "id": "471-11584",
+     "name": "Check your email",
+     "topic": "reset",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11616",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "N10-03",
+     "id": "471-11616",
+     "name": "New password",
+     "topic": "reset",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11809",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "N10-04",
+     "id": "471-11809",
+     "name": "Password updated",
+     "topic": "reset",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Next screen",
+       "to": "471-11781",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "N10-05",
+     "id": "471-11781",
+     "name": "Link expired",
+     "topic": "reset",
+     "purpose": "signin",
+     "source": "account",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "group": "Free trial · proposed",
+   "name": "Pricing: floating seat",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T5-01",
+     "id": "new-15x1",
+     "name": "Pricing: floating seat, 1 year",
+     "topic": "flprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start 14-day free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "3 years",
+       "to": "new-15x3",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Named-user",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T5-02",
+     "id": "new-15x3",
+     "name": "Pricing: floating seat, 3 years",
+     "topic": "flprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "Start 14-day free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start free trial",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "1 year",
+       "to": "new-15x1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Named-user",
+       "to": "new-15f",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T5-03",
+     "id": "new-15x1t",
+     "name": "Pricing: floating seat, 1 year, trial offer",
+     "topic": "flprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "3 years",
+       "to": "new-15x3t",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion Pro · €799 (checkout not drawn)",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Named-user",
+       "to": "new-15d",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T5-04",
+     "id": "new-15x3t",
+     "name": "Pricing: floating seat, 3 years, trial offer",
+     "topic": "flprice",
+     "purpose": "plans",
+     "source": "site",
+     "links": [
+      {
+       "label": "1 year",
+       "to": "new-15x1t",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Buy Lumion Pro · €1,918 (checkout not drawn)",
+       "to": "new-t2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion logo: homepage",
+       "to": "new-00",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Login",
+       "to": "new-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Start for free (header)",
+       "to": "new-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Named-user",
+       "to": "new-15e",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "group": "Lumion alpha (live)",
+   "name": "Web alpha: signed-in tour",
+   "steps": [
+    {
+     "n": 1,
+     "code": "A1-01",
+     "id": "rival-ca-01",
+     "name": "Web home (signed in)",
+     "topic": "cahome",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download the latest version of Lumion Pro",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "A1-02",
+     "id": "rival-ca-02",
+     "name": "Projects, empty",
+     "topic": "caproj",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "A1-03",
+     "id": "rival-ca-03",
+     "name": "Renders: first-visit pop-up",
+     "topic": "carend",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Close",
+       "to": "rival-ca-04",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "A1-04",
+     "id": "rival-ca-04",
+     "name": "Renders, empty",
+     "topic": "carend",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "A1-05",
+     "id": "rival-ca-05",
+     "name": "AI Tools",
+     "topic": "caai",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Image Generator",
+       "to": "rival-ca-06",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "A1-06",
+     "id": "rival-ca-06",
+     "name": "AI Tools: Image Generator",
+     "topic": "caai",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Close",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "A1-07",
+     "id": "rival-ca-07",
+     "name": "All AI Creations, empty",
+     "topic": "caai",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "A1-08",
+     "id": "rival-ca-08",
+     "name": "Shared with me, empty",
+     "topic": "carec",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "code": "A1-09",
+     "id": "rival-ca-09",
+     "name": "Recent, empty",
+     "topic": "carec",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "code": "A1-10",
+     "id": "rival-ca-10",
+     "name": "What's new",
+     "topic": "carec",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Done",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "code": "A1-11",
+     "id": "rival-ca-11",
+     "name": "Profile menu",
+     "topic": "calic",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "rival-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Manage license",
+       "to": "rival-ca-12",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "code": "A1-12",
+     "id": "rival-ca-12",
+     "name": "Manage Licenses, empty",
+     "topic": "calic",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Back to Dashboard",
+       "to": "rival-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "code": "A1-13",
+     "id": "rival-ca-13",
+     "name": "Download opens the support site",
+     "topic": "cadl",
+     "purpose": "install",
+     "source": "support",
+     "links": []
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "group": "Free trial · proposed",
+   "name": "Verification code problems",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T6-01",
+     "id": "tn-462-10277",
+     "name": "Code screen: resend available",
+     "topic": "br6",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Verify email",
+       "to": "new-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Resend code",
+       "to": "tn-462-10771",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "‹ Back",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Prototype: enter a wrong code",
+       "to": "tn-462-10686",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T6-02",
+     "id": "tn-462-10771",
+     "name": "New code sent",
+     "topic": "br6",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Verify email",
+       "to": "new-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "‹ Back",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Prototype: enter a wrong code",
+       "to": "tn-462-10686",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T6-03",
+     "id": "tn-462-10686",
+     "name": "Wrong code, resend in 19 s",
+     "topic": "br6",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "‹ Back",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Prototype: enter another wrong code",
+       "to": "tn-462-10609",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T6-04",
+     "id": "tn-462-10609",
+     "name": "Wrong three times: ask for a new code",
+     "topic": "br6",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "‹ Back",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Resend code",
+       "to": "tn-462-10771",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Prototype: keep entering wrong codes",
+       "to": "tn-462-10478",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T6-05",
+     "id": "tn-462-10478",
+     "name": "Too many wrong codes: wait 60 minutes",
+     "topic": "br6",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "‹ Back",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "group": "Free trial · proposed",
+   "name": "Existing account and sign-in",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T7-01",
+     "id": "tn-108-22973",
+     "name": "Sign-up: email already registered",
+     "topic": "br7",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "tn-108-22925",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T7-02",
+     "id": "tn-108-22925",
+     "name": "Sign in with email and password",
+     "topic": "br7",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-04d",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Forgot password",
+       "to": "tn-471-11521",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Type a wrong password",
+       "to": "tn-471-11382",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T7-03",
+     "id": "tn-471-11382",
+     "name": "Wrong email or password",
+     "topic": "br7",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-04d",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Forgot password",
+       "to": "tn-471-11521",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-04a",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "group": "Free trial · proposed",
+   "name": "Reset password",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T8-01",
+     "id": "tn-471-11521",
+     "name": "Reset password: ask for the link",
+     "topic": "br8",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Send password reset link",
+       "to": "tn-471-11584",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Back to Sign In",
+       "to": "tn-108-22925",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T8-02",
+     "id": "tn-471-11584",
+     "name": "Check your email",
+     "topic": "br8",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Open the link in the email",
+       "to": "tn-471-11616",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Link opened after 30 minutes",
+       "to": "tn-471-11781",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T8-03",
+     "id": "tn-471-11616",
+     "name": "Create new password",
+     "topic": "br8",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Reset password",
+       "to": "tn-471-11809",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T8-04",
+     "id": "tn-471-11809",
+     "name": "Password updated",
+     "topic": "br8",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue to Sign In",
+       "to": "tn-108-22925",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T8-05",
+     "id": "tn-471-11781",
+     "name": "Link expired",
+     "topic": "br8",
+     "purpose": "signin",
+     "source": "account",
+     "links": [
+      {
+       "label": "Request new link",
+       "to": "tn-471-11521",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "group": "Free trial · proposed",
+   "name": "Device check before install",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T9-01",
+     "id": "tn-108-22372",
+     "name": "Checking your system performance",
+     "topic": "br9",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Cancel benchmark",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Result: device ready",
+       "to": "tn-108-22468",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Result: may not be ready",
+       "to": "tn-108-22405",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T9-02",
+     "id": "tn-108-22468",
+     "name": "Benchmark: device is ready",
+     "topic": "br9",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back to download page",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Go to Lumion Cloud",
+       "to": "new-ca1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T9-03",
+     "id": "tn-108-22405",
+     "name": "Benchmark: device may not be ready",
+     "topic": "br9",
+     "purpose": "install",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back to download page",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Explore virtual machine options (not drawn)",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Contact support (not drawn)",
+       "to": "new-04d",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "group": "Free trial · proposed",
+   "name": "Student or educator route",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T10-01",
+     "id": "tn-108-23406",
+     "name": "Sign-up with a school email",
+     "topic": "br10",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "tn-108-23459",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T10-02",
+     "id": "tn-108-23459",
+     "name": "Check your inbox (school email)",
+     "topic": "br10",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Verify email",
+       "to": "new-12",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "‹ Back",
+       "to": "tn-108-23406",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T10-03",
+     "id": "new-12",
+     "name": "Student or educator",
+     "topic": "br10",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with the trial",
+       "to": "new-q1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "group": "Free trial · proposed",
+   "name": "Country and email rules",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T11-01",
+     "id": "tn-108-23310",
+     "name": "Sign-up: country chosen",
+     "topic": "br11",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "France",
+       "to": "tn-108-23132",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "tn-108-23185",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T11-02",
+     "id": "tn-108-23132",
+     "name": "Partner country: inline message",
+     "topic": "br11",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Go to Partners",
+       "to": "new-13",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "tn-108-23185",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T11-03",
+     "id": "tn-108-23185",
+     "name": "Local partner pop-up",
+     "topic": "br11",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back",
+       "to": "tn-108-23310",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Find my local partner",
+       "to": "new-13",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T11-04",
+     "id": "tn-108-23079",
+     "name": "Country not available",
+     "topic": "br11",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T11-05",
+     "id": "tn-108-23026",
+     "name": "Disposable email refused",
+     "topic": "br11",
+     "purpose": "eligibility",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "new-02g",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "new-02m",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Create account",
+       "to": "new-04f",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "group": "Free trial · proposed",
+   "name": "Trial days left and expiry",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T12-01",
+     "id": "tn-108-22059",
+     "name": "Home: trial has started",
+     "topic": "br12",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Later: 7 days left",
+       "to": "tn-108-22093",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade subscription",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T12-02",
+     "id": "tn-108-22093",
+     "name": "Home: 7 days left, upgrade offer",
+     "topic": "br12",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Later: trial expired",
+       "to": "tn-108-22127",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade with 20% off",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T12-03",
+     "id": "tn-108-22127",
+     "name": "Home: expired, can extend",
+     "topic": "br12",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Later: extension used up",
+       "to": "tn-462-11171",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade subscription",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Extend my free trial with 7 days (confirmation not drawn)",
+       "to": "new-18",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T12-04",
+     "id": "tn-462-11171",
+     "name": "Home: expired, no extension left",
+     "topic": "br12",
+     "purpose": "trial",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade subscription",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Contact support (not drawn)",
+       "to": "new-16",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "group": "Free trial · proposed",
+   "name": "Mac or phone: create the account and start",
+   "steps": [
+    {
+     "n": 1,
+     "code": "T13-01",
+     "id": "new-04m",
+     "name": "Mac or phone: start free (T4-08)",
+     "topic": "newfallback",
+     "purpose": "signup",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue with Google",
+       "to": "mac-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Continue with Microsoft",
+       "to": "mac-q1",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "you@company.com",
+       "to": "mac-03a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Start free",
+       "to": "mac-03a",
+       "via": "live",
+       "exists": true
+      },
+      {
+       "label": "Sign in",
+       "to": "new-11",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "code": "T13-02",
+     "id": "mac-03a",
+     "name": "Verify your email",
+     "topic": "mac_03a",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Check your inbox",
+       "to": "mac-03e",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Send a new code",
+       "to": "tn-462-10277",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "code": "T13-03",
+     "id": "mac-03e",
+     "name": "Email with the code",
+     "topic": "mac_03e",
+     "purpose": "verify",
+     "source": "email",
+     "links": [
+      {
+       "label": "Verify my email",
+       "to": "mac-03",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "code": "T13-04",
+     "id": "mac-03",
+     "name": "Code entered",
+     "topic": "mac_03",
+     "purpose": "verify",
+     "source": "account",
+     "links": [
+      {
+       "label": "Verify email",
+       "to": "mac-q1",
+       "via": "live",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "code": "T13-05",
+     "id": "mac-q1",
+     "name": "Questions step 1: field, company size",
+     "topic": "mac_q1",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "mac-q2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip for now",
+       "to": "mac-q2",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "code": "T13-06",
+     "id": "mac-q2",
+     "name": "Questions step 2: role, tools",
+     "topic": "mac_q2",
+     "purpose": "about",
+     "source": "account",
+     "links": [
+      {
+       "label": "Back",
+       "to": "mac-q1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Finish",
+       "to": "ai-g0",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip for now",
+       "to": "ai-g0",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "code": "T13-07",
+     "id": "ai-g0",
+     "name": "Welcome to Lumion AI",
+     "topic": "aig_welcome",
+     "purpose": "onboard",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Start with a sample image",
+       "to": "ai-g1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Not now, go to Home",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "code": "T13-08",
+     "id": "ai-g1",
+     "name": "Guide 1: open a sample render",
+     "topic": "aig_steps",
+     "purpose": "onboard",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Sunset towers (sample render)",
+       "to": "ai-g2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Exterior at dusk (sample render)",
+       "to": "ai-g2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Living room (sample render)",
+       "to": "ai-g2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Add render: your own image (file picker not drawn)",
+       "to": "ai-g2",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "code": "T13-09",
+     "id": "ai-g2",
+     "name": "Guide 2: open AI Edits",
+     "topic": "aig_steps",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "AI Edits",
+       "to": "ai-g3",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "code": "T13-10",
+     "id": "ai-g3",
+     "name": "Guide 3: choose Enhance",
+     "topic": "aig_steps",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Enhance",
+       "to": "ai-g4",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "code": "T13-11",
+     "id": "ai-g4",
+     "name": "Guide 4: check the image",
+     "topic": "aig_steps",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Continue",
+       "to": "ai-g5",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "code": "T13-12",
+     "id": "ai-g5",
+     "name": "Guide 5: settings, then Enhance",
+     "topic": "aig_steps",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Enhance",
+       "to": "ai-g6",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "code": "T13-13",
+     "id": "ai-g6",
+     "name": "Guide: enhancing, while you wait",
+     "topic": "aig_steps",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Continue in background",
+       "to": "ai-g7",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "code": "T13-14",
+     "id": "ai-g7",
+     "name": "Guide 6: your first AI edit is ready",
+     "topic": "aig_value",
+     "purpose": "ai",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Share",
+       "to": "ai-g8",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "code": "T13-15",
+     "id": "ai-g8",
+     "name": "Guide 7: share it",
+     "topic": "aig_steps",
+     "purpose": "share",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Copy link",
+       "to": "ai-g9",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Send invitation",
+       "to": "ai-g9",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "ai-g9",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Skip guide",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "code": "T13-16",
+     "id": "ai-g9",
+     "name": "Guide complete",
+     "topic": "aig_done",
+     "purpose": "onboard",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Open AI Tools",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Email me the Pro link",
+       "to": "new-01m",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Go to Home",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "code": "T13-17",
+     "id": "mac-ca-01",
+     "name": "Web home, signed in (Alpha capture, free plan prompts)",
+     "topic": "mac_ca-01",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "AI Tools",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion AI Free card",
+       "to": "mac-u1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade to Lumion AI",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion AI Free pill",
+       "to": "mac-u1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "code": "T13-18",
+     "id": "mac-ca-05",
+     "name": "AI Tools (Alpha capture, free plan prompts)",
+     "topic": "mac_ca-05",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Home",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Projects",
+       "to": "rival-ca-02",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Renders",
+       "to": "rival-ca-03",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Shared with me",
+       "to": "rival-ca-08",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Recent",
+       "to": "rival-ca-09",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "All AI Creations",
+       "to": "rival-ca-07",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "What's new",
+       "to": "rival-ca-10",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Download",
+       "to": "rival-ca-13",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Profile menu",
+       "to": "rival-ca-11",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Image Generator",
+       "to": "mac-ca-06",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion AI Free card",
+       "to": "mac-u1",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Upgrade to Lumion AI",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion AI Free pill",
+       "to": "mac-u1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "code": "T13-19",
+     "id": "mac-ca-06",
+     "name": "AI Tools: Image Generator (Alpha capture)",
+     "topic": "mac_ca-06",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Close",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Generate (no free AI actions left)",
+       "to": "mac-u3",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "code": "T13-20",
+     "id": "mac-u1",
+     "name": "Usage: Lumion AI Free",
+     "topic": "mac_u1",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade to Lumion AI",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Not now",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "mac-ca-01",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "code": "T13-21",
+     "id": "mac-u2",
+     "name": "AI Tools: 2 free AI actions left",
+     "topic": "mac_u2",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade to Lumion AI",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Dismiss",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Lumion AI Free card",
+       "to": "mac-u1",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "code": "T13-22",
+     "id": "mac-u3",
+     "name": "Out of free AI actions: upgrade to Lumion AI",
+     "topic": "mac_u3",
+     "purpose": "explore",
+     "source": "webapp",
+     "links": [
+      {
+       "label": "Upgrade to Lumion AI",
+       "to": "new-15",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Compare plans",
+       "to": "new-19",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Keep exploring",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      },
+      {
+       "label": "Close",
+       "to": "mac-ca-05",
+       "via": "hot",
+       "exists": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mapGaps": [
+  {
+   "id": "new-01",
+   "kind": "missing",
+   "title": "Device warning",
+   "detail": "Weak graphics card, Windows in a virtual machine, Windows on ARM"
+  },
+  {
+   "id": "new-02h",
+   "kind": "missing",
+   "title": "Same email has a password account",
+   "detail": "Google or Microsoft sign-up for an existing email"
+  },
+  {
+   "id": "new-02g",
+   "kind": "missing",
+   "title": "Provider window cancelled",
+   "detail": "The user closes or refuses the Google or Microsoft window"
+  },
+  {
+   "id": "new-15d",
+   "kind": "decide",
+   "title": "Decision: where does buying happen?",
+   "detail": "Keep this Lumion website pricing page as the purchase flow, or move all buying into the Lumion web app (now Cloud) and off the website"
+  },
+  {
+   "id": "new-03a",
+   "kind": "link",
+   "title": "Change email leads nowhere",
+   "detail": "The link is on the screen, with no screen behind it"
+  },
+  {
+   "id": "new-03a",
+   "kind": "missing",
+   "title": "Coming back before verifying",
+   "detail": "The tab was closed before the code was typed"
+  },
+  {
+   "id": "new-04d",
+   "kind": "missing",
+   "title": "Download again page",
+   "detail": "Where Download again and the lumion:// fallback land"
+  },
+  {
+   "id": "new-04d",
+   "kind": "missing",
+   "title": "Send the link to my PC email",
+   "detail": "The email itself is not drawn"
+  },
+  {
+   "id": "new-03w",
+   "kind": "missing",
+   "title": "Welcome email links",
+   "detail": "The guide link and installer link lead nowhere"
+  },
+  {
+   "id": "new-07",
+   "kind": "missing",
+   "title": "Installer errors",
+   "detail": "Graphics card too weak, disk full, older Lumion installed, Windows blocks the installer"
+  },
+  {
+   "id": "new-07c",
+   "kind": "missing",
+   "title": "Other account in the browser",
+   "detail": "The browser is signed in to a different Lumion account"
+  },
+  {
+   "id": "new-07c",
+   "kind": "missing",
+   "title": "Hand-off fails",
+   "detail": "The browser cannot hand the sign-in back to the app"
+  },
+  {
+   "id": "new-w0",
+   "kind": "missing",
+   "title": "Guide skipped",
+   "detail": "Home without the guide, and a way to resume it. The offer then waits until 3 days left"
+  },
+  {
+   "id": "new-p3",
+   "kind": "missing",
+   "title": "Render fails",
+   "detail": "No error state while rendering"
+  },
+  {
+   "id": "new-p4",
+   "kind": "missing",
+   "title": "Upload fails",
+   "detail": "No error state while uploading to Lumion"
+  },
+  {
+   "id": "new-k1",
+   "kind": "missing",
+   "title": "Not signed in on the web",
+   "detail": "Open cloud when the browser has no Lumion session"
+  },
+  {
+   "id": "new-k5",
+   "kind": "missing",
+   "title": "Enhancement ready",
+   "detail": "What the user sees when the AI edit finishes"
+  },
+  {
+   "id": "new-k5",
+   "kind": "missing",
+   "title": "AI actions left going down",
+   "detail": "The count after an AI edit is not shown"
+  },
+  {
+   "id": "new-k8",
+   "kind": "missing",
+   "title": "Invitee side",
+   "detail": "Invitation email, landing page, sign-up from a shared link"
+  },
+  {
+   "id": "new-t1",
+   "kind": "link",
+   "title": "Buy Pro skips the offer page",
+   "detail": "Should open T1-41 Pricing with the trial offer, not Compare plans"
+  },
+  {
+   "id": "new-t1",
+   "kind": "link",
+   "title": "Open Lumion Pro opens the web",
+   "detail": "Should open the desktop app, not the web trial pill"
+  },
+  {
+   "id": "new-18",
+   "kind": "link",
+   "title": "Buy goes to the €999 page",
+   "detail": "Trial status sends Buy to list-price pricing"
+  },
+  {
+   "id": "new-19",
+   "kind": "missing",
+   "title": "Teams: contact sales",
+   "detail": "No page behind Contact sales"
+  },
+  {
+   "id": "new-15d",
+   "kind": "missing",
+   "title": "Checkout",
+   "detail": "Payment, VAT, company details"
+  },
+  {
+   "id": "new-15d",
+   "kind": "missing",
+   "title": "Trial becomes paid",
+   "detail": "Confirmation; the pill and offers disappear in web and app"
+  },
+  {
+   "id": "new-t3",
+   "kind": "trigger",
+   "title": "Shown at 3 days left",
+   "detail": "The rule is in the notes, nothing in the flow opens it"
+  },
+  {
+   "id": "new-06z",
+   "kind": "trigger",
+   "title": "Shown at 0 AI actions",
+   "detail": "The rule is in the notes, nothing in the flow opens it"
+  },
+  {
+   "id": "new-16",
+   "kind": "trigger",
+   "title": "Shown when the trial ends",
+   "detail": "Nothing in the flow opens it"
+  },
+  {
+   "id": "new-16",
+   "kind": "missing",
+   "title": "Extension, Lumion AI from day 17",
+   "detail": "Both are named on the screen but not drawn"
+  },
+  {
+   "id": "new-16",
+   "kind": "missing",
+   "title": "Lumion Pro after expiry",
+   "detail": "What the desktop app shows on launch"
+  },
+  {
+   "id": "new-q3",
+   "kind": "trigger",
+   "title": "When the questions are asked again",
+   "detail": "Next sign-in or after the first render"
+  },
+  {
+   "id": "new-11",
+   "kind": "missing",
+   "title": "Route by account state",
+   "detail": "Paid Pro, Lumion AI user and used trial all land on You are all set"
+  },
+  {
+   "id": "new-12",
+   "kind": "trigger",
+   "title": "How a student is recognised",
+   "detail": "No rule opens this screen"
+  },
+  {
+   "id": "new-12",
+   "kind": "missing",
+   "title": "Education licence check",
+   "detail": "School email or licence check"
+  },
+  {
+   "id": "new-13",
+   "kind": "trigger",
+   "title": "Partner country before sign-up",
+   "detail": "Country is only asked at sign-up"
+  },
+  {
+   "id": "new-13",
+   "kind": "missing",
+   "title": "Partner trial request",
+   "detail": "The partner form or contact page"
+  },
+  {
+   "id": "new-17",
+   "kind": "trigger",
+   "title": "Company size 21 or more",
+   "detail": "Never shown when the questions were skipped"
+  },
+  {
+   "id": "new-17",
+   "kind": "missing",
+   "title": "Booking the call",
+   "detail": "Calendar and confirmation"
+  },
+  {
+   "id": "new-14",
+   "kind": "trigger",
+   "title": "How a used trial is detected",
+   "detail": "For example a new email on the same PC"
+  },
+  {
+   "id": "new-14",
+   "kind": "missing",
+   "title": "Extension and Lumion AI free",
+   "detail": "Named in the notes, not drawn"
+  },
+  {
+   "id": "new-04m2",
+   "kind": "missing",
+   "title": "Pro link email",
+   "detail": "And the first sign-in on a Windows PC after it"
+  }
+ ],
+ "untagged": [],
+ "summary": {
+  "flows": 24,
+  "screenOccurrences": 184,
+  "uniqueScreens": 180
+ }
+}

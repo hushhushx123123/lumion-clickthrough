@@ -1,0 +1,19 @@
+{
+ "slug": "deb09cac-e9f6-480b-a2e3-a4e909fe051e",
+ "version": "1797851416-820a",
+ "files": {
+  "index.html": "a8dcf397dff515d8446bb569cce5f009df792f84ff1a6b14dbaeb78e39ae463f",
+  "live/ca-flow.js": "3f2df82fc67abc87eda2cf521431e4c26414d76c6715576ad6f53ea0cbf35dfa",
+  "live/data.js": "3dcd3a4eccd4f9f419248ea78ace2100382c448bbc2a40c91c3f493df589e140",
+  "live/fonts.css": "ad9ea1e1a13d76e29c19737b16b89916c10e0acd8d5f848b5d8021db24f1472b",
+  "live/screens-r10.js": "28b35fcba4bcb5952935baaeed4141c3f86f9f1cea4fe1037693225754c4a158",
+  "live/screens-r11.js": "0198ae1cf51aa5874c0ca9f68c154d0d9151d81ba33fb4d1c49f0da8b563e68f",
+  "live/screens-r5.js": "d6b2a6849a584238d66fb2a4b86d27d21d59dfd68396dbb8a59f2a7682e7c9ef",
+  "live/screens-r6.js": "e3bd96c327a74e796787026b91de66fe013dc4a76c967322c5f3794a2c34a692",
+  "live/screens-r7.js": "c7b886d0702acd4b5fc4429aa3e9473d010ba0e0dde1993e3d09689a74d753f6",
+  "live/screens-r8.js": "3349446374acb266f00bb3b8ff6ce1f9ac77c2cb02012bc4b7325fbe51ac1616",
+  "live/screens-r9.js": "7e991a080bb6b516d03b69eaeb741f9757d0092eadd48abadd7f136d036315cb",
+  "live/tags.js": "6734173cb27035203c93a9c6d8f32270605308f36ef6d35becb7d4908228a5f7",
+  "live/tips.js": "356ee1883ac945541c3ce3612ad38c9ce645501966b18a60d8ee9dc1c5641126"
+ }
+}

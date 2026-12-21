@@ -1,0 +1,684 @@
+{
+ "syncedAt": "2026-12-21",
+ "uniqueProposed": 113,
+ "codes": {
+  "T1-01": {
+   "id": "new-00",
+   "name": "Homepage",
+   "purpose": "discover",
+   "source": "site"
+  },
+  "T1-02": {
+   "id": "new-15",
+   "name": "Pricing (optional stop)",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T1-03": {
+   "id": "new-15f",
+   "name": "Pricing, 3 years (optional stop)",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T1-04": {
+   "id": "new-01",
+   "name": "Download page",
+   "purpose": "install",
+   "source": "site"
+  },
+  "T9-01": {
+   "id": "tn-108-22372",
+   "name": "Checking your system performance",
+   "purpose": "install",
+   "source": "account"
+  },
+  "T9-02": {
+   "id": "tn-108-22468",
+   "name": "Benchmark: device is ready",
+   "purpose": "install",
+   "source": "account"
+  },
+  "T9-03": {
+   "id": "tn-108-22405",
+   "name": "Benchmark: device may not be ready",
+   "purpose": "install",
+   "source": "account"
+  },
+  "T1-05": {
+   "id": "new-04a",
+   "name": "Create account",
+   "purpose": "signup",
+   "source": "account"
+  },
+  "T1-06": {
+   "id": "new-04f",
+   "name": "Form filled in",
+   "purpose": "signup",
+   "source": "account"
+  },
+  "T1-07": {
+   "id": "new-03a",
+   "name": "Verify your email",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T1-08": {
+   "id": "new-03e",
+   "name": "Email with the code",
+   "purpose": "verify",
+   "source": "email"
+  },
+  "T1-09": {
+   "id": "new-03",
+   "name": "Code entered",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T2-02": {
+   "id": "new-02g",
+   "name": "Google: choose account",
+   "purpose": "signup",
+   "source": "provider"
+  },
+  "T2-03": {
+   "id": "new-02h",
+   "name": "Finish creating your account",
+   "purpose": "signup",
+   "source": "account"
+  },
+  "T3-02": {
+   "id": "new-02m",
+   "name": "Microsoft: choose account",
+   "purpose": "signup",
+   "source": "provider"
+  },
+  "T4-01": {
+   "id": "new-03x",
+   "name": "Wrong or expired code",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T4-04": {
+   "id": "new-11",
+   "name": "Existing account",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T4-05": {
+   "id": "new-12",
+   "name": "Student or educator",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T4-10": {
+   "id": "new-14",
+   "name": "Trial already used",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T6-01": {
+   "id": "tn-462-10277",
+   "name": "Code screen: resend available",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T6-02": {
+   "id": "tn-462-10771",
+   "name": "New code sent",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T6-03": {
+   "id": "tn-462-10686",
+   "name": "Wrong code, resend in 19 s",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T6-04": {
+   "id": "tn-462-10609",
+   "name": "Wrong three times: ask for a new code",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T6-05": {
+   "id": "tn-462-10478",
+   "name": "Too many wrong codes: wait 60 minutes",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T7-01": {
+   "id": "tn-108-22973",
+   "name": "Sign-up: email already registered",
+   "purpose": "signup",
+   "source": "account"
+  },
+  "T7-02": {
+   "id": "tn-108-22925",
+   "name": "Sign in with email and password",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T7-03": {
+   "id": "tn-471-11382",
+   "name": "Wrong email or password",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T8-01": {
+   "id": "tn-471-11521",
+   "name": "Reset password: ask for the link",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T8-02": {
+   "id": "tn-471-11584",
+   "name": "Check your email",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T8-03": {
+   "id": "tn-471-11616",
+   "name": "Create new password",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T8-04": {
+   "id": "tn-471-11809",
+   "name": "Password updated",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T8-05": {
+   "id": "tn-471-11781",
+   "name": "Link expired",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T10-01": {
+   "id": "tn-108-23406",
+   "name": "Sign-up with a school email",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T10-02": {
+   "id": "tn-108-23459",
+   "name": "Check your inbox (school email)",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T11-05": {
+   "id": "tn-108-23026",
+   "name": "Disposable email refused",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T1-10": {
+   "id": "new-q1",
+   "name": "Questions step 1: field, company size",
+   "purpose": "about",
+   "source": "account"
+  },
+  "T1-11": {
+   "id": "new-q2",
+   "name": "Questions step 2: role, tools",
+   "purpose": "about",
+   "source": "account"
+  },
+  "T1-12": {
+   "id": "new-04d",
+   "name": "You are all set",
+   "purpose": "onboard",
+   "source": "account"
+  },
+  "T1-13": {
+   "id": "new-03w",
+   "name": "Welcome email",
+   "purpose": "onboard",
+   "source": "email"
+  },
+  "T4-02": {
+   "id": "new-q3",
+   "name": "Questions asked again after a skip",
+   "purpose": "about",
+   "source": "account"
+  },
+  "T1-14": {
+   "id": "new-07",
+   "name": "Desktop: install, no code",
+   "purpose": "install",
+   "source": "installer"
+  },
+  "T1-15": {
+   "id": "new-07s",
+   "name": "Sign in to Lumion Pro",
+   "purpose": "signin",
+   "source": "desktop"
+  },
+  "T1-16": {
+   "id": "new-07c",
+   "name": "Web: connecting Lumion Pro to your account",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T1-17": {
+   "id": "new-07e",
+   "name": "Web: not signed in, sign in",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T1-18": {
+   "id": "new-07d",
+   "name": "Web: signed in, success",
+   "purpose": "signin",
+   "source": "account"
+  },
+  "T4-03": {
+   "id": "new-ca1",
+   "name": "Web home: trial not activated yet",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T1-19": {
+   "id": "new-w0",
+   "name": "Welcome: choose how to start",
+   "purpose": "onboard",
+   "source": "desktop"
+  },
+  "T1-20": {
+   "id": "new-h1",
+   "name": "Pro opens on Home",
+   "purpose": "onboard",
+   "source": "desktop"
+  },
+  "T1-21": {
+   "id": "new-h2",
+   "name": "Pick the example project",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-22": {
+   "id": "new-o1",
+   "name": "Place a tree: open the tools",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-23": {
+   "id": "new-o2",
+   "name": "Place a tree: pick a tree",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-24": {
+   "id": "new-o3",
+   "name": "Add a person: open the tools",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-25": {
+   "id": "new-o4",
+   "name": "Add a person: pick the man with the dog",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-26": {
+   "id": "new-h3",
+   "name": "Model view: open Photo mode",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-27": {
+   "id": "new-p1",
+   "name": "Photo mode: pick a look, render",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-28": {
+   "id": "new-p2",
+   "name": "Render photos: size, upload to web",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-29": {
+   "id": "new-p3",
+   "name": "Rendering",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-30": {
+   "id": "new-p4",
+   "name": "Rendering complete, uploading",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-31": {
+   "id": "new-p5",
+   "name": "Rendering complete: Open cloud",
+   "purpose": "build",
+   "source": "desktop"
+  },
+  "T1-32": {
+   "id": "new-k1",
+   "name": "Web: the render has arrived",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T1-33": {
+   "id": "new-k2",
+   "name": "Web: choose an AI edit",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T1-34": {
+   "id": "new-k3",
+   "name": "Web: image compatibility",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T1-35": {
+   "id": "new-k4",
+   "name": "Web: enhancement settings",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T1-36": {
+   "id": "new-k5",
+   "name": "Web: enhancement in progress",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T1-37": {
+   "id": "new-k6",
+   "name": "Web: add a comment",
+   "purpose": "share",
+   "source": "webapp"
+  },
+  "T1-38": {
+   "id": "new-k7",
+   "name": "Web: comment added",
+   "purpose": "share",
+   "source": "webapp"
+  },
+  "T1-39": {
+   "id": "new-k8",
+   "name": "Web: share the render",
+   "purpose": "share",
+   "source": "webapp"
+  },
+  "T1-40": {
+   "id": "new-t1",
+   "name": "You are all set: keep building",
+   "purpose": "onboard",
+   "source": "webapp"
+  },
+  "T1-41": {
+   "id": "new-15d",
+   "name": "Pricing with the trial offer (optional stop)",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T1-42": {
+   "id": "new-15e",
+   "name": "Pricing with the trial offer, 3 years (optional stop)",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T1-43": {
+   "id": "new-t2",
+   "name": "Web: trial pill stays in the header",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T1-44": {
+   "id": "new-t3",
+   "name": "Later: 3 days left",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T1-45": {
+   "id": "new-18",
+   "name": "Trial status",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T1-46": {
+   "id": "new-19",
+   "name": "Compare plans",
+   "purpose": "plans",
+   "source": "webapp"
+  },
+  "T1-47": {
+   "id": "new-06z",
+   "name": "Out of AI actions",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T4-11": {
+   "id": "new-16",
+   "name": "Trial ended",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T12-01": {
+   "id": "tn-108-22059",
+   "name": "Home: trial has started",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T12-02": {
+   "id": "tn-108-22093",
+   "name": "Home: 7 days left, upgrade offer",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T12-03": {
+   "id": "tn-108-22127",
+   "name": "Home: expired, can extend",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T12-04": {
+   "id": "tn-462-11171",
+   "name": "Home: expired, no extension left",
+   "purpose": "trial",
+   "source": "webapp"
+  },
+  "T4-06": {
+   "id": "new-13",
+   "name": "Partner country (trial page)",
+   "purpose": "eligibility",
+   "source": "site"
+  },
+  "T4-09": {
+   "id": "new-17",
+   "name": "Larger firm: setup call (in the app)",
+   "purpose": "about",
+   "source": "desktop"
+  },
+  "T11-01": {
+   "id": "tn-108-23310",
+   "name": "Sign-up: country chosen",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T11-02": {
+   "id": "tn-108-23132",
+   "name": "Partner country: inline message",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T11-03": {
+   "id": "tn-108-23185",
+   "name": "Local partner pop-up",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T11-04": {
+   "id": "tn-108-23079",
+   "name": "Country not available",
+   "purpose": "eligibility",
+   "source": "account"
+  },
+  "T4-07": {
+   "id": "new-01m",
+   "name": "Mac or phone: download page",
+   "purpose": "discover",
+   "source": "site"
+  },
+  "T4-08": {
+   "id": "new-04m",
+   "name": "Mac or phone: start free",
+   "purpose": "signup",
+   "source": "account"
+  },
+  "T13-02": {
+   "id": "mac-03a",
+   "name": "Verify your email",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T13-03": {
+   "id": "mac-03e",
+   "name": "Email with the code",
+   "purpose": "verify",
+   "source": "email"
+  },
+  "T13-04": {
+   "id": "mac-03",
+   "name": "Code entered",
+   "purpose": "verify",
+   "source": "account"
+  },
+  "T13-05": {
+   "id": "mac-q1",
+   "name": "Questions step 1: field, company size",
+   "purpose": "about",
+   "source": "account"
+  },
+  "T13-06": {
+   "id": "mac-q2",
+   "name": "Questions step 2: role, tools",
+   "purpose": "about",
+   "source": "account"
+  },
+  "T13-07": {
+   "id": "ai-g0",
+   "name": "Welcome to Lumion AI",
+   "purpose": "onboard",
+   "source": "webapp"
+  },
+  "T13-08": {
+   "id": "ai-g1",
+   "name": "Guide 1: open a sample render",
+   "purpose": "onboard",
+   "source": "webapp"
+  },
+  "T13-09": {
+   "id": "ai-g2",
+   "name": "Guide 2: open AI Edits",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-10": {
+   "id": "ai-g3",
+   "name": "Guide 3: choose Enhance",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-11": {
+   "id": "ai-g4",
+   "name": "Guide 4: check the image",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-12": {
+   "id": "ai-g5",
+   "name": "Guide 5: settings, then Enhance",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-13": {
+   "id": "ai-g6",
+   "name": "Guide: enhancing, while you wait",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-14": {
+   "id": "ai-g7",
+   "name": "Guide 6: your first AI edit is ready",
+   "purpose": "ai",
+   "source": "webapp"
+  },
+  "T13-15": {
+   "id": "ai-g8",
+   "name": "Guide 7: share it",
+   "purpose": "share",
+   "source": "webapp"
+  },
+  "T13-16": {
+   "id": "ai-g9",
+   "name": "Guide complete",
+   "purpose": "onboard",
+   "source": "webapp"
+  },
+  "T13-17": {
+   "id": "mac-ca-01",
+   "name": "Web home, signed in (Alpha capture, free plan prompts)",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T13-18": {
+   "id": "mac-ca-05",
+   "name": "AI Tools (Alpha capture, free plan prompts)",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T13-19": {
+   "id": "mac-ca-06",
+   "name": "AI Tools: Image Generator (Alpha capture)",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T13-20": {
+   "id": "mac-u1",
+   "name": "Usage: Lumion AI Free",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T13-21": {
+   "id": "mac-u2",
+   "name": "AI Tools: 2 free AI actions left",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T13-22": {
+   "id": "mac-u3",
+   "name": "Out of free AI actions: upgrade to Lumion AI",
+   "purpose": "explore",
+   "source": "webapp"
+  },
+  "T5-01": {
+   "id": "new-15x1",
+   "name": "Pricing: floating seat, 1 year",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T5-02": {
+   "id": "new-15x3",
+   "name": "Pricing: floating seat, 3 years",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T5-03": {
+   "id": "new-15x1t",
+   "name": "Pricing: floating seat, 1 year, trial offer",
+   "purpose": "plans",
+   "source": "site"
+  },
+  "T5-04": {
+   "id": "new-15x3t",
+   "name": "Pricing: floating seat, 3 years, trial offer",
+   "purpose": "plans",
+   "source": "site"
+  }
+ }
+}
