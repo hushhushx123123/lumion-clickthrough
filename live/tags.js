@@ -67,6 +67,8 @@
   row(['new-t2', 'new-t3', 'new-18', 'new-06z', 'new-ca1', 'new-16'], 'trial', 'webapp');
   row(['new-19'], 'plans', 'webapp');
   row(['buy-01', 'buy-02', 'buy-03', 'buy-04', 'buy-05'], 'plans', 'site');
+  row(['em-d1', 'em-d3'], 'onboard', 'email');
+  row(['em-d7'], 'trial', 'email');
 
   /* --- Figma frames (used as they are in Free trial · new design, and as tn-... copies in the proposed journeys) --- */
   row(['108-21556', '108-21662', '108-21609', '108-21762', '108-22872', '108-22973', '108-22697'], 'signup', 'account');
