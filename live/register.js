@@ -955,7 +955,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       defs: () => {
         const all = rows();
         return [
-          { k: 'who', label: 'Person', none: 'everyone', fixed: true, icon: bubbleFor, options: () => uniq([...everyone(all), ...mine_]).map(n => [n, n]) },
+          { k: 'who', label: 'Owner', none: 'everyone', fixed: true, icon: bubbleFor, options: () => uniq([...everyone(all), ...mine_]).map(n => [n, n]) },
           { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']] },
           { k: 'act', label: 'Action', none: 'any', options: acts },
           { k: 'due', label: 'Due', none: 'any', range: true, options: () => DUE },
@@ -1208,7 +1208,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         { k: 'pl', label: 'Platform', none: 'any', icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
         { k: 'p', label: 'Purpose', none: 'any', options: () => TAGS.purposes.map(v => [v.id, v.label]) },
         { k: 's', label: 'Source', none: 'any', options: () => TAGS.sources.map(v => [v.id, v.label]) },
-        { k: 'who', label: 'Person', none: 'anyone', icon: bubbleFor, options: () => everyone(all).map(n => [n, n]) },
+        { k: 'who', label: 'Owner', none: 'anyone', icon: bubbleFor, options: () => everyone(all).map(n => [n, n]) },
         { k: 'role', label: 'Role', none: 'any', options: () => ROLES.map(([k, l]) => [k, l]) },
         { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'Something to do'], ['doing', 'Something in progress'], ['done', 'All parts done']] },
         { k: 'due', label: 'Due', none: 'any', range: true, options: () => DUE },

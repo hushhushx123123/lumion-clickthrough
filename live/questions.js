@@ -156,7 +156,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
         { k: 'st', label: 'Status', none: 'any', options: () => [['open', 'Open'], ['answered', 'Answered']] },
         { k: 'type', label: 'Type', none: 'any', options: () => TYPES.map(t => [t, t]) },
         { k: 'area', label: 'Area', none: 'any', options: () => AREAS },
-        { k: 'who', label: 'Person', none: 'anyone', icon: n => n !== 'none' ? bubble(n) : '', options: () => [...owners(all()).map(n => [n, n]), ['none', 'No owner']] },
+        { k: 'who', label: 'Owner', none: 'anyone', icon: n => n !== 'none' ? bubble(n) : '', options: () => [...owners(all()).map(n => [n, n]), ['none', 'No owner']] },
         { k: 'scr', label: 'Screen', none: 'any', options: () => uniq(all().flatMap(q => q.codes)).sort((a, b) => codeKey(a).localeCompare(codeKey(b))).map(c => [c, c + (byCode[c] ? ' ' + byCode[c].name : '')]) },
         { k: 'due', label: 'Due', none: 'any', range: true, options: () => U.DUE }
       ],
