@@ -26,27 +26,17 @@
   var SC = {}, HT = {};
   function def(id, h, hot) { SC[id] = { H: H, l: [], h: doc(h) }; HT[id] = hot; }
 
-  /* buy-01 and buy-02 are real captures of lumion.com (21 Dec 2026): pictures live/img/buy-01.webp and buy-02.webp, no drawn layer. */
-  var R2 = function (x, y, w, h, t, l) { return [x / W, y / 978, w / W, h / 978, t, l]; };
-  HT['buy-01'] = [R2(457, 862, 526, 40, 'buy-02', 'Continue'), R2(58, 27, 82, 18, 'new-15', 'Back to store (pricing)')];
-  HT['buy-02'] = [R2(249, 649, 430, 40, 'buy-03', 'Sign in'), R2(249, 195, 55, 18, 'buy-01', 'Back to order')];
-
-  def('buy-03', URLB('/checkout/billing') + STEPS(3) +
-    '<div class=c style="left:40px;top:150px;width:820px;height:600px"><h2>Billing details</h2><p>Personal or company. Company purchases add a Tax ID or VAT number.</p>' +
-    '<div class=two><div><div class=lb>First name</div><div class=f>Maria</div></div><div><div class=lb>Last name</div><div class=f>Lopez</div></div></div>' +
-    '<div class=lb>Billing email</div><div class=f>maria.lopez@studio.example</div><div class=two><div><div class=lb>Company (optional)</div><div class=f>Lopez Studio</div></div><div><div class=lb>Tax ID / VAT</div><div class=f style="color:#8a97ac">Optional</div></div></div>' +
-    '<div class=lb>Address</div><div class=f>Calle Mayor 12</div><div class=two><div><div class=lb>City</div><div class=f>Madrid</div></div><div><div class=lb>ZIP</div><div class=f>28013</div></div><div><div class=lb>Country</div><div class=f>Spain</div></div></div></div>' +
-    '<div class=c style="left:890px;top:150px;width:510px;height:380px"><h2>Summary</h2>' + SUM + '</div>' +
-    '<div class=btn style="left:890px;top:560px;width:510px;height:52px;line-height:52px">Continue to payment</div><div class=sec style="left:40px;top:780px">&larr; Back to account</div>' + TAG,
-    [R(890, 560, 510, 52, 'buy-04', 'Continue to payment'), R(40, 780, 190, 24, 'buy-02', 'Back to account')]);
-
-  def('buy-04', URLB('/checkout/payment') + STEPS(4) +
-    '<div class=c style="left:40px;top:150px;width:820px;height:520px"><h2>Payment</h2><p>Paid through Paddle, who handle card details. Nothing is stored by Lumion.</p>' +
-    '<div class=two><div class=sso style="border-color:#2f6df0">Card</div><div class=sso>PayPal</div></div>' +
-    '<div class=lb>Card number</div><div class=f style="color:#8a97ac">1234 1234 1234 1234</div><div class=two><div><div class=lb>Expiry</div><div class=f style="color:#8a97ac">MM / YY</div></div><div><div class=lb>Security code</div><div class=f style="color:#8a97ac">CVC</div></div></div></div>' +
-    '<div class=c style="left:890px;top:150px;width:510px;height:380px"><h2>Summary</h2>' + SUM + '</div>' +
-    '<div class=btn style="left:890px;top:560px;width:510px;height:52px;line-height:52px">Pay &euro;799</div><div class=sec style="left:40px;top:690px">&larr; Back to billing</div>' + TAG,
-    [R(890, 560, 510, 52, 'buy-05', 'Pay'), R(40, 690, 170, 24, 'buy-03', 'Back to billing')]);
+  /* buy-01 to buy-04, buy-06, buy-03c and buy-02b are real captures of lumion.com (21 and 22 Dec 2026): pictures live/img/<id>.webp, no drawn layer.
+     buy-05 (order complete) is still drawn: it only appears after a real purchase. Personal details in the captures are replaced by placeholders. */
+  var HH = { 'buy-01': 978, 'buy-02': 978, 'buy-02b': 978, 'buy-03': 1105, 'buy-03c': 1297, 'buy-04': 978, 'buy-06': 992 };
+  var A = function (id, x, y, w, h, t, l) { var H2 = HH[id]; return [x / W, y / H2, w / W, h / H2, t, l]; };
+  HT['buy-01'] = [A('buy-01', 457, 862, 526, 40, 'buy-02', 'Continue'), A('buy-01', 58, 27, 82, 18, 'new-15', 'Back to store (pricing)')];
+  HT['buy-02'] = [A('buy-02', 249, 371, 430, 40, 'buy-03', 'Continue as the signed-in account'), A('buy-02', 249, 427, 430, 40, 'buy-02b', 'Use a different account'), A('buy-02', 1128, 200, 70, 20, 'buy-01', 'Edit order')];
+  HT['buy-02b'] = [A('buy-02b', 249, 649, 430, 40, 'buy-03', 'Sign in'), A('buy-02b', 249, 195, 55, 18, 'buy-02', 'Back')];
+  HT['buy-03'] = [A('buy-03', 251, 960, 431, 40, 'buy-04', 'Proceed to payment'), A('buy-03', 252, 262, 214, 47, 'buy-03c', 'Company')];
+  HT['buy-03c'] = [A('buy-03c', 251, 1152, 431, 40, 'buy-04', 'Proceed to payment'), A('buy-03c', 468, 262, 212, 47, 'buy-03', 'Personal')];
+  HT['buy-04'] = [A('buy-04', 251, 658, 431, 44, 'buy-05', 'Subscribe now'), A('buy-04', 1170, 584, 30, 18, 'buy-03', 'Edit billing details')];
+  HT['buy-06'] = [A('buy-06', 967, 883, 445, 46, 'buy-01', 'Checkout'), A('buy-06', 1120, 952, 140, 20, 'new-15', 'Continue shopping')];
 
   def('buy-05', URLB('/checkout/done') +
     '<div class=c style="left:320px;top:150px;width:800px;height:600px;text-align:center"><div class=ok style="margin:0 auto 14px">&#10003;</div><h2>Thank you, your order is complete</h2>' +
@@ -61,18 +51,21 @@
       numbers: ['Real capture of lumion.com/checkout on 21 Dec 2026, 1 seat, Lumion Pro, 1-year plan, no code.'],
       rules: ['The Buy button on the pricing page adds the plan to a cart drawer, and the drawer\'s Checkout button opens this order.', 'There is no trial-offer line today: a code (for example the holiday code) goes in the Discount field, one per cart.'],
       questions: ['Keep the website checkout for the first subscription, or move it into the web app? The web app today only adds seats and extra licences.', 'Is the trial offer applied to the account automatically, or does it need a code?'] },
-    buy_02: { title: 'Checkout: account (live capture)', data: [['Email and password, Google or Microsoft sign-in', 'Lumion account'], ['Create one: new account', 'Lumion account']],
-      numbers: ['Real capture of lumion.com/checkout?step=account, signed out.'], rules: ['The step asks every buyer to sign in. A trial user who is already signed in should skip it: confirm this on a signed-in capture.', 'Country can redirect to a partner or be blocked at account creation.'],
+    buy_02: { title: 'Checkout: account (live capture)', data: [['Signed-in account: name and email', 'Lumion account'], ['Use a different account', 'Lumion account']],
+      numbers: ['Real capture of lumion.com/checkout?step=account, signed in. Name and email are placeholders.'], rules: ['A signed-in buyer only confirms the account: the purchase is linked to it, and the buyer uses it to sign in to Lumion and manage seats.', 'Use a different account signs the buyer out and shows the sign-in form, and the order is kept.'],
       questions: ['If the buyer uses another email than the trial account, is the trial licence replaced or does a second account get created?'] },
-    buy_03: { title: 'Checkout: billing details (today, schematic)', data: [['First and last name, billing email', 'Billing profile / Paddle'], ['Company name, Tax ID / VAT', 'Company purchases'], ['Address, city, ZIP, country', 'Billing profile / Paddle']],
-      numbers: ['Schematic, not a capture.'], rules: ['Company or personal. Saved billing info is prefilled when it exists.'], questions: ['Can billing details be prefilled from the onboarding answers (company, country)?'] },
-    buy_04: { title: 'Checkout: payment (today, schematic)', data: [['Card or PayPal', 'Paddle (merchant of record)'], ['Event: purchase_completed', 'GA4 and HubSpot']],
-      numbers: ['Schematic, not a capture.'], rules: ['Paddle replaces 2Checkout. Card details are never stored by Lumion.'], questions: ['Some older subscription screens still name 2Checkout: update them?'] },
+    buy_03: { title: 'Checkout: billing details (live capture)', data: [['Company or Personal', 'Billing profile / Paddle'], ['First and last name, billing email (from the account)', 'Billing profile / Paddle'], ['Company name, VAT number (optional), address, city, ZIP, country, state', 'Billing profile / Paddle'], ['Terms, EULA and Privacy Policy tick box', 'Legal']],
+      numbers: ['Real capture of lumion.com/checkout, billing step, Personal. VAT (21%, Romania) appears in the order summary.'], rules: ['Billing email is taken from the account and cannot be edited here. Country decides the tax line.', 'Proceed to payment stays blocked until the terms box is ticked.'], questions: ['Can billing details be prefilled from the onboarding answers (company, country)?'] },
+    buy_03c: { title: 'Checkout: billing details, Company (live capture)', data: [['Company name, VAT number (optional)', 'Billing profile / Paddle']], numbers: ['Real capture, same step with Company selected.'], rules: ['The Company tab adds company name and VAT number.'], questions: [] },
+    buy_02b: { title: 'Checkout: account, signed out (live capture)', data: [['Email and password, Google or Microsoft sign-in', 'Lumion account'], ['Create one: new account', 'Lumion account']], numbers: ['Real capture of the account step when nobody is signed in, or after Use a different account.'], rules: ['The order is kept while the buyer signs in.'], questions: ['If the buyer uses another email than the trial account, is the trial licence replaced or does a second account get created?'] },
+    buy_06: { title: 'Cart drawer on the pricing page (live capture)', data: [['Licence type (Named user or Floating seat), plan length, seats', 'Cart'], ['Total per year, Checkout button', 'Cart']], numbers: ['Real capture of lumion.com/product/buy after Add to cart. Shown with a Floating seat, 1-year plan.'], rules: ['Add to cart opens this drawer, and its Checkout button opens the order step.'], questions: ['Should a trial user skip the cart and land on the order step directly?'] },
+    buy_04: { title: 'Checkout: payment (live capture)', data: [['Card or PayPal', 'Paddle (merchant of record)'], ['Name on card, card number, expiry, CVV', 'Paddle'], ['Product updates and offers tick box', 'Act-3D B.V.'], ['Event: purchase_completed', 'GA4 and HubSpot']],
+      numbers: ['Real capture of lumion.com/checkout?step=payment, stopped before any payment. The renewal date and amount show under the button.'], rules: ['Sold by Paddle, provided by Act-3D B.V. Card details are never stored by Lumion.', 'Account and billing details stay visible as cards, each with an Edit link.'], questions: ['Some older subscription screens still name 2Checkout: update them?'] },
     buy_05: { title: 'Checkout: order complete (today, schematic)', data: [['Order, licence key', 'Licensing (Nexa / Bedrock)'], ['Trial licence turns into a full licence', 'Licensing']],
       numbers: ['Schematic, not a capture.'], rules: ['The trial licence becomes the paid licence on the same account. Nothing to reinstall.', 'The buyer returns to the Lumion web app, where the trial pill is replaced by the plan name.'],
       questions: ['How fast does Lumion Pro pick up the paid licence: at next start or straight away?', 'Which email confirms the purchase, and who owns its content?'] }
   };
-  var NM = { 'buy-01': 'Checkout: your order', 'buy-02': 'Checkout: account', 'buy-03': 'Checkout: billing details', 'buy-04': 'Checkout: payment', 'buy-05': 'Order complete' };
+  var NM = { 'buy-06': 'Cart drawer', 'buy-03c': 'Checkout: billing details, Company', 'buy-02b': 'Checkout: account, signed out', 'buy-01': 'Checkout: your order', 'buy-02': 'Checkout: account', 'buy-03': 'Checkout: billing details', 'buy-04': 'Checkout: payment', 'buy-05': 'Order complete' };
   var PRICING = ['new-15', 'new-15f', 'new-15d', 'new-15e', 'new-15x1', 'new-15x3', 'new-15x1t', 'new-15x3t'];
 
   window.addEventListener('load', function () { try {
@@ -86,10 +79,10 @@
     if (src) PRICING.forEach(function (id) {
       var hs = D.hot[id] || (D.hot[id] = []), tr = /d$|e$|t$/.test(id) && id !== 'new-15f', old = hs.filter(function (a) { return /^Buy Lumion Pro/.test(a[5]); })[0];
       var label = tr ? 'Buy Lumion Pro, trial offer' : 'Buy Lumion Pro';
-      if (old) { old[4] = 'buy-01'; old[5] = label; } else hs.push([src[0], src[1], src[2], src[3], 'buy-01', label]);
+      if (old) { old[4] = 'buy-06'; old[5] = label; } else hs.push([src[0], src[1], src[2], src[3], 'buy-06', label]);
     });
     var P = function (id) { return { id: id, name: NM[id], topic: id.replace('-', '_') }; };
-    D.flows.push({ group: G, name: FLOW, cover: ['A trial user, or a visitor, who chose Buy Lumion Pro', 'Pricing page, Buy Lumion Pro', 'A paid Lumion Pro licence on the same account'], steps: ['buy-01', 'buy-02', 'buy-03', 'buy-04', 'buy-05'].map(P) });
+    D.flows.push({ group: G, name: FLOW, cover: ['A trial user, or a visitor, who chose Buy Lumion Pro', 'Pricing page, Buy Lumion Pro', 'A paid Lumion Pro licence on the same account'], steps: ['buy-01', 'buy-02', 'buy-03', 'buy-04', 'buy-05', 'buy-06', 'buy-03c', 'buy-02b'].map(P) });
     if (typeof draw === 'function') { var h = location.hash.slice(1), a = h && typeof find === 'function' && find(h); if (a && a[0] >= 0) { f = a[0]; s = a[1]; } draw(); }
   } catch (e) { console.error('r12 buy journey', e); } });
 })();

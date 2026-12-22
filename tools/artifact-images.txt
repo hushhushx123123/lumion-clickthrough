@@ -166,3 +166,6 @@ live/rival-ca-10.jpg
 live/rival-ca-11.jpg
 live/rival-ca-12.jpg
 live/rival-ca-13.jpg
+live/img/buy-02b.webp
+live/img/buy-03c.webp
+live/img/buy-06.webp
