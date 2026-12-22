@@ -70,9 +70,9 @@
 .reg td button{font-size:12px;padding:2px 8px;white-space:nowrap}
 .reg tr.d td{background:var(--bg)}.reg .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 24px}
 .reg .dg h4{margin:6px 0 2px;font-size:12px;color:var(--mut)}.reg .dg ul{margin:0;padding-left:18px}.reg .dg p{margin:0}
-#regprev{position:fixed;z-index:70;width:420px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;pointer-events:none;font-size:13px}
-#regprev .pic{height:285px;overflow:hidden;background:#000}#regprev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-#regprev iframe{display:block;border:0;width:1440px;transform:scale(.2916667);transform-origin:0 0;pointer-events:none}
+#regprev{position:fixed;z-index:70;width:420px;max-width:calc(100vw - 18px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;pointer-events:none;font-size:13px}
+#regprev .pic{aspect-ratio:420/285;overflow:hidden;background:#000}#regprev img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+#regprev iframe{display:block;border:0;width:1440px;transform-origin:0 0;pointer-events:none}
 #regprev .t{padding:7px 10px}#regprev code{font:600 11px ui-monospace,Menlo,monospace;margin-right:6px}
 .tgpage button.ls{padding:2px 8px;font-size:12px;margin-left:6px}@media(min-width:900px){.tgpage button.ls,.tgpage td:has(>button.ls){white-space:nowrap}}@media(max-width:899px){.tgpage button.ls{display:block;margin:4px 0 0}.tgpage:has(button.ls){overflow-x:auto}}
 @media(max-width:900px){.reg table,.reg tbody,.reg tr,.reg td,.reg tr.j th{display:block;width:auto}.reg colgroup,.reg thead{display:none}
@@ -98,7 +98,9 @@
       const h = L.h.replace(/@@(\w+)@@/g, (m, k) => (window.LIVEIMG || {})[k] || '');
       fr.srcdoc = window.absU ? absU(h) : h; pic.appendChild(fr);
     } else { const im = document.createElement('img'); im.alt = ''; im.src = src(id); pic.appendChild(im); }
-    pv.hidden = false; placePv();
+    pv.hidden = false;
+    if (pic.firstChild.tagName === 'IFRAME') pic.firstChild.style.transform = 'scale(' + pic.clientWidth / 1440 + ')';
+    placePv();
   }
   function placePv() {
     if (!pvFor) return;
@@ -162,7 +164,7 @@
       '<label><input type="checkbox" data-f="gap"' + (F.gap ? ' checked' : '') + '>Owner missing</label><span class="reg-n" aria-live="polite"></span></div>' +
       '<table><colgroup><col style="width:22%"><col style="width:12%"><col style="width:18%"><col style="width:24%"><col style="width:16%"><col style="width:8%"></colgroup><thead><tr><th>Screen</th><th>Stage and purpose</th><th>Goes to</th><th>Events</th><th>Owner</th><th></th></tr></thead><tbody></tbody></table></div>';
     const root = $('panel').querySelector('.reg'), tb = root.querySelector('tbody');
-    const fill = () => { const b = body(all); tb.innerHTML = b.h; root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens'; };
+    const fill = () => { hidePv(); const b = body(all); tb.innerHTML = b.h; root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens'; };
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
     root.addEventListener('mouseover', over); root.addEventListener('focusin', over);
@@ -180,9 +182,10 @@
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', '#screens'); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) drawReg(); else { _draw(); linkFromTags(); } };
   /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
+  let tagsAt = 0;
   function fromTags(change) {
     Object.assign(F, { q: '', j: '', k: '', p: '', s: '', who: '', open: false, gap: false }, change); shown.clear();
-    hist.push(['tags']); show(); scrollTo(0, 0);
+    hist.push(['tags', tagsAt]); tagsAt = 0; show(); scrollTo(0, 0);
   }
   function linkFromTags() {
     const h = document.querySelector('#panel .tgpage h2');
@@ -192,9 +195,9 @@
     const all = rows();
     document.querySelectorAll('#panel .tgpage button.mp[data-p], #panel .tgpage button.mp[data-s]').forEach(m => {
       const key = m.dataset.p ? 'p' : 's', val = m.dataset[key], n = all.filter(r => r[key] === val).length;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'ls'; b.textContent = 'Show screen list';
-      b.disabled = !n; b.title = n ? n + ' screens in ' + GROUP : 'No screens with this tag in ' + GROUP;
-      b.onclick = () => fromTags({ [key]: val });
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ls'; b.textContent = 'Show screen list (' + n + ')';
+      b.disabled = !n; b.title = n ? n + (n === 1 ? ' screen in ' : ' screens in ') + GROUP : 'No screens with this tag in ' + GROUP;
+      b.onclick = () => { tagsAt = window.scrollY; fromTags({ [key]: val }); };
       m.after(b);
     });
   }
@@ -223,10 +226,12 @@
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
     if (p && p[0] === 'reg') { hist.pop(); show(); scrollTo(0, p[1]); return; }
-    if (p && p[0] === 'tags') { hist.pop(); $('tagbtn').click(); hist.pop(); return; }
+    if (p && p[0] === 'tags') { hist.pop(); $('tagbtn').click(); hist.pop(); scrollTo(0, p[1] || 0); return; }
     return _back.apply(this, arguments);
   };
   const mine = () => location.hash === '#screens' || location.hash === '#register'; /* #register: the earlier name */
+  /* the address of the Map or Tags typed while here */
+  addEventListener('hashchange', () => { if (ON && (location.hash === '#map' || location.hash === '#tags')) { const h = location.hash; $(h === '#map' ? 'mapbtn' : 'tagbtn').click(); } });
   addEventListener('hashchange', () => { if (mine() && !ON) { hist.push([f, s]); show(); } });
   /* opening the address directly: the other layers add journeys on load, so draw after them */
   if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); }
