@@ -55,7 +55,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg button.qb.main{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg-d label.qf{display:block;margin:10px 0;font-size:12px;color:var(--mut)}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-.reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .reg details.across{margin:14px 0 0;font-size:13px}.reg details.across summary{cursor:pointer;font-weight:600;margin-bottom:6px}
 .reg ul.qlist,.reg-d ul.qlist{margin:0;padding-left:18px}.qlist li{margin:3px 0}.qlist a{color:var(--acc)}
 #side .qadd{margin:6px 0;font-size:12px}#side .qadd a{color:var(--acc)}
@@ -106,8 +106,10 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     U.write('questions/' + q.id, own);
   };
   const owners = list => uniq([...everyone(U.rows()), ...list.map(q => q.owner)]).filter(Boolean);
-  const answerText = q => q.answer ? '<span class="ans">' + e(q.answer.text) + '</span><small>' + e([q.answer.by, q.answer.on && fmtDay(q.answer.on)].filter(Boolean).join(', ')) + '</small>' : '';
+  const answerText = q => q.answer ? '<span class="ans">' + e(q.answer.text) + '</span><small>' + (q.answer.by ? person(q.answer.by) : '') + (q.answer.by && q.answer.on ? ', ' : '') + (q.answer.on ? e(fmtDay(q.answer.on)) : '') + '</small>' : '';
 
+  /* a person field with the person's bubble beside it */
+  const faced = (name, control) => '<span class="qface">' + bubble(name.trim()) + control + '</span>';
   function drawer(list) {
     const dis = U.loaded() ? '' : ' disabled', edit = U.canEdit();
     const top = (code, title) => '<div class="top"><div><code>' + e(code) + '</code><h3>' + e(title) + '</h3></div><button type="button" data-qclose aria-label="Close">×</button></div>';
@@ -116,7 +118,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<label class="qf">Question<textarea data-n="text" maxlength="600">' + e(draft('new', 'text', adding.text)) + '</textarea></label>' +
       '<div class="two"><label class="qf">Type<select data-n="type">' + TYPES.map(t => opt(t, t, draft('new', 'type', adding.type))).join('') + '</select></label><label class="qf">Area<select data-n="area">' + AREAS.map(([k, l]) => opt(k, l, draft('new', 'area', adding.area))).join('') + '</select></label></div>' +
       '<label class="qf">Screens (page codes, for example T1-05, T1-06)<input data-n="codes" value="' + e(draft('new', 'codes', adding.codes)) + '"></label>' +
-      '<label class="qf">Owner<input data-n="owner" list="qa-who" maxlength="60" value="' + e(draft('new', 'owner', adding.owner)) + '"></label>' + names +
+      '<label class="qf">Owner' + faced(draft('new', 'owner', adding.owner), '<input data-n="owner" list="qa-who" maxlength="60" value="' + e(draft('new', 'owner', adding.owner)) + '">') + '</label>' + names +
       '<p class="todo" aria-live="polite">' + e(note) + '</p><p><button type="button" class="qb" data-qsave-new' + dis + '>Add question</button></p>';
     const q = list.find(x => x.id === sel); if (!q) return '';
     const facts = '<p><b>' + e(q.type) + '</b> · ' + e(areaName(q.area)) + (q.first ? ' · Decide first, number ' + q.first : '') + '</p>' +
@@ -127,10 +129,10 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     if (!edit) return top(areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p>' : '<p>Not answered yet.</p>') + source;
     const a = q.answer || q.earlier || { text: '', by: 'Horatiu' };
     return top(areaName(q.area), q.text) + facts +
-      '<div class="two"><label class="qf">Owner<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select></label>' +
+      '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
       '<label class="qf">Due<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31"' + dis + '></label></div>' +
       '<label class="qf">Answer<textarea data-a="text" maxlength="4000"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
-      '<label class="qf">Decided by<input data-a="by" list="qa-who" maxlength="60" value="' + e(draft(q.id, 'by', a.by)) + '"' + dis + '></label>' + names +
+      '<label class="qf">Decided by' + faced(draft(q.id, 'by', a.by), '<input data-a="by" list="qa-who" maxlength="60" value="' + e(draft(q.id, 'by', a.by)) + '"' + dis + '>') + '</label>' + names +
       (q.answer ? '<p class="mut">Answered' + (q.answer.on ? ' on ' + e(fmtDay(q.answer.on)) : '') + '.</p>' : '') +
       '<p class="todo" aria-live="polite">' + e(note) + '</p>' +
       '<p><button type="button" class="qb" data-qsave="' + e(q.id) + '"' + dis + '>' + (q.answer ? 'Update answer' : 'Save answer and close question') + '</button> ' +
@@ -244,7 +246,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       fill();
     });
     const noteDraft = c => { const k = c.dataset.a || c.dataset.n; if (k) { const of = adding ? 'new' : sel; (drafts[of] = drafts[of] || {})[k] = c.value; } };
-    side.addEventListener('input', ev => noteDraft(ev.target));
+    side.addEventListener('input', ev => { noteDraft(ev.target); const f = ev.target.parentNode; if (f && f.className === 'qface') f.firstChild.outerHTML = bubble(ev.target.value.trim()); });
     root.addEventListener('change', ev => {
       const c = ev.target; noteDraft(c); if (!U.loaded() || !U.canEdit()) return;
       const id = c.dataset.qo || c.dataset.qd, q = id && all().find(x => x.id === id); if (!q) return;
