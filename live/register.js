@@ -331,11 +331,11 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
         h = '<table class="sum"><thead><tr><th>Person</th><th>To do</th><th>In progress</th><th>Done</th><th>Signs off</th></tr></thead><tbody>' + names.map(n => {
           const c = count(tasks.filter(t => t.n === n)), so = signsOf(all, n).length;
           return c[0] + c[1] + c[2] + so ? '<tr><td><button type="button" data-pick="' + e(n) + '">' + person(n) + '</button></td><td data-l="To do">' + c[0] + '</td><td data-l="In progress">' + c[1] + '</td><td data-l="Done">' + c[2] + '</td><td data-l="Signs off">' + so + '</td></tr>' : '';
-        }).join('') + '</tbody></table><p class="mut">Choose a name to see its screens.</p>';
+        }).join('') + '</tbody></table>';
       } else {
         const own = tasks.filter(t => t.n === me), c = count(own), so = signsOf(all, me);
         const want = t => taskShow === 'all' || (taskShow === 'done' ? t.st === 'done' : t.st !== 'done');
-        h = '<p>' + person(me) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.' + (canEdit ? '' : ' Only the owner of this clickthrough can change a status for now.') + '</p>';
+        h = '<p>' + person(me) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.' + '</p>';
         PARTS.forEach(([k, l]) => {
           const list = own.filter(t => t.k === k && want(t)).sort((a, b) => (b.st === 'doing') - (a.st === 'doing'));
           if (!list.length) return;
@@ -386,11 +386,11 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
     $('title').textContent = 'All screens'; $('back').hidden = !hist.length; /* nothing to go back to when opened from its address */
     const who = everyone(all);
-    $('panel').innerHTML = '<div class="reg"><h2>All screens: ' + e(GROUP) + '</h2><p>One row per screen. Each screen has a screen owner who signs off (from the slice’s RACI, a draft until the team confirms it) and an owner and a status for copy, design, dev, QA and tracking (tracking starts with Matteo). The owner of this clickthrough can add people and responsibilities, and sets who has what: open Details, or filter (for example by slice) and assign to all the screens shown. QA is best done by someone other than the developer. Platform is where the screen gets built, pre-filled by us and worth checking. Events marked proposed are not agreed yet. Open Details for what the screen should do, the data it captures and its open questions.</p>' +
+    $('panel').innerHTML = '<div class="reg"><h2>All screens: ' + e(GROUP) + '</h2>' +
       '<details class="reg-m" hidden><summary>People and responsibilities</summary>' +
       '<p><b>Added people:</b> <span data-l="people"></span> <input type="text" data-m="person" placeholder="Name" aria-label="Name of a new person" maxlength="60"> <button type="button" data-madd="person">Add person</button></p>' +
       '<p><b>Added responsibilities:</b> <span data-l="parts"></span> <input type="text" data-m="part" placeholder="For example Legal" aria-label="Name of a new responsibility" maxlength="40"> <button type="button" data-madd="part">Add responsibility</button></p>' +
-      '<p class="mut">An added responsibility has an owner and a status like the others. It shows in the table only on screens where you set one of them.</p><p class="reg-msg mut" aria-live="polite"></p></details>' +
+      '<p class="reg-msg mut" aria-live="polite"></p></details>' +
       '<div class="reg-f"><input type="search" data-f="q" placeholder="Filter: code, name, event" size="30" aria-label="Filter rows" value="' + e(F.q) + '">' +
       '<select data-f="j" aria-label="Journey">' + opt('', 'All journeys', F.j) + uniq(all.map(r => r.journey)).map(v => opt(v, v, F.j)).join('') + '</select>' +
       '<select data-f="k" aria-label="Slice">' + opt('', 'All slices', F.k) + Object.keys(R.slices).map(k => opt(k, k + '. ' + R.slices[k].name, F.k)).join('') + '</select>' +
