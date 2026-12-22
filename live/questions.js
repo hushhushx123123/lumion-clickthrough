@@ -34,12 +34,14 @@
       if (!d.added || !d.text || Q0.questions.some(b => b.id === id)) return;
       out.push(make({ id, n: Number.isInteger(d.n) && d.n > 0 ? d.n : 0, area: AREAS.some(a => a[0] === d.area) ? d.area : 'All', type: TYPES.includes(d.type) ? d.type : 'Decision', text: str(d.text, 600), codes: codes(d.codes), src: 'added on this page' }, d));
     });
-    /* one added before questions were numbered gets the next free number, oldest first */
-    let last = Math.max(...out.map(q => q.n));
+    /* one added before questions were numbered counts on from the starting list, oldest first, so it keeps its number when more are added */
+    let last = Q0.questions.length;
     out.filter(q => !q.n).sort((a, b) => a.id.localeCompare(b.id)).forEach(q => { q.n = ++last; });
     return out;
   }
   const open = q => !q.answer;
+  /* above every number ever given, so a deleted question's number is not used again */
+  const nextNo = () => Math.max(...all().map(q => q.n), ...Object.values(U.docs('questions/')).map(d => Number.isInteger(d.n) ? d.n : 0)) + 1;
   const openFor = list => { const want = new Set(list); return all().filter(q => open(q) && q.codes.some(c => want.has(c))); };
 
   /* screens by code, for links and names */
@@ -65,7 +67,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg-d .qby summary::after{content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}.reg-d .qby[open] summary::after{transform:translateY(-30%) rotate(225deg)}
 .reg-d .qby-list{border-top:1px solid var(--line);padding:4px 0;max-height:220px;overflow:auto}
 .reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label[hidden]{display:none}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{flex:none;margin:0;width:15px;height:15px;accent-color:var(--acc)}
-.reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p[hidden]{display:none}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .reg details.across{margin:14px 0 0;font-size:13px}.reg details.across summary{cursor:pointer;font-weight:600;margin-bottom:6px}
@@ -137,7 +139,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     const list = uniq([...Object.keys(byCode), ...on]).sort((a, b) => codeKey(a).localeCompare(codeKey(b)));
     return '<div class="qf"><span id="qcd-l">Screens</span><details class="qby"' + (byOpen ? ' open' : '') + '><summary aria-describedby="qcd-l">' + chosenCodes(on) + '</summary><div class="qby-list" role="group" aria-labelledby="qcd-l">' +
       '<p><input data-a="find" type="search" placeholder="Search by code or name" aria-label="Search screens" value="' + e(t) + '"></p>' +
-      list.map(c => { const text = c + ' ' + (byCode[c] ? byCode[c].name : ''); return '<label' + (found(text, t) ? '' : ' hidden') + '><input type="checkbox" data-code="' + e(c) + '"' + (on.includes(c) ? ' checked' : '') + dis + '><span><code>' + e(c) + '</code> ' + e(byCode[c] ? byCode[c].name : '') + '</span></label>'; }).join('') + '</div></details></div>';
+      list.map(c => { const text = c + ' ' + (byCode[c] ? byCode[c].name : ''); return '<label' + (found(text, t) ? '' : ' hidden') + '><input type="checkbox" data-code="' + e(c) + '"' + (on.includes(c) ? ' checked' : '') + dis + '><span><code>' + e(c) + '</code> ' + e(byCode[c] ? byCode[c].name : '') + '</span></label>'; }).join('') + '<p class="mut none"' + (list.some(c => found(c + ' ' + (byCode[c] ? byCode[c].name : ''), t)) ? ' hidden' : '') + '>No screen matches.</p></div></details></div>';
   }
   const tickedCodes = side => [...side.querySelectorAll('[data-code]:checked')].map(x => x.dataset.code);
   function setBy(list) {
@@ -272,12 +274,12 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       } else if ((q = find1('qreopen'))) { delete drafts[q.id]; save(q, { st: 'open', a: q.answer.text, by: q.answer.by, on: q.answer.on }); }
       else if ((q = find1('qdel'))) {
         const b = t.closest('[data-qdel]'); if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to delete'; return; }
-        sel = ''; U.write('questions/' + q.id, {});
+        sel = ''; U.write('questions/' + q.id, { n: q.n });
       } else if (t.closest('[data-qsave-new]')) {
         const text = val('n="text"'), list = tickedCodes(side);
         if (!text) { note = 'Write the question first.'; return fill(); }
         const id = 'u-' + Date.now().toString(36);
-        U.write('questions/' + id, { added: true, n: Math.max(...all().map(x => x.n)) + 1, text: text.slice(0, 600), type: val('n="type"'), area: val('n="area"'), codes: codes(list), owner: val('n="owner"').slice(0, 60) });
+        U.write('questions/' + id, { added: true, n: nextNo(), text: text.slice(0, 600), type: val('n="type"'), area: val('n="area"'), codes: codes(list), owner: val('n="owner"').slice(0, 60) });
         delete drafts.new; adding = null; sel = id; note = '';
       } else return;
       fill();
@@ -297,7 +299,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if (!ev.target.dataset.code) return;
       (drafts.new = drafts.new || {}).codes = tickedCodes(side); side.querySelector('.qby > summary').innerHTML = chosenCodes(tickedCodes(side));
     });
-    side.addEventListener('input', ev => { if (ev.target.dataset.a === 'find') side.querySelectorAll('.qby-list label').forEach(l => { l.hidden = !found(l.textContent, ev.target.value); }); });
+    side.addEventListener('input', ev => { if (ev.target.dataset.a === 'find') side.querySelectorAll('.qby-list label').forEach(l => { l.hidden = !found(l.textContent, ev.target.value); }); if (ev.target.dataset.a === 'find') side.querySelector('.qby-list .none').hidden = !!side.querySelector('.qby-list label:not([hidden])'); });
     side.addEventListener('change', ev => { if (!ev.target.dataset.by) return; setBy(ticked()); side.querySelector('.qby > summary').innerHTML = chosen(ticked()); });
     side.addEventListener('keydown', ev => {
       const dd = side.querySelector('.qby[open]');
@@ -339,6 +341,8 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   }
   function add(code) {
     screens(); sel = ''; note = '';
+    /* asked from a screen: start with that screen, not what was ticked last time */
+    if (code && drafts.new) { delete drafts.new.codes; delete drafts.new.find; }
     const r = byCode[code];
     adding = { text: '', type: 'Decision', area: (r && r.slice) || 'All', codes: code, owner: '' };
     if (U.on('questions')) { paint(); const t = document.querySelector('.reg-d textarea'); if (t) t.focus(); } else U.open('questions');
