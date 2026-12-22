@@ -45,22 +45,22 @@ T1-44	new-t3	Later: 3 days left	Trial page to first render
 T1-45	new-18	Trial status	Trial page to first render
 T1-46	new-19	Compare plans	Trial page to first render
 T1-47	new-06z	Out of AI actions	Trial page to first render
-T2-01	new-04a	Create account	Sign up with Google
-T2-02	new-02g	Google: choose account	Sign up with Google
-T2-03	new-02h	Finish creating your account	Sign up with Google
-T3-01	new-04a	Create account	Sign up with Microsoft
-T3-02	new-02m	Microsoft: choose account	Sign up with Microsoft
-T4-01	new-03x	Wrong or expired code	Side branches
-T4-02	new-q3	Questions asked again after a skip	Side branches
-T4-03	new-ca1	Web home: trial not activated yet	Side branches
-T4-04	new-11	Existing account	Side branches
-T4-05	new-12	Student or educator	Side branches
-T4-06	new-13	Partner country (trial page)	Side branches
-T4-07	new-01m	Mac or phone: download page	Side branches
-T4-08	new-04m	Mac or phone: start free	Side branches
-T4-09	new-17	Larger firm: setup call (in the app)	Side branches
-T4-10	new-14	Trial already used	Side branches
-T4-11	new-16	Trial ended	Side branches
+T2-01	new-04a	Create account	Sign up with Google (proposed)
+T2-02	new-02g	Google: choose account	Sign up with Google (proposed)
+T2-03	new-02h	Finish creating your account	Sign up with Google (proposed)
+T3-01	new-04a	Create account	Sign up with Microsoft (proposed)
+T3-02	new-02m	Microsoft: choose account	Sign up with Microsoft (proposed)
+T4-01	new-03x	Wrong or expired code	Other side routes
+T4-02	new-q3	Questions asked again after a skip	Other side routes
+T4-03	new-ca1	Web home: trial not activated yet	Other side routes
+T4-04	new-11	Existing account	Other side routes
+T4-05	new-12	Student or educator	Other side routes
+T4-06	new-13	Partner country (trial page)	Other side routes
+T4-07	new-01m	Mac or phone: download page	Other side routes
+T4-08	new-04m	Mac or phone: start free	Other side routes
+T4-09	new-17	Larger firm: setup call (in the app)	Other side routes
+T4-10	new-14	Trial already used	Other side routes
+T4-11	new-16	Trial ended	Other side routes
 T5-01	new-15x1	Pricing: floating seat, 1 year	Pricing: floating seat
 T5-02	new-15x3	Pricing: floating seat, 3 years	Pricing: floating seat
 T5-03	new-15x1t	Pricing: floating seat, 1 year, trial offer	Pricing: floating seat
@@ -93,36 +93,36 @@ T12-01	tn-108-22059	Home: trial has started	Trial days left and expiry
 T12-02	tn-108-22093	Home: 7 days left, upgrade offer	Trial days left and expiry
 T12-03	tn-108-22127	Home: expired, can extend	Trial days left and expiry
 T12-04	tn-462-11171	Home: expired, no extension left	Trial days left and expiry
-T13-01	new-04m	Mac or phone: start free (T4-08)	Mac or phone: create the account and start
-T13-02	mac-03a	Verify your email	Mac or phone: create the account and start
-T13-03	mac-03e	Email with the code	Mac or phone: create the account and start
-T13-04	mac-03	Code entered	Mac or phone: create the account and start
-T13-05	mac-q1	Questions step 1: field, company size	Mac or phone: create the account and start
-T13-06	mac-q2	Questions step 2: role, tools	Mac or phone: create the account and start
-T13-07	ai-g0	Welcome to Lumion AI	Mac or phone: create the account and start
-T13-08	ai-g1	Guide 1: open a sample render	Mac or phone: create the account and start
-T13-09	ai-g2	Guide 2: open AI Edits	Mac or phone: create the account and start
-T13-10	ai-g3	Guide 3: choose Enhance	Mac or phone: create the account and start
-T13-11	ai-g4	Guide 4: check the image	Mac or phone: create the account and start
-T13-12	ai-g5	Guide 5: settings, then Enhance	Mac or phone: create the account and start
-T13-13	ai-g6	Guide: enhancing, while you wait	Mac or phone: create the account and start
-T13-14	ai-g7	Guide 6: your first AI edit is ready	Mac or phone: create the account and start
-T13-15	ai-g8	Guide 7: share it	Mac or phone: create the account and start
-T13-16	ai-g9	Guide complete	Mac or phone: create the account and start
-T13-17	mac-ca-01	Web home, signed in (Alpha capture, free plan prompts)	Mac or phone: create the account and start
-T13-18	mac-ca-05	AI Tools (Alpha capture, free plan prompts)	Mac or phone: create the account and start
-T13-19	mac-ca-06	AI Tools: Image Generator (Alpha capture)	Mac or phone: create the account and start
-T13-20	mac-u1	Usage: Lumion AI Free	Mac or phone: create the account and start
-T13-21	mac-u2	AI Tools: 2 free AI actions left	Mac or phone: create the account and start
-T13-22	mac-u3	Out of free AI actions: upgrade to Lumion AI	Mac or phone: create the account and start
-T14-01	buy-06	Cart drawer	Buy: from the trial to a full licence
-T14-02	buy-01	Checkout: your order	Buy: from the trial to a full licence
-T14-03	buy-02	Checkout: account	Buy: from the trial to a full licence
-T14-04	buy-03	Checkout: billing details	Buy: from the trial to a full licence
-T14-05	buy-04	Checkout: payment	Buy: from the trial to a full licence
-T14-06	buy-05	Order complete	Buy: from the trial to a full licence
-T14-07	buy-03c	Checkout: billing details, Company	Buy: from the trial to a full licence
-T14-08	buy-02b	Checkout: account, signed out	Buy: from the trial to a full licence
+T13-01	new-04m	Mac or phone: start free (T4-08)	Mac or phone: create account and start
+T13-02	mac-03a	Verify your email	Mac or phone: create account and start
+T13-03	mac-03e	Email with the code	Mac or phone: create account and start
+T13-04	mac-03	Code entered	Mac or phone: create account and start
+T13-05	mac-q1	Questions step 1: field, company size	Mac or phone: create account and start
+T13-06	mac-q2	Questions step 2: role, tools	Mac or phone: create account and start
+T13-07	ai-g0	Welcome to Lumion AI	Mac or phone: create account and start
+T13-08	ai-g1	Guide 1: open a sample render	Mac or phone: create account and start
+T13-09	ai-g2	Guide 2: open AI Edits	Mac or phone: create account and start
+T13-10	ai-g3	Guide 3: choose Enhance	Mac or phone: create account and start
+T13-11	ai-g4	Guide 4: check the image	Mac or phone: create account and start
+T13-12	ai-g5	Guide 5: settings, then Enhance	Mac or phone: create account and start
+T13-13	ai-g6	Guide: enhancing, while you wait	Mac or phone: create account and start
+T13-14	ai-g7	Guide 6: your first AI edit is ready	Mac or phone: create account and start
+T13-15	ai-g8	Guide 7: share it	Mac or phone: create account and start
+T13-16	ai-g9	Guide complete	Mac or phone: create account and start
+T13-17	mac-ca-01	Web home, signed in (Alpha capture, free plan prompts)	Mac or phone: create account and start
+T13-18	mac-ca-05	AI Tools (Alpha capture, free plan prompts)	Mac or phone: create account and start
+T13-19	mac-ca-06	AI Tools: Image Generator (Alpha capture)	Mac or phone: create account and start
+T13-20	mac-u1	Usage: Lumion AI Free	Mac or phone: create account and start
+T13-21	mac-u2	AI Tools: 2 free AI actions left	Mac or phone: create account and start
+T13-22	mac-u3	Out of free AI actions: upgrade to Lumion AI	Mac or phone: create account and start
+T14-01	buy-06	Cart drawer	Buy a licence from the trial
+T14-02	buy-01	Checkout: your order	Buy a licence from the trial
+T14-03	buy-02	Checkout: account	Buy a licence from the trial
+T14-04	buy-03	Checkout: billing details	Buy a licence from the trial
+T14-05	buy-04	Checkout: payment	Buy a licence from the trial
+T14-06	buy-05	Order complete	Buy a licence from the trial
+T14-07	buy-03c	Checkout: billing details, Company	Buy a licence from the trial
+T14-08	buy-02b	Checkout: account, signed out	Buy a licence from the trial
 T15-01	em-d1	Email, day 1: no first sign-in	Trial emails: day 1, day 3 and day 7
 T15-02	em-d3	Email, day 3: no first render	Trial emails: day 1, day 3 and day 7
 T15-03	em-d7	Email, day 7: trial offer	Trial emails: day 1, day 3 and day 7
