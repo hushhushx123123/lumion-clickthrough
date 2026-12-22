@@ -34,10 +34,6 @@ nav .steps button{padding-left:20px;color:var(--mut);font-size:13px}nav .steps b
 #legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 #legend .g{background:rgba(245,179,1,.5);outline:2px solid #f5b301}
 #legend .b{background:rgba(77,141,255,.25);outline:2px solid #4d8dff}
-.share{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 8px;max-width:900px}
-.shareh{font-weight:600;font-size:15px}.sharep{color:var(--mut);font-size:12px;margin:2px 0 6px}
-.share .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.share .row b{flex:1 1 100%}.share .row code{flex:1;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
 aside{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 30px);overflow:auto}
 aside h2{font-size:16px;margin:0 0 4px}aside h4{margin:16px 0 6px;font-size:11px;text-transform:uppercase;color:var(--mut)}
 aside ul{margin:0;padding-left:18px}aside li{margin-bottom:6px}.field{border-top:1px solid var(--line);padding:6px 0}.field span{display:block;color:var(--mut);font-size:13px}
@@ -195,11 +191,6 @@ function jrCopy(txt,btn){const done=()=>{const o=btn.dataset.o||btn.textContent;
 const manual=()=>{let i=btn.parentNode.querySelector('.manual');if(!i){i=document.createElement('input');i.className='manual';i.readOnly=true;i.style.cssText='flex:1 1 100%;font:12px monospace;padding:4px';btn.parentNode.appendChild(i)}i.value=txt;i.select()};
 try{navigator.clipboard.writeText(txt).then(done,manual)}catch(e){manual()}}
 {const cb=document.createElement('button');cb.id='copy';cb.textContent='Copy link';$('all').after(cb);cb.onclick=()=>jrCopy(f<0?BASE:BASE+'#'+jrHash(f,s),cb)}
-{const _dh=drawHome;drawHome=function(){_dh();const P=$('panel'),box=document.createElement('div');box.className='share';
-box.innerHTML='<div class="shareh">Share a journey</div><div class="sharep">Each link opens that journey at its cover. Anyone you send it to needs access to this artifact.</div>';
-for(const j of JOURNEYS){if(!j.alias)continue;const r=document.createElement('div');r.className='row';const url=BASE+'#'+j.alias;
-r.innerHTML='<b></b><code></code><button>Copy link</button>';r.querySelector('b').textContent=j.title;r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.appendChild(r)}
-P.insertBefore(box,P.firstChild)}}
 /* 16 Dec 2026: Download for Windows goes straight to Create account, which says the download is starting. The Download starts page (new-04) is no longer in the journey */
 {const fl=D.flows.find(x=>x.name==='Trial page to first render');if(fl)fl.steps=fl.steps.filter(s=>s.id!=='new-04');
 for(const id of Object.keys(D.hot)){if(id==='new-04')continue;D.hot[id]=D.hot[id].map(a=>a[4]==='new-04'?[a[0],a[1],a[2],a[3],id==='new-11'?'new-04d':'new-04a',a[5]]:a)}
@@ -719,7 +710,6 @@ mb.onclick=()=>{hist.push([f,s]);MAPON=true;render.first=true;draw();try{history
 $('back').onclick=()=>{const p=hist.pop();if(!p)return;if(p[0]==='map'){MAPON=true;mapRestore=p[1];draw();mapRestore=null;try{scrollTo(0,p[1].sy||0)}catch(e){}try{history.replaceState(null,'','#map')}catch(e){}}else go(p[0],p[1],false)};
 addEventListener('hashchange',()=>{if(location.hash==='#map'&&!MAPON){MAPON=true;render.first=true;draw()}});
 if(location.hash==='#map')MAPON=true;
-{const _dh=drawHome;drawHome=function(){_dh();const box=$('panel').querySelector('.share');if(box){const r=document.createElement('div');r.className='row';const url=BASE+'#map';r.innerHTML='<b>Journey map: the proposed journeys on one canvas, with the gaps</b><code></code><button>Copy link</button>';r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.insertBefore(r,box.querySelector('.row'))}}}
 }
 
 /* 21 Dec 2026: tags. Purpose and source on every screen: chips in the clickthrough, a Tags page with the whole system, chips and filters on the journey map */
