@@ -96,9 +96,9 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const match = q => (!F.first || q.first) && has(F.st, open(q) ? 'open' : 'answered') && has(F.type, q.type) && has(F.area, q.area) && has(F.who, q.owner || 'none') && (!F.scr.length || q.codes.some(c => scrWant.has(c))) && dueOk(q) &&
     (!F.q || [q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
-  const COLS = [['type', 'Type'], ['area', 'Area'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer']];
+  const COLS = [['type', 'Type'], ['area', 'Slice'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer']];
   const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14 };
-  const HEADF = { type: ['type', 'type'], area: ['area', 'area'], screens: ['scr', 'screen'], owner: ['who', 'person'], due: ['due', 'due date'], answer: ['st', 'status'] };
+  const HEADF = { type: ['type', 'type'], area: ['area', 'slice'], screens: ['scr', 'screen'], owner: ['who', 'owner'], due: ['due', 'due date'], answer: ['st', 'status'] };
 
   const save = (q, change) => {
     const own = Object.assign({}, U.docs('questions/')[q.id] || {}, change);
@@ -116,7 +116,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     const names = '<datalist id="qa-who">' + owners(list).map(n => '<option value="' + e(n) + '">').join('') + '</datalist>';
     if (adding) return top('New question', 'Add a question') +
       '<label class="qf">Question<textarea data-n="text" maxlength="600">' + e(draft('new', 'text', adding.text)) + '</textarea></label>' +
-      '<div class="two"><label class="qf">Type<select data-n="type">' + TYPES.map(t => opt(t, t, draft('new', 'type', adding.type))).join('') + '</select></label><label class="qf">Area<select data-n="area">' + AREAS.map(([k, l]) => opt(k, l, draft('new', 'area', adding.area))).join('') + '</select></label></div>' +
+      '<div class="two"><label class="qf">Type<select data-n="type">' + TYPES.map(t => opt(t, t, draft('new', 'type', adding.type))).join('') + '</select></label><label class="qf">Slice<select data-n="area">' + AREAS.map(([k, l]) => opt(k, l, draft('new', 'area', adding.area))).join('') + '</select></label></div>' +
       '<label class="qf">Screens (page codes, for example T1-05, T1-06)<input data-n="codes" value="' + e(draft('new', 'codes', adding.codes)) + '"></label>' +
       '<label class="qf">Owner' + faced(draft('new', 'owner', adding.owner), '<input data-n="owner" list="qa-who" maxlength="60" value="' + e(draft('new', 'owner', adding.owner)) + '">') + '</label>' + names +
       '<p class="todo" aria-live="polite">' + e(note) + '</p><p><button type="button" class="qb" data-qsave-new' + dis + '>Add question</button></p>';
@@ -155,7 +155,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
         { k: 'first', label: 'Decide first', toggle: true },
         { k: 'st', label: 'Status', none: 'any', options: () => [['open', 'Open'], ['answered', 'Answered']] },
         { k: 'type', label: 'Type', none: 'any', options: () => TYPES.map(t => [t, t]) },
-        { k: 'area', label: 'Area', none: 'any', options: () => AREAS },
+        { k: 'area', label: 'Slice', none: 'any', options: () => AREAS },
         { k: 'who', label: 'Owner', none: 'anyone', icon: n => n !== 'none' ? bubble(n) : '', options: () => [...owners(all()).map(n => [n, n]), ['none', 'No owner']] },
         { k: 'scr', label: 'Screen', none: 'any', options: () => uniq(all().flatMap(q => q.codes)).sort((a, b) => codeKey(a).localeCompare(codeKey(b))).map(c => [c, c + (byCode[c] ? ' ' + byCode[c].name : '')]) },
         { k: 'due', label: 'Due', none: 'any', range: true, options: () => U.DUE }
@@ -186,7 +186,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
         (shown.length ? '' : '<tr><td colspan="7">No questions match the filters. <button type="button" class="qb" data-qany>Search all questions, answered ones too</button></td></tr>') +
         shown.map(q => '<tr class="m' + (sel === q.id ? ' cur' : '') + '" data-row-q="' + e(q.id) + '"><td data-c="screen"><span class="qr">' + (q.first ? '<span class="rank" title="Decide first, number ' + q.first + '">' + q.first + '</span>' : '') +
           '<span class="qc"><button type="button" class="qt" data-qrow="' + e(q.id) + '">' + e(q.text) + '</button>' + (q.why ? '<small>' + e(q.why) + '</small>' : '') + '</span></span></td>' +
-          '<td data-c="type" data-l="Type">' + e(q.type) + '</td><td data-c="area" data-l="Area">' + e(areaName(q.area)) + '</td><td data-c="screens" data-l="Screens">' + chips(q.codes, 4) + '</td>' +
+          '<td data-c="type" data-l="Type">' + e(q.type) + '</td><td data-c="area" data-l="Slice">' + e(areaName(q.area)) + '</td><td data-c="screens" data-l="Screens">' + chips(q.codes, 4) + '</td>' +
           '<td data-c="owner" data-l="Owner">' + (edit ? '<span class="pick">' + bubble(q.owner) + U.wrapping(q.owner || 'To assign', '<select data-qo="' + e(q.id) + '" aria-label="Owner of this question"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</span>' : person(q.owner)) + '</td>' +
           '<td data-c="due" data-l="Due">' + (edit ? '<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31" aria-label="Due date of this question"' + dis + '>' : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
           '<td data-c="answer" data-l="Answer">' + (q.answer ? answerText(q) : edit ? '<button type="button" class="qb" data-qrow="' + e(q.id) + '">Answer</button>' : '<span class="mut">Open</span>') + '</td></tr>').join('') +
