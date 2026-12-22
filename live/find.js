@@ -95,6 +95,7 @@
   const btn = document.createElement('button');
   btn.id = 'onmap'; btn.type = 'button'; btn.textContent = 'Show on map';
   document.getElementById('back').before(btn);
+  btn.after(document.getElementById('all')); /* click areas toggle sits next to Show on map */
   const current = () => f >= 0 && s >= 0 ? D.flows[f].steps[s] : null;
   const onTheMap = id => D.flows.some(fl => fl.group === MAP_GROUP && fl.steps.some(x => x.id === id));
   function sync() {
