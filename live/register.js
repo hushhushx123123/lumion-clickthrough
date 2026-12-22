@@ -258,6 +258,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg .reg-w td[data-c="sel"],.reg .reg-w td[data-c="screen"]{background:var(--card)}.reg .reg-w tr.c>td[data-c="sel"],.reg .reg-w tr.c>td[data-c="screen"]{background:var(--bg)}
 .reg .reg-w.box :is(th,td)[data-c="screen"]{box-shadow:1px 0 0 var(--line)}
 .reg .reg-w tbody tr.j th>:is(label,span){position:sticky;left:10px}
+.reg .reg-w.box tbody td:not([data-c="screen"],[data-c="sel"]) :is(a,button,input,select){scroll-margin-left:var(--first,0px)}
 }
 @media(min-width:901px) and (max-height:500px){.reg .reg-w thead th{top:0}.reg .reg-w tbody tr.j th{top:var(--th,40px)}}
 .reg .ws{position:relative;flex:1;min-width:0;display:block;border:1px solid transparent;border-radius:6px;padding:3px 20px 3px 6px;min-height:28px;box-sizing:border-box;overflow-wrap:anywhere;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M2 3.5 5 6.5 8 3.5%27 fill=%27none%27 stroke=%27%23868c96%27 stroke-width=%271.4%27/%3E%3C/svg%3E") right 6px top 9px/10px no-repeat}
@@ -506,6 +507,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   /* Headings stay in view. They stick to the page when the table fits; a table wider than the window scrolls in its own box, so they stick to that. */
   function freeze(wrap) {
     const sel = wrap && wrap.querySelector('thead th[data-c="sel"]'); if (wrap) wrap.style.setProperty('--sel', (sel ? sel.offsetWidth : 0) + 'px');
+    const first = wrap && wrap.querySelector('thead th[data-c="screen"]'); if (wrap) wrap.style.setProperty('--first', (first ? first.offsetWidth + (sel ? sel.offsetWidth : 0) + 8 : 0) + 'px');
     const table = wrap && wrap.querySelector('table'); if (!table) return;
     wrap.classList.remove('box');
     if (table.offsetWidth > wrap.clientWidth + 1) wrap.classList.add('box');
