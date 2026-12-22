@@ -35,8 +35,22 @@ header #regbtn{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.o
 #all{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203l4.2%2010%201.5-4.3L13%207.2z%22/%3E%3C/svg%3E")}
 header #copy{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.8%209.2l2.4-2.4M7.5%204.5l1.2-1.2a2.8%202.8%200%20014%204L11.5%208.500M8.5%2011.500l-1.2%201.2a2.8%202.8%200%2001-4-4L4.500%207.500%22/%3E%3C/svg%3E")}
 header button:not(#home,#mapbtn,#tagbtn,#regbtn,#all,#copy)::before{content:none}
+/* the header button of the page that is open stays filled */
+header button[aria-current="page"],header button[aria-current="page"]:hover{background:var(--acc);border-color:var(--acc);color:var(--card)}
 @media(max-width:600px){header{gap:4px;padding:6px 8px}header button{font-size:11.5px;padding:4px 6px}header button::before{width:11px;height:11px;margin-right:3px}#onmap::before,#all::before,#back::before{width:11px;height:11px;margin-right:3px}.bar{gap:4px}.bar b{flex:1 1 100%}.bar button{font-size:11.5px;padding:4px 6px}}@media(max-width:400px){.bar{gap:3px}.bar button{font-size:11px;padding:4px 3px;min-width:0}#onmap::before,#all::before,#back::before{width:10px;height:10px;margin-right:2px}}`;
   document.head.appendChild(st);
+
+  /* mark the header button of the open page. Every page sets its own title, so the title says which one is open;
+     a single screen or a journey cover has its journey's name there, and then no button is marked */
+  const title = document.getElementById('title');
+  const PAGES = [['home', 'All journeys'], ['mapbtn', 'Journey map'], ['tagbtn', 'Tagging system'], ['regbtn', 'All screens'], ['taskbtn', 'My tasks']];
+  const markPage = () => PAGES.forEach(([id, name]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    if (title.textContent.startsWith(name)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  new MutationObserver(markPage).observe(title, { childList: true, characterData: true, subtree: true });
+  markPage();
 
   const setH = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
   new ResizeObserver(setH).observe(header); setH();
