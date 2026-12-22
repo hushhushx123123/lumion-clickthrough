@@ -1348,7 +1348,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   }
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
-  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : '#' + VIEW); } catch (x) {} };
+  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else drawReg(); } else { _draw(); linkFromTags(); } };
   /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
   let tagsAt = 0;

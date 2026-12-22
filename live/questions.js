@@ -48,7 +48,7 @@
 header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M6.2 6.2a1.8 1.8 0 113 1.4c-.8.5-1.2.9-1.2 1.7M8 11.6h.01'/%3E%3C/svg%3E")}
 .reg table.qs{min-width:0}@media(min-width:901px){.reg-w>table.qs{min-width:1040px}}
 .reg table.qs button.qt{font:inherit;font-weight:500;color:var(--ink);background:none;border:0;padding:0;text-align:left;white-space:normal;cursor:pointer}.reg table.qs button.qt:hover{color:var(--acc)}
-.reg table.qs a{display:inline-block;margin-right:4px}.reg .qr{display:flex;align-items:baseline}.reg .qc{min-width:0}.reg .rank{flex:none;min-width:22px;font-weight:700;color:var(--acc)}
+.reg table.qs a{display:inline-block;margin-right:4px}.reg .qr{display:flex;align-items:flex-start}.reg .qc{min-width:0}.reg .rank{flex:none;min-width:22px;font-weight:700;color:var(--acc)}
 .reg .ans{white-space:pre-wrap;overflow-wrap:anywhere}
 .reg .qa-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.reg .qa-top p{margin:0;color:var(--mut);font-size:13px}
 .reg button.qb,.reg-d button.qb{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -138,6 +138,8 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       (q.added ? '<button type="button" class="qb" data-qdel="' + e(q.id) + '"' + dis + '>Delete question</button>' : '') + '</p>' + source;
   }
 
+  /* the address names the open question, or the one screen a link asked for, so it can be copied */
+  const hash = () => '#questions' + (sel ? '=' + encodeURIComponent(sel) : linked && F.scr.length === 1 ? '=' + F.scr[0] : '');
   let paint = () => {};
   function draw() {
     const $ = id => document.getElementById(id);
@@ -190,6 +192,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       U.columns(box.querySelector('table.qs'), 'questions', WIDTHS);
       const wrap = box.querySelector('.reg-w'); U.freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = up;
       fb.render();
+      try { history.replaceState(null, '', hash()); } catch (x) {}
       if (at) { const b = box.querySelector('[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (b) b.focus({ preventScroll: true }); }
       /* what is half typed in the panel survives a redraw */
       const of = adding ? 'new' : sel, same = side.dataset.of === of, top = side.scrollTop;
@@ -306,6 +309,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const step0 = drawStep;
   drawStep = function () { step0.apply(this, arguments); try { side(); } catch (x) { console.error(x); } };
 
-  window.QA = { openFor, screenBlock, tasksHtml, draw, fromHash, side };
+  window.QA = { openFor, screenBlock, tasksHtml, draw, fromHash, side, hash };
   U.ready();
 })();
