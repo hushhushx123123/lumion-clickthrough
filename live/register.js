@@ -239,6 +239,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg-d .roles .part>label.dt:first-of-type{grid-column:2}.reg-d .roles .part>label.dt input{flex:1}.reg-d .roles .part>.late{justify-self:start;grid-column:2}.reg-d .roles .part>span:empty{display:none}
 .reg-d .roles select,.reg-d .roles input{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 6px;min-width:0}
 .reg-d button[data-add],.reg-d button[data-reset]{font:inherit;font-size:12px;padding:4px 10px}
+.reg tr.c button.sub{font:inherit;font-weight:500;color:var(--ink);background:none;border:0;padding:4px 0 0;cursor:pointer;text-align:left}.reg tr.c button.sub:hover,.reg tr.c button.sub:focus-visible{color:var(--acc);text-decoration:underline}
+.reg-d .reg-m{margin-top:12px}.reg-d .reg-m input,.reg-d [data-newtask],.reg-d [data-newwho]{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}.reg-d button[data-addtask],.reg-d button[data-madd]{font:inherit;font-size:12px;padding:4px 10px}
 .reg-shade{position:fixed;inset:0;z-index:49;background:rgba(10,12,16,.32)}.reg-shade:has(+aside[hidden]){display:none}
 .reg td[data-c="stage"] .tgrow,.reg td[data-c="stage"] .tgrow *{white-space:nowrap}
 @media(min-width:901px){.reg-w>table{min-width:1240px}.reg-w>table.mine{min-width:1040px}}
@@ -356,10 +358,36 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       const state = k === 'signoff' ? '<span class="mut">' + (ready(r) ? 'Ready to sign off' : 'Waiting for its parts') + '</span>' :
         canEdit ? '<select class="state st-' + (r.st[k] || 'todo') + '" data-st="' + k + '" data-id="' + e(r.id) + '" aria-label="' + e(name + ' status on ' + r.code) + '"' + dis + '>' + STATUS.map(([v, t]) => opt(v, t, r.st[k])).join('') + '</select>' : e(stLabel(r.st[k]));
       const day = f => canEdit ? dateInput(r, k, f, name) : e(fmtDay(when[f]));
-      return '<tr class="c' + (i === keys.length - 1 ? ' end' : '') + '" data-of="' + e(r.code) + '">' + sel + cell('screen', '', '<span class="sub">' + e(name) + '</span>') + cell('platform', '', '') + cell('stage', '', '') + cell('goes', '', '') + cell('events', '', '') +
+      return '<tr class="c' + (i === keys.length - 1 ? ' end' : '') + '" data-of="' + e(r.code) + '">' + sel + cell('screen', '', '<button type="button" class="sub" data-open="' + e(r.code) + '" title="Add owners and tasks">' + e(name) + '</button>') + cell('platform', '', '') + cell('stage', '', '') + cell('goes', '', '') + cell('events', '', '') +
         cell('owner', 'Owner', owner) + cell('tasks', 'Status', state) + cell('start', 'Start', day('s')) + cell('due', 'Due', day('d') + (late(r, k) ? lateMark : '')) + cell('more', '', '') + '</tr>';
     }).join('');
   }
+  /* added people and kinds of task apply to every screen; removing one is done here too */
+  let manageOpen = false;
+  function manageBlock() {
+    const L = lists(), dis = loaded ? '' : ' disabled', chip = (kind, key, label) => '<span class="chip">' + (kind === 'person' ? bubble(label) : '') + e(label) + ' <button type="button" data-mdel="' + kind + '" data-key="' + e(key) + '" aria-label="Remove ' + e(label) + '"' + dis + '>×</button></span>';
+    const line = (title, kind, chips, hint, word) => '<p><b>' + title + ':</b> ' + (chips || '<span class="mut">none yet</span>') + '</p><p><input type="text" data-m="' + kind + '" placeholder="' + hint + '" aria-label="' + word + '" maxlength="' + (kind === 'part' ? 40 : 60) + '"' + dis + '> <button type="button" data-madd="' + kind + '"' + dis + '>Add</button></p>';
+    return '<details class="reg-m"' + (manageOpen ? ' open' : '') + '><summary>People and task types on all screens</summary>' +
+      line('Added people', 'person', L.people.map(n => chip('person', n, n)).join(' '), 'Name', 'Name of a new person') +
+      line('Added task types', 'part', L.parts.map(p => chip('part', p.k, p.l)).join(' '), 'For example Legal', 'Name of a new task type') + '<p class="reg-msg mut" aria-live="polite"></p></details>';
+  }
+  /* the key of the task type with this name, adding it if it is new */
+  function keyFor(label) {
+    const low = label.toLowerCase(), had = ROLES.find(([, l]) => l.toLowerCase() === low);
+    if (had) return { k: had[0], isNew: false };
+    const L = lists();
+    /* the same name gives the same key, so adding a removed type again brings its entries back */
+    const slug = low.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 38) || [...low].map(c => c.codePointAt(0).toString(36)).join('').slice(0, 38);
+    const k = L.parts.some(p => p.k === 'x-' + slug) ? 'x-' + slug.slice(0, 30) + '-' + Date.now().toString(36) : 'x-' + slug;
+    return { k, isNew: true };
+  }
+  function partFor(label) {
+    const { k, isNew } = keyFor(label), L = lists();
+    if (isNew) saveLists({ people: L.people, parts: [...L.parts, { k, l: label.slice(0, 40) }] });
+    return k;
+  }
+  /* what the last "Add task" had to say; kept here because saving redraws the panel */
+  let taskMsg = { id: '', text: '' };
   function roleBlock(r, all) {
     const dis = loaded ? '' : ' disabled';
     const twins = all.filter(y => y.id === r.id && y.code !== r.code).map(y => y.code);
@@ -372,7 +400,9 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       '<label class="dt">Start ' + dateInput(r, k, 's', l) + '</label><label class="dt">Due ' + dateInput(r, k, 'd', l) + '</label>' + (late(r, k) ? lateMark : '<span></span>') + '</div>';
     return '<div class="roles" data-row="' + e(r.code) + '"><h4>Owners on this screen</h4>' + shared + ROLES.map(pick).join('') +
       '<p><input type="text" data-new="' + e(r.id) + '" placeholder="Someone else" aria-label="Name of another person" maxlength="60"' + dis + '> <select data-newrole="' + e(r.id) + '" aria-label="Part for that person"' + dis + '>' + ROLES.map(([k, l]) => '<option value="' + k + '">' + e(l) + '</option>').join('') + '</select> ' +
-      '<button type="button" data-add="' + e(r.id) + '"' + dis + '>Add</button>' + (r.changed.length ? ' <button type="button" data-reset="' + e(r.id) + '"' + dis + '>Back to default owners</button>' : '') + '</p>' + raci + '</div>';
+      '<button type="button" data-add="' + e(r.id) + '"' + dis + '>Add owner</button>' + (r.changed.length ? ' <button type="button" data-reset="' + e(r.id) + '"' + dis + '>Back to default owners</button>' : '') + '</p>' +
+      '<h4>Add a task to this screen</h4><p><input type="text" data-newtask="' + e(r.id) + '" placeholder="Task, e.g. Legal review" aria-label="Name of the new task" maxlength="40"' + dis + '> <input type="text" data-newwho list="reg-who" placeholder="Who does it" aria-label="Who does the new task" maxlength="60"' + dis + '> <button type="button" data-addtask="' + e(r.id) + '"' + dis + '>Add task</button></p>' +
+      '<datalist id="reg-who">' + everyone(all).map(n => '<option value="' + e(n) + '">').join('') + '</datalist><p class="task-msg todo" aria-live="polite">' + e(taskMsg.id === r.id ? taskMsg.text : '') + '</p>' + raci + manageBlock() + '</div>';
   }
 
   /* one write at a time, so two quick changes to a screen cannot overtake each other */
@@ -457,15 +487,16 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const drawDrawer = (el, r, all) => {
     if (!r) { el.hidden = true; el.innerHTML = ''; delete el.dataset.of; return; }
     const same = el.dataset.of === r.code, at = same && el.contains(document.activeElement) ? document.activeElement : null, top = same ? el.scrollTop : 0;
-    const sig = x => [x.tagName, x.getAttribute('data-role'), x.getAttribute('data-st'), x.getAttribute('data-dt'), x.getAttribute('data-dk'), x.getAttribute('data-go'), x.hasAttribute('data-close'), x.hasAttribute('data-add'), x.hasAttribute('data-reset'), x.hasAttribute('data-new'), x.hasAttribute('data-newrole')].join('|');
-    const was = at && sig(at), i = same && el.querySelector('input[data-new]'), typed = i && [i.value, el.querySelector('select[data-newrole]').value];
+    const sig = x => [x.tagName, x.getAttribute('data-role'), x.getAttribute('data-st'), x.getAttribute('data-dt'), x.getAttribute('data-dk'), x.getAttribute('data-go'), x.hasAttribute('data-close'), x.hasAttribute('data-add'), x.hasAttribute('data-reset'), x.hasAttribute('data-new'), x.hasAttribute('data-newrole'), x.getAttribute('data-newtask'), x.hasAttribute('data-newwho'), x.hasAttribute('data-addtask'), x.getAttribute('data-m'), x.getAttribute('data-madd'), x.getAttribute('data-mdel'), x.getAttribute('data-key'), x.tagName === 'SUMMARY'].join('|');
+    const was = at && sig(at), i = same && el.querySelector('input[data-new]'), typed = i && [i.value, el.querySelector('select[data-newrole]').value], text = same ? ['[data-newtask]', '[data-newwho]', '[data-m="person"]', '[data-m="part"]'].map(q => [q, (el.querySelector(q) || {}).value]) : [];
     el.dataset.of = r.code; el.setAttribute('aria-label', 'Details of ' + r.code + ' ' + r.name); el.innerHTML = drawerHtml(r, all); el.hidden = false; el.scrollTop = top;
     const n = el.querySelector('input[data-new]'); if (typed && n) { n.value = typed[0]; el.querySelector('select[data-newrole]').value = typed[1]; }
-    if (at) { const x = [...el.querySelectorAll('a[href],button,input,select')].find(y => sig(y) === was) || el.querySelector('[data-close]'); x.focus({ preventScroll: true }); }
+    text.forEach(([q, v]) => { const x = el.querySelector(q); if (x && v) x.value = v; });
+    if (at) { const x = [...el.querySelectorAll('a[href],button,input,select,summary')].find(y => sig(y) === was) || el.querySelector('[data-close]'); x.focus({ preventScroll: true }); }
   };
   const trapTab = (ev, el) => {
     if (ev.key !== 'Tab' || el.hidden) return;
-    const list = [...el.querySelectorAll('a[href],button,input,select')].filter(x => !x.disabled), a = list[0], z = list[list.length - 1], on = document.activeElement;
+    const list = [...el.querySelectorAll('a[href],button,input,select,summary')].filter(x => !x.disabled && x.getClientRects().length), a = list[0], z = list[list.length - 1], on = document.activeElement;
     if (ev.shiftKey && (on === a || on === el)) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && on === z) { ev.preventDefault(); a.focus(); }
   };
   const filterHead = (th, k, label, on) => th.replace('<th data-c=', '<th class="s" data-c=').replace('</th>', '<button type="button" class="flt' + (on ? ' on' : '') + '" data-key="th:' + k + '" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by ' + label + (on ? ' (on)' : '') + '" title="Filter by ' + label + '">' + ico('flt') + '</button></th>');
@@ -1013,6 +1044,55 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   }
 
   function wireRoles(root, all, refill) {
+    const q = sel => root.querySelector('.reg-d ' + sel);
+    const addTask = id => {
+      const t = q('input[data-newtask]'), w = q('input[data-newwho]'), name = t.value.trim();
+      const say = text => { taskMsg = { id, text }; const m = q('.task-msg'); if (m) m.textContent = text; };
+      if (!loaded || !canEdit) return;
+      /* a name typed in another case is the same person */
+      const typed = w.value.trim().slice(0, 60), who = everyone(rows()).find(n => n.toLowerCase() === typed.toLowerCase()) || typed;
+      if (!name || !who) { say('Give the task a name and choose who does it.'); (name ? w : t).focus(); return; }
+      if (['platform', 'screen owner', 'sign off'].includes(name.toLowerCase())) { say('“' + name + '” is already used for something else.'); t.focus(); return; }
+      const { k } = keyFor(name), current = rows().find(y => y.id === id), stored = clean(ownOf(id)[k]);
+      /* a type that was removed keeps what it had on each screen, so adding it back must not overwrite that */
+      const has_ = (current && current.roles[k]) || stored;
+      partFor(name);
+      if (has_) { say('This screen already has that task, with ' + has_ + '. Change the owner in the list above.'); refill(); return; }
+      const r = rows().find(y => y.id === id), own = withRole(ownOf(id), r, k, who), st = Object.assign({}, own.st);
+      if (st[k] === 'na') delete st[k];
+      if (Object.keys(st).length) own.st = st; else delete own.st;
+      t.value = ''; w.value = ''; taskMsg = { id: '', text: '' };
+      save(id, own); refill(); if (q('input[data-newtask]')) q('input[data-newtask]').focus();
+    };
+    const addTo = kind => {
+      const i = q('input[data-m="' + kind + '"]'), v = i.value.trim(), L = lists(), low = v.toLowerCase();
+      if (!v || !loaded || !canEdit) { i.focus(); return; }
+      const taken = kind === 'person' ? everyone(all()).some(n => n.toLowerCase() === low) : ROLES.some(([, l]) => l.toLowerCase() === low) || low === 'platform';
+      if (taken) { q('.reg-msg').textContent = '“' + v + '” is already in the list.'; i.focus(); return; }
+      i.value = '';
+      if (kind === 'person') saveLists({ people: [...L.people, v.slice(0, 60)], parts: L.parts }); else partFor(v);
+      refill(); q('input[data-m="' + kind + '"]').focus();
+    };
+    root.addEventListener('toggle', ev => { if (ev.target.classList.contains('reg-m')) manageOpen = ev.target.open; }, true);
+    root.addEventListener('click', ev => {
+      const task = ev.target.closest('[data-addtask]'), add = ev.target.closest('[data-madd]'), del = ev.target.closest('[data-mdel]');
+      if (task) return addTask(task.dataset.addtask);
+      if (add) return addTo(add.dataset.madd);
+      if (!del || !loaded || !canEdit) return;
+      const L = lists(), key = del.dataset.key, kind = del.dataset.mdel;
+      /* removing a task type takes it off every screen, so it takes a second click */
+      if (kind === 'part') {
+        if (ev.detail > 1) return;
+        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Click again to remove'; return; }
+        saveLists({ people: L.people, parts: L.parts.filter(p => p.k !== key) });
+      } else saveLists({ people: L.people.filter(n => n !== key), parts: L.parts });
+      refill(); q('input[data-m="' + kind + '"]').focus();
+    });
+    root.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' || ev.repeat) return;
+      const d = ev.target.dataset;
+      if (d.m) { ev.preventDefault(); addTo(d.m); } else if (d.newtask !== undefined || d.newwho !== undefined) { ev.preventDefault(); addTask(q('[data-addtask]').dataset.addtask); }
+    });
     root.addEventListener('change', ev => {
       const c = ev.target, k = c.dataset.role || c.dataset.st || c.dataset.pl || c.dataset.dk; if (!k || !c.dataset.id || !loaded || !canEdit) return;
       const r = all().find(y => y.id === c.dataset.id);
@@ -1060,10 +1140,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     $('title').textContent = 'All screens'; $('back').hidden = !hist.length; /* nothing to go back to when opened from its address */
     const who = everyone(all);
     $('panel').innerHTML = '<div class="reg">' +
-      '<details class="reg-m" hidden><summary>People and responsibilities</summary>' +
-      '<p><b>Added people:</b> <span data-l="people"></span> <input type="text" data-m="person" placeholder="Name" aria-label="Name of a new person" maxlength="60"> <button type="button" data-madd="person">Add person</button></p>' +
-      '<p><b>Added responsibilities:</b> <span data-l="parts"></span> <input type="text" data-m="part" placeholder="For example Legal" aria-label="Name of a new responsibility" maxlength="40"> <button type="button" data-madd="part">Add responsibility</button></p>' +
-      '<p class="reg-msg mut" aria-live="polite"></p></details>' +
       '<div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search rows" value="' + e(F.q) + '"></span><span class="pills"></span></div><div class="reg-tools"><span class="reg-n" aria-live="polite"></span><button type="button" class="every" data-all-tasks></button></div>' +
       '<p class="reg-s" aria-live="polite"></p>' +
       '<div class="reg-w"><table><colgroup></colgroup><thead></thead><tbody></tbody></table></div>' +
@@ -1101,6 +1177,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       columns: () => colApi('screens', COLS, () => fill())
     });
     const bar = root.querySelector('.reg-b'), labels = {};
+    let fromAt = -1; /* which task name opened the panel, to go back to it */
     const disarm = () => bar.querySelectorAll('[data-bulk]').forEach(x => { x.textContent = labels[x.dataset.bulk] || (labels[x.dataset.bulk] = x.textContent); delete x.dataset.sure; });
     disarm();
     const fill = () => {
@@ -1135,13 +1212,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       tb.querySelectorAll('[data-selj]').forEach(x => { const ids = all.filter(match).filter(r => r.journey === x.dataset.selj).map(r => r.id); x.indeterminate = !x.checked && ids.some(id => picked.has(id)); });
       root.querySelector('#reg-people').innerHTML = everyone(all).map(n => '<option value="' + e(n) + '">').join('');
       root.querySelector('.reg-s').textContent = status();
-      const L = lists(), m = root.querySelector('.reg-m'), chip = (kind, key, label) => '<span class="chip">' + (kind === 'person' ? bubble(label) : '') + e(label) + ' <button type="button" data-mdel="' + kind + '" data-key="' + e(key) + '" aria-label="Remove ' + e(label) + '"' + (loaded ? '' : ' disabled') + '>×</button></span>';
-      m.hidden = !canEdit;
-      /* only rebuilt when the list changes, so focus and a half-done "Click again" survive other redraws */
-      const chips = (sel, html) => { const el = m.querySelector(sel), sig = html + loaded; if (el.dataset.sig !== sig) { el.dataset.sig = sig; el.innerHTML = html; } };
-      chips('[data-l="people"]', L.people.map(n => chip('person', n, n)).join(' ') || '<span class="mut">none yet</span>');
-      chips('[data-l="parts"]', L.parts.map(p => chip('part', p.k, p.l)).join(' ') || '<span class="mut">none yet</span>');
-      m.querySelectorAll('input,[data-madd]').forEach(x => { x.disabled = !loaded; });
       /* the lists can change, so the selects that name people and roles are refilled */
       const refill = (el, html) => { const v = el.value; el.innerHTML = html; el.value = v; if (el.selectedIndex < 0) el.selectedIndex = 0; };
       const roleOpts = pre => ROLES.map(([k, l]) => '<option value="' + k + '">' + pre + e(l) + '</option>').join('');
@@ -1184,36 +1254,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (what === 'set') { bar.querySelectorAll('input[type=date]').forEach(i => { i.value = ''; }); bar.querySelector('[data-b="name"]').value = ''; bar.querySelector('[data-b="st"]').value = 'keep'; }
       fill();
     });
-    const panel = root.querySelector('.reg-m');
-    const addTo = kind => {
-      const i = panel.querySelector('[data-m="' + kind + '"]'), v = i.value.trim(), L = lists(), low = v.toLowerCase();
-      if (!v || !loaded || !canEdit) { i.focus(); return; }
-      const taken = kind === 'person' ? everyone(all).some(n => n.toLowerCase() === low) : ROLES.some(([, l]) => l.toLowerCase() === low) || low === 'platform';
-      panel.querySelector('.reg-msg').textContent = taken ? '“' + v + '” is already in the list.' : '';
-      if (taken) { i.focus(); return; }
-      if (kind === 'person') { if (!everyone(all).some(n => n.toLowerCase() === low)) saveLists({ people: [...L.people, v.slice(0, 60)], parts: L.parts }); }
-      else if (!ROLES.some(([, l]) => l.toLowerCase() === low) && low !== 'platform') {
-        /* the same name gives the same key, so adding a removed responsibility again brings its entries back */
-        const slug = low.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 38) || [...low].map(c => c.codePointAt(0).toString(36)).join('').slice(0, 38);
-        const k = L.parts.some(p => p.k === 'x-' + slug) ? 'x-' + slug.slice(0, 30) + '-' + Date.now().toString(36) : 'x-' + slug;
-        saveLists({ people: L.people, parts: [...L.parts, { k, l: v.slice(0, 40) }] });
-      }
-      i.value = ''; fill(); i.focus();
-    };
-    panel.addEventListener('click', ev => {
-      const add = ev.target.closest('[data-madd]'), del = ev.target.closest('[data-mdel]');
-      if (add) return addTo(add.dataset.madd);
-      if (!del || !loaded || !canEdit) return;
-      const L = lists(), key = del.dataset.key;
-      /* removing a responsibility takes it off every screen, so it takes a second click */
-      if (del.dataset.mdel === 'part') {
-        if (ev.detail > 1) return;
-        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Click again to remove'; return; }
-        saveLists({ people: L.people, parts: L.parts.filter(p => p.k !== key) });
-      } else saveLists({ people: L.people.filter(n => n !== key), parts: L.parts });
-      fill(); panel.querySelector('[data-m="' + del.dataset.mdel + '"]').focus();
-    });
-    panel.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.repeat && ev.target.dataset.m) { ev.preventDefault(); addTo(ev.target.dataset.m); } });
     bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="st"]').hidden = pl || bar.querySelector('[data-b="role"]').value === 'signoff'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; bar.querySelectorAll('.dt, [data-bulk="nodates"]').forEach(x => { x.hidden = pl; }); disarm(); });
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
@@ -1236,7 +1276,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (ev.shiftKey && a >= 0) boxes.slice(Math.min(a, z), Math.max(a, z) + 1).forEach(x => c.checked ? picked.add(x.dataset.sel) : picked.delete(x.dataset.sel));
       lastPick = c.dataset.code;
     });
-    const shut = () => { const c = [...shown][0]; shown.clear(); fill(); const b = c && tb.querySelector('[data-d="' + CSS.escape(c) + '"]'); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
+    const shut = () => { const c = [...shown][0]; shown.clear(); fill(); const b = tb.querySelectorAll('[data-open]')[fromAt] || (c && tb.querySelector('[data-d="' + CSS.escape(c) + '"]')); fromAt = -1; (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
     root.addEventListener('keydown', ev => trapTab(ev, side));
     root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !ev.defaultPrevented && shown.size) { ev.preventDefault(); shut(); } });
     root.addEventListener('keydown', ev => {
@@ -1249,8 +1289,10 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (every) { const codes = all.filter(match).map(r => r.code), shut = codes.every(c => openTasks.has(c)); codes.forEach(c => shut ? openTasks.delete(c) : openTasks.add(c)); fill(); }
       const d = ev.target.closest('[data-d]'), a = ev.target.closest('a[data-go]'), so = ev.target.closest('[data-sort]');
       if (so) { sortBy('screens', so.dataset.sort); fill(); root.querySelector('[data-sort="' + so.dataset.sort + '"]').focus(); }
-      if (d) { const c = d.dataset.d, was = shown.has(c); shown.clear(); if (!was) shown.add(c); fill(); (was ? tb.querySelector('[data-d="' + CSS.escape(c) + '"]') : side.querySelector('[data-close]')).focus({ preventScroll: true }); }
+      if (d) { const c = d.dataset.d, was = shown.has(c); fromAt = -1; taskMsg = { id: '', text: '' }; shown.clear(); if (!was) shown.add(c); fill(); (was ? tb.querySelector('[data-d="' + CSS.escape(c) + '"]') : side.querySelector('[data-close]')).focus({ preventScroll: true }); }
       if (ev.target.closest('[data-close]')) shut();
+      const sub = ev.target.closest('[data-open]');
+      if (sub) { fromAt = [...tb.querySelectorAll('[data-open]')].indexOf(sub); taskMsg = { id: '', text: '' }; shown.clear(); shown.add(sub.dataset.open); fill(); side.querySelector('[data-close]').focus({ preventScroll: true }); }
       if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
     });
     fill();
