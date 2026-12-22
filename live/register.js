@@ -160,7 +160,10 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
 .reg .pop[hidden]{display:none}.reg .pop li{display:flex;align-items:center;gap:4px;padding:5px 12px;cursor:pointer;overflow-wrap:anywhere}.reg .pop li.on,.reg .pop li:hover{background:rgba(127,127,127,.18)}.reg .pop li.sep{border-top:1px solid var(--line);color:var(--mut)}.reg .pop .tick{width:14px;flex:none}.reg .pop .av,.reg .pop .fav{margin:0}
 .reg-w{overflow-x:auto}.reg th{position:relative}.reg table .off{display:none}
 .reg .rz{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;border-right:2px solid var(--line)}.reg .rz:hover,.reg .rz:focus-visible{border-right:3px solid var(--acc);outline:0}
-@media(max-width:900px){.reg table{width:100%!important}.reg table thead{display:block}.reg thead tr{display:flex;gap:14px;border:0}.reg thead th{display:none}.reg thead th[data-c="start"],.reg thead th[data-c="due"]{display:block}.reg thead th[data-c].off,.reg .rz{display:none}}
+.reg .ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;vertical-align:-2px;opacity:.75}.reg .pill .t .ico{margin-right:1px}
+.reg .pills>button{display:inline-flex;align-items:center}.reg .pop .ico{margin-right:2px}
+.tgpage button.tgsort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.tgpage th[aria-sort] button.tgsort{color:var(--ink);font-weight:600}
+@media(max-width:900px){.reg table{width:100%!important}.reg table thead{display:block}.reg thead tr{display:flex;flex-wrap:wrap;gap:10px;border:0}.reg thead th{display:none}.reg thead th.s{display:block}.reg thead th[data-c].off,.reg .rz{display:none}}
 .reg td[data-c="stage"] *{white-space:normal;max-width:100%}.reg td[data-c="more"]{padding-left:4px;padding-right:4px}
 .reg-b{position:sticky;bottom:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 -4px 18px rgba(0,0,0,.14);padding:8px 10px;margin:8px 0 0}.reg-b button{font:inherit;font-size:13px;padding:4px 10px}
 .reg tbody input,.reg tbody select,.reg tbody button,.reg tbody a{scroll-margin-bottom:190px}
@@ -190,7 +193,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   const viewOf = k => {
     const v = VIEWS[k] || {}, w = {};
     Object.entries(v.w || {}).forEach(([c, n]) => { if (n > 0) w[c] = Math.min(900, +n); });
-    const sort = v.sort && (v.sort.c === 'start' || v.sort.c === 'due') ? { c: v.sort.c, d: v.sort.d < 0 ? -1 : 1 } : null;
+    const sort = v.sort && /^[a-z]+$/.test(v.sort.c) ? { c: v.sort.c, d: v.sort.d < 0 ? -1 : 1 } : null;
     return { f: v.f && typeof v.f === 'object' ? v.f : null, off: strings(v.off), w, sort };
   };
   const keep = (k, part) => { VIEWS[k] = Object.assign({}, VIEWS[k], part); try { localStorage.setItem('lumion-view', JSON.stringify(VIEWS)); } catch (x) {} };
@@ -237,19 +240,19 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   /* status filter: the chosen part; with a person chosen, the parts they own; otherwise any part. "All done" needs every needed part done */
   const stMatch = (r, who, role) => {
     if (!F.st.length) return true;
-    const own = who ? PARTS.map(([k]) => k).filter(k => r.roles[k] === who && (k !== 'tracking' || r.changed.includes(k))) : [];
+    const own = who ? PARTS.map(([k]) => k).filter(k => r.roles[k] === who) : [];
     const ks = PARTS.some(([k]) => k === role) ? [role] : own.length ? own : PARTS.map(([k]) => k), live = ks.filter(k => r.st[k] !== 'na' && used(r, k));
     return F.st.some(v => v === 'done' ? live.length > 0 && live.every(k => r.st[k] === 'done') : live.some(k => r.st[k] === (v === 'todo' ? '' : v)));
   };
   const dateMatch = (r, who, role) => {
     if (!F.due.length && !F.start.length) return true;
-    const own = who ? ROLES.map(([k]) => k).filter(k => r.roles[k] === who && (k !== 'tracking' || r.changed.includes(k))) : [];
+    const own = who ? ROLES.map(([k]) => k).filter(k => r.roles[k] === who) : [];
     const ks = ROLES.some(([k]) => k === role) ? [role] : own.length ? own : ROLES.map(([k]) => k);
     return ks.some(k => hasTask(r, k) && dated(r, k, F.due, F.start));
   };
   /* each chosen person in each chosen role is tried on its own, so a further choice only ever adds screens */
   const ownerMatch = r => (F.who.length ? F.who : ['']).some(who => (F.role.length ? F.role : ['']).some(role =>
-    (!who || (role ? r.roles[role] === who : ROLES.some(([k]) => (k !== 'tracking' || r.changed.includes(k)) && r.roles[k] === who))) && stMatch(r, who, role) && dateMatch(r, who, role)));
+    (!who || (role ? r.roles[role] === who : ROLES.some(([k]) => r.roles[k] === who) || (r.R || []).includes(who))) && stMatch(r, who, role) && dateMatch(r, who, role)));
   const match = r => has(F.j, r.journey) && has(F.k, r.slice) && has(F.p, r.p) && has(F.s, r.s) && ownerMatch(r) && has(F.pl, r.platform || 'none') &&
     (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k])) &&
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
@@ -373,7 +376,9 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   };
   /* rows with no date go last, whichever way the column is sorted */
   const byDate = (sort, val) => (a, b) => { const x = val(a), y = val(b); return x === y ? 0 : !x ? 1 : !y ? -1 : (x < y ? -1 : 1) * sort.d; };
-  const sortHead = (key, c, label) => { const s = viewOf(key).sort, on = s && s.c === c; return '<th data-c="' + c + '"' + (on ? ' aria-sort="' + (s.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="sort" data-sort="' + c + '">' + label + ' <span aria-hidden="true">' + (on ? (s.d > 0 ? '▲' : '▼') : '↕') + '</span></button></th>'; };
+  const sortHead = (key, c, label) => { const s = viewOf(key).sort, on = s && s.c === c; return '<th class="s" data-c="' + c + '"' + (on ? ' aria-sort="' + (s.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="sort" data-sort="' + c + '">' + label + ' <span aria-hidden="true">' + (on ? (s.d > 0 ? '▲' : '▼') : '↕') + '</span></button></th>'; };
+  const codeKey = c => c.replace(/\d+/g, n => n.padStart(3, '0'));
+  const num = n => String(n).padStart(4, '0');
   const sortOf = key => { const v = viewOf(key); return v.sort && !v.off.includes(v.sort.c) ? v.sort : null; };
   const sortBy = (key, c) => { const s = viewOf(key).sort; keep(key, { sort: !s || s.c !== c ? { c, d: 1 } : s.d > 0 ? { c, d: -1 } : null }); };
   const dateInput = (r, k, f, label) => '<input type="date" data-dt="' + f + '" data-dk="' + k + '" data-id="' + e(r.id) + '" value="' + dtOf(r, k)[f] + '" min="2000-01-01" max="2099-12-31" aria-label="' + e((f === 's' ? 'Start' : 'Due') + ' date, ' + label + ' on ' + r.code) + '"' + (loaded ? '' : ' disabled') + '>';
@@ -425,7 +430,12 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     let h = '', j = '', n = 0;
     /* sorted by a date, the journeys no longer group the rows */
     const sort = sortOf('screens'), list = all.filter(match);
-    if (sort) list.sort(byDate(sort, r => screenDates(r)[sort.c === 'start' ? 's' : 'd']));
+    const val = {
+      screen: r => codeKey(r.code), platform: r => r.platform ? platLabel(r.platform) : '', stage: r => r.p ? num(TAGS.purposes.findIndex(v => v.id === r.p)) : '',
+      owner: r => ((r.team || '') + ' ' + (r.roles.signoff || '')).trim().toLowerCase(), tasks: r => { const ks = ROLES.map(([k]) => k).filter(k => hasTask(r, k)); return num(ks.filter(k => late(r, k)).length) + num(ks.length - ks.filter(k => taskDone(r, k)).length); },
+      start: r => screenDates(r).s, due: r => screenDates(r).d
+    };
+    if (sort && val[sort.c]) list.sort(byDate(sort, val[sort.c]));
     const roleName = k => (ROLES.find(x => x[0] === k) || [, ''])[1];
     list.forEach(r => {
       n++;
@@ -438,7 +448,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
         '<td data-c="platform" data-l="Platform">' + (canEdit ? '<span class="pick">' + favicon(r.platform) + '<select class="plat" data-pl="1" data-id="' + e(r.id) + '" aria-label="Platform for ' + e(r.code) + '"' + (loaded ? '' : ' disabled') + '>' + PLATFORMS.map(([v, t]) => opt(v, t, r.platform)).join('') + '</select></span>' : (r.platform ? favicon(r.platform) + e(platLabel(r.platform)) : '<span class="todo">to decide</span>')) + '</td>' +
         '<td data-c="stage" data-l="Stage">' + TAGS.chip('p', r.p).replace(/^/, '<span class="tgrow">') + '</span><small>' + e(r.stage) + '</small></td>' +
         '<td data-c="goes" data-l="Goes to">' + goes + '</td><td data-c="events" data-l="Events">' + ev + '</td>' +
-        '<td data-c="owner" data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small></td>' +
+        '<td data-c="owner" data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small>' + (r.R && r.R.length ? '<small>Does the work: ' + r.R.map(person).join(', ') + '</small>' : '') + '</td>' +
         '<td data-c="tasks" data-l="Tasks">' + taskSummary(r) + '<button type="button" data-tk="' + e(r.code) + '" aria-expanded="' + tk + '" aria-label="' + (tk ? 'Hide' : 'Show') + ' tasks on ' + e(r.code) + '">' + (tk ? '▾ Hide tasks' : '▸ Show tasks') + '</button></td>' +
         '<td data-c="start" data-l="Start">' + (when.s ? fmtDay(when.s) + '<small>' + e(roleName(when.sk)) + '</small>' : '') + '</td>' +
         '<td data-c="due" data-l="Due">' + (when.d ? fmtDay(when.d) + '<small>' + e(roleName(when.dk)) + '</small>' : '') + (when.late ? lateMark : '') + '</td>' +
@@ -448,6 +458,17 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     });
     return { h: h || '<tr><td colspan="9">No screen matches.</td></tr>', n };
   }
+  /* small line icons for the controls, one per filter */
+  const ICO = {
+    j: 'M3 13V9a3 3 0 0 1 3-3h4a3 3 0 0 0 3-3M11 1l2 2-2 2M3 12.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2', k: 'M8 2 14 5 8 8 2 5ZM2 8l6 3 6-3M2 11l6 3 6-3',
+    pl: 'M2 3h12v8H2ZM6 14h4M8 11v3', p: 'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2M8 5.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5', s: 'M9 2h4v12H9M2 8h8M7 5l3 3-3 3',
+    who: 'M8 2.500a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600M2.500 14a5.500 4.500 0 0 1 11 0', role: 'M3 4h10v10H3ZM6 4V2h4v2M6 9h4M6 11.500h2',
+    st: 'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2M5.500 8l2 2 3.500-4', due: 'M2.500 3.500h11v10h-11ZM2.500 7h11M5.500 2v3M10.500 2v3M8 9v2', start: 'M2.500 3.500h11v10h-11ZM2.500 7h11M5.500 2v3M10.500 2v3M7 9l2.500 1.500L7 12',
+    open: 'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2M6.200 6.200a1.800 1.800 0 1 1 2.600 1.600c-.6.3-.8.7-.8 1.4M8 11.400v.2', gap: 'M6.500 2.500a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600M1.500 14a5 4.500 0 0 1 10 0M11 5l3.500 3.500M14.500 5 11 8.500',
+    act: 'M9 1.500 3.500 9H8l-1 5.500L12.500 7H8Z', cols: 'M2 3h12v10H2ZM6 3v10M10 3v10', add: 'M8 3v10M3 8h10'
+  };
+  const ico = k => ICO[k] ? '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="' + ICO[k] + '"/></svg>' : '';
+
   /* one popup list per view, for filter values, the Add filter menu and the column chooser */
   let popN = 0;
   function popover(root) {
@@ -458,12 +479,17 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     const btn = () => root.querySelector('[data-key="' + CSS.escape(anchor) + '"]');
     const mark = () => {
       [...list.children].forEach((li, i) => li.classList.toggle('on', i === at));
-      const li = list.children[at]; if (li) { list.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+      const li = list.children[at]; if (!li) return;
+      list.setAttribute('aria-activedescendant', li.id);
+      /* scrollIntoView would move the whole page */
+      if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
     };
     const place = () => {
       const b = btn(); if (!b) return;
       const r = b.getBoundingClientRect(), o = root.getBoundingClientRect(), width = list.offsetWidth;
-      list.style.top = (r.bottom - o.top + 4) + 'px';
+      const below = window.innerHeight - r.bottom - 14, above = r.top - 14, up = below < 220 && above > below;
+      list.style.maxHeight = Math.max(80, Math.min(420, up ? above : below)) + 'px';
+      list.style.top = (up ? r.top - o.top - list.offsetHeight - 4 : r.bottom - o.top + 4) + 'px';
       list.style.left = (Math.max(8, Math.min(r.left, document.documentElement.clientWidth - width - 8)) - o.left) + 'px';
       b.setAttribute('aria-expanded', 'true');
     };
@@ -474,7 +500,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       if (s.multi) list.setAttribute('aria-multiselectable', 'true'); else list.removeAttribute('aria-multiselectable');
       list.innerHTML = s.items.map((x, i) => '<li role="option" id="' + id + '-' + i + '" aria-selected="' + !!x.on + '"' + (x.sep ? ' class="sep"' : '') + '>' +
         (s.multi ? '<span class="tick" aria-hidden="true">' + (x.on ? '✓' : '') + '</span>' : '') + (x.icon || '') + '<span>' + e(x.l) + '</span></li>').join('') || '<li class="none">Nothing to choose</li>';
-      list.scrollTop = top; at = Math.min(at, Math.max(0, s.items.length - 1)); mark(); place();
+      at = Math.min(at, Math.max(0, s.items.length - 1)); place(); list.scrollTop = top; mark();
     };
     const close = focus => {
       if (!spec) return;
@@ -530,18 +556,18 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const at = document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.key : null;
       const cols = cfg.columns && cfg.columns();
       host.innerHTML = shownDefs().map(d => {
-        let face = e(d.label);
+        let face = ico(d.k) + e(d.label);
         if (!d.toggle) {
           const chosen = cfg.get(d.k), names = new Map(d.options()), labels = chosen.map(v => names.get(v) || v);
           const icons = d.icon ? chosen.slice(0, 3).map(d.icon).join('') : '';
-          face = '<span class="k">' + e(d.label) + ':</span> ' + icons + '<span class="v">' + e(labels.slice(0, 2).join(', ') || d.none) + '</span>' + (labels.length > 2 ? '<span class="more">+' + (labels.length - 2) + '</span>' : '');
+          face = ico(d.k) + '<span class="k">' + e(d.label) + ':</span> ' + icons + '<span class="v">' + e(labels.slice(0, 2).join(', ') || d.none) + '</span>' + (labels.length > 2 ? '<span class="more">+' + (labels.length - 2) + '</span>' : '');
         }
         return '<span class="pill' + (on(d) ? ' set' : '') + '">' + (d.toggle ? '<span class="t">' + face + '</span>' : '<button type="button" class="t" data-key="pill:' + d.k + '" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('pill:' + d.k) + '"' + (cfg.get(d.k).length ? ' title="' + e(cfg.get(d.k).map(v => new Map(d.options()).get(v) || v).join(', ')) + '"' : '') + '>' + face + '</button>') +
           (d.fixed ? '' : '<button type="button" class="x" data-key="x:' + d.k + '" aria-label="Remove ' + e(d.label) + ' filter">×</button>') + '</span>';
       }).join('') +
-        (defs().some(d => !shownDefs().includes(d)) ? '<button type="button" class="add" data-key="add" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('add') + '">+ Add filter</button>' : '') +
+        (defs().some(d => !shownDefs().includes(d)) ? '<button type="button" class="add" data-key="add" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('add') + '">' + ico('add') + 'Add filter</button>' : '') +
         (defs().some(d => !d.fixed && on(d)) ? '<button type="button" class="clear" data-key="clear">Clear filters</button>' : '') +
-        (cols ? '<button type="button" class="cols" data-key="cols" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('cols') + '">Columns' + (cols.off.length ? ' <span class="more">' + cols.off.length + ' hidden</span>' : '') + '</button>' : '');
+        (cols ? '<button type="button" class="cols" data-key="cols" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('cols') + '">' + ico('cols') + 'Columns' + (cols.off.length ? ' <span class="more">' + cols.off.length + ' hidden</span>' : '') + '</button>' : '');
       if (at) { const el = host.querySelector('[data-key="' + CSS.escape(at) + '"]') || host.querySelector('[data-key]'); if (el) el.focus({ preventScroll: true }); }
       pop.draw();
     };
@@ -562,7 +588,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       if (kind === 'pill') values(k);
       else if (kind === 'x') { pop.close(false); drop(k); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
       else if (kind === 'clear') { pop.close(false); defs().forEach(d => { if (!d.fixed) drop(d.k); }); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
-      else if (kind === 'add') pop.open('add', () => ({ label: 'Add filter', multi: false, items: defs().filter(d => !shownDefs().includes(d)).map(d => ({ v: d.k, l: d.label })),
+      else if (kind === 'add') pop.open('add', () => ({ label: 'Add filter', multi: false, items: defs().filter(d => !shownDefs().includes(d)).map(d => ({ v: d.k, l: d.label, icon: ico(d.k) })),
         pick: v => {
           const d = defs().find(y => y.k === v); pop.close(false);
           if (d.toggle) { cfg.set(v, true); cfg.changed(); const x = host.querySelector('[data-key="x:' + v + '"]'); if (x) x.focus(); }
@@ -601,7 +627,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const old = th.querySelector('.rz'); if (old) old.remove();
       if (th.dataset.c === 'more' || th.dataset.c === 'sel') return;
       const h = document.createElement('span');
-      h.className = 'rz'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize ' + th.textContent + ' column');
+      h.className = 'rz'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize ' + th.textContent.replace(/[↕▲▼]/g, '').trim() + ' column');
       h.title = 'Drag to resize. Double-click to reset the widths.';
       th.appendChild(h);
       h.addEventListener('pointerdown', ev => {
@@ -692,10 +718,14 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const where = r => r.platform ? favicon(r.platform) + e(platLabel(r.platform)) : '<span class="todo">to decide</span>';
       let h = '';
       if (!mine_.length) {
-        h = '<table class="sum"><thead><tr><th>Person</th><th>To do</th><th>In progress</th><th>Done</th><th>Signs off</th><th>Overdue</th></tr></thead><tbody>' + names.map(n => {
-          const c = count(tasks.filter(t => t.n === n)), so = signsOf(all, n).length;
-          return c[0] + c[1] + c[2] + so ? '<tr><td><button type="button" data-pick="' + e(n) + '">' + person(n) + '</button></td><td data-l="To do">' + c[0] + '</td><td data-l="In progress">' + c[1] + '</td><td data-l="Done">' + c[2] + '</td><td data-l="Signs off">' + so + '</td><td data-l="Overdue">' + (tasks.filter(t => t.n === n && late(t.r, t.k)).length + signsOf(all, n).filter(r => late(r, 'signoff')).length || '') + '</td></tr>' : '';
-        }).join('') + '</tbody></table>';
+        const rowsOf = names.map(n => {
+          const c = count(tasks.filter(t => t.n === n)), so = signsOf(all, n);
+          return { n, todo: c[0], doing: c[1], done: c[2], signs: so.length, over: tasks.filter(t => t.n === n && late(t.r, t.k)).length + so.filter(r => late(r, 'signoff')).length };
+        }).filter(x => x.todo + x.doing + x.done + x.signs);
+        const sort = sortOf('sum');
+        if (sort) rowsOf.sort(byDate(sort, x => sort.c === 'person' ? x.n.toLowerCase() : num(x[sort.c])));
+        h = '<table class="sum"><thead><tr>' + [['person', 'Person'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['signs', 'Signs off'], ['over', 'Overdue']].map(([c, l]) => sortHead('sum', c, l)).join('') + '</tr></thead><tbody>' +
+          rowsOf.map(x => '<tr><td><button type="button" data-pick="' + e(x.n) + '">' + person(x.n) + '</button></td><td data-l="To do">' + x.todo + '</td><td data-l="In progress">' + x.doing + '</td><td data-l="Done">' + x.done + '</td><td data-l="Signs off">' + x.signs + '</td><td data-l="Overdue">' + (x.over || '') + '</td></tr>').join('') + '</tbody></table>';
       } else {
         const own = tasks.filter(t => mine_.includes(t.n)), so = mine_.flatMap(n => signsOf(all, n));
         const want = t => !T.st.length || T.st.includes(t.st || 'todo');
@@ -709,8 +739,12 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
           const [id, k] = key.split('|'), t = own.find(x => x.r.id === id && x.k === k) || (k === 'signoff' && so.filter(r => r.id === id).map(r => ({ r, k, l: 'Sign off', n: r.roles.signoff, ready: ready(r) }))[0]);
           if (t) items.push(t); });
         const sort = sortOf('tasks');
-        if (sort) items.sort(byDate(sort, t => dtOf(t.r, t.k)[sort.c === 'start' ? 's' : 'd']));
-        if (items.length) h += '<div class="reg-w"><table class="mine"><colgroup></colgroup><thead><tr><th data-c="screen">Screen</th>' + cols().map(([c, l]) => c === 'start' || c === 'due' ? sortHead('tasks', c, l) : '<th data-c="' + c + '">' + l + '</th>').join('') + '<th data-c="more"></th></tr></thead><tbody>' + items.map(t => {
+        const val = {
+          screen: t => codeKey(t.r.code), action: t => t.l, owner: t => t.n || '', journey: t => t.r.journey, platform: t => t.r.platform ? platLabel(t.r.platform) : '',
+          status: t => t.k === 'signoff' ? (t.ready ? '4' : '5') : String(STATUS.findIndex(x => x[0] === (t.st || ''))), start: t => dtOf(t.r, t.k).s, due: t => dtOf(t.r, t.k).d
+        };
+        if (sort && val[sort.c]) items.sort(byDate(sort, val[sort.c]));
+        if (items.length) h += '<div class="reg-w"><table class="mine"><colgroup></colgroup><thead><tr>' + sortHead('tasks', 'screen', 'Screen') + cols().map(([c, l]) => sortHead('tasks', c, l)).join('') + '<th data-c="more"></th></tr></thead><tbody>' + items.map(t => {
           const { r, k, l, st } = t, key = r.id + '|' + k, open = taskOpen.has(key);
           const status = k === 'signoff' ? (t.ready ? 'Ready to sign off' : '<small>Waiting for its parts</small>') :
             canEdit ? '<select data-ts="' + e(r.id) + '" data-k="' + k + '" aria-label="Status of ' + e(l + ' on ' + r.code) + '"' + (loaded ? '' : ' disabled') + '>' + STATUS.map(([v, x]) => opt(v, x, st)).join('') + '</select>' : e(stLabel(st));
@@ -748,7 +782,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const pick = ev.target.closest('[data-pick]'), more = ev.target.closest('[data-more]'), a = ev.target.closest('a[data-go]');
       if (pick) { remember([pick.dataset.pick]); fill(); root.querySelector('[data-key="pill:who"]').focus(); }
       const so = ev.target.closest('[data-sort]');
-      if (so) { sortBy('tasks', so.dataset.sort); fill(); const b = root.querySelector('[data-sort="' + so.dataset.sort + '"]'); if (b) b.focus(); }
+      if (so) { sortBy(so.closest('table.sum') ? 'sum' : 'tasks', so.dataset.sort); fill(); const b = root.querySelector('[data-sort="' + so.dataset.sort + '"]'); if (b) b.focus(); }
       if (more) { const k = more.dataset.more; if (!taskOpen.delete(k)) { /* one Details per screen: opening it under another action moves it there */
         const id = k.split('|')[0]; [...taskOpen].filter(x => x.split('|')[0] === id).forEach(x => taskOpen.delete(x)); taskOpen.add(k); } fill(); (box.querySelector('[data-more="' + CSS.escape(k) + '"]') || box.querySelector('[data-more]') || root.querySelector('[data-key="pill:who"]')).focus(); }
       if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
@@ -827,7 +861,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     const table = root.querySelector('table'), thead = table.querySelector('thead');
     const COLS = [['platform', 'Platform'], ['stage', 'Stage and purpose'], ['goes', 'Goes to'], ['events', 'Events'], ['owner', 'Owner'], ['tasks', 'Tasks'], ['start', 'Start'], ['due', 'Due']];
     const WIDTHS = { sel: 3, screen: 13, platform: 13, stage: 9, goes: 10, events: 14, owner: 11, tasks: 13, start: 7, due: 8, more: 7 };
-    const head = () => '<tr>' + (canEdit ? '<th data-c="sel"><input type="checkbox" data-selall aria-label="Select all shown screens"></th>' : '') + '<th data-c="screen">Screen</th>' + COLS.map(([c, l]) => c === 'start' || c === 'due' ? sortHead('screens', c, l) : '<th data-c="' + c + '">' + l + '</th>').join('') + '<th data-c="more"></th></tr>';
+    const head = () => '<tr>' + (canEdit ? '<th data-c="sel"><input type="checkbox" data-selall aria-label="Select all shown screens"></th>' : '') + sortHead('screens', 'screen', 'Screen') + COLS.map(([c, l]) => c === 'goes' || c === 'events' ? '<th data-c="' + c + '">' + l + '</th>' : sortHead('screens', c, l)).join('') + '<th data-c="more"></th></tr>';
     const fb = filterBar(root, root.querySelector('.pills'), {
       defs: () => [
         { k: 'j', label: 'Journey', none: 'any', options: () => uniq(all.map(r => r.journey)).map(v => [v, v]) },
@@ -1012,6 +1046,23 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     if (!h || document.getElementById('toreg')) return;
     h.insertAdjacentHTML('afterend', '<p><button type="button" id="toreg" class="mp">Open All screens</button> Every screen of ' + e(GROUP) + ' with its stage, purpose, links, events and owners.</p>');
     document.getElementById('toreg').onclick = () => fromTags({});
+    /* Tags: click a heading to sort that table; a third click brings back the original order */
+    document.querySelectorAll('#panel .tgpage table:not(.mx)').forEach(table => {
+      const body = table.tBodies[0], first = [...body.rows];
+      [...table.tHead.rows[0].cells].forEach((th, i) => {
+        const label = th.textContent; if (!label) return;
+        th.innerHTML = '<button type="button" class="tgsort">' + e(label) + ' <span aria-hidden="true">↕</span></button>';
+        th.firstChild.onclick = () => {
+          const d = th.getAttribute('aria-sort'), next = !d ? 'ascending' : d === 'ascending' ? 'descending' : null;
+          [...table.tHead.rows[0].cells].forEach(x => { x.removeAttribute('aria-sort'); const m = x.querySelector('span'); if (m) m.textContent = '↕'; });
+          if (next) { th.setAttribute('aria-sort', next); th.querySelector('span').textContent = next === 'ascending' ? '▲' : '▼'; }
+          const list = [...first];
+          const text = r => r.cells[i].textContent.trim(), stage = label === 'Stage' && (r => first.findIndex(x => text(x) === text(r)));
+          if (next) list.sort((a, b) => (stage ? stage(a) - stage(b) : text(a).localeCompare(text(b), 'en', { numeric: true })) * (next === 'ascending' ? 1 : -1));
+          list.forEach(r => body.appendChild(r));
+        };
+      });
+    });
     const all = rows();
     document.querySelectorAll('#panel .tgpage button.mp[data-p], #panel .tgpage button.mp[data-s]').forEach(m => {
       const key = m.dataset.p ? 'p' : 's', val = m.dataset[key], n = all.filter(r => r[key] === val).length;
