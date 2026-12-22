@@ -1098,7 +1098,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Click again to remove'; return; }
         saveLists({ people: L.people, parts: L.parts.filter(p => p.k !== key) });
       } else saveLists({ people: L.people.filter(n => n !== key), parts: L.parts });
-      refill(); q('input[data-m="' + kind + '"]').focus();
+      refill(); (q('input[data-m="' + kind + '"]') || root.querySelector('[data-f="q"]')).focus({ preventScroll: true });
     });
     root.addEventListener('keydown', ev => {
       if (ev.key !== 'Enter' || ev.repeat) return;
