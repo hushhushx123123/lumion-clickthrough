@@ -9,6 +9,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
 - `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
+- `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `tools/qa-screens.cjs`: the QA gate (rule 9). `tools/render-live-images.cjs`: makes pictures for drawn screens. `tools/artifact-images.txt`: every picture that exists in the published artifacts.
 - `tools/check-plan.cjs`: drift check against the plan doc (see rule 6). `tools/plan-codes.txt` = codes copied from the doc, `tools/plan-accepted.txt` = accepted drift.
 - `live/fonts.css`: base64 font. Never open it.
