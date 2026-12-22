@@ -171,7 +171,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
 .reg td[data-c="stage"] *{white-space:normal;max-width:100%}.reg td[data-c="more"]{padding-left:4px;padding-right:4px}
 .reg-b{position:sticky;bottom:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 -4px 18px rgba(0,0,0,.14);padding:8px 10px;margin:8px 0 0}.reg-b button{font:inherit;font-size:13px;padding:4px 10px}
 .reg tbody input,.reg tbody select,.reg tbody button,.reg tbody a{scroll-margin-bottom:190px}
-.reg tr.sel td{background:rgba(127,127,127,.12)}.reg input[type=checkbox]{width:16px;height:16px;margin:0;vertical-align:-3px;cursor:pointer}.reg tr.j th label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.reg tr.sel td{background:rgba(127,127,127,.12)}.reg input[type=checkbox]{margin:0;vertical-align:-3px;cursor:pointer}.reg tr.j th label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 @media(max-width:900px){.reg thead th[data-c="sel"]{display:block}.reg thead th[data-c="sel"]::after{content:' Select all'}}
 .reg button.every{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.reg button.every[hidden]{display:none}
 .reg .faces{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.reg .faces .av{margin:0}.reg td[data-c="tasks"] .late{display:table;margin:2px 0}.reg td[data-c="tasks"] button{display:block;margin-top:4px}
@@ -179,6 +179,15 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
 .reg .tk.h{border-top:0;color:var(--mut);font-size:12px}.reg .tk.h b{font-weight:500}.reg .tk i{display:none;font-style:normal;color:var(--mut)}.reg .tk .pick{display:flex;align-items:center;min-width:0}.reg .tk select{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 4px;width:100%;min-width:0}
 @media(max-width:1000px){.reg .tk{display:flex;flex-wrap:wrap}.reg .tk.h{display:none}.reg .tk>b{width:100%}.reg .tk i{display:inline}.reg .tk .pick{min-width:150px}.reg .tk select{width:auto}}
 .reg th button.flt{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 3px;margin-left:2px;cursor:pointer;vertical-align:-1px}.reg th button.flt .ico{margin:0;width:13px;height:13px;opacity:.55}.reg th button.flt:hover{background:rgba(127,127,127,.18)}.reg th button.flt.on{color:var(--acc)}.reg th button.flt.on .ico{opacity:1;fill:currentColor}
+.si{width:9px;height:13px;margin-left:5px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascending] .si .u,th[aria-sort=descending] .si .d{opacity:1;stroke:var(--acc);stroke-width:2}
+.reg th.s:has(.flt){padding-right:32px}.reg th.s .flt{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;padding:2px 3px;line-height:1}.reg th.s .flt .ico{display:block}
+@media(max-width:900px){.reg thead th.s:has(.flt){padding-right:0}.reg thead th.s .flt{position:static;transform:none;margin-left:4px;display:inline-block;vertical-align:middle}}
+.reg input[type=checkbox],.reg .pop[aria-multiselectable] .tick{box-sizing:border-box;width:16px;height:16px;border:1.500px solid color-mix(in srgb,var(--mut) 60%,transparent);border-radius:5px;background:var(--card) center/12px 12px no-repeat}
+.reg input[type=checkbox]{appearance:none;-webkit-appearance:none;transition:background-color .1s,border-color .1s}.reg input[type=checkbox]:hover{border-color:var(--acc)}.reg input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.reg input[type=checkbox]:checked,.reg input[type=checkbox]:indeterminate,.reg .pop[aria-multiselectable] li[aria-selected=true] .tick{background-color:var(--acc);border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M2.5 6.2 4.9 8.6 9.6 3.6%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E")}
+.reg input[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M3 6h6%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E")}
+.reg .pop[aria-multiselectable] .tick{font-size:0;margin-right:4px}.reg .pop[aria-multiselectable] li.sep[aria-selected=false] .tick{visibility:hidden}@media(forced-colors:active){.reg input[type=checkbox]{appearance:auto;-webkit-appearance:auto}.reg .pop[aria-multiselectable] .tick{font-size:12px}}
 .reg th button.sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.reg th[aria-sort] button.sort{color:var(--ink);font-weight:600}
 .reg .late{display:inline-block;color:#fff;background:#c0392b;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;white-space:nowrap}
 .reg input[type=date]{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:100%;min-width:0}.reg label.dt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);min-width:0}.reg label.dt[hidden],.reg-b [hidden]{display:none}
@@ -384,7 +393,8 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   };
   /* rows with no date go last, whichever way the column is sorted */
   const byDate = (sort, val) => (a, b) => { const x = val(a), y = val(b); return x === y ? 0 : !x ? 1 : !y ? -1 : (x < y ? -1 : 1) * sort.d; };
-  const sortHead = (key, c, label) => { const s = viewOf(key).sort, on = s && s.c === c; return '<th class="s" data-c="' + c + '"' + (on ? ' aria-sort="' + (s.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="sort" data-sort="' + c + '">' + label + ' <span aria-hidden="true">' + (on ? (s.d > 0 ? '▲' : '▼') : '↕') + '</span></button></th>'; };
+  const SORT_ICO = '<svg class="si" viewBox="0 0 10 14" aria-hidden="true"><path class="u" d="M2 5.500 5 2.500l3 3"/><path class="d" d="M2 8.500l3 3 3-3"/></svg>';
+  const sortHead = (key, c, label) => { const s = viewOf(key).sort, on = s && s.c === c; return '<th class="s" data-c="' + c + '"' + (on ? ' aria-sort="' + (s.d > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" class="sort" data-sort="' + c + '">' + label + SORT_ICO + '</button></th>'; };
   const codeKey = c => c.replace(/\d+/g, n => n.padStart(3, '0'));
   const num = n => String(n).padStart(4, '0');
   const sortOf = key => { const v = viewOf(key); return v.sort && !v.off.includes(v.sort.c) ? v.sort : null; };
@@ -741,7 +751,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const old = th.querySelector('.rz'); if (old) old.remove();
       if (th.dataset.c === 'more' || th.dataset.c === 'sel') return;
       const h = document.createElement('span');
-      h.className = 'rz'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize ' + th.textContent.replace(/[↕▲▼]/g, '').trim() + ' column');
+      h.className = 'rz'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize ' + th.textContent.trim() + ' column');
       h.title = 'Drag to resize. Double-click to reset the widths.';
       th.appendChild(h);
       h.addEventListener('pointerdown', ev => {
@@ -1190,11 +1200,11 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const body = table.tBodies[0], first = [...body.rows];
       [...table.tHead.rows[0].cells].forEach((th, i) => {
         const label = th.textContent; if (!label) return;
-        th.innerHTML = '<button type="button" class="tgsort">' + e(label) + ' <span aria-hidden="true">↕</span></button>';
+        th.innerHTML = '<button type="button" class="tgsort">' + e(label) + SORT_ICO + '</button>';
         th.firstChild.onclick = () => {
           const d = th.getAttribute('aria-sort'), next = !d ? 'ascending' : d === 'ascending' ? 'descending' : null;
-          [...table.tHead.rows[0].cells].forEach(x => { x.removeAttribute('aria-sort'); const m = x.querySelector('span'); if (m) m.textContent = '↕'; });
-          if (next) { th.setAttribute('aria-sort', next); th.querySelector('span').textContent = next === 'ascending' ? '▲' : '▼'; }
+          [...table.tHead.rows[0].cells].forEach(x => { x.removeAttribute('aria-sort'); });
+          if (next) { th.setAttribute('aria-sort', next); }
           const list = [...first];
           const text = r => r.cells[i].textContent.trim(), stage = label === 'Stage' && (r => first.findIndex(x => text(x) === text(r)));
           if (next) list.sort((a, b) => (stage ? stage(a) - stage(b) : text(a).localeCompare(text(b), 'en', { numeric: true })) * (next === 'ascending' ? 1 : -1));
