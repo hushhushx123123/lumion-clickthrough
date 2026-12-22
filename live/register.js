@@ -1,0 +1,154 @@
+/* Screen register: one row per screen of "Free trial · proposed", with stage, purpose, links, events, owners and open questions.
+   Screen facts are read live from the clickthrough (links, tags, screen notes). Owners and events come from live/register-data.js. */
+(function () {
+  const GROUP = 'Free trial · proposed', R = window.REGDATA;
+  const e = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uniq = a => [...new Set(a)];
+
+  function rows() {
+    const list = [];
+    D.flows.forEach((fl, fi) => { if (fl.group === GROUP) fl.steps.forEach((st, si) => list.push({ fl, fi, st, si, code: pcAt(fi, si), id: st.id })); });
+    const byId = {}; list.forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
+    const links = id => uniq([...(D.hot[id] || []).map(a => a[4]), ...(((window.LIVE || {})[id] || {}).l || []).map(q => q[1])]).filter(t => t !== id && byId[t]);
+    const from = {}; Object.keys(byId).forEach(id => links(id).forEach(t => (from[t] = from[t] || []).push(byId[id])));
+    const ref = x => ({ code: x.code, id: x.id, name: x.name });
+    return list.map(x => {
+      /* a screen shown again in another journey belongs to the slice of its first appearance */
+      const codes = [x.code, ...list.filter(y => y.id === x.id).map(y => y.code)];
+      const k = codes.map(c => Object.keys(R.slices).find(s => R.slices[s].codes.includes(c))).find(Boolean), sl = R.slices[k] || { name: '', team: '', A: [], R: [], C: [] };
+      const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p), S = TAGS.source(tag.s);
+      const data = (t.data || []).filter(r => !/^events?:/i.test(r[0]));
+      const notes = (t.data || []).filter(r => /^events?:/i.test(r[0]));
+      const spec = R.events.filter(v => v.codes.includes(x.code));
+      let events = [], to = [], evFrom = '';
+      if (spec.length) { events = uniq(spec.flatMap(v => v.e)); to = uniq(spec.map(v => v.to)); evFrom = 'spec'; }
+      else if (notes.length) { events = uniq(notes.map(r => r[0].replace(/^events?:\s*/i, ''))); to = uniq(notes.map(r => r[1])); evFrom = 'notes'; }
+      else if (R.proposed[x.code]) { events = R.proposed[x.code]; evFrom = 'proposed'; }
+      const nx = x.fl.steps[x.si + 1];
+      return {
+        code: x.code, id: x.id, name: x.st.name, journey: x.fl.name,
+        slice: k || '', sliceName: sl.name, team: sl.team, A: sl.A, R: sl.R, C: sl.C,
+        stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, s: tag.s, purpose: P ? P.label : '', purposeText: P ? P.d : '',
+        source: S ? S.label : '', where: TAGS.where(x.id),
+        goes: links(x.id).map(id => ref(byId[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
+        from: (from[x.id] || []).map(ref),
+        events, to, evFrom, data, rules: t.rules || [], questions: t.questions || []
+      };
+    });
+  }
+  window.REGISTER = { rows };
+
+  const st = document.createElement('style');
+  st.textContent = `
+.reg{max-width:1500px;margin:0 auto}.reg>h2{margin:0 0 6px}.reg>p{color:var(--mut);margin:0 0 10px;max-width:980px}
+.reg-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}.reg-f input[type=search],.reg-f select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.reg-f label{font-size:13px;display:flex;gap:4px;align-items:center}.reg-n{color:var(--mut);font-size:13px;margin-left:auto}
+.reg table{border-collapse:collapse;width:100%;table-layout:fixed;background:var(--card);border:1px solid var(--line);font-size:13px}
+.reg th,.reg td{padding:7px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.reg th{color:var(--mut);font-weight:500;border-top:0}
+.reg tr.j th{background:var(--bg);color:var(--ink);font-weight:600;border-top:2px solid var(--line)}
+.reg a{color:var(--acc);text-decoration:none}.reg a:hover{text-decoration:underline}
+.reg code{font:600 11px ui-monospace,Menlo,monospace;white-space:nowrap}
+.reg small{display:block;color:var(--mut);font-size:12px}.reg .tgrow{margin:0}
+.reg .todo{color:var(--warn);font-weight:600}
+.reg .pr{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mut)}
+.reg td button{font-size:12px;padding:2px 8px;white-space:nowrap}
+.reg tr.d td{background:var(--bg)}.reg .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 24px}
+.reg .dg h4{margin:6px 0 2px;font-size:12px;color:var(--mut)}.reg .dg ul{margin:0;padding-left:18px}.reg .dg p{margin:0}
+@media(max-width:900px){.reg table,.reg tbody,.reg tr,.reg td,.reg tr.j th{display:block;width:auto}.reg colgroup,.reg thead{display:none}
+.reg tr{border-top:2px solid var(--line)}.reg td{border-top:0;padding:3px 8px}.reg td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px}.reg td[data-l]>*{vertical-align:top}}`;
+  document.head.appendChild(st);
+
+  let ON = false;
+  const F = { q: '', j: '', k: '', who: '', open: false, gap: false }, shown = new Set();
+  const link = x => '<a href="#' + e(x.code) + '" data-go="' + e(x.code) + '" title="' + e(x.name) + '"><code>' + e(x.code) + '</code></a>';
+  const people = a => a.length ? e(a.join(', ')) : '<span class="todo">to assign</span>';
+  const match = r => (!F.j || r.journey === F.j) && (!F.k || r.slice === F.k) && (!F.who || r.A.includes(F.who) || r.R.includes(F.who)) &&
+    (!F.open || r.questions.length) && (!F.gap || !r.A.length || !r.R.length) &&
+    (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
+
+  function detail(r) {
+    const ul = (a, f) => a.length ? '<ul>' + a.map(x => '<li>' + f(x) + '</li>').join('') + '</ul>' : '<p>None noted.</p>';
+    const block = (h, b) => '<div><h4>' + h + '</h4>' + b + '</div>';
+    return '<div class="dg">' +
+      block('What it should do', ul(r.rules, e)) +
+      block('Data captured, and where it goes', ul(r.data, d => e(d[0]) + (d[1] ? ' <small>' + e(d[1]) + '</small>' : ''))) +
+      block('Open questions', ul(r.questions, e)) +
+      block('Flow and roles', '<p><b>Lives in:</b> ' + e(r.where) + '</p><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Reached from:</b> ' + (r.from.map(link).join(' ') || 'no click area leads here') +
+        '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>') + '</div>';
+  }
+  function body(all) {
+    let h = '', j = '', n = 0;
+    all.filter(match).forEach(r => {
+      n++;
+      if (r.journey !== j) { j = r.journey; h += '<tr class="j"><th colspan="6">' + e(j) + '</th></tr>'; }
+      const goes = r.goes.length ? r.goes.map(link).join(' ') : r.next ? link(r.next) + ' <small>next step, no click area</small>' : '<small>end of journey</small>';
+      const ev = r.events.length ? r.events.map(v => '<div>' + e(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">screen notes, not in event spec</span>' : '') : '<small>none named</small>';
+      const open = shown.has(r.code);
+      h += '<tr data-c="' + e(r.code) + '"><td>' + link(r) + ' ' + e(r.name) + '<small>' + e(r.source) + '</small></td>' +
+        '<td data-l="Stage">' + TAGS.chip('p', r.p).replace(/^/, '<span class="tgrow">') + '</span><small>' + e(r.stage) + '</small></td>' +
+        '<td data-l="Goes to">' + goes + '</td><td data-l="Events">' + ev + '</td>' +
+        '<td data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Signs off: ' + people(r.A) + '</small><small>Does the work: ' + people(r.R) + '</small></td>' +
+        '<td><button type="button" aria-expanded="' + open + '" data-d="' + e(r.code) + '">' + (open ? 'Hide' : 'Details') + '</button>' + (r.questions.length ? '<small>' + r.questions.length + ' open</small>' : '') + '</td></tr>' +
+        (open ? '<tr class="d"><td colspan="6">' + detail(r) + '</td></tr>' : '');
+    });
+    return { h: h || '<tr><td colspan="6">No screen matches.</td></tr>', n };
+  }
+  function drawReg() {
+    const $ = id => document.getElementById(id), all = rows();
+    $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev();
+    document.querySelector('main').classList.add('wide', 'mapmode');
+    ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); $('back').hidden = false;
+    if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
+    $('title').textContent = 'Screen register';
+    const opt = (v, t, cur) => '<option value="' + e(v) + '"' + (v === cur ? ' selected' : '') + '>' + e(t) + '</option>';
+    const who = uniq(all.flatMap(r => [...r.A, ...r.R]));
+    $('panel').innerHTML = '<div class="reg"><h2>Screen register: ' + e(GROUP) + '</h2><p>One row per screen. Owners come from the RACI tab of the dev scope and are set per slice, so a screen takes the owners of its slice. They are a draft until the team confirms them. Events marked proposed are not agreed yet. Open Details for what the screen should do, the data it captures and its open questions.</p>' +
+      '<div class="reg-f"><input type="search" data-f="q" placeholder="Filter: code, name, event" size="30" aria-label="Filter rows" value="' + e(F.q) + '">' +
+      '<select data-f="j" aria-label="Journey">' + opt('', 'All journeys', F.j) + uniq(all.map(r => r.journey)).map(v => opt(v, v, F.j)).join('') + '</select>' +
+      '<select data-f="k" aria-label="Slice">' + opt('', 'All slices', F.k) + Object.keys(R.slices).map(k => opt(k, k + '. ' + R.slices[k].name, F.k)).join('') + '</select>' +
+      '<select data-f="who" aria-label="Person">' + opt('', 'Anyone', F.who) + who.map(v => opt(v, v, F.who)).join('') + '</select>' +
+      '<label><input type="checkbox" data-f="open"' + (F.open ? ' checked' : '') + '>Has open questions</label>' +
+      '<label><input type="checkbox" data-f="gap"' + (F.gap ? ' checked' : '') + '>Owner missing</label><span class="reg-n" aria-live="polite"></span></div>' +
+      '<table><colgroup><col style="width:22%"><col style="width:12%"><col style="width:18%"><col style="width:24%"><col style="width:16%"><col style="width:8%"></colgroup><thead><tr><th>Screen</th><th>Stage and purpose</th><th>Goes to</th><th>Events</th><th>Owner</th><th></th></tr></thead><tbody></tbody></table></div>';
+    const root = $('panel').querySelector('.reg'), tb = root.querySelector('tbody');
+    const fill = () => { const b = body(all); tb.innerHTML = b.h; root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens'; };
+    root.addEventListener('input', ev => { const k = ev.target.dataset.f; if (!k) return; F[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; fill(); });
+    root.addEventListener('keydown', ev => ev.stopPropagation()); /* arrow keys must not turn screens while filtering */
+    root.addEventListener('click', ev => {
+      const d = ev.target.closest('[data-d]'), a = ev.target.closest('a[data-go]');
+      if (d) { const c = d.dataset.d; shown.has(c) ? shown.delete(c) : shown.add(c); fill(); tb.querySelector('[data-d="' + c + '"]').focus(); }
+      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
+    });
+    fill();
+  }
+
+  const show = () => { ON = true; draw(); try { history.replaceState(null, '', '#register'); } catch (x) {} };
+  const _draw = draw; draw = function () { if (ON) drawReg(); else { _draw(); linkFromTags(); } };
+  /* the Tags page points to the table of all screens */
+  function linkFromTags() {
+    const h = document.querySelector('#panel .tgpage h2');
+    if (!h || document.getElementById('toreg')) return;
+    h.insertAdjacentHTML('afterend', '<p><button type="button" id="toreg" class="mp">Open the screen register</button> Every screen of ' + e(GROUP) + ' with its stage, purpose, links, events and owners.</p>');
+    document.getElementById('toreg').onclick = () => { hist.push([f, s]); show(); scrollTo(0, 0); };
+  }
+  const _go = go; go = function (a, b, c) { ON = false; return _go(a, b, c); };
+  const $ = id => document.getElementById(id);
+  const btn = document.createElement('button'); btn.id = 'regbtn'; btn.type = 'button'; btn.textContent = 'Register';
+  ($('tagbtn') || $('mapbtn')).after(btn);
+  btn.onclick = () => {
+    if (ON) return;
+    if ($('title').textContent !== 'Tagging system') hist.push([f, s]);
+    show();
+  };
+  ['tagbtn', 'mapbtn', 'back', 'onmap'].forEach(i => { const b = $(i); if (b) b.addEventListener('click', () => { ON = false; }, true); });
+  const _back = $('back').onclick;
+  $('back').onclick = function () {
+    const p = hist[hist.length - 1];
+    if (p && p[0] === 'reg') { hist.pop(); show(); scrollTo(0, p[1]); return; }
+    return _back.apply(this, arguments);
+  };
+  addEventListener('hashchange', () => { if (location.hash === '#register' && !ON) { hist.push([f, s]); show(); } });
+  /* opening the address directly: the other layers add journeys on load, so draw after them */
+  if (location.hash === '#register') { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); }
+})();
