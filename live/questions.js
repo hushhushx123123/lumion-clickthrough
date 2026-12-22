@@ -70,7 +70,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p[hidden]{display:none}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.reg details.across{margin:14px 0 0;font-size:13px}.reg details.across summary{cursor:pointer;font-weight:600;margin-bottom:6px}
 .reg ul.qlist,.reg-d ul.qlist{margin:0;padding-left:18px}.qlist li{margin:3px 0}.qlist a{color:var(--acc)}
 #side .qadd{margin:6px 0;font-size:12px}#side .qadd a{color:var(--acc)}
 `;
@@ -216,7 +215,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       root.querySelector('.reg-s').textContent = [U.status(), sel && U.loaded() && !list.some(q => q.id === sel) ? 'There is no question with the id ' + sel + '.' : ''].filter(Boolean).join(' ');
       const th = ([c, l]) => { const f = HEADF[c], x = U.sortHead('questions', c, l); return f ? U.filterHead(x, f[0], f[1], F[f[0]].length) : x; };
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-qrow', 'data-qo', 'data-qd', 'data-sort', 'data-key'].map(k => [k, document.activeElement.getAttribute(k)]).find(x => x[1]) : null;
-      const acrossOpen = !!box.querySelector('details.across[open]'), wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0;
+      const wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0;
       box.innerHTML = '<div class="reg-w"><table class="qs"><colgroup></colgroup><thead><tr>' + th(['screen', 'Question']) + COLS.map(th).join('') + '</tr></thead><tbody>' +
         (shown.length ? '' : '<tr><td colspan="7">No questions match the filters. <button type="button" class="qb" data-qany>Search all questions, answered ones too</button></td></tr>') +
         shown.map(q => '<tr class="m' + (sel === q.id ? ' cur' : '') + '" data-row-q="' + e(q.id) + '"><td data-c="screen"><span class="qr">' + '<span class="rank">Q' + q.n + '</span>' +
@@ -225,7 +224,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
           '<td data-c="owner" data-l="Owner">' + (edit ? '<span class="pick">' + bubble(q.owner) + U.wrapping(q.owner || 'To assign', '<select data-qo="' + e(q.id) + '" aria-label="Owner of this question"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</span>' : person(q.owner)) + '</td>' +
           '<td data-c="due" data-l="Due">' + (edit ? '<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31" aria-label="Due date of this question"' + dis + '>' : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
           '<td data-c="answer" data-l="Answer">' + (q.answer ? answerText(q) : edit ? '<button type="button" class="qb" data-qrow="' + e(q.id) + '">Answer</button>' : '<span class="mut">Open</span>') + '</td></tr>').join('') +
-        '</tbody></table></div>' + acrossHtml(acrossOpen);
+        '</tbody></table></div>';
       U.columns(box.querySelector('table.qs'), 'questions', WIDTHS);
       const wrap = box.querySelector('.reg-w'); U.freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = up;
       fb.render();
@@ -327,13 +326,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     if (sel || adding) { const c = side.querySelector('[data-qclose]'); if (c) c.focus({ preventScroll: true }); }
   }
 
-  function acrossHtml(isOpen) {
-    const rows = Q0.across.filter(x => x.work), areas = (Q0.across.find(x => x.areas) || {}).areas || {};
-    const who = a => a.map(person).join(' ');
-    return '<details class="across"' + (isOpen ? ' open' : '') + '><summary>Work that belongs to no single screen</summary><div class="reg-w"><table><thead><tr><th>Work</th><th>Owning team</th><th>Does it</th><th>Signs off</th><th>Consulted</th></tr></thead><tbody>' +
-      rows.map(x => '<tr><td>' + e(x.work) + '</td><td data-l="Owning team">' + e(x.team) + '</td><td data-l="Does it">' + who(x.R) + '</td><td data-l="Signs off">' + person(x.A) + '</td><td data-l="Consulted">' + who(x.C) + '</td></tr>').join('') +
-      '</tbody></table></div><ul class="qlist">' + Object.entries(areas).map(([n, t]) => '<li><b>' + e(n) + ':</b> ' + e(t) + '</li>').join('') + '</ul></details>';
-  }
   /* opens the view on one question, or with a new one for a screen */
   function focusQ(id) {
     sel = id; adding = null; note = '';

@@ -71,6 +71,7 @@
   };
 
   function rows() {
+    try { if (window.PLAN) window.PLAN.apply(); } catch (x) { console.error(x); }
     try { if (window.liveBuild) liveBuild(); } catch (x) { console.error(x); }
     const list = [];
     D.flows.forEach((fl, fi) => { if (fl.group === GROUP) fl.steps.forEach((st, si) => list.push({ fl, fi, st, si, code: pcAt(fi, si), id: st.id })); });
@@ -1350,7 +1351,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
-  const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else drawReg(); } else { _draw(); linkFromTags(); } };
+  const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else if (VIEW === 'raci' || VIEW === 'events') window.PLAN.draw(VIEW); else drawReg(); } else { _draw(); linkFromTags(); } };
   /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
   let tagsAt = 0;
   function fromTags(change) {
@@ -1429,6 +1430,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const h = location.hash, t = /^#tasks(?:=(.*))?$/.exec(h);
     if (t) { VIEW = 'tasks'; if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
     if (h === '#screens' || h === '#register') { VIEW = 'screens'; return true; }
+    if ((h === '#raci' || h === '#events') && window.PLAN) { VIEW = h.slice(1); return true; }
     const q = /^#questions(?:=(.*))?$/.exec(h);
     if (q && window.QA) { VIEW = 'questions'; window.QA.fromHash(q[1]); return true; }
     return false;
@@ -1440,10 +1442,11 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const openAddress = () => { if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); } };
   /* what live/questions.js borrows: the table controls, people and saving */
   window.REGUI = {
-    GROUP, e, uniq, ico: k => ico(k), person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
+    GROUP, e, uniq, person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
     dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
     docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
     canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { shown.clear(); taskOpen.clear(); if (ON && VIEW === view) draw(); else open(view); },
+    status: () => note, ico: k => ico(k),
     goTo: code => { const at = find(code); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + code); } catch (x) {} } },
     page: title => { const $ = id => document.getElementById(id); $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev(); document.querySelector('main').classList.add('wide', 'mapmode'); ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true; $('title').textContent = title; $('back').hidden = !hist.length; },
     ready: openAddress

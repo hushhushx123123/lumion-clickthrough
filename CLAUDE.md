@@ -11,7 +11,8 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/questions-data.js`: starting list of questions (ids are permanent, answers are keyed by them). `live/questions.js`: the Questions view. Answers live in the artifact database, collection `questions`.
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
-  events per code, copied from the plan doc (RACI and Event tracking tabs, the source of truth). Copy changes there into this file.
+  events per code: the starting values of the RACI and Event tracking pages.
+- `live/plan.js`: the RACI and Event tracking pages (`#raci`, `#events`). Owner edits are saved in `settings/raci` and `settings/events` and feed All screens.
 - `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and source tag (saved with its owners as `tp`, `ts`).
 - `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `live/find.js`: viewer only. Header search by screen code or name, and the "Show on map" button.
