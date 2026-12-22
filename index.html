@@ -131,7 +131,7 @@ $('stage').onclick=()=>{$('stage').classList.add('show');setTimeout(()=>{if(!pin
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 /* Live HTML screens: the proposed screens in live/screens.js are drawn as code in an isolated frame. The JPEG stays underneath as layout and fallback. */
 {const lcss='[data-to]{cursor:pointer;outline:2px solid transparent;border-radius:4px}[data-to]:hover,.lv-show [data-to]{outline-color:#4d8dff;background-color:rgba(77,141,255,.25)!important}';
-const absU=h=>h.replace(/(src="|url\()(live\/)/g,(m,a,b)=>{try{return a+new URL(b,document.baseURI).href}catch(e){return m}});const fixImg=h=>absU(h.replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||''));
+const absU=window.absU=h=>h.replace(/(src="|url\()(live\/)/g,(m,a,b)=>{try{return a+new URL(b,document.baseURI).href}catch(e){return m}});const fixImg=h=>absU(h.replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||''));
 const _ds=drawStep;let cur=null;
 drawStep=function(){_ds();liveMount()};
 function fit(){if(cur)cur.fr.style.transform='scale('+$('stage').clientWidth/1440+')'}
@@ -687,6 +687,7 @@ function render(){const P=$('panel');P.innerHTML='';const box=document.createEle
  const fitAll=()=>{const r=cv.getBoundingClientRect();const k=(r.width-20)/M.w;view={x:10,y:60,k:Math.max(.05,Math.min(1,k))};apply()};
  function focusNode(n){const r=cv.getBoundingClientRect();view.k=Math.max(view.k,.8);view.x=r.width/2-(n.x+W/2)*view.k;view.y=r.height/2-(n.y+H/2)*view.k;apply();
   const el=wd.querySelector('.nd[data-k="'+n.k+'"]');if(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600)}}
+ window.mapFocus=id=>{const n=M.nodes.find(x=>x.id===id);if(!n)return false;focusNode(n);const el=wd.querySelector('.nd[data-k="'+n.k+'"]');if(el)el.classList.add('found');return true};
  tools.onclick=e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;const r=cv.getBoundingClientRect();if(z==='fit')fitAll();else zoom(view.k*(z==='in'?1.25:.8),r.width/2,r.height/2)};
  tools.querySelector('#ma').onchange=e=>{opt.goldonly=e.target.checked;wd.classList.toggle('goldonly',opt.goldonly)};tools.querySelector('#mh').onchange=e=>{opt.head=e.target.checked;render()};tools.querySelector('#mg').onchange=e=>{opt.gaps=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()};
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(view.k*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top);else{view.x-=e.deltaX;view.y-=e.deltaY;apply()}},{passive:false});
@@ -752,4 +753,5 @@ if(location.hash==='#tags'){TAGSON=true;MAPON=false}}
 const h=location.hash.slice(1),m=h.match(/^cover-(\d+)$/),at=h&&h!=='home'&&!m&&find(h),jv=jrAlias(h);
 if(jv>=0){f=jv;s=-1}else if(m&&D.flows[+m[1]]){f=+m[1];s=-1}else if(at){f=at[0];s=at[1]}else{f=-1;s=-1}draw();
 </script><script src="live/layout.js"></script>
+<script src="live/find.js"></script>
 </body></html>

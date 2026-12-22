@@ -15,8 +15,10 @@ main.nmin{--nw:34px}main.amin{--aw:34px}
 main.nmin .col-l>nav,main.amin .col-r>aside{display:none}
 main.nmin .col-l>.tog,main.amin .col-r>.tog{align-self:stretch;writing-mode:vertical-rl;padding:10px 0;width:34px}
 main.wide .col-r,main.mapmode .col{display:none}
-/* with a sidebar minimized the screen may grow, as far as it still fits the window height */
-main.nmin .stage,main.amin .stage,main.nmin #winwrap,main.amin #winwrap{max-width:clamp(840px,calc((100vh - 180px) * 1.47),1440px)}
+/* with a sidebar minimized the screen may grow to fit the window height, and never gets narrower than with both open */
+@media(min-width:1001px){main.nmin .stage,main.amin .stage,main.nmin #winwrap,main.amin #winwrap{max-width:max(840px,min(1100px,100vw - 624px),min(1440px,(100vh - 180px) * 1.47))}}
+html{scroll-padding-top:calc(var(--hh,56px) + 12px)}
+@media(max-height:500px){header{position:static}html{scroll-padding-top:0}.col{top:12px;max-height:calc(100vh - 24px)}}
 @media(max-width:1000px){.col{position:static;max-height:none}.col-l{display:none}.col-r{margin-top:12px}.col>aside{margin-top:0}
 main.amin .col-r>.tog{writing-mode:horizontal-tb;width:auto;padding:6px 10px}}
 /* phones: a shorter header, so that staying on top does not cover much of the screen */
