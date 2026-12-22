@@ -112,7 +112,7 @@
         source: S ? S.label : '', where: TAGS.where(x.id),
         goes: links(x.id).map(id => ref(byId[id] || anywhere[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
         from: (from[x.id] || []).map(ref),
-        events, to, evFrom, data, rules: t.rules || [], questions: t.questions || []
+        events, to, evFrom, data, rules: t.rules || [], questions: window.QA ? window.QA.openFor(codes).map(q => q.text) : t.questions || []
       };
     });
   }
@@ -353,7 +353,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     return '<div class="dg">' +
       block('What it should do', ul(r.rules, e)) +
       block('Data captured, and where it goes', ul(r.data, d => e(d[0]) + (d[1] ? ' <small>' + e(d[1]) + '</small>' : ''))) +
-      block('Open questions', ul(r.questions, e)) +
+      block('Open questions', window.QA ? window.QA.screenBlock(r) : ul(r.questions, e)) +
       block('Flow and roles', '<p><b>Lives in:</b> ' + e(r.where) + '</p><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Reached from:</b> ' + (r.from.map(x => link(x)).join(' ') || 'no click area leads here') +
         '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>') + '</div>';
   }
@@ -575,13 +575,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     try { canEdit = !!(user && await user.isOwner()); } catch (x) { canEdit = false; }
     note = 'Loading saved roles…'; redraw();
     const fresh = new Set();
-    ['roles', 'settings'].forEach(col => store.collection(col).onSnapshot(snap => {
+    ['roles', 'settings', 'questions'].forEach(col => store.collection(col).onSnapshot(snap => {
       Object.keys(stored).filter(p => p.startsWith(col + '/')).forEach(p => delete stored[p]);
       snap.docs.forEach(d => { stored[col + '/' + d.id] = d.data(); });
       applyLists();
       if (!snap.metadata.fromCache) fresh.add(col);
-      if (fresh.size === 2) { loaded = true; note = ''; }
+      if (fresh.size === 3) { loaded = true; note = ''; }
       redraw();
+      if (!ON && window.QA) window.QA.side();
     }, err => { note = 'Saved owner changes stopped loading (' + (err && err.code || 'error') + ').'; loaded = false; redraw(); }));
   }
 
@@ -1035,6 +1036,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         }).join('') + '</tbody></table></div>';
         if (!own.length && !so.length) h += '<p>Nothing is assigned ' + (mine_.length ? 'to ' + (mine_.length > 1 ? 'these names' : 'this name') + ' ' : '') + 'yet.</p>';
       }
+      if (window.QA) h += window.QA.tasksHtml(mine_);
       box.innerHTML = h;
       const table = box.querySelector('table.mine'); if (table) columns(table, 'tasks', WIDTHS);
       const wrap = box.querySelector('.reg-w'); if (wrap) { freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = top; }
@@ -1346,8 +1348,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   }
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
-  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : '#screens'); } catch (x) {} };
-  const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else drawReg(); } else { _draw(); linkFromTags(); } };
+  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : '#' + VIEW); } catch (x) {} };
+  const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else drawReg(); } else { _draw(); linkFromTags(); } };
   /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
   let tagsAt = 0;
   function fromTags(change) {
@@ -1402,6 +1404,9 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   };
   btn.onclick = () => open('screens');
   mineBtn.onclick = () => open('tasks');
+  const qBtn = document.createElement('button'); qBtn.id = 'qbtn'; qBtn.type = 'button'; qBtn.textContent = 'Questions';
+  mineBtn.after(qBtn);
+  qBtn.onclick = () => open('questions');
   ['back', 'onmap'].forEach(i => { const b = $(i); if (b) b.addEventListener('click', () => { ON = false; }, true); });
   /* Back from the Map or Tags opened here returns to the register */
   ['tagbtn', 'mapbtn'].forEach(i => {
@@ -1423,11 +1428,25 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const h = location.hash, t = /^#tasks(?:=(.*))?$/.exec(h);
     if (t) { VIEW = 'tasks'; if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
     if (h === '#screens' || h === '#register') { VIEW = 'screens'; return true; }
+    const q = /^#questions(?:=(.*))?$/.exec(h);
+    if (q && window.QA) { VIEW = 'questions'; window.QA.fromHash(q[1]); return true; }
     return false;
   };
   /* the address of the Map or Tags typed while here */
   addEventListener('hashchange', () => { if (ON && (location.hash === '#map' || location.hash === '#tags')) { const h = location.hash; $(h === '#map' ? 'mapbtn' : 'tagbtn').click(); } });
   addEventListener('hashchange', () => { if (mine()) { if (!ON) hist.push([f, s]); show(); } });
   /* opening the address directly: the other layers add journeys on load, so draw after them */
-  if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); }
+  const openAddress = () => { if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); } };
+  /* what live/questions.js borrows: the table controls, people and saving */
+  window.REGUI = {
+    GROUP, e, uniq, ico: k => ico(k), person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status,
+    dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
+    docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
+    canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { shown.clear(); taskOpen.clear(); if (ON && VIEW === view) draw(); else open(view); },
+    goTo: code => { const at = find(code); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + code); } catch (x) {} } },
+    page: title => { const $ = id => document.getElementById(id); $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev(); document.querySelector('main').classList.add('wide', 'mapmode'); ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true; $('title').textContent = title; $('back').hidden = !hist.length; },
+    ready: openAddress
+  };
+  /* with the Questions layer on the page, the address is read once that layer is there */
+  if (!window.QDATA) openAddress();
 })();

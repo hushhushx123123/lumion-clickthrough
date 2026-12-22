@@ -8,6 +8,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/data.js`: journeys (`D.flows`), click areas (`D.hot`), side notes (`D.topics`), numbers.
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
 - `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
+- `live/questions-data.js`: starting list of questions (ids are permanent, answers are keyed by them). `live/questions.js`: the Questions view. Answers live in the artifact database, collection `questions`.
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
   events per code, copied from the plan doc (RACI and Event tracking tabs, the source of truth). Copy changes there into this file.
