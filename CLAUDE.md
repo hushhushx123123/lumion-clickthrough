@@ -1,7 +1,7 @@
 # Lumion clickthrough: working rules
 
 Source for the artifact "Lumion Free Trial clickthrough" (slug deb09cac-e9f6-480b-a2e3-a4e909fe051e).
-The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen codes (T1-04 etc.).
+The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its questions, RACI and events now live in the clickthrough.
 
 ## Layout
 - `index.html`: page shell only (about 100 KB). Never read it whole, grep it.
@@ -17,7 +17,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `live/find.js`: viewer only. Header search by screen code or name, and the "Show on map" button.
 - `tools/qa-screens.cjs`: the QA gate (rule 9). `tools/render-live-images.cjs`: makes pictures for drawn screens. `tools/artifact-images.txt`: every picture that exists in the published artifacts.
-- `tools/check-plan.cjs`: drift check against the plan doc (see rule 6). `tools/plan-codes.txt` = codes copied from the doc, `tools/plan-accepted.txt` = accepted drift.
+- `tools/check-plan.cjs`: drift check against the last known list of codes (see rule 6). `tools/plan-codes.txt` = that list, `tools/plan-accepted.txt` = accepted drift.
 - `live/fonts.css`: base64 font. Never open it.
 - Images are NOT in this repo. They live in the published artifact (`live/img/*.webp`, `live/*.jpg`).
   Publishing with `publish_files` in patch mode leaves them untouched, so publish only changed files.
@@ -28,8 +28,8 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 2. Change data with a small script or Edit, never by retyping a file.
 3. Never read images with a tool that displays them: each one costs context. Check images by sha256 only.
 4. Before publishing: no page errors in headless Chrome, every click target exists, no new "No way in" gaps.
-5. T codes are stable: new journeys go at the end (next is T16). The plan doc links to them.
-6. After any change to screens, links or tags, run `node tools/check-plan.cjs`. It rewrites `tools/screens.tsv`, compares with `tools/plan-codes.txt`, and checks page errors, click targets, tags. Update the plan doc and `plan-codes.txt` for any new code.
+5. T codes are stable: new journeys go at the end (next is T16). Questions, owners and events are keyed by them.
+6. After any change to screens, links or tags, run `node tools/check-plan.cjs`. It rewrites `tools/screens.tsv`, compares with `tools/plan-codes.txt`, and checks page errors, click targets, tags. Update `plan-codes.txt` for any new code.
 7. One commit per change, with a short message. Publish from a clean commit.
 9. QA gate, no exceptions: before any file goes to staging or is shown to Hush, run `node tools/qa-screens.cjs` and it must print "QA passed".
    Every screen needs a picture: the page sizes the stage from it, and a screen without one shows as a big black box (this happened with T14 and T15).
