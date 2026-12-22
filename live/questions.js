@@ -61,7 +61,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg-d .qby summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px;box-sizing:border-box;padding:5px 28px 5px 8px;cursor:pointer;list-style:none;position:relative}.reg-d .qby summary::-webkit-details-marker{display:none}
 .reg-d .qby summary::after{content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}.reg-d .qby[open] summary::after{transform:translateY(-30%) rotate(225deg)}
 .reg-d .qby-list{border-top:1px solid var(--line);padding:4px 0;max-height:220px;overflow:auto}
-.reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:var(--acc)}
+.reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{flex:none;margin:0;width:15px;height:15px;accent-color:var(--acc)}
 .reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -219,12 +219,14 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const of = adding ? 'new' : sel, same = side.dataset.of === of, top = side.scrollTop;
       if (!same) byOpen = false;
       const on = same && side.contains(document.activeElement) ? document.activeElement : null;
-      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.tagName === 'SUMMARY' ? ['sum'] : null), pos = on && on.selectionStart;
+      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.tagName === 'SUMMARY' ? ['sum'] : on.hasAttribute('data-qbyadd') ? ['addbtn'] : null), pos = on && on.selectionStart;
       if (same && side.contains(document.activeElement) && document.activeElement.type === 'date') return;
       const html = of ? drawer(list) : '';
+      const listTop = same ? (side.querySelector('.qby-list') || {}).scrollTop || 0 : 0;
       const had = side.contains(document.activeElement);
       side.dataset.of = of; side.hidden = !html; side.innerHTML = html; side.scrollTop = same ? top : 0;
-      if (where) { const x = where[0] === 'sum' ? side.querySelector('.qby > summary') : side.querySelector('[data-' + where[0] + '="' + CSS.escape(where[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null) x.setSelectionRange(pos, pos); } }
+      if (listTop) { const l = side.querySelector('.qby-list'); if (l) l.scrollTop = listTop; }
+      if (where) { const x = where[0] === 'sum' ? side.querySelector('.qby > summary') : where[0] === 'addbtn' ? side.querySelector('[data-qbyadd]') : side.querySelector('[data-' + where[0] + '="' + CSS.escape(where[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null) x.setSelectionRange(pos, pos); } }
       /* the button that was pressed is gone with the old panel: keep the focus inside it, so Escape and Tab still work */
       if (had && html && !side.contains(document.activeElement)) side.focus({ preventScroll: true });
     };
@@ -251,7 +253,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       let q;
       if ((q = find1('qsave'))) {
         const text = val('a="text"'); if (!text) { note = 'Write the answer first.'; return fill(); }
-        note = ''; save(q, { st: 'answered', a: text.slice(0, 4000), by: [...side.querySelectorAll('[data-by]:checked')].map(x => x.dataset.by), on: q.answer && q.answer.text === text && q.answer.on ? q.answer.on : today() });
+        note = ''; save(q, { st: 'answered', a: text.slice(0, 4000), by: withTyped(), on: q.answer && q.answer.text === text && q.answer.on ? q.answer.on : today() });
         delete drafts[q.id];
       } else if ((q = find1('qreopen'))) { delete drafts[q.id]; save(q, { st: 'open', a: q.answer.text, by: q.answer.by, on: q.answer.on }); }
       else if ((q = find1('qdel'))) {
@@ -267,11 +269,13 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       fill();
     });
     const ticked = () => [...side.querySelectorAll('[data-by]:checked')].map(x => x.dataset.by);
+    /* a name typed but not yet added still counts when the answer is saved */
+    const withTyped = () => { const i = side.querySelector('[data-a="add"]'), n = i ? i.value.trim() : ''; return n ? uniq([...ticked(), [...side.querySelectorAll('[data-by]')].map(x => x.dataset.by).find(x => x.toLowerCase() === n.toLowerCase()) || n]) : ticked(); };
     /* a name that is not in the list is added and ticked; one typed in another case is the same person */
     function addName() {
       const i = side.querySelector('[data-a="add"]'), typedName = i.value.trim(); if (!typedName) return i.focus();
       const known = [...side.querySelectorAll('[data-by]')].map(x => x.dataset.by).find(n => n.toLowerCase() === typedName.toLowerCase());
-      setBy(uniq([...ticked(), ...people(known || typedName)])); drafts[sel].add = ''; i.value = ''; fill();
+      setBy(uniq([...ticked(), known || typedName])); drafts[sel].add = ''; i.value = ''; fill();
       const x = side.querySelector('[data-a="add"]'); if (x) x.focus({ preventScroll: true });
     }
     side.addEventListener('toggle', ev => { if (ev.target.classList.contains('qby') && ev.target.isConnected) byOpen = ev.target.open; }, true);
