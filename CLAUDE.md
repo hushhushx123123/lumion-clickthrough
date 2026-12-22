@@ -12,6 +12,7 @@ The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
   events per code: the starting values of the RACI and Event tracking pages.
+- `live/spec-data.js`: build spec (parameter types and values, HubSpot properties). An event's parameters are its `send` list in register-data.js.
 - `live/plan.js`: the RACI and Event tracking pages (`#raci`, `#events`). Owner edits are saved in `settings/raci` and `settings/events` and feed All screens.
 - `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and source tag (saved with its owners as `tp`, `ts`).
 - `live/icons.js`: viewer only. Tool logos before HubSpot, GA4, Mixpanel and Paddle in pages and side notes.

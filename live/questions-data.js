@@ -155,7 +155,8 @@ window.QDATA={"questions":[
 {"id": "q150", "area": "B", "type": "Decision", "text": "Which page sends download_started: the download page, or the account page where the download begins?", "codes": ["T1-04", "T1-05"], "src": "tracking spec", "owner": "Horatiu"},
 {"id": "q151", "area": "All", "type": "Decision", "text": "Create the new HubSpot date properties for the funnel: trial account created, sign-up method, email verified, first render, first AI edit and first purchase?", "codes": [], "src": "tracking spec", "owner": "Matteo"},
 {"id": "q152", "area": "All", "type": "Decision", "text": "Should developers build the other events under All events by screen now, or only the funnel events first?", "codes": [], "src": "tracking spec", "owner": "Horatiu"},
-{"id": "q153", "area": "A", "type": "Gap", "text": "GA4 records website form events under two names (form_display and Form Display, and the same for form submit). Is one of them a duplicate to remove?", "codes": [], "src": "tracking spec", "owner": "Horatiu"}
+{"id": "q153", "area": "A", "type": "Gap", "text": "GA4 records website form events under two names (form_display and Form Display, and the same for form submit). Is one of them a duplicate to remove?", "codes": [], "src": "tracking spec", "owner": "Horatiu"},
+{"id": "q154", "area": "A", "type": "Decision", "text": "HubSpot: may we add a Trial company size property, and the options Education (Industry) and Architect, Designer, Educator, Student (Job Role), so the sign-up answers fit?", "codes": ["T1-10", "T1-11"], "src": "tracking spec", "owner": "Horatiu"}
 ],"across":[
 {"work": "Event tracking spec (all slices)", "team": "All", "R": ["Matteo"], "A": "Matteo", "C": ["Mads", "Horatiu", "Dimitris"]},
 {"work": "Account data and events sent to HubSpot", "team": "HubSpot", "R": ["Matteo"], "A": "Matteo", "C": ["Mads", "Dimitris", "Mehak"]},
