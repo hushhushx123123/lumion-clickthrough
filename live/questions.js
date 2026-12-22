@@ -28,12 +28,15 @@
     return q;
   }
   function all() {
-    const stored = U.docs('questions/'), out = Q0.questions.map(b => make(b, stored[b.id] || {}));
+    const stored = U.docs('questions/'), out = Q0.questions.map(b => make(Object.assign({ n: Number(b.id.slice(1)) }, b), stored[b.id] || {}));
     Object.keys(stored).forEach(id => {
       const d = stored[id];
       if (!d.added || !d.text || Q0.questions.some(b => b.id === id)) return;
-      out.push(make({ id, area: AREAS.some(a => a[0] === d.area) ? d.area : 'All', type: TYPES.includes(d.type) ? d.type : 'Decision', text: str(d.text, 600), codes: codes(d.codes), src: 'added on this page' }, d));
+      out.push(make({ id, n: Number.isInteger(d.n) && d.n > 0 ? d.n : 0, area: AREAS.some(a => a[0] === d.area) ? d.area : 'All', type: TYPES.includes(d.type) ? d.type : 'Decision', text: str(d.text, 600), codes: codes(d.codes), src: 'added on this page' }, d));
     });
+    /* one added before questions were numbered gets the next free number, oldest first */
+    let last = Math.max(...out.map(q => q.n));
+    out.filter(q => !q.n).sort((a, b) => a.id.localeCompare(b.id)).forEach(q => { q.n = ++last; });
     return out;
   }
   const open = q => !q.answer;
@@ -50,7 +53,7 @@
 header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M6.2 6.2a1.8 1.8 0 113 1.4c-.8.5-1.2.9-1.2 1.7M8 11.6h.01'/%3E%3C/svg%3E")}
 .reg table.qs{min-width:0}@media(min-width:901px){.reg-w>table.qs{min-width:1040px}}
 .reg table.qs button.qt{font:inherit;font-weight:500;color:var(--ink);background:none;border:0;padding:0;text-align:left;white-space:normal;cursor:pointer}.reg table.qs button.qt:hover{color:var(--acc)}
-.reg table.qs a{display:inline-block;margin-right:4px}.reg .qr{display:flex;align-items:flex-start}.reg .qc{min-width:0}.reg .rank{flex:none;min-width:22px;font-weight:700;color:var(--acc)}
+.reg table.qs a{display:inline-block;margin-right:4px}.reg .qr{display:flex;align-items:flex-start}.reg .qc{min-width:0}.reg .rank{flex:none;min-width:42px;font-weight:700;color:var(--acc)}.reg table.qs small.df{color:var(--acc)}.qn{font-weight:700;color:var(--acc)}
 .reg .ans{white-space:pre-wrap;overflow-wrap:anywhere}
 .reg .qa-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.reg .qa-top p{margin:0;color:var(--mut);font-size:13px}
 .reg button.qb,.reg-d button.qb{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -61,7 +64,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg-d .qby summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px;box-sizing:border-box;padding:5px 28px 5px 8px;cursor:pointer;list-style:none;position:relative}.reg-d .qby summary::-webkit-details-marker{display:none}
 .reg-d .qby summary::after{content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}.reg-d .qby[open] summary::after{transform:translateY(-30%) rotate(225deg)}
 .reg-d .qby-list{border-top:1px solid var(--line);padding:4px 0;max-height:220px;overflow:auto}
-.reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{flex:none;margin:0;width:15px;height:15px;accent-color:var(--acc)}
+.reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label[hidden]{display:none}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{flex:none;margin:0;width:15px;height:15px;accent-color:var(--acc)}
 .reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -72,7 +75,8 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   document.head.appendChild(st);
 
   /* what the Tasks page and a screen's details show */
-  const qLink = q => '<li><a href="#questions" data-q="' + e(q.id) + '">' + e(q.text) + '</a></li>';
+  const num = q => '<span class="qn">Q' + q.n + '</span> ';
+  const qLink = q => '<li>' + num(q) + '<a href="#questions" data-q="' + e(q.id) + '">' + e(q.text) + '</a></li>';
   const listFor = list => { const l = openFor(list); return l.length ? '<ul class="qlist">' + l.map(qLink).join('') + '</ul>' : '<p>No open questions.</p>'; };
   const screenBlock = r => listFor([r.code, ...U.rows().filter(y => y.id === r.id).map(y => y.code)]) +
     (U.canEdit() ? '<p><button type="button" class="qb" data-qadd="' + e(r.code) + '">Add a question</button></p>' : '');
@@ -81,7 +85,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     if (!mine.length) return '';
     mine.sort((a, b) => (a.first || 999) - (b.first || 999));
     if (!people.length) return '<p>' + mine.length + ' open questions have an owner. <a href="#questions" data-qall>Open Questions</a></p>';
-    return '<h3>Questions to answer <small>' + mine.length + '</small></h3><ul class="qlist">' + mine.map(q => '<li>' + (people.length > 1 ? person(q.owner) + ' ' : '') + '<a href="#questions" data-q="' + e(q.id) + '">' + e(q.text) + '</a>' + (q.due ? ' <small>due ' + e(fmtDay(q.due)) + (q.due < today() ? ', overdue' : '') + '</small>' : '') + '</li>').join('') + '</ul>';
+    return '<h3>Questions to answer <small>' + mine.length + '</small></h3><ul class="qlist">' + mine.map(q => '<li>' + num(q) + (people.length > 1 ? person(q.owner) + ' ' : '') + '<a href="#questions" data-q="' + e(q.id) + '">' + e(q.text) + '</a>' + (q.due ? ' <small>due ' + e(fmtDay(q.due)) + (q.due < today() ? ', overdue' : '') + '</small>' : '') + '</li>').join('') + '</ul>';
   }
 
   /* the view */
@@ -103,7 +107,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   /* a screen shown in several journeys has several codes: asking for one of them means the screen */
   let scrWant = new Set();
   const match = q => (!F.first || q.first) && has(F.st, open(q) ? 'open' : 'answered') && has(F.type, q.type) && has(F.area, q.area) && has(F.who, q.owner || 'none') && (!F.scr.length || q.codes.some(c => scrWant.has(c))) && dueOk(q) &&
-    (!F.q || [q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text].join(' ').toLowerCase().includes(F.q.toLowerCase()));
+    (!F.q || ['Q' + q.n, q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   const COLS = [['type', 'Type'], ['area', 'Slice'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer']];
   const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14 };
@@ -111,7 +115,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 
   const save = (q, change) => {
     const own = Object.assign({}, U.docs('questions/')[q.id] || {}, change);
-    if (q.added) own.added = true;
+    if (q.added) { own.added = true; own.n = q.n; }
     U.write('questions/' + q.id, own);
   };
   const owners = list => uniq([...everyone(U.rows()), ...list.map(q => q.owner)]).filter(Boolean);
@@ -126,6 +130,16 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       names.map(n => '<label><input type="checkbox" data-by="' + e(n) + '"' + (on.includes(n) ? ' checked' : '') + dis + '>' + person(n) + '</label>').join('') +
       '<p><input data-a="add" maxlength="60" placeholder="Someone else" aria-label="Name of someone else who was there" value="' + e(draft(q.id, 'add', '')) + '"' + dis + '> <button type="button" class="qb" data-qbyadd' + dis + '>Add</button></p></div></details></div>';
   }
+  const chosenCodes = list => list.length ? list.map(c => '<code>' + e(c) + '</code>').join(' ') : '<span class="mut">Choose screens</span>';
+  const found = (text, t) => text.toLowerCase().includes(t.trim().toLowerCase());
+  function codeField(dis) {
+    const on = draft('new', 'codes', adding.codes ? [adding.codes] : []), t = draft('new', 'find', '');
+    const list = uniq([...Object.keys(byCode), ...on]).sort((a, b) => codeKey(a).localeCompare(codeKey(b)));
+    return '<div class="qf"><span id="qcd-l">Screens</span><details class="qby"' + (byOpen ? ' open' : '') + '><summary aria-describedby="qcd-l">' + chosenCodes(on) + '</summary><div class="qby-list" role="group" aria-labelledby="qcd-l">' +
+      '<p><input data-a="find" type="search" placeholder="Search by code or name" aria-label="Search screens" value="' + e(t) + '"></p>' +
+      list.map(c => { const text = c + ' ' + (byCode[c] ? byCode[c].name : ''); return '<label' + (found(text, t) ? '' : ' hidden') + '><input type="checkbox" data-code="' + e(c) + '"' + (on.includes(c) ? ' checked' : '') + dis + '><span><code>' + e(c) + '</code> ' + e(byCode[c] ? byCode[c].name : '') + '</span></label>'; }).join('') + '</div></details></div>';
+  }
+  const tickedCodes = side => [...side.querySelectorAll('[data-code]:checked')].map(x => x.dataset.code);
   function setBy(list) {
     (drafts[sel] = drafts[sel] || {}).by = list;
   }
@@ -136,7 +150,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     if (adding) return top('New question', 'Add a question') +
       '<label class="qf">Question<textarea data-n="text" maxlength="600">' + e(draft('new', 'text', adding.text)) + '</textarea></label>' +
       '<div class="two"><label class="qf">Type<select data-n="type">' + TYPES.map(t => opt(t, t, draft('new', 'type', adding.type))).join('') + '</select></label><label class="qf">Slice<select data-n="area">' + AREAS.map(([k, l]) => opt(k, l, draft('new', 'area', adding.area))).join('') + '</select></label></div>' +
-      '<label class="qf">Screens (page codes, for example T1-05, T1-06)<input data-n="codes" value="' + e(draft('new', 'codes', adding.codes)) + '"></label>' +
+      codeField(dis) +
       '<label class="qf">Owner' + faced(draft('new', 'owner', adding.owner), '<input data-n="owner" list="qa-who" maxlength="60" value="' + e(draft('new', 'owner', adding.owner)) + '">') + '</label>' + names +
       '<p class="todo" aria-live="polite">' + e(note) + '</p><p><button type="button" class="qb" data-qsave-new' + dis + '>Add question</button></p>';
     const q = list.find(x => x.id === sel); if (!q) return '';
@@ -145,9 +159,9 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>' +
       (q.with ? '<p><b>Decides with:</b> ' + e(q.with) + '</p>' : '');
     const source = '<p class="mut">From ' + e(q.src) + '.</p>';
-    if (!edit) return top(areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p>' : '<p>Not answered yet.</p>') + source;
+    if (!edit) return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p>' : '<p>Not answered yet.</p>') + source;
     const a = q.answer || q.earlier || { text: '', by: [] };
-    return top(areaName(q.area), q.text) + facts +
+    return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts +
       '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
       '<label class="qf">Due<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31"' + dis + '></label></div>' +
       '<label class="qf">Answer<textarea data-a="text" maxlength="4000"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
@@ -190,7 +204,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const ids = new Set(F.scr.map(c => byCode[c] && byCode[c].id));
       scrWant = new Set([...F.scr, ...Object.keys(byCode).filter(c => ids.has(byCode[c].id))]);
       const shown = list.filter(match);
-      const val = { screen: q => q.first ? String(q.first).padStart(3, '0') : 'z' + q.text.toLowerCase(), type: q => q.type, area: q => q.area === 'All' ? 'Z' : q.area, screens: q => q.codes.length ? codeKey(q.codes[0]) : '', owner: q => q.owner.toLowerCase(), due: q => q.due, answer: q => q.answer ? 'b' + q.answer.on : 'a' };
+      const val = { screen: q => String(q.n).padStart(5, '0'), type: q => q.type, area: q => q.area === 'All' ? 'Z' : q.area, screens: q => q.codes.length ? codeKey(q.codes[0]) : '', owner: q => q.owner.toLowerCase(), due: q => q.due, answer: q => q.answer ? 'b' + q.answer.on : 'a' };
       const sort = U.sortOf('questions');
       if (sort && val[sort.c]) shown.sort(U.byDate(sort, val[sort.c]));
       else shown.sort((a, b) => (a.first || 999) - (b.first || 999) || val.area(a).localeCompare(val.area(b)) || val.screens(a).localeCompare(val.screens(b)));
@@ -203,8 +217,8 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const acrossOpen = !!box.querySelector('details.across[open]'), wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0;
       box.innerHTML = '<div class="reg-w"><table class="qs"><colgroup></colgroup><thead><tr>' + th(['screen', 'Question']) + COLS.map(th).join('') + '</tr></thead><tbody>' +
         (shown.length ? '' : '<tr><td colspan="7">No questions match the filters. <button type="button" class="qb" data-qany>Search all questions, answered ones too</button></td></tr>') +
-        shown.map(q => '<tr class="m' + (sel === q.id ? ' cur' : '') + '" data-row-q="' + e(q.id) + '"><td data-c="screen"><span class="qr">' + (q.first ? '<span class="rank" title="Decide first, number ' + q.first + '">' + q.first + '</span>' : '') +
-          '<span class="qc"><button type="button" class="qt" data-qrow="' + e(q.id) + '">' + e(q.text) + '</button>' + (q.why ? '<small>' + e(q.why) + '</small>' : '') + '</span></span></td>' +
+        shown.map(q => '<tr class="m' + (sel === q.id ? ' cur' : '') + '" data-row-q="' + e(q.id) + '"><td data-c="screen"><span class="qr">' + '<span class="rank">Q' + q.n + '</span>' +
+          '<span class="qc"><button type="button" class="qt" data-qrow="' + e(q.id) + '">' + e(q.text) + '</button>' + (q.first ? '<small class="df">Decide first, number ' + q.first + '</small>' : '') + (q.why ? '<small>' + e(q.why) + '</small>' : '') + '</span></span></td>' +
           '<td data-c="type" data-l="Type">' + e(q.type) + '</td><td data-c="area" data-l="Slice">' + e(areaName(q.area)) + '</td><td data-c="screens" data-l="Screens">' + chips(q.codes, 4) + '</td>' +
           '<td data-c="owner" data-l="Owner">' + (edit ? '<span class="pick">' + bubble(q.owner) + U.wrapping(q.owner || 'To assign', '<select data-qo="' + e(q.id) + '" aria-label="Owner of this question"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</span>' : person(q.owner)) + '</td>' +
           '<td data-c="due" data-l="Due">' + (edit ? '<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31" aria-label="Due date of this question"' + dis + '>' : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
@@ -219,7 +233,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const of = adding ? 'new' : sel, same = side.dataset.of === of, top = side.scrollTop;
       if (!same) byOpen = false;
       const on = same && side.contains(document.activeElement) ? document.activeElement : null;
-      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.tagName === 'SUMMARY' ? ['sum'] : on.hasAttribute('data-qbyadd') ? ['addbtn'] : null), pos = on && on.selectionStart;
+      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.dataset.code ? ['code', on.dataset.code] : on.tagName === 'SUMMARY' ? ['sum'] : on.hasAttribute('data-qbyadd') ? ['addbtn'] : null), pos = on && on.selectionStart;
       if (same && side.contains(document.activeElement) && document.activeElement.type === 'date') return;
       const html = of ? drawer(list) : '';
       const listTop = same ? (side.querySelector('.qby-list') || {}).scrollTop || 0 : 0;
@@ -260,10 +274,10 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
         const b = t.closest('[data-qdel]'); if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to delete'; return; }
         sel = ''; U.write('questions/' + q.id, {});
       } else if (t.closest('[data-qsave-new]')) {
-        const text = val('n="text"'), list = val('n="codes"').toUpperCase().split(/[\s,;]+/).filter(Boolean), bad = list.filter(c => !byCode[c]);
-        if (!text || bad.length) { note = !text ? 'Write the question first.' : 'No screen has the code ' + bad.join(', ') + '.'; return fill(); }
+        const text = val('n="text"'), list = tickedCodes(side);
+        if (!text) { note = 'Write the question first.'; return fill(); }
         const id = 'u-' + Date.now().toString(36);
-        U.write('questions/' + id, { added: true, text: text.slice(0, 600), type: val('n="type"'), area: val('n="area"'), codes: codes(list), owner: val('n="owner"').slice(0, 60) });
+        U.write('questions/' + id, { added: true, n: Math.max(...all().map(x => x.n)) + 1, text: text.slice(0, 600), type: val('n="type"'), area: val('n="area"'), codes: codes(list), owner: val('n="owner"').slice(0, 60) });
         delete drafts.new; adding = null; sel = id; note = '';
       } else return;
       fill();
@@ -279,6 +293,11 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const x = side.querySelector('[data-a="add"]'); if (x) x.focus({ preventScroll: true });
     }
     side.addEventListener('toggle', ev => { if (ev.target.classList.contains('qby') && ev.target.isConnected) byOpen = ev.target.open; }, true);
+    side.addEventListener('change', ev => {
+      if (!ev.target.dataset.code) return;
+      (drafts.new = drafts.new || {}).codes = tickedCodes(side); side.querySelector('.qby > summary').innerHTML = chosenCodes(tickedCodes(side));
+    });
+    side.addEventListener('input', ev => { if (ev.target.dataset.a === 'find') side.querySelectorAll('.qby-list label').forEach(l => { l.hidden = !found(l.textContent, ev.target.value); }); });
     side.addEventListener('change', ev => { if (!ev.target.dataset.by) return; setBy(ticked()); side.querySelector('.qby > summary').innerHTML = chosen(ticked()); });
     side.addEventListener('keydown', ev => {
       const dd = side.querySelector('.qby[open]');
@@ -348,7 +367,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     while (h.nextSibling) h.nextSibling.remove();
     const rows = U.rows().filter(y => y.id === step.id), list = openFor(rows.map(y => y.code));
     const code = pcAt(f, s);
-    h.insertAdjacentHTML('afterend', (list.length ? '<ul class="q">' + list.map(q => '<li>' + e(q.text) + '</li>').join('') + '</ul><p class="qadd"><a href="#questions=' + e(code) + '" data-qscr="' + e(code) + '">Answer in Questions</a></p>' : '<div style="color:var(--mut)">None open.</div>'));
+    h.insertAdjacentHTML('afterend', (list.length ? '<ul class="q">' + list.map(q => '<li>' + num(q) + e(q.text) + '</li>').join('') + '</ul><p class="qadd"><a href="#questions=' + e(code) + '" data-qscr="' + e(code) + '">Answer in Questions</a></p>' : '<div style="color:var(--mut)">None open.</div>'));
   }
   const step0 = drawStep;
   drawStep = function () { step0.apply(this, arguments); try { side(); } catch (x) { console.error(x); } };
