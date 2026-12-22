@@ -378,9 +378,13 @@ const _ds=drawStep;drawStep=function(){_ds();try{const y=D.flows[f].steps[s];$('
 const _find=find;find=function(h){const r=_find(h);if(r)return r;const c=String(h||'').toUpperCase();if(!/^[A-Z]\d+-\d+$/.test(c))return r;for(let i=0;i<D.flows.length;i++)for(let k=0;k<D.flows[i].steps.length;k++)if(pcAt(i,k)===c)return [i,k];return r}}
 /* 17 Dec 2026: T1-40 buttons: click areas sat 20 px above the two buttons */
 D.hot['new-t1']=(D.hot['new-t1']||[]).map(a=>(a[5]==='Open Lumion Pro'||a[5]==='Buy Pro')?[a[0],692/978,a[2],46/978,a[4],a[5]]:a);
+/* 21 Dec 2026: three click areas in Free trial · proposed pointed at screens that are not in any journey. The free Lumion AI home opens Lumion AI; Not now returns to the welcome screen. */
+{D.hot['new-ca1']=(D.hot['new-ca1']||[]).map(a=>a[4]==='new-09'?[a[0],a[1],a[2],a[3],'rival-ca-01',a[5]]:a);
+D.hot['new-17']=(D.hot['new-17']||[]).map(a=>a[4]==='new-06'?[a[0],a[1],a[2],a[3],'new-w0',a[5]]:a);
+if(window.LIVE&&LIVE['new-17']&&LIVE['new-17'].l)LIVE['new-17'].l=LIVE['new-17'].l.map(x=>x[1]==='new-06'?[x[0],'new-w0']:x)}
 /* 17 Dec 2026: one header, one set of click areas. Header boxes are in px on the 1440 canvas (header = y 48 to 120, below the 48 px browser bar), converted to fractions of each screen's height. */
 {const HH={'new-00':9518,'new-15':3931,'new-15f':3931,'new-15d':3931,'new-15e':3931,'new-01':978,'new-01m':978,'new-04':978,'new-13':2010};
-const START={'new-00':'new-01','new-15':'new-01','new-15f':'new-01','new-15d':'new-01','new-15e':'new-01','new-01':'new-04a','new-01m':'new-04m2','new-13':'new-04'};
+const START={'new-00':'new-01','new-15':'new-01','new-15f':'new-01','new-15d':'new-01','new-15e':'new-01','new-01':'new-04a','new-01m':'new-04m2','new-13':'new-04a'};
 const SHIFT={'new-01':1,'new-01m':1,'new-04':1};
 for(const [id,H] of Object.entries(HH)){
  let a=(D.hot[id]||[]).filter(b=>b[1]*H>=119);
