@@ -139,7 +139,13 @@ window.QDATA={"questions":[
 {"id": "q134", "area": "All", "type": "Decision", "text": "Who is responsible for licensing (slice E) and billing and checkout (slice H)?", "codes": [], "src": "plan document"},
 {"id": "q135", "area": "All", "type": "Decision", "text": "Should Horatiu stay accountable for every slice, or should each owner sign off on their own area?", "codes": [], "src": "plan document"},
 {"id": "q136", "area": "All", "type": "Decision", "text": "Who else needs a column in the responsibilities table: sales ops, the partner team, design?", "codes": [], "src": "plan document"},
-{"id": "q137", "area": "All", "type": "Decision", "text": "Do we use Mixpanel or not?", "codes": [], "src": "plan document"}
+{"id": "q137", "area": "All", "type": "Decision", "text": "Do we use Mixpanel or not?", "codes": [], "src": "plan document"},
+{"id": "q138", "area": "F", "type": "Gap", "text": "Product telemetry in Lumion Pro still has to be set up.", "codes": ["T1-19"], "src": "plan document (Event tracking)"},
+{"id": "q139", "area": "H", "type": "Decision", "text": "keep_building_clicked is still listed for the You are all set screen, which no longer has a Keep building button. Drop the event or move it?", "codes": ["T1-40"], "src": "plan document (Event tracking)"},
+{"id": "q140", "area": "C", "type": "Gap", "text": "No events are confirmed for verifying the email, the code email, a wrong or expired code, existing account, student or educator, partner country and trial already used.", "codes": ["T1-07", "T1-08", "T4-01", "T4-04", "T4-05", "T4-06", "T4-10"], "src": "plan document (Event tracking)"},
+{"id": "q141", "area": "C", "type": "Decision", "text": "Is account_created with a method property enough for Google and Microsoft sign-up, or do they need their own event?", "codes": ["T2-02", "T3-02"], "src": "plan document (Event tracking)"},
+{"id": "q142", "area": "All", "type": "Gap", "text": "buy_clicked, compare_clicked and download_again_clicked fire on several screens, and the source property that tells them apart is only defined for some.", "codes": [], "src": "plan document (Event tracking)"},
+{"id": "q143", "area": "All", "type": "Decision", "text": "Do product and analytics confirm the proposed event names and properties for T5 to T12?", "codes": [], "src": "plan document (Event tracking)"}
 ],"across":[
 {"work": "Event tracking spec (all slices)", "team": "All", "R": ["Matteo"], "A": "Matteo", "C": ["Mads", "Horatiu", "Dimitris"]},
 {"work": "Account data and events sent to HubSpot", "team": "HubSpot", "R": ["Matteo"], "A": "Matteo", "C": ["Mads", "Dimitris", "Mehak"]},
