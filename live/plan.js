@@ -64,61 +64,57 @@
   const TEAMS = [
     ['web', 'Website', [
       ['1', 'page_view', 'A trial page is shown', 'page, source tag', 'GA4', 'Sending', 'Already in GA4. Add the source tag if it is missing.', ['T1-01', 'T1-02', 'T1-03', 'T1-04']],
-      ['1', 'download_started', 'The installer download begins', 'source tag, device, country', 'GA4', 'Change', 'GA4 has file_download. Confirm it covers the installer and add these.', ['T1-05']]
+      ['1', 'download_started', 'The installer download begins, on whichever page starts it', 'source tag, device, country', 'GA4', 'Change', 'GA4 has file_download. Confirm it covers the installer and add these.', ['T1-04', 'T1-05']]
     ]],
     ['id', 'Account and identity', [
       ['2', 'account_created', 'The account is saved, not when the button is clicked', 'method, source tag, lumion_id', 'Mixpanel. HubSpot: Trial account created date' + NEWP + ', Trial sign-up method' + NEWP + ', Lumion identity ID', 'Check', 'The Cloud sheet lists sign_up as built. Confirm it covers these sign-ups.', ['T1-06', 'T2-03']],
-      ['3', 'email_verified', 'The code is accepted', 'lumion_id, source tag', 'Mixpanel. HubSpot: Email verified date' + NEWP, 'New', 'Replaces code_verified.', ['T1-09']]
+      ['3', 'email_verified', 'The code is accepted', 'lumion_id, source tag', 'Mixpanel. HubSpot: Email verified date' + NEWP, 'New', 'Replaces code_verified. Code sign-ups only until the Google and Microsoft question is answered.', ['T1-09']]
     ]],
     ['lic', 'Licensing', [
       ['4', 'trial_started', 'The first sign-in in Pro activates the trial licence', 'lumion_id, edition, trial days', 'Mixpanel. HubSpot: Trial activated, plus first activation date', 'Change', 'HubSpot already has Trial activated. The Mixpanel event is new. Replaces first_sign_in.', ['T1-18']]
     ]],
     ['pro', 'Lumion Pro desktop', [
       ['', 'app_started', 'Lumion opens; first_run marks the first time', 'first_run, startup time', 'Mixpanel', 'Sending', 'In the alpha. Use it instead of pro_first_launch.', ['T1-20']],
-      ['', 'project_opened', 'A project finishes opening', 'source (example, template, file), result', 'Mixpanel', 'Check', 'Use it instead of example_project_opened.', ['T1-21']],
+      ['', 'project_opened', 'A project finishes opening', 'source (example, template, file), result', 'Mixpanel', 'Check', 'Use it instead of example_project_opened.', ['T1-22']],
       ['', 'object_placed', 'A tree or person is placed', 'category, library item ID', 'Mixpanel', 'Check', 'In the telemetry draft. A slider drag or brush stroke counts once.', ['T1-23', 'T1-25']],
       ['', 'render_started', 'The user starts a render', 'mode, quality, resolution, format', 'Mixpanel', 'Check', 'In the telemetry draft. Renders show in the alpha daily reports.', ['T1-27']],
-      ['5', 'render_finished', 'The render ends; state says completed or cancelled', 'mode, state, render time', 'Mixpanel. HubSpot: First render date' + NEWP + ', set on the first completed one', 'Check', 'The HubSpot date is the new part.', ['T1-30']],
+      ['5', 'render_finished', 'The render ends; state says completed or cancelled', 'mode, state, render time', 'Mixpanel. HubSpot: First render date' + NEWP + ', set on the first completed one', 'Check', 'The HubSpot date is the new part. Use it instead of first_render_done.', ['T1-30']],
       ['', 'cloud_uploaded', 'The upload finishes or fails', 'kind, result, size', 'Mixpanel', 'Check', 'In the telemetry draft. Use it instead of cloud_upload_done.', ['T1-31']]
     ]],
     ['cloud', 'Lumion Cloud web app and Lumion AI', [
-      ['', 'sign_in', 'The user is signed in', 'licenses, platform', 'Mixpanel', 'Sending', 'Marked built in the Cloud sheet.', []],
-      ['6', 'ai_edit_finished', 'The result is ready or the edit fails', 'type, model, result, edits left', 'Mixpanel. HubSpot: First AI edit date' + NEWP + ', set on the first success', 'Check', 'Enhancements show on a Mixpanel board. Confirm the event name.', ['T1-35', 'T1-36']],
+      ['', 'sign_in', 'The user is signed in', 'licenses, platform', 'Mixpanel', 'Sending', 'Marked built in the Cloud sheet.', ['T1-17', 'T1-18']],
+      ['6', 'ai_edit_finished', 'The result is ready or the edit fails', 'type, model, result, edits left', 'Mixpanel. HubSpot: First AI edit date' + NEWP + ', set on the first success', 'Check', 'Enhancements show on a Mixpanel board. Confirm the event name.', ['T1-35', 'T1-36', 'T1-37']],
       ['', 'comment_create', 'A comment is saved', 'asset_id', 'Mixpanel', 'Sending', 'Marked built. Use it instead of comment_added.', ['T1-37']],
       ['', 'invite', 'An invite or share is sent', 'type, role', 'Mixpanel', 'Sending', 'Marked built. Use it instead of invite_sent.', ['T1-39']]
     ]],
     ['buy', 'Upgrade and checkout', [
-      ['', 'buy_clicked', 'An upgrade button is pressed, on any surface', 'source (ai_limit, trial_ending, ...), plan, price', 'Mixpanel and GA4', 'New', 'Each team sends it for its own buttons.', ['T1-40', 'T1-42', 'T1-44', 'T1-47']],
+      ['', 'buy_clicked', 'An upgrade button is pressed, on any surface', 'source (ai_limit, trial_ending, ...), plan, price', 'Mixpanel and GA4', 'New', 'Each team sends it for its own buttons. Use it instead of upgrade_clicked.', ['T1-40', 'T1-41', 'T1-42', 'T1-44', 'T1-46', 'T1-47']],
       ['', 'checkout_started', 'The checkout popup opens', 'plan, term, price, source', 'GA4', 'Check', 'GA4 has a Checkout ad conversion. Confirm what fires it.', ['T14-02']],
       ['7', 'purchase_completed', 'The payment provider confirms payment', 'lumion_id, plan, term, amount, currency', 'Sent by the server from Paddle. Mixpanel. HubSpot: First purchase date' + NEWP, 'Change', 'GA4 has purchase from the browser. The server event is new.', ['T14-06']]
     ]]
   ];
   const RULES = [
-    ['One user ID', 'After sign-in every event carries the Lumion identity ID as the Mixpanel user ID. The same ID is in HubSpot (Lumion identity ID). No email or name in event properties.'],
+    ['One user ID', 'Proposed: after sign-in every event carries the Lumion identity ID as the Mixpanel user ID, the same ID as in HubSpot. No email or name in event properties. Desktop keeps the anonymous install ID until privacy has answered.'],
     ['On every event', 'platform (web, desktop, cloud), app version, plan or trial state, source tag, and a flag for test and internal use.'],
-    ['How it is sent', 'Desktop and Cloud send to our backend, which forwards to Mixpanel. Only the backend writes to HubSpot, and each first-time date is written once.'],
-    ['Done means', 'With a test account the event appears once in Mixpanel with every property, and the HubSpot property is filled.']
+    ['How it is sent', 'Website events go to GA4. Desktop and Cloud send to our backend, which forwards to Mixpanel. Account, licensing and payment events are sent by the server that makes the change. Only the backend writes to HubSpot, and each first-time date is written once.'],
+    ['Done means', 'With a test account the event appears once, with every property, in each tool listed under Goes to.']
   ];
-  const ASK = [
-    'Product and privacy: may desktop events carry the Lumion ID? The telemetry draft allows only an anonymous install ID, and the alpha sends email. Steps 4 to 7 cannot be joined per person without an answer.',
-    'Desktop: which of the events marked "Confirm" does the alpha send today, under what names?',
-    'Cloud: which user ID does Mixpanel use, and what are the sign-up and AI edit events called?',
-    'Billing: does the licence sync already put a purchase date in HubSpot?'
-  ];
+  /* the open questions themselves live in Questions (live/questions-data.js) */
+  const ASK = ['q144', 'q145', 'q146', 'q147', 'q148', 'q149', 'q150', 'q151', 'q152', 'q153', 'q005', 'q006', 'q137', 'q141', 'q142'];
   const STATE = { Sending: 'Exists', Change: 'Exists, needs change', Check: 'Confirm with team', New: 'New' };
   const FUNNEL = [['1', 'Visits trial page', 'GA4'], ['2', 'Account created', 'HubSpot'], ['3', 'Email verified', 'HubSpot'], ['4', 'Trial started', 'HubSpot'], ['5', 'First render', 'HubSpot'], ['6', 'First AI edit', 'HubSpot'], ['7', 'Purchase', 'HubSpot']];
   function devHtml() {
     const byCode = {}; U.rows().forEach(r => { byCode[r.code] = r; });
     const where = codes => codes.map(c => byCode[c] ? U.link(byCode[c]) : '<code>' + e(c) + '</code>').join(' ') || '–';
     const shown = TEAMS.filter(t => !F.team || t[0] === F.team);
-    return '<p>What each team needs to send so the trial funnel can be followed from first visit to purchase. Where a name here differs from the one under All events by screen, use this one.</p>' +
+    return '<p>What each team needs to send so the trial funnel can be followed from first visit to purchase. For these funnel events, use the name and destinations here where All events by screen differs. The other events there are not part of the funnel (see the open questions).</p>' +
       '<ol class="fun">' + FUNNEL.map(f => '<li><b>' + f[0] + '</b> ' + e(f[1]) + '<span>' + f[2] + '</span></li>').join('') + '</ol>' +
       '<p class="mut">HubSpot holds one date per person for each milestone from step 2 on. People on Mac or phone have no Pro, so they skip steps 4 and 5.</p>' +
       '<h3>Rules for every team</h3><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl>' +
       '<p class="teams" role="group" aria-label="Team">' + [['', 'All teams'], ...TEAMS.map(t => [t[0], t[1]])].map(t => '<button type="button" class="pb" data-team="' + t[0] + '" aria-pressed="' + (F.team === t[0]) + '">' + e(t[1]) + '</button>').join('') + '</p>' +
       shown.map(t => '<h3>' + e(t[1]) + '</h3><div class="dv-w"><table class="dv"><colgroup><col style="width:17%"><col style="width:19%"><col style="width:17%"><col style="width:20%"><col style="width:19%"><col style="width:8%"></colgroup><thead><tr><th>Event</th><th>Fires when</th><th>Send with it</th><th>Goes to</th><th>Today</th><th>Screens</th></tr></thead><tbody>' +
         t[2].map(r => '<tr><td data-l="Event"><code class="ev-n">' + e(r[1]) + '</code>' + (r[0] ? '<span class="step">Step ' + r[0] + '</span>' : '') + '</td><td data-l="Fires when">' + e(r[2]) + '</td><td data-l="Send with it">' + e(r[3]) + '</td><td data-l="Goes to">' + e(r[4]) + '</td><td data-l="Today"><span class="st st-' + r[5] + '">' + STATE[r[5]] + '</span><br>' + e(r[6]) + '</td><td data-l="Screens">' + where(r[7]) + '</td></tr>').join('') + '</tbody></table></div>').join('') +
-      '<h3>Still to answer</h3><ul class="ask">' + ASK.map(a => '<li>' + e(a) + '</li>').join('') + '</ul>';
+      '<h3>Open questions</h3><p class="mut">Answer them in Questions.</p><ul class="ask">' + ASK.map(id => (window.QDATA.questions.find(q => q.id === id))).filter(Boolean).map(q => '<li><a href="#questions" data-q="' + e(q.id) + '">Q' + Number(q.id.slice(1)) + '. ' + e(q.text) + '</a></li>').join('') + '</ul>';
   }
 
   /* ---- the views ---- */
