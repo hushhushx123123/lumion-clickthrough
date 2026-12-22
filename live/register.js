@@ -873,7 +873,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     ['prev', 'next', 'all'].forEach(i => $(i).hidden = true);
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
     $('title').textContent = 'Tasks'; $('back').hidden = !hist.length;
-    $('panel').innerHTML = '<div class="reg"><h2>Tasks: ' + e(GROUP) + '</h2><div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search tasks" value="' + e(tq) + '"></span><span class="pills"></span></div><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
+    $('panel').innerHTML = '<div class="reg"><div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search tasks" value="' + e(tq) + '"></span><span class="pills"></span></div><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
     const root = $('panel').firstElementChild, box = root.querySelector('.reg-t'), side = root.querySelector('.reg-d');
     const many = () => mine_.length !== 1;
     const cols = () => [['action', 'Action'], ...(many() ? [['owner', 'Owner']] : []), ['journey', 'Journey'], ['platform', 'Platform'], ['status', 'Status'], ['start', 'Start'], ['due', 'Due']];
@@ -1059,7 +1059,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
     $('title').textContent = 'All screens'; $('back').hidden = !hist.length; /* nothing to go back to when opened from its address */
     const who = everyone(all);
-    $('panel').innerHTML = '<div class="reg"><h2>All screens: ' + e(GROUP) + '</h2>' +
+    $('panel').innerHTML = '<div class="reg">' +
       '<details class="reg-m" hidden><summary>People and responsibilities</summary>' +
       '<p><b>Added people:</b> <span data-l="people"></span> <input type="text" data-m="person" placeholder="Name" aria-label="Name of a new person" maxlength="60"> <button type="button" data-madd="person">Add person</button></p>' +
       '<p><b>Added responsibilities:</b> <span data-l="parts"></span> <input type="text" data-m="part" placeholder="For example Legal" aria-label="Name of a new responsibility" maxlength="40"> <button type="button" data-madd="part">Add responsibility</button></p>' +
