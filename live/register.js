@@ -6,10 +6,25 @@
   const uniq = a => [...new Set(a)];
 
   function rows() {
+    try { if (window.liveBuild) liveBuild(); } catch (x) { console.error(x); }
     const list = [];
     D.flows.forEach((fl, fi) => { if (fl.group === GROUP) fl.steps.forEach((st, si) => list.push({ fl, fi, st, si, code: pcAt(fi, si), id: st.id })); });
     const byId = {}; list.forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
-    const links = id => uniq([...(D.hot[id] || []).map(a => a[4]), ...(((window.LIVE || {})[id] || {}).l || []).map(q => q[1])]).filter(t => t !== id && byId[t]);
+    /* what can really be clicked: an HTML screen's own links replace the drawn click areas (same matching as the viewer) */
+    const anywhere = {}; D.flows.forEach((fl, fi) => fl.steps.forEach((st, si) => { if (!anywhere[st.id]) anywhere[st.id] = { code: pcAt(fi, si), id: st.id, name: st.name }; }));
+    const SEL = '.btn,.chip,.lk,.f,.sub,span,.b1,.shb,u,.hx-nav .sf,.hx-nav .lg,.hx-nav a', cache = {};
+    function liveLinks(id) {
+      const L = (window.LIVE || {})[id]; if (!L || !L.l || !L.l.length) return [];
+      const els = [...new DOMParser().parseFromString(L.h, 'text/html').querySelectorAll(SEL)], on = new Map();
+      L.l.forEach(([lab, to]) => { let best = null; els.forEach(n => { const t = n.textContent.trim(); if (t.startsWith(lab) && (!best || t.length < best.textContent.trim().length)) best = n; }); if (best) on.set(best, to); });
+      return [...on.values()];
+    }
+    function targets(x) {
+      let t = liveLinks(x.id);
+      if (!t.length) t = (D.hot[x.id] || []).filter(a => !(a[5] === 'Next screen' && a[0] === 0 && a[1] === 0)).map(a => a[4]);
+      return uniq(t).filter(id => id !== x.id && anywhere[id]);
+    }
+    const links = id => cache[id] || (cache[id] = targets(byId[id]));
     const from = {}; Object.keys(byId).forEach(id => links(id).forEach(t => (from[t] = from[t] || []).push(byId[id])));
     const ref = x => ({ code: x.code, id: x.id, name: x.name });
     return list.map(x => {
@@ -19,9 +34,9 @@
       const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p), S = TAGS.source(tag.s);
       const data = (t.data || []).filter(r => !/^events?:/i.test(r[0]));
       const notes = (t.data || []).filter(r => /^events?:/i.test(r[0]));
-      const spec = R.events.filter(v => v.codes.includes(x.code));
+      const spec = R.events.filter(v => v.codes.some(c => codes.includes(c)));
       let events = [], to = [], evFrom = '';
-      if (spec.length) { events = uniq(spec.flatMap(v => v.e)); to = uniq(spec.map(v => v.to)); evFrom = 'spec'; }
+      if (spec.length) { events = uniq(spec.flatMap(v => v.e).map(v => v.replace(/[,;]+$/, ''))); to = uniq(spec.map(v => v.to)); evFrom = 'spec'; }
       else if (notes.length) { events = uniq(notes.map(r => r[0].replace(/^events?:\s*/i, ''))); to = uniq(notes.map(r => r[1])); evFrom = 'notes'; }
       else if (R.proposed[x.code]) { events = R.proposed[x.code]; evFrom = 'proposed'; }
       const nx = x.fl.steps[x.si + 1];
@@ -30,7 +45,7 @@
         slice: k || '', sliceName: sl.name, team: sl.team, A: sl.A, R: sl.R, C: sl.C,
         stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, s: tag.s, purpose: P ? P.label : '', purposeText: P ? P.d : '',
         source: S ? S.label : '', where: TAGS.where(x.id),
-        goes: links(x.id).map(id => ref(byId[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
+        goes: links(x.id).map(id => ref(byId[id] || anywhere[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
         from: (from[x.id] || []).map(ref),
         events, to, evFrom, data, rules: t.rules || [], questions: t.questions || []
       };
@@ -83,7 +98,7 @@
       n++;
       if (r.journey !== j) { j = r.journey; h += '<tr class="j"><th colspan="6">' + e(j) + '</th></tr>'; }
       const goes = r.goes.length ? r.goes.map(link).join(' ') : r.next ? link(r.next) + ' <small>next step, no click area</small>' : '<small>end of journey</small>';
-      const ev = r.events.length ? r.events.map(v => '<div>' + e(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">screen notes, not in event spec</span>' : '') : '<small>none named</small>';
+      const ev = r.events.length ? r.events.map(v => '<div>' + e(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">from screen notes</span>' : '') : '<small>none named</small>';
       const open = shown.has(r.code);
       h += '<tr data-c="' + e(r.code) + '"><td>' + link(r) + ' ' + e(r.name) + '<small>' + e(r.source) + '</small></td>' +
         '<td data-l="Stage">' + TAGS.chip('p', r.p).replace(/^/, '<span class="tgrow">') + '</span><small>' + e(r.stage) + '</small></td>' +
@@ -100,14 +115,14 @@
     document.querySelector('main').classList.add('wide', 'mapmode');
     ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); $('back').hidden = false;
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
-    $('title').textContent = 'Screen register';
+    $('title').textContent = 'Screen register'; $('back').hidden = !hist.length; /* nothing to go back to when opened from its address */
     const opt = (v, t, cur) => '<option value="' + e(v) + '"' + (v === cur ? ' selected' : '') + '>' + e(t) + '</option>';
     const who = uniq(all.flatMap(r => [...r.A, ...r.R]));
     $('panel').innerHTML = '<div class="reg"><h2>Screen register: ' + e(GROUP) + '</h2><p>One row per screen. Owners come from the RACI tab of the dev scope and are set per slice, so a screen takes the owners of its slice. They are a draft until the team confirms them. Events marked proposed are not agreed yet. Open Details for what the screen should do, the data it captures and its open questions.</p>' +
       '<div class="reg-f"><input type="search" data-f="q" placeholder="Filter: code, name, event" size="30" aria-label="Filter rows" value="' + e(F.q) + '">' +
       '<select data-f="j" aria-label="Journey">' + opt('', 'All journeys', F.j) + uniq(all.map(r => r.journey)).map(v => opt(v, v, F.j)).join('') + '</select>' +
       '<select data-f="k" aria-label="Slice">' + opt('', 'All slices', F.k) + Object.keys(R.slices).map(k => opt(k, k + '. ' + R.slices[k].name, F.k)).join('') + '</select>' +
-      '<select data-f="who" aria-label="Person">' + opt('', 'Anyone', F.who) + who.map(v => opt(v, v, F.who)).join('') + '</select>' +
+      '<select data-f="who" aria-label="Person">' + opt('', 'Any owner', F.who) + who.map(v => opt(v, v, F.who)).join('') + '</select>' +
       '<label><input type="checkbox" data-f="open"' + (F.open ? ' checked' : '') + '>Has open questions</label>' +
       '<label><input type="checkbox" data-f="gap"' + (F.gap ? ' checked' : '') + '>Owner missing</label><span class="reg-n" aria-live="polite"></span></div>' +
       '<table><colgroup><col style="width:22%"><col style="width:12%"><col style="width:18%"><col style="width:24%"><col style="width:16%"><col style="width:8%"></colgroup><thead><tr><th>Screen</th><th>Stage and purpose</th><th>Goes to</th><th>Events</th><th>Owner</th><th></th></tr></thead><tbody></tbody></table></div>';
@@ -138,14 +153,26 @@
   ($('tagbtn') || $('mapbtn')).after(btn);
   btn.onclick = () => {
     if (ON) return;
-    if ($('title').textContent !== 'Tagging system') hist.push([f, s]);
+    const t = $('title').textContent;
+    if (t === 'Tagging system') hist.push(['tags']);
+    else if (t.startsWith('Journey map') && window.mapView) hist.push(['map', mapView()]);
+    else hist.push([f, s]);
     show();
   };
-  ['tagbtn', 'mapbtn', 'back', 'onmap'].forEach(i => { const b = $(i); if (b) b.addEventListener('click', () => { ON = false; }, true); });
+  ['back', 'onmap'].forEach(i => { const b = $(i); if (b) b.addEventListener('click', () => { ON = false; }, true); });
+  /* Back from the Map or Tags opened here returns to the register */
+  ['tagbtn', 'mapbtn'].forEach(i => {
+    let y = null;
+    $(i).addEventListener('click', () => { y = ON ? window.scrollY : null; ON = false; }, true);
+    $(i).addEventListener('click', () => { if (y !== null) hist[hist.length - 1] = ['reg', y]; });
+  });
+  /* arrow keys must not turn screens while the register is open */
+  document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) ev.stopPropagation(); }, true);
   const _back = $('back').onclick;
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
     if (p && p[0] === 'reg') { hist.pop(); show(); scrollTo(0, p[1]); return; }
+    if (p && p[0] === 'tags') { hist.pop(); $('tagbtn').click(); hist.pop(); return; }
     return _back.apply(this, arguments);
   };
   addEventListener('hashchange', () => { if (location.hash === '#register' && !ON) { hist.push([f, s]); show(); } });

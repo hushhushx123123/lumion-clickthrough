@@ -305,7 +305,7 @@ const build=()=>{const L=window.LIVE;if(L&&L['new-02h'])L['new-02h'].l=[['Create
 L['new-02g']={h:base.replace('</body>',win('Google',GL)+'</body>'),l:[['Alex','new-02h'],['Use another account','new-02h']]};
 L['new-02m']={h:base.replace('</body>',win('Microsoft',MS)+'</body>'),l:[['Alex','new-02h'],['Use another account','new-02h']]};
 if(L['new-02h'])L['new-02h'].l=[['Create account','new-q1']];};
-const _d=drawStep;drawStep=function(){try{build()}catch(e){console.error(e)}_d()};
+window.liveBuild=build;/* the screen register needs the final links before any screen is drawn */const _d=drawStep;drawStep=function(){try{build()}catch(e){console.error(e)}_d()};
 }catch(e){console.error(e)}}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)return;if(h==='home'){go(-1,-1,false);return}const a=jrAlias(h);if(a>=0){go(a,-1,false);return}const m=h.match(/^cover-(\d+)$/);if(m&&D.flows[+m[1]]){go(+m[1],-1,false);return}const x=find(h);if(x)go(x[0],x[1],false)});
 for(const k of Object.keys(D.hot))D.hot[k]=D.hot[k].filter(a=>a[5]!=='Verify without a valid code');
