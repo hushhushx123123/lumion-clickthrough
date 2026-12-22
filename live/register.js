@@ -446,6 +446,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     queue = queue.then(() => empty ? db.doc(path).delete() : db.doc(path).set(value))
       .then(() => { if (empty) delete stored[path]; else stored[path] = value; delete failed[path]; saveCount++; done(); redraw(); }, /* each write carries the whole document */
         err => { failed[path] = (err && err.code) || 'error'; done(); redraw(); });
+    return queue;
   }
   const save = (id, value) => write('roles/' + id, value);
   function saveLists(next) { write('settings/lists', next.people.length || next.parts.length ? next : {}); applyLists(); }
@@ -1439,7 +1440,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const openAddress = () => { if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); } };
   /* what live/questions.js borrows: the table controls, people and saving */
   window.REGUI = {
-    GROUP, e, uniq, ico: k => ico(k), person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status,
+    GROUP, e, uniq, ico: k => ico(k), person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
     dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
     docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
     canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { shown.clear(); taskOpen.clear(); if (ON && VIEW === view) draw(); else open(view); },

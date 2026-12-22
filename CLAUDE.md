@@ -12,6 +12,7 @@ The plan doc (Claude Doc "Free trial flows: dev scope") links to its screen code
 - `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
   events per code, copied from the plan doc (RACI and Event tracking tabs, the source of truth). Copy changes there into this file.
+- `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and source tag (saved with its owners as `tp`, `ts`).
 - `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `live/find.js`: viewer only. Header search by screen code or name, and the "Show on map" button.
 - `tools/qa-screens.cjs`: the QA gate (rule 9). `tools/render-live-images.cjs`: makes pictures for drawn screens. `tools/artifact-images.txt`: every picture that exists in the published artifacts.
