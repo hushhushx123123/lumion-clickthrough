@@ -57,6 +57,70 @@
     R.proposed = Object.fromEntries(rows.filter(v => v.proposed).map(v => [v.codes[0], v.e]));
   }
 
+  /* ---- developer handoff: what each team has to send for the trial funnel ----
+     Checked 22 Dec 2026: GA4 (last 30 days, through Windsor.ai), HubSpot, Slack and the telemetry sheets and drafts in Drive.
+     Mixpanel itself was not readable, so names that come from a sheet or draft still need that team's yes. */
+  const NEWP = ' (new)';
+  const TEAMS = [
+    ['web', 'Website', [
+      ['1', 'page_view', 'A trial page is shown', 'page, source tag', 'GA4', 'Sending', 'Already in GA4. Add the source tag if it is missing.', ['T1-01', 'T1-02', 'T1-03', 'T1-04']],
+      ['1', 'download_started', 'The installer download begins', 'source tag, device, country', 'GA4', 'Change', 'GA4 has file_download. Confirm it covers the installer and add these.', ['T1-05']]
+    ]],
+    ['id', 'Account and identity', [
+      ['2', 'account_created', 'The account is saved, not when the button is clicked', 'method, source tag, lumion_id', 'Mixpanel. HubSpot: Trial account created date' + NEWP + ', Trial sign-up method' + NEWP + ', Lumion identity ID', 'Check', 'The Cloud sheet lists sign_up as built. Confirm it covers these sign-ups.', ['T1-06', 'T2-03']],
+      ['3', 'email_verified', 'The code is accepted', 'lumion_id, source tag', 'Mixpanel. HubSpot: Email verified date' + NEWP, 'New', 'Replaces code_verified.', ['T1-09']]
+    ]],
+    ['lic', 'Licensing', [
+      ['4', 'trial_started', 'The first sign-in in Pro activates the trial licence', 'lumion_id, edition, trial days', 'Mixpanel. HubSpot: Trial activated, plus first activation date', 'Change', 'HubSpot already has Trial activated. The Mixpanel event is new. Replaces first_sign_in.', ['T1-18']]
+    ]],
+    ['pro', 'Lumion Pro desktop', [
+      ['', 'app_started', 'Lumion opens; first_run marks the first time', 'first_run, startup time', 'Mixpanel', 'Sending', 'In the alpha. Use it instead of pro_first_launch.', ['T1-20']],
+      ['', 'project_opened', 'A project finishes opening', 'source (example, template, file), result', 'Mixpanel', 'Check', 'Use it instead of example_project_opened.', ['T1-21']],
+      ['', 'object_placed', 'A tree or person is placed', 'category, library item ID', 'Mixpanel', 'Check', 'In the telemetry draft. A slider drag or brush stroke counts once.', ['T1-23', 'T1-25']],
+      ['', 'render_started', 'The user starts a render', 'mode, quality, resolution, format', 'Mixpanel', 'Check', 'In the telemetry draft. Renders show in the alpha daily reports.', ['T1-27']],
+      ['5', 'render_finished', 'The render ends; state says completed or cancelled', 'mode, state, render time', 'Mixpanel. HubSpot: First render date' + NEWP + ', set on the first completed one', 'Check', 'The HubSpot date is the new part.', ['T1-30']],
+      ['', 'cloud_uploaded', 'The upload finishes or fails', 'kind, result, size', 'Mixpanel', 'Check', 'In the telemetry draft. Use it instead of cloud_upload_done.', ['T1-31']]
+    ]],
+    ['cloud', 'Lumion Cloud web app and Lumion AI', [
+      ['', 'sign_in', 'The user is signed in', 'licenses, platform', 'Mixpanel', 'Sending', 'Marked built in the Cloud sheet.', []],
+      ['6', 'ai_edit_finished', 'The result is ready or the edit fails', 'type, model, result, edits left', 'Mixpanel. HubSpot: First AI edit date' + NEWP + ', set on the first success', 'Check', 'Enhancements show on a Mixpanel board. Confirm the event name.', ['T1-35', 'T1-36']],
+      ['', 'comment_create', 'A comment is saved', 'asset_id', 'Mixpanel', 'Sending', 'Marked built. Use it instead of comment_added.', ['T1-37']],
+      ['', 'invite', 'An invite or share is sent', 'type, role', 'Mixpanel', 'Sending', 'Marked built. Use it instead of invite_sent.', ['T1-39']]
+    ]],
+    ['buy', 'Upgrade and checkout', [
+      ['', 'buy_clicked', 'An upgrade button is pressed, on any surface', 'source (ai_limit, trial_ending, ...), plan, price', 'Mixpanel and GA4', 'New', 'Each team sends it for its own buttons.', ['T1-40', 'T1-42', 'T1-44', 'T1-47']],
+      ['', 'checkout_started', 'The checkout popup opens', 'plan, term, price, source', 'GA4', 'Check', 'GA4 has a Checkout ad conversion. Confirm what fires it.', ['T14-02']],
+      ['7', 'purchase_completed', 'The payment provider confirms payment', 'lumion_id, plan, term, amount, currency', 'Sent by the server from Paddle. Mixpanel. HubSpot: First purchase date' + NEWP, 'Change', 'GA4 has purchase from the browser. The server event is new.', ['T14-06']]
+    ]]
+  ];
+  const RULES = [
+    ['One user ID', 'After sign-in every event carries the Lumion identity ID as the Mixpanel user ID. The same ID is in HubSpot (Lumion identity ID). No email or name in event properties.'],
+    ['On every event', 'platform (web, desktop, cloud), app version, plan or trial state, source tag, and a flag for test and internal use.'],
+    ['How it is sent', 'Desktop and Cloud send to our backend, which forwards to Mixpanel. Only the backend writes to HubSpot, and each first-time date is written once.'],
+    ['Done means', 'With a test account the event appears once in Mixpanel with every property, and the HubSpot property is filled.']
+  ];
+  const ASK = [
+    'Product and privacy: may desktop events carry the Lumion ID? The telemetry draft allows only an anonymous install ID, and the alpha sends email. Steps 4 to 7 cannot be joined per person without an answer.',
+    'Desktop: which of the events marked "Confirm" does the alpha send today, under what names?',
+    'Cloud: which user ID does Mixpanel use, and what are the sign-up and AI edit events called?',
+    'Billing: does the licence sync already put a purchase date in HubSpot?'
+  ];
+  const STATE = { Sending: 'Exists', Change: 'Exists, needs change', Check: 'Confirm with team', New: 'New' };
+  const FUNNEL = [['1', 'Visits trial page', 'GA4'], ['2', 'Account created', 'HubSpot'], ['3', 'Email verified', 'HubSpot'], ['4', 'Trial started', 'HubSpot'], ['5', 'First render', 'HubSpot'], ['6', 'First AI edit', 'HubSpot'], ['7', 'Purchase', 'HubSpot']];
+  function devHtml() {
+    const byCode = {}; U.rows().forEach(r => { byCode[r.code] = r; });
+    const where = codes => codes.map(c => byCode[c] ? U.link(byCode[c]) : '<code>' + e(c) + '</code>').join(' ') || '–';
+    const shown = TEAMS.filter(t => !F.team || t[0] === F.team);
+    return '<p>What each team needs to send so the trial funnel can be followed from first visit to purchase. Where a name here differs from the one under All events by screen, use this one.</p>' +
+      '<ol class="fun">' + FUNNEL.map(f => '<li><b>' + f[0] + '</b> ' + e(f[1]) + '<span>' + f[2] + '</span></li>').join('') + '</ol>' +
+      '<p class="mut">HubSpot holds one date per person for each milestone from step 2 on. People on Mac or phone have no Pro, so they skip steps 4 and 5.</p>' +
+      '<h3>Rules for every team</h3><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl>' +
+      '<p class="teams" role="group" aria-label="Team">' + [['', 'All teams'], ...TEAMS.map(t => [t[0], t[1]])].map(t => '<button type="button" class="pb" data-team="' + t[0] + '" aria-pressed="' + (F.team === t[0]) + '">' + e(t[1]) + '</button>').join('') + '</p>' +
+      shown.map(t => '<h3>' + e(t[1]) + '</h3><div class="dv-w"><table class="dv"><colgroup><col style="width:17%"><col style="width:19%"><col style="width:17%"><col style="width:20%"><col style="width:19%"><col style="width:8%"></colgroup><thead><tr><th>Event</th><th>Fires when</th><th>Send with it</th><th>Goes to</th><th>Today</th><th>Screens</th></tr></thead><tbody>' +
+        t[2].map(r => '<tr><td data-l="Event"><code class="ev-n">' + e(r[1]) + '</code>' + (r[0] ? '<span class="step">Step ' + r[0] + '</span>' : '') + '</td><td data-l="Fires when">' + e(r[2]) + '</td><td data-l="Send with it">' + e(r[3]) + '</td><td data-l="Goes to">' + e(r[4]) + '</td><td data-l="Today"><span class="st st-' + r[5] + '">' + STATE[r[5]] + '</span><br>' + e(r[6]) + '</td><td data-l="Screens">' + where(r[7]) + '</td></tr>').join('') + '</tbody></table></div>').join('') +
+      '<h3>Still to answer</h3><ul class="ask">' + ASK.map(a => '<li>' + e(a) + '</li>').join('') + '</ul>';
+  }
+
   /* ---- the views ---- */
   const icon = path => 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 16 16\' fill=\'none\' stroke=\'%23000\' stroke-width=\'1.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'' + path + '\'/%3E%3C/svg%3E")';
   const st = document.createElement('style');
@@ -75,10 +139,16 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg button.pb{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer;margin:2px 4px 0 0}
 .reg .tagp{display:inline-block;font-size:11px;border:1px dashed var(--mut);color:var(--mut);border-radius:999px;padding:0 7px;margin-top:3px}
 .reg .none{margin:12px 0;font-size:13px}.reg .none summary{cursor:pointer;font-weight:600}.reg .none>span{display:block;margin:4px 0 0}.reg .none p{margin:4px 0}
+.reg .fun{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0;padding:0}.reg .fun li{flex:1 1 118px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card);font-size:13px}.reg .fun li b{color:var(--acc)}.reg .fun li span{display:block;font-size:11px;color:var(--mut)}
+.reg dl.rules{margin:6px 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}.reg dl.rules dt{font-weight:700}.reg dl.rules dd{margin:0}
+.reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"],.reg .tabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.reg table.dv{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}.reg table.dv th,.reg table.dv td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.reg table.dv th{background:var(--card)}
+.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
+@media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup,.reg table.dv thead{display:none}.reg table.dv tr{border:1px solid var(--line);border-radius:8px;margin:0 0 8px}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
   document.head.appendChild(st);
 
-  const F = { q: '', k: [], to: [], state: [] };
+  const F = { q: '', k: [], to: [], state: [], tab: 'dev', team: '' };
   let edit = null;
   /* what was typed and not saved, per row, so opening another row loses nothing */
   const drafts = {};
@@ -86,7 +156,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   function draw(view) {
     const panel = document.getElementById('panel'), title = view === 'raci' ? 'RACI' : 'Event tracking';
     U.page(title);
-    panel.innerHTML = '<div class="reg">' + (view === 'events' ? '<div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
+    panel.innerHTML = '<div class="reg">' + (view === 'events' ? '<p class="tabs" role="group" aria-label="View"><button type="button" class="pb" data-tab="dev">For developers</button><button type="button" class="pb" data-tab="all">All events by screen</button></p><div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
       '<p class="reg-s" aria-live="polite"></p><div class="pl"></div></div>';
     const root = panel.firstElementChild, box = root.querySelector('.pl');
     const fb = view === 'events' ? U.filterBar(root, root.querySelector('.pills'), {
@@ -103,7 +173,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ev', 'data-eto', 'data-edit', 'data-add'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
       const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, open = !!box.querySelector('details[open]');
       root.querySelector('.reg-s').textContent = U.status() || '';
-      box.innerHTML = view === 'raci' ? raciHtml() : eventsHtml(open);
+      const dev = view === 'events' && F.tab === 'dev';
+      if (view === 'events') { root.querySelector('.reg-f').hidden = dev; root.querySelector('.reg-f').style.display = dev ? 'none' : ''; root.querySelector('.reg-s').hidden = dev; root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === F.tab))); }
+      box.innerHTML = view === 'raci' ? raciHtml() : dev ? devHtml() : eventsHtml(open);
       const wrap = box.querySelector('.reg-w'); if (wrap) { U.freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
       if (at) { const x = box.querySelector('[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
@@ -114,7 +186,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const writeEvent = (key, v) => { const rows = Object.assign({}, saved('events')); if (v) rows[key] = v; else delete rows[key]; U.write('settings/events', Object.keys(rows).length ? { rows } : {}); };
     root.addEventListener('click', ev => {
       const t = ev.target, a = t.closest('a[data-go]'); if (a) { ev.preventDefault(); U.goTo(a.dataset.go); return; }
-      const b = t.closest('button'); if (!b || !can()) return;
+      const b = t.closest('button'); if (!b) return;
+      if (b.dataset.tab || b.dataset.team !== undefined) { const at = b.dataset.tab ? '[data-tab="' + b.dataset.tab + '"]' : '[data-team="' + b.dataset.team + '"]'; if (b.dataset.tab) F.tab = b.dataset.tab; else F.team = b.dataset.team; fill(); const x = root.querySelector(at); if (x) x.focus(); return; }
+      if (!can()) return;
       const find = k => eventRows().find(v => v.key === k);
       if (b.dataset.edit) { const v = find(b.dataset.edit); edit = drafts[v.key] = drafts[v.key] || { key: v.key, e: v.e.join('\n'), to: v.to }; fill(); const x = box.querySelector('[data-ev]'); if (x) x.focus(); return; }
       if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', to: 'GA4, HubSpot', fresh: true }; fill(); const x = box.querySelector('[data-ev]'); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
