@@ -22,15 +22,25 @@ function show(e,doc,x,y,sc,t){e.innerHTML='';var b=doc.createElement('b');b.text
   var W=doc.documentElement.clientWidth,w=e.offsetWidth,left=x+14/sc;if(left+w>W-4)left=Math.max(4,x-w-10/sc);e.style.left=left+'px';e.style.top=(y+16/sc)+'px'}
 /* main page: click-area buttons */
 document.addEventListener('mouseover',function(ev){var b=ev.target.closest&&ev.target.closest('.hs');if(!b||!b.dataset.to)return;if(!tip||!tip.isConnected)tip=box(document,1);show(tip,document,ev.clientX,ev.clientY,1,window.hsTip(b.dataset.to,b.dataset.lab||''))});
-document.addEventListener('mousemove',function(ev){if(tip&&tip.style.display==='block'&&ev.target.closest&&ev.target.closest('.hs'))show(tip,document,ev.clientX,ev.clientY,1,window.hsTip(ev.target.closest('.hs').dataset.to,ev.target.closest('.hs').dataset.lab||''))});
+document.addEventListener('mousemove',function(ev){if(tip&&tip.isConnected&&ev.target.closest&&ev.target.closest('.hs')&&ev.target.closest('.hs').dataset.to)show(tip,document,ev.clientX,ev.clientY,1,window.hsTip(ev.target.closest('.hs').dataset.to,ev.target.closest('.hs').dataset.lab||''))});
 document.addEventListener('mouseout',function(ev){if(tip&&ev.target.closest&&ev.target.closest('.hs'))tip.style.display='none'});
+/* mouseout is not enough: an area that is removed (click, arrow key, next screen) or a pointer that leaves quickly fires none.
+   So a tip is also dropped on click, key, scroll, when the pointer leaves the page, and when the stage is redrawn */
+var frameTip=null;function hide(){if(tip)tip.style.display='none';if(frameTip)frameTip.style.display='none'}
+['click','keydown','scroll'].forEach(function(n){document.addEventListener(n,hide,true)});
+window.addEventListener('blur',function(){if(!document.activeElement||document.activeElement.tagName!=='IFRAME')hide()});
+document.documentElement.addEventListener('mouseleave',hide);
+/* the pointer is on the main page, so it is not over an area inside the screen frame */
+document.addEventListener('mouseover',function(ev){if(frameTip&&ev.target.tagName!=='IFRAME')frameTip.style.display='none'});
+document.addEventListener('mousemove',function(ev){if(tip&&!(ev.target.closest&&ev.target.closest('.hs')))tip.style.display='none'});
 /* live HTML screens: elements wired with data-to inside the frame */
-function wireFrame(fr){try{var d=fr.contentDocument;if(!d||!d.body||d.body.__tips)return;d.body.__tips=1;var sc=(document.getElementById('stage').clientWidth||1440)/1440,e=box(d,sc);
+function wireFrame(fr){try{var d=fr.contentDocument;if(!d||!d.body||d.body.__tips)return;d.body.__tips=1;var sc=(document.getElementById('stage').clientWidth||1440)/1440,e=box(d,sc);frameTip=e;
+  d.documentElement.addEventListener('mouseleave',hide);['click','keydown','scroll'].forEach(function(n){d.addEventListener(n,hide,true)});
   d.addEventListener('mouseover',function(ev){var el=ev.target.closest&&ev.target.closest('[data-to]');if(!el)return;show(e,d,ev.clientX,ev.clientY,sc,window.hsTip(el.getAttribute('data-to'),el.textContent.trim().replace(/\s+/g,' ').slice(0,60)))});
   d.addEventListener('mousemove',function(ev){var el=ev.target.closest&&ev.target.closest('[data-to]');if(el)show(e,d,ev.clientX,ev.clientY,sc,window.hsTip(el.getAttribute('data-to'),el.textContent.trim().replace(/\s+/g,' ').slice(0,60)));else e.style.display='none'});
   d.addEventListener('mouseout',function(ev){if(ev.target.closest&&ev.target.closest('[data-to]'))e.style.display='none'})}catch(x){}}
 function hook(){var st=document.getElementById('stage');if(!st)return setTimeout(hook,100);
-  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){var fr=n.querySelector&&n.querySelector('iframe');if(fr){fr.addEventListener('load',function(){setTimeout(function(){wireFrame(fr)},0)})}}})})}).observe(st,{childList:true});
+  new MutationObserver(function(ms){if(ms.some(function(m){return m.removedNodes.length}))hide();ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){var fr=n.querySelector&&n.querySelector('iframe');if(fr){fr.addEventListener('load',function(){setTimeout(function(){wireFrame(fr)},0)})}}})})}).observe(st,{childList:true});
   var fr0=st.querySelector('.lvw iframe');if(fr0)wireFrame(fr0)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
 })();
