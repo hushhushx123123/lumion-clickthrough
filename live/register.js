@@ -1446,7 +1446,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
     docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
     canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { shown.clear(); taskOpen.clear(); if (ON && VIEW === view) draw(); else open(view); },
-    status: () => note, ico: k => ico(k),
+    ico: k => ico(k),
     goTo: code => { const at = find(code); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + code); } catch (x) {} } },
     page: title => { const $ = id => document.getElementById(id); $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev(); document.querySelector('main').classList.add('wide', 'mapmode'); ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true; $('title').textContent = title; $('back').hidden = !hist.length; },
     ready: openAddress

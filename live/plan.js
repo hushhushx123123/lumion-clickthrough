@@ -19,10 +19,10 @@
   const TEAM = ['Matteo', 'Mads', 'Horatiu', 'Dimitris', 'Marili', 'David', 'Mehak'];
   /* one row as { name: letter }; everyone not named in a row that has someone is kept informed */
   function cells(row, names, stored) {
-    const own = obj(stored[row.k]), used = row.base.A.length + row.base.R.length + row.base.C.length > 0, out = {};
+    const own = obj(stored[row.k]), used = row.base.A.length + row.base.R.length + row.base.C.length > 0 || Object.values(own).some(Boolean), out = {};
     names.forEach(n => {
       const b = row.base, def = b.A.includes(n) ? (b.R.includes(n) ? 'A,R' : 'A') : b.R.includes(n) ? 'R' : b.C.includes(n) ? 'C' : used ? 'I' : '';
-      out[n] = LETTERS.some(l => l[0] === own[n]) ? own[n] : def;
+      out[n] = own[n] && LETTERS.some(l => l[0] === own[n]) ? own[n] : def;
     });
     return out;
   }
@@ -63,7 +63,8 @@
   st.textContent = `
 header button#racibtn#racibtn::before,header button#evbtn#evbtn::before{content:'';-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}header button#evbtn{--i:${icon('M9 1.5 3.5 9H8l-1 5.5L12.500 7H8Z')}}
-.reg table.raci,.reg table.ev{min-width:0}@media(min-width:901px){.reg table.raci{min-width:900px}.reg table.ev{min-width:860px}}
+.reg table.raci,.reg table.ev{min-width:0}@media(max-width:600px){.reg table.raci td.p{display:inline-block;width:33%;box-sizing:border-box;border:0;text-align:left}.reg table.raci td.p::before{display:block}}
+@media(min-width:901px){.reg table.raci{min-width:900px}.reg table.ev{min-width:860px}}
 .reg table.raci td.p{text-align:center}.reg table.raci th.p{text-align:center}
 .reg .rc{display:inline-block;min-width:34px;padding:2px 6px;border-radius:6px;font-weight:700;text-align:center;border:1px solid transparent}
 .reg select.rc{font:inherit;font-weight:700;color:var(--ink);background:transparent;border-color:var(--line);cursor:pointer}
@@ -79,6 +80,8 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 
   const F = { q: '', k: [], to: [], state: [] };
   let edit = null;
+  /* what was typed and not saved, per row, so opening another row loses nothing */
+  const drafts = {};
 
   function draw(view) {
     const panel = document.getElementById('panel'), title = view === 'raci' ? 'RACI' : 'Event tracking';
@@ -113,17 +116,21 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       const t = ev.target, a = t.closest('a[data-go]'); if (a) { ev.preventDefault(); U.goTo(a.dataset.go); return; }
       const b = t.closest('button'); if (!b || !can()) return;
       const find = k => eventRows().find(v => v.key === k);
-      if (b.dataset.edit) { const v = find(b.dataset.edit); edit = { key: v.key, e: v.e.join('\n'), to: v.to }; fill(); const x = box.querySelector('[data-ev]'); if (x) x.focus(); return; }
-      if (b.dataset.add) { edit = { key: 'n-' + b.dataset.add, e: '', to: 'GA4, HubSpot', fresh: true }; fill(); const x = box.querySelector('[data-ev]'); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
-      if (b.dataset.cancel) { const k = edit.key; edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); return; }
+      if (b.dataset.edit) { const v = find(b.dataset.edit); edit = drafts[v.key] = drafts[v.key] || { key: v.key, e: v.e.join('\n'), to: v.to }; fill(); const x = box.querySelector('[data-ev]'); if (x) x.focus(); return; }
+      if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', to: 'GA4, HubSpot', fresh: true }; fill(); const x = box.querySelector('[data-ev]'); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
+      if (b.dataset.cancel) return cancel();
       if (b.dataset.save) {
         const names = clean(edit.e.split('\n')), k = edit.key;
-        if (!names.length && k.startsWith('n-')) writeEvent(k, null); else writeEvent(k, { e: names, to: edit.to.trim().slice(0, 120) });
+        const v = find(k), to = edit.to.trim().slice(0, 120);
+        /* saving without a change writes nothing, so a proposed name stays proposed */
+        if (!names.length && k.startsWith('n-')) writeEvent(k, null); else if (!v || names.join('\n') !== v.e.join('\n') || to !== v.to) writeEvent(k, { e: names, to });
+        delete drafts[k];
         edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); return;
       }
       if (b.dataset.confirm) { const v = find(b.dataset.confirm); writeEvent(v.key, { e: v.e, to: v.to }); fill(); return; }
-      if (b.dataset.reset) { edit = null; writeEvent(b.dataset.reset, null); fill(); }
+      if (b.dataset.reset) { delete drafts[b.dataset.reset]; edit = null; writeEvent(b.dataset.reset, null); fill(); }
     });
+    const cancel = () => { const k = edit.key; delete drafts[k]; edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); };
     root.addEventListener('change', ev => {
       const c = ev.target; if (!c.dataset.cell || !can()) return;
       const [k, n] = c.dataset.cell.split('|'), names = people(), rows = Object.assign({}, saved('raci')), row = RACI.find(x => x.k === k);
@@ -139,7 +146,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) U.showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) U.hidePv(); };
     root.addEventListener('mouseover', over); root.addEventListener('focusin', over); root.addEventListener('mouseout', out); root.addEventListener('focusout', out);
-    root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && edit) { edit = null; fill(); } ev.stopPropagation(); });
+    root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && edit) cancel(); ev.stopPropagation(); });
     fill();
   }
 
