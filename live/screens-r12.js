@@ -40,7 +40,7 @@
 
   def('buy-05', URLB('/checkout/done') +
     '<div class=c style="left:320px;top:150px;width:800px;height:600px;text-align:center"><div class=ok style="margin:0 auto 14px">&#10003;</div><h2>Thank you, your order is complete</h2>' +
-    '<p>Lumion Pro, Named-user, 1 year. A receipt and your licence details are on their way to maria.lopez@studio.example.</p>' +
+    '<p>Lumion Pro, Named-user, 1 year. A receipt and your licence details are on their way to alex@studio.com.</p>' +
     '<div class=row style="margin-top:12px"><span>Order</span><b>#LP-000000</b></div><div class=row><span>Licence key</span><b>XXXX-XXXX-XXXX-XXXX</b></div><div class=row><span>Valid until</span><b>1 year from today</b></div>' +
     '<p style="margin-top:22px">Already have Lumion Pro installed? Open it and the licence is active: no new download or key needed.</p></div>' +
     '<div class=btn style="left:520px;top:640px;width:400px;height:52px;line-height:52px">Open Lumion</div>' + TAG,
@@ -52,7 +52,7 @@
       rules: ['The Buy button on the pricing page adds the plan to a cart drawer, and the drawer\'s Checkout button opens this order.', 'There is no trial-offer line today: a code (for example the holiday code) goes in the Discount field, one per cart.'],
       questions: ['Keep the website checkout for the first subscription, or move it into the web app? The web app today only adds seats and extra licences.', 'Is the trial offer applied to the account automatically, or does it need a code?'] },
     buy_02: { title: 'Checkout: account (live capture)', data: [['Signed-in account: name and email', 'Lumion account'], ['Use a different account', 'Lumion account']],
-      numbers: ['Real capture of lumion.com/checkout?step=account, signed in. Name and email are placeholders.'], rules: ['A signed-in buyer only confirms the account: the purchase is linked to it, and the buyer uses it to sign in to Lumion and manage seats.', 'Use a different account signs the buyer out and shows the sign-in form, and the order is kept.'],
+      numbers: ['Real capture of lumion.com/checkout?step=account, signed in. Name and email are the sample buyer used across the clickthrough.'], rules: ['A signed-in buyer only confirms the account: the purchase is linked to it, and the buyer uses it to sign in to Lumion and manage seats.', 'Use a different account signs the buyer out and shows the sign-in form, and the order is kept.'],
       questions: ['If the buyer uses another email than the trial account, is the trial licence replaced or does a second account get created?'] },
     buy_03: { title: 'Checkout: billing details (live capture)', data: [['Company or Personal', 'Billing profile / Paddle'], ['First and last name, billing email (from the account)', 'Billing profile / Paddle'], ['Company name, VAT number (optional), address, city, ZIP, country, state', 'Billing profile / Paddle'], ['Terms, EULA and Privacy Policy tick box', 'Legal']],
       numbers: ['Real capture of lumion.com/checkout, billing step, Personal. VAT (21%, Romania) appears in the order summary.'], rules: ['Billing email is taken from the account and cannot be edited here. Country decides the tax line.', 'Proceed to payment stays blocked until the terms box is ticked.'], questions: ['Can billing details be prefilled from the onboarding answers (company, country)?'] },
@@ -82,7 +82,7 @@
       if (old) { old[4] = 'buy-06'; old[5] = label; } else hs.push([src[0], src[1], src[2], src[3], 'buy-06', label]);
     });
     var P = function (id) { return { id: id, name: NM[id], topic: id.replace('-', '_') }; };
-    D.flows.push({ group: G, name: FLOW, cover: ['A trial user, or a visitor, who chose Buy Lumion Pro', 'Pricing page, Buy Lumion Pro', 'A paid Lumion Pro licence on the same account'], steps: ['buy-01', 'buy-02', 'buy-03', 'buy-04', 'buy-05', 'buy-06', 'buy-03c', 'buy-02b'].map(P) });
+    D.flows.push({ group: G, name: FLOW, cover: ['A trial user, or a visitor, who chose Buy Lumion Pro', 'Pricing page, Buy Lumion Pro', 'A paid Lumion Pro licence on the same account'], steps: ['buy-06', 'buy-01', 'buy-02', 'buy-03', 'buy-04', 'buy-05', 'buy-03c', 'buy-02b'].map(P) });
     if (typeof draw === 'function') { var h = location.hash.slice(1), a = h && typeof find === 'function' && find(h); if (a && a[0] >= 0) { f = a[0]; s = a[1]; } draw(); }
   } catch (e) { console.error('r12 buy journey', e); } });
 })();

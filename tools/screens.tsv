@@ -115,12 +115,12 @@ T13-19	mac-ca-06	AI Tools: Image Generator (Alpha capture)	Mac or phone: create 
 T13-20	mac-u1	Usage: Lumion AI Free	Mac or phone: create the account and start
 T13-21	mac-u2	AI Tools: 2 free AI actions left	Mac or phone: create the account and start
 T13-22	mac-u3	Out of free AI actions: upgrade to Lumion AI	Mac or phone: create the account and start
-T14-01	buy-01	Checkout: your order	Buy: from the trial to a full licence
-T14-02	buy-02	Checkout: account	Buy: from the trial to a full licence
-T14-03	buy-03	Checkout: billing details	Buy: from the trial to a full licence
-T14-04	buy-04	Checkout: payment	Buy: from the trial to a full licence
-T14-05	buy-05	Order complete	Buy: from the trial to a full licence
-T14-06	buy-06	Cart drawer	Buy: from the trial to a full licence
+T14-01	buy-06	Cart drawer	Buy: from the trial to a full licence
+T14-02	buy-01	Checkout: your order	Buy: from the trial to a full licence
+T14-03	buy-02	Checkout: account	Buy: from the trial to a full licence
+T14-04	buy-03	Checkout: billing details	Buy: from the trial to a full licence
+T14-05	buy-04	Checkout: payment	Buy: from the trial to a full licence
+T14-06	buy-05	Order complete	Buy: from the trial to a full licence
 T14-07	buy-03c	Checkout: billing details, Company	Buy: from the trial to a full licence
 T14-08	buy-02b	Checkout: account, signed out	Buy: from the trial to a full licence
 T15-01	em-d1	Email, day 1: no first sign-in	Trial emails: day 1, day 3 and day 7
