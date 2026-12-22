@@ -43,7 +43,7 @@ header button[aria-current="page"],header button[aria-current="page"]:hover{back
   /* mark the header button of the open page. Every page sets its own title, so the title says which one is open;
      a single screen or a journey cover has its journey's name there, and then no button is marked */
   const title = document.getElementById('title');
-  const PAGES = [['home', 'All journeys'], ['mapbtn', 'Journey map'], ['tagbtn', 'Tagging system'], ['regbtn', 'All screens'], ['taskbtn', 'My tasks']];
+  const PAGES = [['home', 'All journeys'], ['mapbtn', 'Journey map'], ['tagbtn', 'Tagging system'], ['regbtn', 'All screens'], ['taskbtn', 'Tasks']];
   const markPage = () => PAGES.forEach(([id, name]) => {
     const b = document.getElementById(id);
     if (!b) return;
