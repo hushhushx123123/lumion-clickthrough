@@ -11,7 +11,11 @@
      clickthrough can change them; choices are kept in the artifact database (collection "roles", one document
      per screen id), so they survive publishes. Others only read them. */
   const ROLES = [['signoff', 'Screen owner'], ['copy', 'Copy'], ['design', 'Design'], ['dev', 'Dev'], ['qa', 'QA'], ['tracking', 'Tracking']];
-  const PARTS = ROLES.slice(1);
+  const PARTS = ROLES.slice(1), BUILTIN = ROLES.length;
+  /* The owner can add people and responsibilities of their own (settings/lists). An added responsibility is optional:
+     it only shows in the table, and only counts as missing or to do, on screens where it has an owner or a status. */
+  const extraPart = k => k.startsWith('x-');
+  const used = (r, k) => !extraPart(k) || !!(r.roles[k] || r.st[k]);
   const STATUS = [['', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['na', 'Not needed']];
   const stLabel = v => (STATUS.find(x => x[0] === v) || STATUS[0])[1];
   /* Where each screen gets built. The default is read off the screen (source tag, checkout, sender); the owner can change it. */
@@ -25,15 +29,27 @@
     return { platform: set ? v : base, platBase: base, platChanged: set };
   };
   const TEAM = ['Horatiu', 'Matteo', 'Mads', 'Dimitris', 'Marili', 'David', 'Mehak'];
+  /* both maps are keyed by document path, e.g. "roles/new-00" or "settings/lists" */
   /* stored = what the database last reported; pend = our own writes still on their way, shown on top of it */
   let stored = {}, db = null, canEdit = false, loaded = false, note = '';
   const pend = {}, failed = {};
-  const ownOf = id => (id in pend ? pend[id].value : stored[id]) || {};
+  const docOf = path => (path in pend ? pend[path].value : stored[path]) || {};
+  const ownOf = id => docOf('roles/' + id);
+  const lists = () => {
+    const d = docOf('settings/lists'), seen = new Set();
+    const people = Array.isArray(d.people) ? uniq(d.people.filter(n => typeof n === 'string' && n.trim()).map(n => n.trim().slice(0, 60))) : [];
+    const parts = Array.isArray(d.parts) ? d.parts.filter(p => p && /^x-[a-z0-9-]{1,40}$/.test(p.k) && typeof p.l === 'string' && p.l.trim() && !seen.has(p.k) && seen.add(p.k)).map(p => ({ k: p.k, l: p.l.trim().slice(0, 40) })) : [];
+    return { people, parts };
+  };
+  const applyLists = () => {
+    ROLES.length = BUILTIN; lists().parts.forEach(p => ROLES.push([p.k, p.l]));
+    PARTS.length = 0; PARTS.push(...ROLES.slice(1));
+  };
   /* a saved name is one string; an empty string means "nobody", also where the default is someone */
   const clean = v => typeof v === 'string' ? v.trim().slice(0, 60) : null;
   const rolesFor = (id, A) => {
     const base = { signoff: A[0] || '', copy: '', design: '', dev: '', qa: '', tracking: 'Matteo' }, own = ownOf(id), out = {}, st = {}, changed = [];
-    ROLES.forEach(([k]) => { const v = clean(own[k]); out[k] = v === null ? base[k] : v; if (v !== null) changed.push(k); });
+    ROLES.forEach(([k]) => { base[k] = base[k] || ''; const v = clean(own[k]); out[k] = v === null ? base[k] : v; if (v !== null) changed.push(k); });
     PARTS.forEach(([k]) => { const v = own.st && own.st[k]; st[k] = STATUS.some(x => x[0] === v) ? v : ''; });
     return { roles: out, st, changed, base };
   };
@@ -111,6 +127,10 @@
 .tgpage button.ls{padding:2px 8px;font-size:12px;margin-left:6px}@media(min-width:900px){.tgpage button.ls,.tgpage td:has(>button.ls){white-space:nowrap}}@media(max-width:899px){.tgpage button.ls{display:block;margin:4px 0 0}.tgpage:has(button.ls){overflow-x:auto}}
 
 .reg-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;font-size:13px}.reg-b[hidden]{display:none}.reg-b select,.reg-b input,.reg .roles input[type=text],.reg .roles select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.reg-m{margin:0 0 8px;font-size:13px}.reg-m[hidden]{display:none}.reg-m summary{cursor:pointer;font-weight:600}.reg-m p{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.reg-m input{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}.reg-m .chip{border:1px solid var(--line);border-radius:12px;padding:1px 4px 1px 10px;background:var(--card)}.reg-m .chip button{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;padding:0 4px}
+.reg .av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border-radius:50%;margin-right:4px;color:#fff;font-size:10px;font-weight:700;line-height:1;vertical-align:-3px}.reg .av:empty{border:1px dashed var(--line)}.reg .who,.reg-m .chip{overflow-wrap:anywhere;min-width:0}.reg .pick{display:flex;align-items:center;min-width:0}.reg .pick select{flex:1;min-width:0}
+.reg h3{margin:14px 0 4px;font-size:14px}.reg h3 small{color:var(--mut)}.reg-t table{margin:0 0 6px}.reg-t td button{white-space:nowrap}.reg-t .sum td button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit}.reg-t select{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 4px;max-width:100%}
+header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%204l1.5%201.500L6%203M2%2010.500l1.500%201.500L6%209.500M8.500%204.500H14M8.500%2011H14%22/%3E%3C/svg%3E")}
 .reg-s{color:var(--mut);font-size:12px;margin:0 0 6px;min-height:1em}
 .reg .roles{margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}.reg .roles h4{margin:4px 0;font-size:12px;color:var(--mut)}.reg .roles p{margin:4px 0}
 .reg .part{display:grid;grid-template-columns:110px minmax(0,180px) minmax(0,140px);gap:6px;align-items:center;margin:0 0 4px}
@@ -118,7 +138,7 @@
 .reg tr{border-top:2px solid var(--line)}.reg td{border-top:0;padding:3px 8px}.reg td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12px}.reg td[data-l]>*{vertical-align:top}}`;
   document.head.appendChild(st);
 
-  let ON = false;
+  let ON = false, VIEW = 'screens';
   const F = { q: '', j: '', k: '', p: '', s: '', who: '', role: '', st: '', pl: '', open: false, gap: false }, shown = new Set();
   const link = (x, name) => '<a href="#' + e(x.code) + '" data-go="' + e(x.code) + '" data-pv="' + e(x.id) + '" aria-label="' + e(x.code + ' ' + x.name) + '"><code>' + e(x.code) + '</code>' + (name ? ' ' + e(x.name) : '') + '</a>';
 
@@ -156,13 +176,13 @@
   const stMatch = r => {
     if (!F.st) return true;
     const own = F.who ? PARTS.map(([k]) => k).filter(k => r.roles[k] === F.who && (k !== 'tracking' || r.changed.includes(k))) : [];
-    const ks = PARTS.some(([k]) => k === F.role) ? [F.role] : own.length ? own : PARTS.map(([k]) => k), live = ks.filter(k => r.st[k] !== 'na');
+    const ks = PARTS.some(([k]) => k === F.role) ? [F.role] : own.length ? own : PARTS.map(([k]) => k), live = ks.filter(k => r.st[k] !== 'na' && used(r, k));
     if (F.st === 'done') return live.length > 0 && live.every(k => r.st[k] === 'done');
     return live.some(k => r.st[k] === (F.st === 'todo' ? '' : F.st));
   };
   const match = r => (!F.j || r.journey === F.j) && (!F.k || r.slice === F.k) && (!F.p || r.p === F.p) && (!F.s || r.s === F.s) && (!F.who || (F.role ? r.roles[F.role] === F.who : ROLES.some(([k]) => (k !== 'tracking' || r.changed.includes(k)) && r.roles[k] === F.who))) &&
     stMatch(r) && (!F.pl || (F.pl === 'none' ? !r.platform : r.platform === F.pl)) &&
-    (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && !r.roles[k])) &&
+    (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k])) &&
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   function detail(r) {
@@ -176,20 +196,24 @@
         '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>') + '</div>';
   }
   const opt = (v, t, cur) => '<option value="' + e(v) + '"' + (v === cur ? ' selected' : '') + '>' + e(t) + '</option>';
-  const everyone = all => uniq([...TEAM, ...all.flatMap(r => ROLES.map(([k]) => r.roles[k]))]).filter(Boolean);
-  const person = n => n ? e(n) : '<span class="todo">to assign</span>';
+  const everyone = all => uniq([...TEAM, ...lists().people, ...all.flatMap(r => ROLES.map(([k]) => r.roles[k]))]).filter(Boolean);
+  /* a colored initial beside each name; the team and added people get their own color, anyone else one from the name */
+  const COLORS = ['#2f5fc4', '#b4531f', '#0b7a5c', '#7a4bc4', '#b0306b', '#8a5a00', '#0e7490', '#b3261e', '#3f6212', '#5b6472', '#4338ca', '#9d174d'];
+  const colorOf = n => { let i = TEAM.indexOf(n); if (i < 0) i = [...n].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7); return COLORS[i % COLORS.length]; };
+  const bubble = n => '<span class="av" aria-hidden="true"' + (n ? ' style="background:' + colorOf(n) + '">' + e(Array.from(n)[0].toUpperCase()) : '>') + '</span>';
+  const person = n => n ? '<span class="who">' + bubble(n) + e(n) + '</span>' : '<span class="todo">to assign</span>';
   const partLine = (r, k, l) => r.st[k] === 'na' ? l + ': not needed' : l + ': ' + person(r.roles[k]) + (r.st[k] ? ' <span class="pr">' + stLabel(r.st[k]) + '</span>' : '');
   function roleBlock(r, all) {
     const dis = loaded ? '' : ' disabled';
     const twins = all.filter(y => y.id === r.id && y.code !== r.code).map(y => y.code);
     const shared = twins.length ? '<p class="mut">Same screen as ' + e(twins.join(', ')) + ': they share these owners.</p>' : '';
     const raci = r.R && r.R.length ? '<p class="mut">RACI for this slice, does the work: ' + e(r.R.join(', ')) + '</p>' : '';
-    if (!canEdit) return '<div class="roles"><h4>Owners</h4><p><b>Screen owner:</b> ' + person(r.roles.signoff) + '</p>' + PARTS.map(([k, l]) => '<p>' + partLine(r, k, '<b>' + l + '</b>') + '</p>').join('') + raci + '</div>';
-    const pick = ([k, l]) => '<div class="part"><b>' + l + '</b><select data-role="' + k + '" data-id="' + e(r.id) + '" aria-label="' + l + (k === 'signoff' ? '' : ' owner') + '"' + dis + '>' +
-      opt('', 'To assign', r.roles[k]) + everyone(all).map(n => opt(n, n, r.roles[k])).join('') + '</select>' +
-      (k === 'signoff' ? '<span></span>' : '<select data-st="' + k + '" data-id="' + e(r.id) + '" aria-label="' + l + ' status"' + dis + '>' + STATUS.map(([v, t]) => opt(v, t, r.st[k])).join('') + '</select>') + '</div>';
+    if (!canEdit) return '<div class="roles"><h4>Owners</h4><p><b>Screen owner:</b> ' + person(r.roles.signoff) + '</p>' + PARTS.filter(([k]) => used(r, k)).map(([k, l]) => '<p>' + partLine(r, k, '<b>' + e(l) + '</b>') + '</p>').join('') + raci + '</div>';
+    const pick = ([k, l]) => '<div class="part"><b>' + e(l) + '</b><span class="pick">' + bubble(r.roles[k]) + '<select data-role="' + k + '" data-id="' + e(r.id) + '" aria-label="' + e(l) + (k === 'signoff' ? '' : ' owner') + '"' + dis + '>' +
+      opt('', 'To assign', r.roles[k]) + everyone(all).map(n => opt(n, n, r.roles[k])).join('') + '</select></span>' +
+      (k === 'signoff' ? '<span></span>' : '<select data-st="' + k + '" data-id="' + e(r.id) + '" aria-label="' + e(l) + ' status"' + dis + '>' + STATUS.map(([v, t]) => opt(v, t, r.st[k])).join('') + '</select>') + '</div>';
     return '<div class="roles" data-row="' + e(r.code) + '"><h4>Owners on this screen</h4>' + shared + ROLES.map(pick).join('') +
-      '<p><input type="text" data-new="' + e(r.id) + '" placeholder="Someone else" aria-label="Name of another person" maxlength="60"' + dis + '> <select data-newrole="' + e(r.id) + '" aria-label="Part for that person"' + dis + '>' + ROLES.map(([k, l]) => '<option value="' + k + '">' + l + '</option>').join('') + '</select> ' +
+      '<p><input type="text" data-new="' + e(r.id) + '" placeholder="Someone else" aria-label="Name of another person" maxlength="60"' + dis + '> <select data-newrole="' + e(r.id) + '" aria-label="Part for that person"' + dis + '>' + ROLES.map(([k, l]) => '<option value="' + k + '">' + e(l) + '</option>').join('') + '</select> ' +
       '<button type="button" data-add="' + e(r.id) + '"' + dis + '>Add</button>' + (r.changed.length ? ' <button type="button" data-reset="' + e(r.id) + '"' + dis + '>Back to default owners</button>' : '') + '</p>' + raci + '</div>';
   }
 
@@ -199,18 +223,20 @@
   const status = () => {
     const w = waiting(), bad = Object.keys(failed);
     return [note, w ? 'Saving ' + w + (w === 1 ? ' change' : ' changes') + '. Keep this page open.' : '',
-      bad.length ? 'Not saved on ' + bad.length + (bad.length === 1 ? ' screen' : ' screens') + ' (' + uniq(bad.map(id => failed[id])).join(', ') + '). The table shows what is stored; make the change again.' : '',
+      bad.length ? 'Not saved: ' + bad.length + (bad.length === 1 ? ' change' : ' changes') + ' (' + uniq(bad.map(id => failed[id])).join(', ') + '). The page shows what is stored; make the change again.' : '',
       !note && !w && !bad.length && saveCount ? 'Saved' : ''].filter(Boolean).join(' ');
   };
   let saveCount = 0;
-  function save(id, value) {
-    pend[id] = { value, n: (pend[id] ? pend[id].n : 0) + 1 };
-    delete failed[id];
-    const empty = !Object.keys(value).length, done = () => { if (!--pend[id].n) delete pend[id]; };
-    queue = queue.then(() => empty ? db.doc('roles/' + id).delete() : db.doc('roles/' + id).set(value))
-      .then(() => { if (empty) delete stored[id]; else stored[id] = value; delete failed[id]; saveCount++; done(); redraw(); }, /* each write carries the whole screen */
-        err => { failed[id] = (err && err.code) || 'error'; done(); redraw(); });
+  function write(path, value) {
+    pend[path] = { value, n: (pend[path] ? pend[path].n : 0) + 1 };
+    delete failed[path];
+    const empty = !Object.keys(value).length, done = () => { if (!--pend[path].n) delete pend[path]; };
+    queue = queue.then(() => empty ? db.doc(path).delete() : db.doc(path).set(value))
+      .then(() => { if (empty) delete stored[path]; else stored[path] = value; delete failed[path]; saveCount++; done(); redraw(); }, /* each write carries the whole document */
+        err => { failed[path] = (err && err.code) || 'error'; done(); redraw(); });
   }
+  const save = (id, value) => write('roles/' + id, value);
+  function saveLists(next) { write('settings/lists', next.people.length || next.parts.length ? next : {}); applyLists(); }
   addEventListener('beforeunload', ev => { if (waiting()) { ev.preventDefault(); ev.returnValue = ''; } });
   /* a choice equal to the default is not kept, so the screen keeps following the RACI */
   const withRole = (own, r, role, name) => {
@@ -239,12 +265,15 @@
     db = store;
     try { canEdit = !!(user && await user.isOwner()); } catch (x) { canEdit = false; }
     note = 'Loading saved roles…'; redraw();
-    store.collection('roles').onSnapshot(snap => {
-      const next = {}; snap.docs.forEach(d => { next[d.id] = d.data(); });
-      stored = next;
-      if (!snap.metadata.fromCache) { loaded = true; note = ''; }
+    const fresh = new Set();
+    ['roles', 'settings'].forEach(col => store.collection(col).onSnapshot(snap => {
+      Object.keys(stored).filter(p => p.startsWith(col + '/')).forEach(p => delete stored[p]);
+      snap.docs.forEach(d => { stored[col + '/' + d.id] = d.data(); });
+      applyLists();
+      if (!snap.metadata.fromCache) fresh.add(col);
+      if (fresh.size === 2) { loaded = true; note = ''; }
       redraw();
-    }, err => { note = 'Saved owner changes stopped loading (' + (err && err.code || 'error') + ').'; loaded = false; redraw(); });
+    }, err => { note = 'Saved owner changes stopped loading (' + (err && err.code || 'error') + ').'; loaded = false; redraw(); }));
   }
 
   function body(all) {
@@ -259,12 +288,96 @@
         '<td data-l="Platform">' + (canEdit ? '<select class="plat" data-pl="1" data-id="' + e(r.id) + '" aria-label="Platform for ' + e(r.code) + '"' + (loaded ? '' : ' disabled') + '>' + PLATFORMS.map(([v, t]) => opt(v, t, r.platform)).join('') + '</select>' : (r.platform ? e(platLabel(r.platform)) : '<span class="todo">to decide</span>')) + '</td>' +
         '<td data-l="Stage">' + TAGS.chip('p', r.p).replace(/^/, '<span class="tgrow">') + '</span><small>' + e(r.stage) + '</small></td>' +
         '<td data-l="Goes to">' + goes + '</td><td data-l="Events">' + ev + '</td>' +
-        '<td data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small>' + PARTS.map(([k, l]) => '<small>' + partLine(r, k, l) + '</small>').join('') + '</td>' +
+        '<td data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small>' + PARTS.filter(([k]) => used(r, k)).map(([k, l]) => '<small>' + partLine(r, k, e(l)) + '</small>').join('') + '</td>' +
         '<td><button type="button" aria-expanded="' + open + '" data-d="' + e(r.code) + '">' + (open ? 'Hide' : 'Details') + '</button>' + (r.questions.length ? '<small>' + r.questions.length + ' open</small>' : '') + '</td></tr>' +
         (open ? '<tr class="d"><td colspan="7">' + roleBlock(r, all) + detail(r) + '</td></tr>' : '');
     });
     return { h: h || '<tr><td colspan="7">No screen matches.</td></tr>', n };
   }
+  /* My tasks: what one person owns, grouped by responsibility. The name is remembered in this browser. */
+  let me = '', taskShow = 'open';
+  try { me = localStorage.getItem('lumion-me') || ''; } catch (x) {}
+  const remember = n => { me = n; try { localStorage.setItem('lumion-me', n); history.replaceState(null, '', '#tasks' + (n ? '=' + encodeURIComponent(n) : '')); } catch (x) {} };
+  /* a screen shared by several journeys is one task */
+  const tasksOf = all => {
+    const seen = new Set(), out = [];
+    all.forEach(r => { if (seen.has(r.id)) return; seen.add(r.id);
+      PARTS.forEach(([k, l]) => { const n = r.roles[k]; if (n && r.st[k] !== 'na') out.push({ r, k, l, n, st: r.st[k] }); }); });
+    return out;
+  };
+  const signsOf = (all, n) => { const seen = new Set(); return all.filter(r => r.roles.signoff === n && !seen.has(r.id) && seen.add(r.id)); };
+  const ready = r => { const live = PARTS.filter(([k]) => r.st[k] !== 'na' && used(r, k)); return live.length > 0 && live.every(([k]) => r.st[k] === 'done'); };
+  const count = list => ['', 'doing', 'done'].map(v => list.filter(t => t.st === v).length);
+  function drawTasks() {
+    const $ = id => document.getElementById(id);
+    $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev();
+    document.querySelector('main').classList.add('wide', 'mapmode');
+    ['prev', 'next', 'all'].forEach(i => $(i).hidden = true);
+    if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
+    $('title').textContent = 'My tasks'; $('back').hidden = !hist.length;
+    $('panel').innerHTML = '<div class="reg"><h2>My tasks: ' + e(GROUP) + '</h2><p class="reg-f"><label>Tasks for <select data-t="who" aria-label="Person"></select></label> <label>Show <select data-t="show" aria-label="Which tasks">' +
+      opt('open', 'To do and in progress', taskShow) + opt('done', 'Done', taskShow) + opt('all', 'Everything', taskShow) + '</select></label></p><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div></div>';
+    const root = $('panel').firstElementChild, box = root.querySelector('.reg-t'), sel = root.querySelector('[data-t="who"]');
+    const fill = () => {
+      hidePv();
+      const all = rows(), tasks = tasksOf(all), names = everyone(all);
+      const at = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
+      const key = at && ['data-ts', 'data-k', 'data-go', 'data-pick', 'data-more'].filter(n => at.hasAttribute(n)).map(n => '[' + n + '="' + CSS.escape(at.getAttribute(n)) + '"]').join('');
+      sel.innerHTML = opt('', 'Everyone (overview)', me) + uniq(me ? [...names, me] : names).map(n => opt(n, n, me)).join('');
+      root.querySelector('.reg-s').textContent = status();
+      const where = r => r.platform ? e(platLabel(r.platform)) : '<span class="todo">to decide</span>';
+      let h = '';
+      if (!me) {
+        h = '<table class="sum"><thead><tr><th>Person</th><th>To do</th><th>In progress</th><th>Done</th><th>Signs off</th></tr></thead><tbody>' + names.map(n => {
+          const c = count(tasks.filter(t => t.n === n)), so = signsOf(all, n).length;
+          return c[0] + c[1] + c[2] + so ? '<tr><td><button type="button" data-pick="' + e(n) + '">' + person(n) + '</button></td><td data-l="To do">' + c[0] + '</td><td data-l="In progress">' + c[1] + '</td><td data-l="Done">' + c[2] + '</td><td data-l="Signs off">' + so + '</td></tr>' : '';
+        }).join('') + '</tbody></table><p class="mut">Choose a name to see its screens.</p>';
+      } else {
+        const own = tasks.filter(t => t.n === me), c = count(own), so = signsOf(all, me);
+        const want = t => taskShow === 'all' || (taskShow === 'done' ? t.st === 'done' : t.st !== 'done');
+        h = '<p>' + person(me) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.' + (canEdit ? '' : ' Only the owner of this clickthrough can change a status for now.') + '</p>';
+        PARTS.forEach(([k, l]) => {
+          const list = own.filter(t => t.k === k && want(t)).sort((a, b) => (b.st === 'doing') - (a.st === 'doing'));
+          if (!list.length) return;
+          h += '<h3>' + e(l) + ' <small>' + list.length + '</small></h3><table><thead><tr><th>Screen</th><th>Journey</th><th>Platform</th><th>Status</th><th></th></tr></thead><tbody>' + list.map(({ r, st }) =>
+            '<tr><td data-l="Screen">' + link(r, true) + '</td><td data-l="Journey">' + e(r.journey) + '</td><td data-l="Platform">' + where(r) + '</td><td data-l="Status">' +
+            (canEdit ? '<select data-ts="' + e(r.id) + '" data-k="' + k + '" aria-label="Status of ' + e(l + ' on ' + r.code) + '"' + (loaded ? '' : ' disabled') + '>' + STATUS.map(([v, t]) => opt(v, t, st)).join('') + '</select>' : e(stLabel(st))) +
+            '</td><td><button type="button" data-more="' + e(r.code) + '">Details</button></td></tr>').join('') + '</tbody></table>';
+        });
+        if (so.length) {
+          const ok = so.filter(ready);
+          h += '<h3>Screens to sign off <small>' + so.length + '</small></h3><p>' + (ok.length ? 'Ready, all parts done: ' + ok.map(r => link(r)).join(' ') : 'None is ready yet: a screen is ready when all its parts are done.') + '</p>';
+        }
+        if (!own.length && !so.length) h += '<p>Nothing is assigned to this name yet.</p>';
+        else if (own.length && !own.some(want)) h += '<p>No tasks match “Show”.</p>';
+      }
+      box.innerHTML = h;
+      if (key) (box.querySelector(at.tagName.toLowerCase() + key) || sel).focus({ preventScroll: true });
+    };
+    let due = 0;
+    redraw = () => { if (!due) due = setTimeout(() => { due = 0; if (ON && root.isConnected) fill(); }, 50); };
+    root.addEventListener('change', ev => {
+      const c = ev.target;
+      if (c.dataset.t === 'who') remember(c.value);
+      else if (c.dataset.t === 'show') taskShow = c.value;
+      else if (c.dataset.ts && loaded && canEdit) save(c.dataset.ts, withStatus(ownOf(c.dataset.ts), c.dataset.k, c.value));
+      else return;
+      fill();
+    });
+    root.addEventListener('click', ev => {
+      const pick = ev.target.closest('[data-pick]'), more = ev.target.closest('[data-more]'), a = ev.target.closest('a[data-go]');
+      if (pick) { remember(pick.dataset.pick); fill(); sel.focus(); }
+      if (more) { Object.assign(F, { q: more.dataset.more, j: '', k: '', p: '', s: '', who: '', role: '', st: '', pl: '', open: false, gap: false }); shown.clear(); shown.add(more.dataset.more); open('screens'); }
+      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
+    });
+    const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
+    const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
+    root.addEventListener('mouseover', over); root.addEventListener('focusin', over);
+    root.addEventListener('mouseout', out); root.addEventListener('focusout', out);
+    root.addEventListener('keydown', ev => ev.stopPropagation());
+    fill();
+  }
+
   function drawReg() {
     const $ = id => document.getElementById(id); let all = rows();
     $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev();
@@ -273,7 +386,11 @@
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
     $('title').textContent = 'All screens'; $('back').hidden = !hist.length; /* nothing to go back to when opened from its address */
     const who = everyone(all);
-    $('panel').innerHTML = '<div class="reg"><h2>All screens: ' + e(GROUP) + '</h2><p>One row per screen. Each screen has a screen owner who signs off (from the slice’s RACI, a draft until the team confirms it) and an owner and a status for copy, design, dev, QA and tracking (tracking starts with Matteo). The owner of this clickthrough sets them: open Details, or filter (for example by slice) and assign to all the screens shown. QA is best done by someone other than the developer. Platform is where the screen gets built, pre-filled by us and worth checking. Events marked proposed are not agreed yet. Open Details for what the screen should do, the data it captures and its open questions.</p>' +
+    $('panel').innerHTML = '<div class="reg"><h2>All screens: ' + e(GROUP) + '</h2><p>One row per screen. Each screen has a screen owner who signs off (from the slice’s RACI, a draft until the team confirms it) and an owner and a status for copy, design, dev, QA and tracking (tracking starts with Matteo). The owner of this clickthrough can add people and responsibilities, and sets who has what: open Details, or filter (for example by slice) and assign to all the screens shown. QA is best done by someone other than the developer. Platform is where the screen gets built, pre-filled by us and worth checking. Events marked proposed are not agreed yet. Open Details for what the screen should do, the data it captures and its open questions.</p>' +
+      '<details class="reg-m" hidden><summary>People and responsibilities</summary>' +
+      '<p><b>Added people:</b> <span data-l="people"></span> <input type="text" data-m="person" placeholder="Name" aria-label="Name of a new person" maxlength="60"> <button type="button" data-madd="person">Add person</button></p>' +
+      '<p><b>Added responsibilities:</b> <span data-l="parts"></span> <input type="text" data-m="part" placeholder="For example Legal" aria-label="Name of a new responsibility" maxlength="40"> <button type="button" data-madd="part">Add responsibility</button></p>' +
+      '<p class="mut">An added responsibility has an owner and a status like the others. It shows in the table only on screens where you set one of them.</p><p class="reg-msg mut" aria-live="polite"></p></details>' +
       '<div class="reg-f"><input type="search" data-f="q" placeholder="Filter: code, name, event" size="30" aria-label="Filter rows" value="' + e(F.q) + '">' +
       '<select data-f="j" aria-label="Journey">' + opt('', 'All journeys', F.j) + uniq(all.map(r => r.journey)).map(v => opt(v, v, F.j)).join('') + '</select>' +
       '<select data-f="k" aria-label="Slice">' + opt('', 'All slices', F.k) + Object.keys(R.slices).map(k => opt(k, k + '. ' + R.slices[k].name, F.k)).join('') + '</select>' +
@@ -306,6 +423,8 @@
       const sig = el => [el.tagName, el.tagName === 'SELECT' ? '' : el.value, el.getAttribute('data-role'), el.getAttribute('data-st'), el.getAttribute('data-pl'), el.getAttribute('href')].join('|'), was = at && sig(at);
       const caret = at && at.type === 'text' ? [at.selectionStart, at.selectionEnd] : null;
       const typed = [...tb.querySelectorAll('.roles[data-row]')].map(x => [x.dataset.row, x.querySelector('input[data-new]').value, x.querySelector('select[data-newrole]').value]);
+      if (F.role && !ROLES.some(([k]) => k === F.role)) F.role = '';
+      if (F.who && !everyone(all).includes(F.who)) F.who = '';
       const b = body(all); tb.innerHTML = b.h; root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens';
       typed.forEach(([c, v, k]) => { const x = tb.querySelector('.roles[data-row="' + CSS.escape(c) + '"]'); if (x) { x.querySelector('input[data-new]').value = v; x.querySelector('select[data-newrole]').value = k; } });
       if (code) { const list = inRow(code), el = list[idx] && sig(list[idx]) === was ? list[idx] : list.find(x => sig(x) === was) || tb.querySelector('[data-d="' + CSS.escape(code) + '"]'); if (el) { el.focus({ preventScroll: true }); if (caret && el.type === 'text') el.setSelectionRange(caret[0], caret[1]); }
@@ -314,6 +433,19 @@
       bar.querySelectorAll('select,input,button').forEach(x => { x.disabled = !loaded || !b.n; });
       root.querySelector('#reg-people').innerHTML = everyone(all).map(n => '<option value="' + e(n) + '">').join('');
       root.querySelector('.reg-s').textContent = status();
+      const L = lists(), m = root.querySelector('.reg-m'), chip = (kind, key, label) => '<span class="chip">' + (kind === 'person' ? bubble(label) : '') + e(label) + ' <button type="button" data-mdel="' + kind + '" data-key="' + e(key) + '" aria-label="Remove ' + e(label) + '"' + (loaded ? '' : ' disabled') + '>×</button></span>';
+      m.hidden = !canEdit;
+      /* only rebuilt when the list changes, so focus and a half-done "Click again" survive other redraws */
+      const chips = (sel, html) => { const el = m.querySelector(sel), sig = html + loaded; if (el.dataset.sig !== sig) { el.dataset.sig = sig; el.innerHTML = html; } };
+      chips('[data-l="people"]', L.people.map(n => chip('person', n, n)).join(' ') || '<span class="mut">none yet</span>');
+      chips('[data-l="parts"]', L.parts.map(p => chip('part', p.k, p.l)).join(' ') || '<span class="mut">none yet</span>');
+      m.querySelectorAll('input,[data-madd]').forEach(x => { x.disabled = !loaded; });
+      /* the lists can change, so the selects that name people and roles are refilled */
+      const refill = (el, html) => { const v = el.value; el.innerHTML = html; el.value = v; if (el.selectedIndex < 0) el.selectedIndex = 0; };
+      const roleOpts = pre => ROLES.map(([k, l]) => '<option value="' + k + '">' + pre + e(l) + '</option>').join('');
+      refill(root.querySelector('[data-f="who"]'), '<option value="">Any owner</option>' + everyone(all).map(n => '<option value="' + e(n) + '">' + e(n) + '</option>').join(''));
+      refill(root.querySelector('[data-f="role"]'), '<option value="">In any role (default tracking not counted)</option>' + roleOpts('Role: '));
+      refill(bar.querySelector('[data-b="role"]'), roleOpts('') + '<option value="platform">Platform</option>');
     };
     let due = 0; /* many writes in a row redraw once */
     redraw = () => { if (!due) due = setTimeout(() => { due = 0; if (ON && root.isConnected) fill(); }, 50); };
@@ -336,6 +468,36 @@
       });
       fill();
     });
+    const panel = root.querySelector('.reg-m');
+    const addTo = kind => {
+      const i = panel.querySelector('[data-m="' + kind + '"]'), v = i.value.trim(), L = lists(), low = v.toLowerCase();
+      if (!v || !loaded || !canEdit) { i.focus(); return; }
+      const taken = kind === 'person' ? everyone(all).some(n => n.toLowerCase() === low) : ROLES.some(([, l]) => l.toLowerCase() === low) || low === 'platform';
+      panel.querySelector('.reg-msg').textContent = taken ? '“' + v + '” is already in the list.' : '';
+      if (taken) { i.focus(); return; }
+      if (kind === 'person') { if (!everyone(all).some(n => n.toLowerCase() === low)) saveLists({ people: [...L.people, v.slice(0, 60)], parts: L.parts }); }
+      else if (!ROLES.some(([, l]) => l.toLowerCase() === low) && low !== 'platform') {
+        /* the same name gives the same key, so adding a removed responsibility again brings its entries back */
+        const slug = low.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 38) || [...low].map(c => c.codePointAt(0).toString(36)).join('').slice(0, 38);
+        const k = L.parts.some(p => p.k === 'x-' + slug) ? 'x-' + slug.slice(0, 30) + '-' + Date.now().toString(36) : 'x-' + slug;
+        saveLists({ people: L.people, parts: [...L.parts, { k, l: v.slice(0, 40) }] });
+      }
+      i.value = ''; fill(); i.focus();
+    };
+    panel.addEventListener('click', ev => {
+      const add = ev.target.closest('[data-madd]'), del = ev.target.closest('[data-mdel]');
+      if (add) return addTo(add.dataset.madd);
+      if (!del || !loaded || !canEdit) return;
+      const L = lists(), key = del.dataset.key;
+      /* removing a responsibility takes it off every screen, so it takes a second click */
+      if (del.dataset.mdel === 'part') {
+        if (ev.detail > 1) return;
+        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Click again to remove'; return; }
+        saveLists({ people: L.people, parts: L.parts.filter(p => p.k !== key) });
+      } else saveLists({ people: L.people.filter(n => n !== key), parts: L.parts });
+      fill(); panel.querySelector('[data-m="' + del.dataset.mdel + '"]').focus();
+    });
+    panel.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.repeat && ev.target.dataset.m) { ev.preventDefault(); addTo(ev.target.dataset.m); } });
     bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; disarm(); });
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
@@ -368,19 +530,19 @@
     root.addEventListener('click', ev => {
       const d = ev.target.closest('[data-d]'), a = ev.target.closest('a[data-go]');
       if (d) { const c = d.dataset.d; shown.has(c) ? shown.delete(c) : shown.add(c); fill(); tb.querySelector('[data-d="' + c + '"]').focus(); }
-      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
+      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
     });
     fill();
   }
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
-  const show = () => { ON = true; draw(); try { history.replaceState(null, '', '#screens'); } catch (x) {} };
-  const _draw = draw; draw = function () { hidePv(); if (ON) drawReg(); else { _draw(); linkFromTags(); } };
+  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? '#tasks' + (me ? '=' + encodeURIComponent(me) : '') : '#screens'); } catch (x) {} };
+  const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else drawReg(); } else { _draw(); linkFromTags(); } };
   /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
   let tagsAt = 0;
   function fromTags(change) {
     Object.assign(F, { q: '', j: '', k: '', p: '', s: '', who: '', role: '', st: '', pl: '', open: false, gap: false }, change); shown.clear();
-    hist.push(['tags', tagsAt]); tagsAt = 0; show(); scrollTo(0, 0);
+    hist.push(['tags', tagsAt]); tagsAt = 0; VIEW = 'screens'; show(); scrollTo(0, 0);
   }
   function linkFromTags() {
     const h = document.querySelector('#panel .tgpage h2');
@@ -400,34 +562,45 @@
   const $ = id => document.getElementById(id);
   const btn = document.createElement('button'); btn.id = 'regbtn'; btn.type = 'button'; btn.textContent = 'All screens';
   ($('tagbtn') || $('mapbtn')).after(btn);
-  btn.onclick = () => {
-    if (ON) return;
+  const mineBtn = document.createElement('button'); mineBtn.id = 'taskbtn'; mineBtn.type = 'button'; mineBtn.textContent = 'My tasks';
+  btn.after(mineBtn);
+  const open = view => {
+    if (ON) { if (VIEW !== view) { hist.push(['reg', window.scrollY, VIEW]); VIEW = view; show(); scrollTo(0, 0); } return; }
+    VIEW = view;
     const t = $('title').textContent;
     if (t === 'Tagging system') hist.push(['tags']);
     else if (t.startsWith('Journey map') && window.mapView) hist.push(['map', mapView()]);
     else hist.push([f, s]);
     show();
   };
+  btn.onclick = () => open('screens');
+  mineBtn.onclick = () => open('tasks');
   ['back', 'onmap'].forEach(i => { const b = $(i); if (b) b.addEventListener('click', () => { ON = false; }, true); });
   /* Back from the Map or Tags opened here returns to the register */
   ['tagbtn', 'mapbtn'].forEach(i => {
     let y = null;
     $(i).addEventListener('click', () => { y = ON ? window.scrollY : null; ON = false; }, true);
-    $(i).addEventListener('click', () => { if (y !== null) hist[hist.length - 1] = ['reg', y]; });
+    $(i).addEventListener('click', () => { if (y !== null) hist[hist.length - 1] = ['reg', y, VIEW]; });
   });
   /* arrow keys must not turn screens while the register is open */
   document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) ev.stopPropagation(); }, true);
   const _back = $('back').onclick;
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
-    if (p && p[0] === 'reg') { hist.pop(); show(); scrollTo(0, p[1]); return; }
+    if (p && p[0] === 'reg') { hist.pop(); VIEW = p[2] || 'screens'; show(); scrollTo(0, p[1]); return; }
     if (p && p[0] === 'tags') { hist.pop(); $('tagbtn').click(); hist.pop(); scrollTo(0, p[1] || 0); return; }
     return _back.apply(this, arguments);
   };
-  const mine = () => location.hash === '#screens' || location.hash === '#register'; /* #register: the earlier name */
+  /* #register: the earlier name of #screens. #tasks=Name opens one person's list */
+  const mine = () => {
+    const h = location.hash, t = /^#tasks(?:=(.*))?$/.exec(h);
+    if (t) { VIEW = 'tasks'; if (t[1]) { try { me = decodeURIComponent(t[1]).slice(0, 60); } catch (x) {} } return true; }
+    if (h === '#screens' || h === '#register') { VIEW = 'screens'; return true; }
+    return false;
+  };
   /* the address of the Map or Tags typed while here */
   addEventListener('hashchange', () => { if (ON && (location.hash === '#map' || location.hash === '#tags')) { const h = location.hash; $(h === '#map' ? 'mapbtn' : 'tagbtn').click(); } });
-  addEventListener('hashchange', () => { if (mine() && !ON) { hist.push([f, s]); show(); } });
+  addEventListener('hashchange', () => { if (mine()) { if (!ON) hist.push([f, s]); show(); } });
   /* opening the address directly: the other layers add journeys on load, so draw after them */
   if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); }
 })();
