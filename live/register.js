@@ -160,8 +160,17 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
 .reg .pop[hidden]{display:none}.reg .pop li{display:flex;align-items:center;gap:4px;padding:5px 12px;cursor:pointer;overflow-wrap:anywhere}.reg .pop li.on,.reg .pop li:hover{background:rgba(127,127,127,.18)}.reg .pop li.sep{border-top:1px solid var(--line);color:var(--mut)}.reg .pop .tick{width:14px;flex:none}.reg .pop .av,.reg .pop .fav{margin:0}
 .reg-w{overflow-x:auto}.reg th{position:relative}.reg table .off{display:none}
 .reg .rz{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;border-right:2px solid var(--line)}.reg .rz:hover,.reg .rz:focus-visible{border-right:3px solid var(--acc);outline:0}
-@media(max-width:900px){.reg table{width:100%!important}.reg thead{display:block}.reg thead tr{display:flex;gap:14px;border:0}.reg thead th{display:none}.reg thead th[data-c="start"],.reg thead th[data-c="due"]{display:block}.reg thead th[data-c].off,.reg .rz{display:none}}
+@media(max-width:900px){.reg table{width:100%!important}.reg table thead{display:block}.reg thead tr{display:flex;gap:14px;border:0}.reg thead th{display:none}.reg thead th[data-c="start"],.reg thead th[data-c="due"]{display:block}.reg thead th[data-c].off,.reg .rz{display:none}}
 .reg td[data-c="stage"] *{white-space:normal;max-width:100%}.reg td[data-c="more"]{padding-left:4px;padding-right:4px}
+.reg-b{position:sticky;bottom:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 -4px 18px rgba(0,0,0,.14);padding:8px 10px;margin:8px 0 0}.reg-b button{font:inherit;font-size:13px;padding:4px 10px}
+.reg tbody input,.reg tbody select,.reg tbody button,.reg tbody a{scroll-margin-bottom:190px}
+.reg tr.sel td{background:rgba(127,127,127,.12)}.reg input[type=checkbox]{width:16px;height:16px;margin:0;vertical-align:-3px;cursor:pointer}.reg tr.j th label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+@media(max-width:900px){.reg thead th[data-c="sel"]{display:block}.reg thead th[data-c="sel"]::after{content:' Select all'}}
+.reg button.every{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.reg button.every[hidden]{display:none}
+.reg .faces{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.reg .faces .av{margin:0}.reg td[data-c="tasks"] .late{display:table;margin:2px 0}.reg td[data-c="tasks"] button{display:block;margin-top:4px}
+.reg tr.t td{background:var(--bg);padding:6px 8px 10px}.reg .tk{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,190px) minmax(0,140px) 135px 135px auto;gap:8px;align-items:center;padding:3px 0;border-top:1px solid var(--line)}
+.reg .tk.h{border-top:0;color:var(--mut);font-size:12px}.reg .tk.h b{font-weight:500}.reg .tk i{display:none;font-style:normal;color:var(--mut)}.reg .tk .pick{display:flex;align-items:center;min-width:0}.reg .tk select{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 4px;width:100%;min-width:0}
+@media(max-width:1000px){.reg .tk{display:flex;flex-wrap:wrap}.reg .tk.h{display:none}.reg .tk>b{width:100%}.reg .tk i{display:inline}.reg .tk .pick{min-width:150px}.reg .tk select{width:auto}}
 .reg th button.sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.reg th[aria-sort] button.sort{color:var(--ink);font-weight:600}
 .reg .late{display:inline-block;color:#fff;background:#c0392b;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;white-space:nowrap}
 .reg input[type=date]{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:100%;min-width:0}.reg label.dt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);min-width:0}.reg label.dt[hidden],.reg-b [hidden]{display:none}
@@ -187,7 +196,8 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   const keep = (k, part) => { VIEWS[k] = Object.assign({}, VIEWS[k], part); try { localStorage.setItem('lumion-view', JSON.stringify(VIEWS)); } catch (x) {} };
 
   const noFilter = () => ({ q: '', j: [], k: [], p: [], s: [], who: [], role: [], st: [], pl: [], due: [], start: [], open: false, gap: false });
-  const F = noFilter(), shown = new Set();
+  const F = noFilter(), shown = new Set(), openTasks = new Set(), picked = new Set();
+  let lastPick = '', typed_ = 0;
   /* the viewer's last filters come back; the search text does not */
   { const f = viewOf('screens').f; if (f) Object.keys(F).forEach(k => { if (Array.isArray(F[k])) F[k] = strings(f[k]); else if (k !== 'q') F[k] = f[k] === true; }); }
   const keepF = () => keep('screens', { f: Object.assign({}, F, { q: '' }) });
@@ -262,6 +272,26 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   const bubble = n => '<span class="av" aria-hidden="true"' + (n ? ' style="background:' + colorOf(n) + '">' + e(Array.from(n)[0].toUpperCase()) : '>') + '</span>';
   const person = n => n ? '<span class="who">' + bubble(n) + e(n) + '</span>' : '<span class="todo">to assign</span>';
   const partLine = (r, k, l) => r.st[k] === 'na' ? l + ': not needed' : l + ': ' + person(r.roles[k]) + (r.st[k] ? ' <span class="pr">' + stLabel(r.st[k]) + '</span>' : '');
+  /* a screen's tasks: the sign-off and each part, one line each, with its own owner, status and dates */
+  const roleKeys = r => ROLES.filter(([k]) => k === 'signoff' || used(r, k) || dtOf(r, k).s || dtOf(r, k).d);
+  function taskSummary(r) {
+    const ks = ROLES.map(([k]) => k).filter(k => hasTask(r, k)), done = ks.filter(k => taskDone(r, k)).length, over = ks.filter(k => late(r, k)).length;
+    const who = uniq(ks.map(k => r.roles[k]).filter(Boolean));
+    return (ks.length ? '<b>' + ks.length + (ks.length === 1 ? ' task' : ' tasks') + '</b> · ' + done + ' done' : '<span class="todo">No one assigned</span>') +
+      (who.length ? '<span class="faces" role="img" aria-label="Owners: ' + e(who.join(', ')) + '" title="' + e(who.join(', ')) + '">' + who.slice(0, 6).map(bubble).join('') + (who.length > 6 ? '+' + (who.length - 6) : '') + '</span>' : '') + (over ? '<span class="late">' + over + ' overdue</span>' : '');
+  }
+  function taskList(r, all) {
+    const dis = loaded ? '' : ' disabled';
+    const line = ([k, l]) => {
+      const name = k === 'signoff' ? 'Sign off' : l, when = dtOf(r, k);
+      const owner = canEdit ? '<span class="pick">' + bubble(r.roles[k]) + '<select data-role="' + k + '" data-id="' + e(r.id) + '" aria-label="' + e(name + ' owner on ' + r.code) + '"' + dis + '>' + opt('', 'To assign', r.roles[k]) + everyone(all).map(n => opt(n, n, r.roles[k])).join('') + '</select></span>' : '<span>' + person(r.roles[k]) + '</span>';
+      const state = k === 'signoff' ? '<span>' + (ready(r) ? 'Ready to sign off' : '<small>Waiting for its parts</small>') + '</span>' :
+        canEdit ? '<select data-st="' + k + '" data-id="' + e(r.id) + '" aria-label="' + e(name + ' status on ' + r.code) + '"' + dis + '>' + STATUS.map(([v, t]) => opt(v, t, r.st[k])).join('') + '</select>' : '<span>' + e(stLabel(r.st[k])) + '</span>';
+      const day = (f, word) => canEdit ? '<label class="dt"><i>' + word + '</i> ' + dateInput(r, k, f, name) + '</label>' : '<span><i>' + word + '</i> ' + e(fmtDay(when[f]) || 'no date') + '</span>';
+      return '<div class="tk"><b>' + e(name) + '</b>' + owner + state + day('s', 'Start') + day('d', 'Due') + '<span>' + (late(r, k) ? lateMark : '') + '</span></div>';
+    };
+    return '<div class="tasks" data-row="' + e(r.code) + '"><div class="tk h" aria-hidden="true"><b>Task</b><span>Owner</span><span>Status</span><span>Start</span><span>Due</span><span></span></div>' + roleKeys(r).map(line).join('') + '</div>';
+  }
   function roleBlock(r, all) {
     const dis = loaded ? '' : ' disabled';
     const twins = all.filter(y => y.id === r.id && y.code !== r.code).map(y => y.code);
@@ -399,19 +429,21 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     const roleName = k => (ROLES.find(x => x[0] === k) || [, ''])[1];
     list.forEach(r => {
       n++;
-      if (!sort && r.journey !== j) { j = r.journey; h += '<tr class="j"><th colspan="9">' + e(j) + '</th></tr>'; }
+      if (!sort && r.journey !== j) { j = r.journey; h += '<tr class="j"><th colspan="9">' + (canEdit ? '<label><input type="checkbox" data-selj="' + e(j) + '"' + (list.filter(y => y.journey === j).every(y => picked.has(y.id)) ? ' checked' : '') + '> ' + e(j) + '</label>' : e(j)) + '</th></tr>'; }
       const when = screenDates(r);
       const goes = r.goes.length ? r.goes.map(x => link(x)).join(' ') : r.next ? link(r.next) + ' <small>next step, no click area</small>' : '<small>end of journey</small>';
       const ev = r.events.length ? r.events.map(v => '<div>' + e(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">from screen notes</span>' : '') : '<small>none named</small>';
-      const open = shown.has(r.code);
-      h += '<tr><td data-c="screen">' + link(r, true) + '<small>' + e(r.source) + (sort ? ' · ' + e(r.journey) : '') + '</small></td>' +
+      const open = shown.has(r.code), tk = openTasks.has(r.code) && !viewOf('screens').off.includes('tasks');
+      h += '<tr' + (picked.has(r.id) ? ' class="sel"' : '') + '>' + (canEdit ? '<td data-c="sel"><input type="checkbox" data-sel="' + e(r.id) + '" data-code="' + e(r.code) + '" aria-label="Select ' + e(r.code + ' ' + r.name) + '"' + (picked.has(r.id) ? ' checked' : '') + '></td>' : '') + '<td data-c="screen">' + link(r, true) + '<small>' + e(r.source) + (sort ? ' · ' + e(r.journey) : '') + '</small></td>' +
         '<td data-c="platform" data-l="Platform">' + (canEdit ? '<span class="pick">' + favicon(r.platform) + '<select class="plat" data-pl="1" data-id="' + e(r.id) + '" aria-label="Platform for ' + e(r.code) + '"' + (loaded ? '' : ' disabled') + '>' + PLATFORMS.map(([v, t]) => opt(v, t, r.platform)).join('') + '</select></span>' : (r.platform ? favicon(r.platform) + e(platLabel(r.platform)) : '<span class="todo">to decide</span>')) + '</td>' +
         '<td data-c="stage" data-l="Stage">' + TAGS.chip('p', r.p).replace(/^/, '<span class="tgrow">') + '</span><small>' + e(r.stage) + '</small></td>' +
         '<td data-c="goes" data-l="Goes to">' + goes + '</td><td data-c="events" data-l="Events">' + ev + '</td>' +
-        '<td data-c="owner" data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small>' + PARTS.filter(([k]) => used(r, k)).map(([k, l]) => '<small>' + partLine(r, k, e(l)) + '</small>').join('') + '</td>' +
+        '<td data-c="owner" data-l="Owner"><b>' + e(r.team || 'to assign') + '</b><small>Screen owner: ' + person(r.roles.signoff) + '</small></td>' +
+        '<td data-c="tasks" data-l="Tasks">' + taskSummary(r) + '<button type="button" data-tk="' + e(r.code) + '" aria-expanded="' + tk + '" aria-label="' + (tk ? 'Hide' : 'Show') + ' tasks on ' + e(r.code) + '">' + (tk ? '▾ Hide tasks' : '▸ Show tasks') + '</button></td>' +
         '<td data-c="start" data-l="Start">' + (when.s ? fmtDay(when.s) + '<small>' + e(roleName(when.sk)) + '</small>' : '') + '</td>' +
         '<td data-c="due" data-l="Due">' + (when.d ? fmtDay(when.d) + '<small>' + e(roleName(when.dk)) + '</small>' : '') + (when.late ? lateMark : '') + '</td>' +
         '<td data-c="more"><button type="button" aria-expanded="' + open + '" data-d="' + e(r.code) + '">' + (open ? 'Hide' : 'Details') + '</button>' + (r.questions.length ? '<small>' + r.questions.length + ' open</small>' : '') + '</td></tr>' +
+        (tk ? '<tr class="t"><td colspan="10">' + taskList(r, all) + '</td></tr>' : '') +
         (open ? '<tr class="d"><td colspan="9">' + roleBlock(r, all) + detail(r) + '</td></tr>' : '');
     });
     return { h: h || '<tr><td colspan="9">No screen matches.</td></tr>', n };
@@ -567,7 +599,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     const set = (i, n) => { px[i] = Math.max(60, Math.min(900, Math.round(n))); apply(); };
     ths.forEach((th, i) => {
       const old = th.querySelector('.rz'); if (old) old.remove();
-      if (th.dataset.c === 'more') return;
+      if (th.dataset.c === 'more' || th.dataset.c === 'sel') return;
       const h = document.createElement('span');
       h.className = 'rz'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-label', 'Resize ' + th.textContent + ' column');
       h.title = 'Drag to resize. Double-click to reset the widths.';
@@ -782,18 +814,20 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       '<p><b>Added people:</b> <span data-l="people"></span> <input type="text" data-m="person" placeholder="Name" aria-label="Name of a new person" maxlength="60"> <button type="button" data-madd="person">Add person</button></p>' +
       '<p><b>Added responsibilities:</b> <span data-l="parts"></span> <input type="text" data-m="part" placeholder="For example Legal" aria-label="Name of a new responsibility" maxlength="40"> <button type="button" data-madd="part">Add responsibility</button></p>' +
       '<p class="reg-msg mut" aria-live="polite"></p></details>' +
-      '<div class="reg-f"><input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search rows" value="' + e(F.q) + '"><span class="pills"></span><span class="reg-n" aria-live="polite"></span></div>' +
-      '<div class="reg-b" hidden><b></b><select data-b="role" aria-label="Role to assign">' + ROLES.map(([k, l]) => '<option value="' + k + '">' + l + '</option>').join('') + '<option value="platform">Platform</option></select>' +
-      '<select data-b="plat" aria-label="Platform to assign" hidden>' + PLATFORMS.map(([v, t]) => opt(v, t, '')).join('') + '</select>' +
-      '<input type="text" data-b="name" list="reg-people" placeholder="Person" aria-label="Person to assign" maxlength="60"><datalist id="reg-people"></datalist>' +
+      '<div class="reg-f"><input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search rows" value="' + e(F.q) + '"><span class="pills"></span><span class="reg-n" aria-live="polite"></span><button type="button" class="every" data-all-tasks></button></div>' +
+      '<p class="reg-s" aria-live="polite"></p>' +
+      '<div class="reg-w"><table><colgroup></colgroup><thead></thead><tbody></tbody></table></div>' +
+      '<div class="reg-b" hidden role="region" aria-label="Change the selected screens"><b aria-live="polite"></b><select data-b="role" aria-label="What to change">' + ROLES.map(([k, l]) => '<option value="' + k + '">' + l + '</option>').join('') + '<option value="platform">Platform</option></select>' +
+      '<select data-b="plat" aria-label="Platform to set" hidden><option value="keep">Choose platform</option>' + PLATFORMS.map(([v, t]) => opt(v, t, 'keep')).join('') + '</select>' +
+      '<input type="text" data-b="name" list="reg-people" placeholder="Owner" aria-label="Owner to set" maxlength="60"><datalist id="reg-people"></datalist>' +
+      '<select data-b="st" aria-label="Status to set" hidden><option value="keep">Status: no change</option>' + STATUS.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select>' +
       '<label class="dt">Start <input type="date" data-b="s" min="2000-01-01" max="2099-12-31" aria-label="Start date to set"></label><label class="dt">Due <input type="date" data-b="d" min="2000-01-01" max="2099-12-31" aria-label="Due date to set"></label>' +
-      '<button type="button" data-bulk="set">Set</button><button type="button" data-bulk="reset">Default owner</button><button type="button" data-bulk="nodates">Clear dates</button></div><p class="reg-s" aria-live="polite"></p>' +
-      '<div class="reg-w"><table><colgroup></colgroup><thead></thead><tbody></tbody></table></div></div>';
+      '<button type="button" data-bulk="set">Apply</button><button type="button" data-bulk="reset">Default owner</button><button type="button" data-bulk="nodates">Clear dates</button><button type="button" data-none>Clear selection</button></div></div>';
     const root = $('panel').querySelector('.reg'), tb = root.querySelector('tbody');
     const table = root.querySelector('table'), thead = table.querySelector('thead');
-    const COLS = [['platform', 'Platform'], ['stage', 'Stage and purpose'], ['goes', 'Goes to'], ['events', 'Events'], ['owner', 'Owner'], ['start', 'Start'], ['due', 'Due']];
-    const WIDTHS = { screen: 14, platform: 14, stage: 10, goes: 11, events: 15, owner: 16, start: 7, due: 8, more: 7 };
-    const head = () => '<tr><th data-c="screen">Screen</th>' + COLS.map(([c, l]) => c === 'start' || c === 'due' ? sortHead('screens', c, l) : '<th data-c="' + c + '">' + l + '</th>').join('') + '<th data-c="more"></th></tr>';
+    const COLS = [['platform', 'Platform'], ['stage', 'Stage and purpose'], ['goes', 'Goes to'], ['events', 'Events'], ['owner', 'Owner'], ['tasks', 'Tasks'], ['start', 'Start'], ['due', 'Due']];
+    const WIDTHS = { sel: 3, screen: 13, platform: 13, stage: 9, goes: 10, events: 14, owner: 11, tasks: 13, start: 7, due: 8, more: 7 };
+    const head = () => '<tr>' + (canEdit ? '<th data-c="sel"><input type="checkbox" data-selall aria-label="Select all shown screens"></th>' : '') + '<th data-c="screen">Screen</th>' + COLS.map(([c, l]) => c === 'start' || c === 'due' ? sortHead('screens', c, l) : '<th data-c="' + c + '">' + l + '</th>').join('') + '<th data-c="more"></th></tr>';
     const fb = filterBar(root, root.querySelector('.pills'), {
       defs: () => [
         { k: 'j', label: 'Journey', none: 'any', options: () => uniq(all.map(r => r.journey)).map(v => [v, v]) },
@@ -810,7 +844,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
         { k: 'gap', label: 'Owner missing', toggle: true }
       ],
       get: k => F[k], set: (k, v) => { F[k] = v; },
-      changed: () => { disarm(); keepF(); fill(); },
+      changed: () => { lastPick = ''; disarm(); keepF(); fill(); },
       columns: () => colApi('screens', COLS, () => fill())
     });
     const bar = root.querySelector('.reg-b'), labels = {};
@@ -822,22 +856,29 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       /* keep focus, typed names and picked roles where they are while the rows are rebuilt */
       const ctl = 'a[href],button,input,select';
       const at = document.activeElement && tb.contains(document.activeElement) ? document.activeElement : null;
-      const rowOf = el => { const x = el.closest('[data-row]'); if (x) return x.dataset.row; let t = el.closest('tr'); if (t && t.classList.contains('d')) t = t.previousElementSibling; const d = t && t.querySelector('[data-d]'); return d && d.dataset.d; };
-      const trsOf = code => { const d = tb.querySelector('[data-d="' + CSS.escape(code) + '"]'); if (!d) return []; const t = d.closest('tr'), n = t.nextElementSibling; return n && n.classList.contains('d') ? [t, n] : [t]; };
+      const rowOf = el => { const x = el.closest('[data-row]'); if (x) return x.dataset.row; let t = el.closest('tr'); while (t && (t.classList.contains('d') || t.classList.contains('t'))) t = t.previousElementSibling; const d = t && t.querySelector('[data-d]'); return d && d.dataset.d; };
+      const trsOf = code => { const d = tb.querySelector('[data-d="' + CSS.escape(code) + '"]'); if (!d) return []; const list = [d.closest('tr')]; let n = list[0].nextElementSibling; while (n && (n.classList.contains('d') || n.classList.contains('t'))) { list.push(n); n = n.nextElementSibling; } return list; };
       const inRow = code => trsOf(code).flatMap(t => [...t.querySelectorAll(ctl)]);
       const code = at && rowOf(at), idx = code ? inRow(code).indexOf(at) : -1;
-      const sig = el => [el.tagName, el.tagName === 'SELECT' || el.type === 'date' ? '' : el.value, el.getAttribute('data-role'), el.getAttribute('data-st'), el.getAttribute('data-pl'), el.getAttribute('data-dt'), el.getAttribute('data-dk'), el.getAttribute('href')].join('|'), was = at && sig(at);
+      const sig = el => [el.tagName, el.tagName === 'SELECT' || el.type === 'date' ? '' : el.value, el.getAttribute('data-role'), el.getAttribute('data-st'), el.getAttribute('data-pl'), el.getAttribute('data-dt'), el.getAttribute('data-dk'), el.getAttribute('data-tk'), el.getAttribute('data-sel'), el.getAttribute('href')].join('|'), was = at && sig(at);
       const caret = at && at.type === 'text' ? [at.selectionStart, at.selectionEnd] : null;
       const typed = [...tb.querySelectorAll('.roles[data-row]')].map(x => [x.dataset.row, x.querySelector('input[data-new]').value, x.querySelector('select[data-newrole]').value]);
       /* a saved filter may name someone who only appears once the saved lists have loaded */
       if (loaded) { F.role = F.role.filter(v => ROLES.some(([k]) => k === v)); F.who = F.who.filter(n => everyone(all).includes(n)); }
+      const onHead = thead.contains(document.activeElement) && document.activeElement.hasAttribute('data-selall');
+      const onJ = document.activeElement && tb.contains(document.activeElement) ? document.activeElement.dataset.selj : undefined;
       thead.innerHTML = head();
-      const b = body(all); tb.innerHTML = b.h; columns(table, 'screens', WIDTHS); fb.render(); root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens';
+      { const codes = all.filter(match).map(r => r.code), b2 = root.querySelector('[data-all-tasks]'); b2.textContent = codes.length && codes.every(c => openTasks.has(c)) ? 'Hide all tasks' : 'Show all tasks'; b2.hidden = !codes.length || viewOf('screens').off.includes('tasks'); }
+      const b = body(all); tb.innerHTML = b.h; columns(table, 'screens', WIDTHS); fb.render();
+      { const x = onHead ? thead.querySelector('[data-selall]') : onJ !== undefined ? tb.querySelector('[data-selj="' + CSS.escape(onJ) + '"]') : null; if (x) x.focus({ preventScroll: true }); } root.querySelector('.reg-n').textContent = b.n + ' of ' + all.length + ' screens';
       typed.forEach(([c, v, k]) => { const x = tb.querySelector('.roles[data-row="' + CSS.escape(c) + '"]'); if (x) { x.querySelector('input[data-new]').value = v; x.querySelector('select[data-newrole]').value = k; } });
-      if (code) { const list = inRow(code), el = list[idx] && sig(list[idx]) === was ? list[idx] : list.find(x => sig(x) === was) || tb.querySelector('[data-d="' + CSS.escape(code) + '"]'); if (el) { el.focus({ preventScroll: true }); if (caret && el.type === 'text') el.setSelectionRange(caret[0], caret[1]); }
+      if (code) { const list = inRow(code), el = list[idx] && sig(list[idx]) === was ? list[idx] : list.find(x => sig(x) === was) || (at.closest('.tasks') && tb.querySelector('[data-tk="' + CSS.escape(code) + '"]')) || tb.querySelector('[data-d="' + CSS.escape(code) + '"]'); if (el) { el.focus({ preventScroll: true }); if (caret && el.type === 'text') el.setSelectionRange(caret[0], caret[1]); }
         else (root.querySelector('[data-key="add"]') || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); /* the row left the filtered list */ }
-      bar.hidden = !canEdit; bar.querySelector('b').textContent = 'Assign on the ' + uniq(all.filter(match).map(r => r.id)).length + ' screens shown:';
-      bar.querySelectorAll('select,input,button').forEach(x => { x.disabled = !loaded || !b.n; });
+      const visible = uniq(all.filter(match).map(r => r.id)), chosen = visible.filter(id => picked.has(id)), away = picked.size - chosen.length;
+      bar.hidden = !canEdit || !picked.size; bar.querySelector('b').textContent = chosen.length + (chosen.length === 1 ? ' screen' : ' screens') + ' selected' + (away ? ' (' + away + ' more hidden by the filters stay unchanged)' : '');
+      bar.querySelectorAll('select,input,button').forEach(x => { x.disabled = !x.hasAttribute('data-none') && (!loaded || !chosen.length); });
+      const every = thead.querySelector('[data-selall]'); if (every) { every.checked = !!visible.length && chosen.length === visible.length; every.indeterminate = chosen.length > 0 && chosen.length < visible.length; }
+      tb.querySelectorAll('[data-selj]').forEach(x => { const ids = all.filter(match).filter(r => r.journey === x.dataset.selj).map(r => r.id); x.indeterminate = !x.checked && ids.some(id => picked.has(id)); });
       root.querySelector('#reg-people').innerHTML = everyone(all).map(n => '<option value="' + e(n) + '">').join('');
       root.querySelector('.reg-s').textContent = status();
       const L = lists(), m = root.querySelector('.reg-m'), chip = (kind, key, label) => '<span class="chip">' + (kind === 'person' ? bubble(label) : '') + e(label) + ' <button type="button" data-mdel="' + kind + '" data-key="' + e(key) + '" aria-label="Remove ' + e(label) + '"' + (loaded ? '' : ' disabled') + '>×</button></span>';
@@ -855,18 +896,22 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     let due = 0; /* many writes in a row redraw once */
     redraw = () => { if (!due) due = setTimeout(() => { due = 0; if (ON && root.isConnected) fill(); }, 50); };
     bar.addEventListener('click', ev => {
+      if (ev.target.closest('[data-none]')) { picked.clear(); lastPick = ''; disarm(); fill(); const h = thead.querySelector('[data-selall]'); if (h) h.focus(); return; }
       const x = ev.target.closest('[data-bulk]'); if (!x || !loaded || !canEdit) return;
+      const state = bar.querySelector('[data-b="st"]').value;
       const what = x.dataset.bulk, role = bar.querySelector('[data-b="role"]').value, name = bar.querySelector('[data-b="name"]').value.trim();
       const plat = bar.querySelector('[data-b="plat"]').value;
       const from = bar.querySelector('[data-b="s"]').value, due = bar.querySelector('[data-b="d"]').value;
-      if (what === 'set' && role !== 'platform' && !name && !isDay(from) && !isDay(due)) { bar.querySelector('[data-b="name"]').focus(); return; }
+      if (what === 'set' && role !== 'platform' && !name && !isDay(from) && !isDay(due) && (state === 'keep' || role === 'signoff')) { bar.querySelector('[data-b="name"]').focus(); return; }
       if (what === 'nodates' && role === 'platform') return;
-      const shownRows = all.filter(match), ids = uniq(shownRows.map(r => r.id));
+      if (what === 'set' && role === 'platform' && plat === 'keep') { bar.querySelector('[data-b="plat"]').focus(); return; }
+      const shownRows = all.filter(match).filter(r => picked.has(r.id)), ids = uniq(shownRows.map(r => r.id));
       if (ev.detail > 1) return; /* a double-click is not a confirmation */
       /* a change to many screens takes a second click */
-      const sure = [shownRows.length, role, name, from, due].join('|');
-      const dates = what === 'set' && role !== 'platform' ? [isDay(from) && 'start ' + fmtDay(from), isDay(due) && 'due ' + fmtDay(due)].filter(Boolean).join(', ') : '';
-      if (x.dataset.sure !== sure) { disarm(); x.dataset.sure = sure; x.textContent = 'Click again: ' + labels[what].toLowerCase() + (dates ? ' (' + dates + ')' : '') + ' on ' + ids.length + (ids.length < shownRows.length ? ' (some repeat across journeys)' : ''); return; }
+      if (!ids.length) return;
+      const sure = [ids.join(), role, name, from, due, plat, state].join('|');
+      const dates = what === 'set' && role !== 'platform' ? [name, state !== 'keep' && role !== 'signoff' && stLabel(state), isDay(from) && 'start ' + fmtDay(from), isDay(due) && 'due ' + fmtDay(due)].filter(Boolean).join(', ') : '';
+      if (x.dataset.sure !== sure) { disarm(); x.dataset.sure = sure; x.textContent = 'Click again: ' + labels[what].toLowerCase() + ' ' + (role === 'platform' ? 'platform' + (what === 'set' ? ' (' + platLabel(plat) + ')' : '') : (ROLES.find(y => y[0] === role) || [, role])[1] + (dates ? ' (' + dates + ')' : '')) + ' on ' + ids.length + (ids.length < shownRows.length ? ' (some repeat across journeys)' : ''); return; }
       disarm();
       ids.forEach(id => {
         const r = shownRows.find(y => y.id === id), own = ownOf(id);
@@ -876,12 +921,13 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
         if (what === 'nodates') next = withDate(withDate(own, role, 's', ''), role, 'd', '');
         else {
           if (name) next = withRole(next, r, role, name);
+          if (state !== 'keep' && role !== 'signoff') next = withStatus(next, role, state);
           if (isDay(from)) next = withDate(next, role, 's', from);
           if (isDay(due)) next = withDate(next, role, 'd', due);
         }
         if (JSON.stringify(next) !== JSON.stringify(own)) save(id, next);
       });
-      if (what === 'set') bar.querySelectorAll('input[type=date]').forEach(i => { i.value = ''; });
+      if (what === 'set') { bar.querySelectorAll('input[type=date]').forEach(i => { i.value = ''; }); bar.querySelector('[data-b="name"]').value = ''; bar.querySelector('[data-b="st"]').value = 'keep'; }
       fill();
     });
     const panel = root.querySelector('.reg-m');
@@ -914,18 +960,36 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       fill(); panel.querySelector('[data-m="' + del.dataset.mdel + '"]').focus();
     });
     panel.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.repeat && ev.target.dataset.m) { ev.preventDefault(); addTo(ev.target.dataset.m); } });
-    bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; bar.querySelectorAll('.dt, [data-bulk="nodates"]').forEach(x => { x.hidden = pl; }); disarm(); });
+    bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="st"]').hidden = pl || bar.querySelector('[data-b="role"]').value === 'signoff'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; bar.querySelectorAll('.dt, [data-bulk="nodates"]').forEach(x => { x.hidden = pl; }); disarm(); });
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
     root.addEventListener('mouseover', over); root.addEventListener('focusin', over);
     root.addEventListener('mouseout', out); root.addEventListener('focusout', out);
-    root.addEventListener('input', ev => { if (ev.target.dataset.f !== 'q') return; disarm(); F.q = ev.target.value; fill(); });
+    root.addEventListener('input', ev => { if (ev.target.dataset.f !== 'q') return; disarm(); F.q = ev.target.value; clearTimeout(typed_); typed_ = setTimeout(() => { if (ON && root.isConnected) fill(); }, 150); });
     wireRoles(root, () => all, fill);
+    root.addEventListener('change', ev => {
+      const c = ev.target, set = (ids, on) => ids.forEach(id => on ? picked.add(id) : picked.delete(id));
+      if (c.hasAttribute('data-sel')) set([c.dataset.sel], c.checked);
+      else if (c.hasAttribute('data-selall')) set(all.filter(match).map(r => r.id), c.checked);
+      else if (c.hasAttribute('data-selj')) set(all.filter(match).filter(r => r.journey === c.dataset.selj).map(r => r.id), c.checked);
+      else return;
+      disarm(); fill();
+    });
+    /* shift-click ticks everything between the last box and this one */
+    tb.addEventListener('click', ev => {
+      const c = ev.target; if (!c.hasAttribute || !c.hasAttribute('data-sel')) return;
+      const boxes = [...tb.querySelectorAll('[data-sel]')], a = boxes.findIndex(x => x.dataset.code === lastPick), z = boxes.indexOf(c);
+      if (ev.shiftKey && a >= 0) boxes.slice(Math.min(a, z), Math.max(a, z) + 1).forEach(x => c.checked ? picked.add(x.dataset.sel) : picked.delete(x.dataset.sel));
+      lastPick = c.dataset.code;
+    });
     root.addEventListener('keydown', ev => {
       ev.stopPropagation(); /* arrow keys must not turn screens while filtering */
       if (ev.key === 'Enter' && !ev.repeat && ev.target.dataset.b === 'name') { ev.preventDefault(); bar.querySelector('[data-bulk="set"]').click(); }
     });
     root.addEventListener('click', ev => {
+      const tk = ev.target.closest('[data-tk]'), every = ev.target.closest('[data-all-tasks]');
+      if (tk) { const c = tk.dataset.tk; openTasks.has(c) ? openTasks.delete(c) : openTasks.add(c); fill(); tb.querySelector('[data-tk="' + CSS.escape(c) + '"]').focus(); }
+      if (every) { const codes = all.filter(match).map(r => r.code), shut = codes.every(c => openTasks.has(c)); codes.forEach(c => shut ? openTasks.delete(c) : openTasks.add(c)); fill(); }
       const d = ev.target.closest('[data-d]'), a = ev.target.closest('a[data-go]'), so = ev.target.closest('[data-sort]');
       if (so) { sortBy('screens', so.dataset.sort); fill(); root.querySelector('[data-sort="' + so.dataset.sort + '"]').focus(); }
       if (d) { const c = d.dataset.d; shown.has(c) ? shown.delete(c) : shown.add(c); fill(); tb.querySelector('[data-d="' + c + '"]').focus(); }
