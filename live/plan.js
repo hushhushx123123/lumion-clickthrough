@@ -7,7 +7,7 @@
   const { e, uniq, person, bubble, opt } = U;
   const across = ((window.QDATA || {}).across || []).filter(x => x.work);
   const LETTERS = [['', '–'], ['R', 'R'], ['A', 'A'], ['A,R', 'A, R'], ['C', 'C'], ['I', 'I']];
-  const DEST = ['GA4', 'HubSpot', 'Mixpanel', 'Lumion'];
+  const DEST = ['GA4', 'HubSpot', 'Mixpanel'];
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   const saved = doc => obj(obj(U.docs('settings/')[doc]).rows);
 
@@ -147,6 +147,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       if (b.dataset.save) {
         const k = edit.key, v = find(k), now = {}; ['e', 'when', 'send', 'to'].forEach(f => { now[f] = String(edit[f]).trim(); });
         /* saving without a change writes nothing, so a proposed name stays proposed; an empty name is not saved */
+        if (!now.e && !k.startsWith('n-')) { const x = focusEd(); if (x) x.focus(); return; }
         if (!now.e && k.startsWith('n-')) writeEvent(k, null); else if (now.e && (!v || ['e', 'when', 'send', 'to'].some(f => now[f] !== v[f]))) writeEvent(k, Object.assign(now, { e: [now.e] }));
         delete drafts[k];
         edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); return;
