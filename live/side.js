@@ -48,11 +48,34 @@
     end.insertAdjacentHTML('afterend', '<div class="tagpick">' + pick('tp', 'Purpose', T.purposes, t.p) + pick('ts', 'Source', T.sources, t.s) + '</div><p class="tagmsg" aria-live="polite">' + e(U.status()) + '</p>');
   }
 
+  /* Events in "Data collected" come from the Event tracking table (with the owner's saved changes), so the two cannot differ.
+     Only screens of Free trial · proposed; hand-written rows about other data stay. */
+  function events() {
+    const fl = D.flows[f], step = fl && fl.steps[s], head = heads().find(h => nameOf(h).startsWith('Data collected'));
+    if (!head || !step || fl.group !== U.GROUP || !window.PLAN || head.dataset.ev) return;
+    const row = U.rows().find(r => r.id === step.id); if (!row) return;
+    head.dataset.ev = '1';
+    const mine = window.PLAN.rows().filter(v => v.codes.includes(row.code)), has = n => mine.some(v => v.e === n);
+    const fields = [];
+    for (let n = head.nextElementSibling; n && n.tagName !== 'H4'; n = n.nextElementSibling) if (n.classList.contains('field')) fields.push(n);
+    let left = 0;
+    fields.forEach(x => {
+      const label = x.firstChild ? x.firstChild.textContent : '', to = x.querySelector('span');
+      if (/^Events?:/.test(label) || /^(Page views|Button clicks|Plan clicked)/.test(label)) { x.remove(); return; }
+      if (to) to.textContent = to.textContent.replace(/^Product telemetry( \(to be set up\))?/, 'Mixpanel').replace(/product telemetry/, 'Mixpanel');
+      left++;
+    });
+    const html = mine.map(v => '<div class="field">Event: ' + e(v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
+      '<span>' + e(v.to || 'destination to define') + '</span></div>').join('');
+    let end = head; while (end.nextElementSibling && end.nextElementSibling.tagName !== 'H4') end = end.nextElementSibling;
+    end.insertAdjacentHTML('afterend', html || (left ? '' : '<div class="field">No event is tracked on this screen.</div>'));
+  }
+
   function decorate() {
     const title = side.querySelector(':scope>h2'); if (!title || !heads().length) return;
     heads().forEach(h => { if (!h.querySelector(':scope>button')) { const b = document.createElement('button'); b.type = 'button'; b.textContent = h.textContent; h.textContent = ''; h.appendChild(b); } });
     if (!side.querySelector('.sec-all')) title.insertAdjacentHTML('afterend', '<button type="button" class="sec-all"></button>');
-    picker(); paint();
+    events(); picker(); paint();
   }
 
   side.addEventListener('click', ev => {
