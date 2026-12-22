@@ -32,10 +32,10 @@
   function search(raw) {
     const q = norm(raw);
     if (!q) return [];
-    const words = q.split(/\s+/), found = [];
+    const words = q.split(/\s+/), typed = raw.toLowerCase().trim(), found = [];
     screens().forEach((x, order) => {
       const code = norm(x.code), name = x.name.toLowerCase(), all = [name, x.journey.toLowerCase(), x.group.toLowerCase(), x.id.toLowerCase(), code].join(' ');
-      const rank = code === q || x.id.toLowerCase() === q ? 0 : code.startsWith(q) ? 1 : name.startsWith(q) ? 2 :
+      const rank = code === q || x.id.toLowerCase() === q ? 0 : code.startsWith(q) || x.code.toLowerCase().startsWith(typed.replace(/\s+/, '-')) ? 1 : name.startsWith(q) || name.includes(typed) ? 2 :
         words.every(w => name.includes(w)) ? 3 : words.every(w => all.includes(w)) ? 4 : -1;
       if (rank >= 0) found.push(Object.assign(x, { rank, order }));
     });
@@ -64,15 +64,22 @@
       list.appendChild(p);
     }
     list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    /* keep the list inside the window */
+    list.style.left = '0px';
+    list.style.left = Math.min(0, document.documentElement.clientWidth - 12 - list.getBoundingClientRect().right) + 'px';
     const on = list.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   }
-  function open(x) { close(); input.value = ''; input.blur(); go(x.fi, x.si); }
+  function open(x) {
+    close(); input.value = ''; input.blur();
+    if (MAPON) { hist.push(['map', mapView()]); go(x.fi, x.si, false); } else go(x.fi, x.si); /* Back returns to the map */
+  }
   const update = () => { if (!input.value.trim()) return close(); hits = search(input.value); at = 0; paint(); };
   input.addEventListener('input', update);
-  input.addEventListener('focus', update);
-  input.addEventListener('blur', close);
+  input.addEventListener('focus', () => { if (list.hidden) update(); });
+  /* Tab may move into the results; they close when focus leaves the search altogether */
+  box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) close(); });
+  box.addEventListener('keydown', e => e.stopPropagation()); /* arrow keys must not turn the screens while searching */
   input.addEventListener('keydown', e => {
-    e.stopPropagation(); /* the arrow keys must not turn the screens while typing */
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const n = Math.min(hits.length, 30);
@@ -99,6 +106,7 @@
   }
   btn.onclick = () => {
     const id = current().id;
+    window.mapShowAll(); /* a filter left on would fade the screen we are about to show */
     document.getElementById('mapbtn').click();
     /* the map fits itself on the next frame, so move to the screen after that */
     requestAnimationFrame(() => requestAnimationFrame(() => window.mapFocus(id)));

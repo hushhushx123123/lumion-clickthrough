@@ -508,7 +508,7 @@ const mb=document.createElement('button');mb.id='mapbtn';mb.textContent='Map';$(
 const W=168,H=152,GX=150,PER=12,LX=190,ROWGAP=64,LANEGAP=70,GH=14;
 const HEAD=/header|logo|^login$|^pricing$|lumion home|^×$|^close$|^back$/i;
 let view={x:20,y:20,k:.6},opt={head:false,gaps:true,goldonly:false,tags:true,fp:'',fs:''},M=null,mapRestore=null;
-window.mapView=()=>({x:view.x,y:view.y,k:view.k,sy:window.scrollY});window.setMapOpt=(p,q)=>{opt.fp=p||'';opt.fs=q||''};
+window.mapView=()=>({x:view.x,y:view.y,k:view.k,sy:window.scrollY});window.mapShowAll=()=>{opt.fp='';opt.fs='';opt.goldonly=false};window.setMapOpt=(p,q)=>{opt.fp=p||'';opt.fs=q||''};
 function build(){
  // Run one hidden screen draw so the clickthrough's own late fixes to links are applied, as they are when someone clicks through
  const of=f,os=s;try{const fi=D.flows.findIndex(x=>x.group===MAP_GROUP);if(fi>=0){f=fi;s=0;drawStep()}}catch(e){}f=of;s=os;
