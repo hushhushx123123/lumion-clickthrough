@@ -5,6 +5,12 @@
 :root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--mut:#656b76;--line:#dfe2e7;--acc:#2563d9;--warn:#8a5a00}
 @media (prefers-color-scheme:dark){:root{--bg:#101114;--card:#191b20;--ink:#eceef2;--mut:#9aa0ab;--line:#2c2f37;--acc:#6e9bff;--warn:#e3b35a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 14px/1.45 'Sohne','Helvetica Neue',Arial,sans-serif}
+header button::before{content:"";display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#home{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%223%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2214%22 y=%223%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%223%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221%22/%3E%3C/svg%3E")}
+#mapbtn{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z%22/%3E%3Cpath d=%22M9 4v14M15 6v14%22/%3E%3C/svg%3E")}
+#tagbtn{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%221.5%22/%3E%3C/svg%3E")}
+#all{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 3l14 7-6 2-2 6z%22/%3E%3C/svg%3E")}
+#copy{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1%22/%3E%3Cpath d=%22M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1%22/%3E%3C/svg%3E")}
 header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
 h1,h2,.bar b{font-family:'Oldschool Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:500}h1{font-size:15px;margin:0 auto 0 0}select,button{font:inherit;font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
 main{display:grid;grid-template-columns:220px minmax(0,1fr) 340px;gap:16px;padding:16px;align-items:start}
@@ -192,12 +198,8 @@ $('all').addEventListener('click',()=>{jrHL=pin});
 function jrCopy(txt,btn){const done=()=>{const o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent='Copied';setTimeout(()=>{btn.textContent=o},1500)};
 const manual=()=>{let i=btn.parentNode.querySelector('.manual');if(!i){i=document.createElement('input');i.className='manual';i.readOnly=true;i.style.cssText='flex:1 1 100%;font:12px monospace;padding:4px';btn.parentNode.appendChild(i)}i.value=txt;i.select()};
 try{navigator.clipboard.writeText(txt).then(done,manual)}catch(e){manual()}}
-{const cb=document.createElement('button');cb.id='copy';cb.textContent='Copy link';$('all').after(cb);cb.onclick=()=>jrCopy(f<0?BASE:BASE+'#'+jrHash(f,s),cb)}
-{const _dh=drawHome;drawHome=function(){_dh();const P=$('panel'),box=document.createElement('div');box.className='share';
-box.innerHTML='<div class="shareh">Share a journey</div><div class="sharep">Each link opens that journey at its cover. Anyone you send it to needs access to this artifact.</div>';
-for(const j of JOURNEYS){if(!j.alias)continue;const r=document.createElement('div');r.className='row';const url=BASE+'#'+j.alias;
-r.innerHTML='<b></b><code></code><button>Copy link</button>';r.querySelector('b').textContent=j.title;r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.appendChild(r)}
-P.insertBefore(box,P.firstChild)}}
+{const cb=document.createElement('button');cb.id='copy';cb.textContent='Copy link';$('all').after(cb);cb.onclick=()=>jrCopy((typeof MAPON!=='undefined'&&MAPON)?BASE+'#map':f<0?BASE:BASE+'#'+jrHash(f,s),cb)}
+/* 22 Dec 2026: the Share a journey panel is gone; links are copied with Copy link in the header */
 /* 16 Dec 2026: Download for Windows goes straight to Create account, which says the download is starting. The Download starts page (new-04) is no longer in the journey */
 {const fl=D.flows.find(x=>x.name==='Trial page to first render');if(fl)fl.steps=fl.steps.filter(s=>s.id!=='new-04');
 for(const id of Object.keys(D.hot)){if(id==='new-04')continue;D.hot[id]=D.hot[id].map(a=>a[4]==='new-04'?[a[0],a[1],a[2],a[3],id==='new-11'?'new-04d':'new-04a',a[5]]:a)}
@@ -668,7 +670,7 @@ function render(){const P=$('panel');P.innerHTML='';const box=document.createEle
   wd.querySelectorAll('.tg[data-k]').forEach(el=>el.classList.toggle('dim',on&&!tagHit(byk[el.dataset.k])));
   const o=tools.querySelector('#mfc');if(o)o.textContent=on?c+' of '+tot+' screens':'';const fp=tools.querySelector('#mfp'),fs=tools.querySelector('#mfs');if(fp)fp.value=opt.fp;if(fs)fs.value=opt.fs};
  tools.querySelector('#mfp').onchange=e=>{opt.fp=e.target.value;render()};tools.querySelector('#mfs').onchange=e=>{opt.fs=e.target.value;render()};tools.querySelector('#mfx').onclick=()=>{opt.fp='';opt.fs='';render()};
- tools.querySelector('#mt').onchange=e=>{opt.tags=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()};
+ tools.querySelector('#mt').onchange=e=>{opt.tags=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;render()};
  applyTF();const fixI=h=>absU(h.replace(/@@(\w+)@@/g,(m,k)=>(window.LIVEIMG||{})[k]||''));let lt=0;
  // Screens are drawn from their live code once you zoom in, so the map always shows the current version of each screen. The saved picture is used when zoomed out
  const syncLive=()=>{cancelAnimationFrame(lt);lt=requestAnimationFrame(()=>{const r=cv.getBoundingClientRect(),on=view.k>=.3,cand=[];
@@ -683,7 +685,7 @@ function render(){const P=$('panel');P.innerHTML='';const box=document.createEle
  function focusNode(n){const r=cv.getBoundingClientRect();view.k=Math.max(view.k,.8);view.x=r.width/2-(n.x+W/2)*view.k;view.y=r.height/2-(n.y+H/2)*view.k;apply();
   const el=wd.querySelector('.nd[data-k="'+n.k+'"]');if(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600)}}
  tools.onclick=e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;const r=cv.getBoundingClientRect();if(z==='fit')fitAll();else zoom(view.k*(z==='in'?1.25:.8),r.width/2,r.height/2)};
- tools.querySelector('#ma').onchange=e=>{opt.goldonly=e.target.checked;wd.classList.toggle('goldonly',opt.goldonly)};tools.querySelector('#mh').onchange=e=>{opt.head=e.target.checked;render()};tools.querySelector('#mg').onchange=e=>{opt.gaps=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()};
+ tools.querySelector('#ma').onchange=e=>{opt.goldonly=e.target.checked;wd.classList.toggle('goldonly',opt.goldonly)};tools.querySelector('#mh').onchange=e=>{opt.head=e.target.checked;render()};tools.querySelector('#mg').onchange=e=>{opt.gaps=e.target.checked;build();$('title').textContent='Journey map · '+MAP_GROUP;render()};
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(view.k*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top);else{view.x-=e.deltaX;view.y-=e.deltaY;apply()}},{passive:false});
  let d0=null;cv.onpointerdown=e=>{if(e.target.closest('.tools'))return;d0={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};cv.moved=false};
  cv.onpointermove=e=>{if(!d0)return;const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(!cv.moved&&Math.hypot(dx,dy)<5)return;if(!cv.moved){cv.moved=true;cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(x){}hidePrev()}view.x=d0.vx+dx;view.y=d0.vy+dy;apply()};
@@ -703,7 +705,7 @@ function placePrev(ev){if(!pv)return;const w=420,h=pv.offsetHeight||360;let x=ev
 function hidePrev(){if(pv)pv.hidden=true}
 function drawMap(){$('panel').hidden=false;$('screen').hidden=true;$('side').hidden=true;
  const mn=document.querySelector('main');mn.classList.add('wide','mapmode');['prev','next','all'].forEach(i=>$(i).hidden=true);$('back').hidden=false;
- build();$('title').textContent='Journey map · '+MAP_GROUP;if($('copy'))$('copy').hidden=true;render()}
+ build();$('title').textContent='Journey map · '+MAP_GROUP;render()}
 window.drawMap=drawMap;
 const _draw=draw;draw=function(){document.querySelector('main').classList.remove('mapmode');if($('copy'))$('copy').hidden=false;hidePrev();if(MAPON){drawMap();return}_draw()};
 const _go=go;go=function(nf,ns,push){MAPON=false;return _go(nf,ns,push)};
@@ -712,7 +714,6 @@ mb.onclick=()=>{hist.push([f,s]);MAPON=true;render.first=true;draw();try{history
 $('back').onclick=()=>{const p=hist.pop();if(!p)return;if(p[0]==='map'){MAPON=true;mapRestore=p[1];draw();mapRestore=null;try{scrollTo(0,p[1].sy||0)}catch(e){}try{history.replaceState(null,'','#map')}catch(e){}}else go(p[0],p[1],false)};
 addEventListener('hashchange',()=>{if(location.hash==='#map'&&!MAPON){MAPON=true;render.first=true;draw()}});
 if(location.hash==='#map')MAPON=true;
-{const _dh=drawHome;drawHome=function(){_dh();const box=$('panel').querySelector('.share');if(box){const r=document.createElement('div');r.className='row';const url=BASE+'#map';r.innerHTML='<b>Journey map: the proposed journeys on one canvas, with the gaps</b><code></code><button>Copy link</button>';r.querySelector('code').textContent=url;r.querySelector('button').onclick=e=>jrCopy(url,e.target);box.insertBefore(r,box.querySelector('.row'))}}}
 }
 
 /* 21 Dec 2026: tags. Purpose and source on every screen: chips in the clickthrough, a Tags page with the whole system, chips and filters on the journey map */
