@@ -158,6 +158,9 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
 .reg .pills>button{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card)}.reg .pills>button.clear{border-color:transparent;background:none;color:var(--mut)}
 .reg .pop{position:absolute;z-index:30;margin:0;padding:4px 0;list-style:none;min-width:180px;width:max-content;max-width:min(320px,calc(100vw - 16px));max-height:320px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:13px}
 .reg .pop[hidden]{display:none}.reg .pop li{display:flex;align-items:center;gap:4px;padding:5px 12px;cursor:pointer;overflow-wrap:anywhere}.reg .pop li.on,.reg .pop li:hover{background:rgba(127,127,127,.18)}.reg .pop li.sep{border-top:1px solid var(--line);color:var(--mut)}.reg .pop .tick{width:14px;flex:none}.reg .pop .av,.reg .pop .fav{margin:0}
+.reg .cal{position:absolute;z-index:31;width:264px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:13px}.reg .cal[hidden]{display:none}.reg .cal:focus{outline:0}
+.reg .cal .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.reg .cal button{font:inherit;color:var(--ink);background:none;border:0;border-radius:6px;cursor:pointer;padding:0;height:30px}.reg .cal .top button{width:30px;font-size:18px}
+.reg .cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.reg .cal i{font-style:normal;font-size:11px;color:var(--mut)}.reg .cal button:hover{background:rgba(127,127,127,.18)}.reg .cal button.now{box-shadow:inset 0 0 0 1px var(--acc)}.reg .cal button.in{background:var(--acc);color:#fff}.reg .cal button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.reg .cal p{margin:6px 0 0;color:var(--mut);font-size:12px}
 .reg-w{overflow-x:auto}.reg th{position:relative}.reg table .off{display:none}
 .reg .rz{position:absolute;top:0;right:0;width:9px;height:100%;cursor:col-resize;touch-action:none;border-right:2px solid var(--line)}.reg .rz:hover,.reg .rz:focus-visible{border-right:3px solid var(--acc);outline:0}
 .reg .ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;vertical-align:-2px;opacity:.75}.reg .pill .t .ico{margin-right:1px}
@@ -363,8 +366,11 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
   const lateMark = '<span class="late">Overdue</span>';
   const DUE = [['over', 'Overdue'], ['week', 'Due this week'], ['next', 'Due next week'], ['later', 'Due later'], ['none', 'No due date']];
   const START = [['started', 'Started'], ['week', 'Starts this week'], ['later', 'Not started yet'], ['none', 'No start date']];
-  const dueIs = (r, k, v) => { const d = dtOf(r, k).d; return v === 'over' ? late(r, k) : v === 'none' ? !d : !d ? false : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); };
-  const startIs = (r, k, v) => { const d = dtOf(r, k).s; return v === 'none' ? !d : !d ? false : v === 'started' ? d <= today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : d > today(); };
+  const period = v => /^r:(20\d\d-\d\d-\d\d):(20\d\d-\d\d-\d\d)$/.exec(v);
+  const within = (d, m) => !!d && d >= m[1] && d <= m[2];
+  const periodName = v => { const m = period(v); return !m ? null : m[1] === m[2] ? fmtDay(m[1]) : fmtDay(m[1]) + ' – ' + fmtDay(m[2]); };
+  const dueIs = (r, k, v) => { const d = dtOf(r, k).d; if (period(v)) return within(d, period(v)); return v === 'over' ? late(r, k) : v === 'none' ? !d : !d ? false : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); };
+  const startIs = (r, k, v) => { const d = dtOf(r, k).s; if (period(v)) return within(d, period(v)); return v === 'none' ? !d : !d ? false : v === 'started' ? d <= today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : d > today(); };
   const dated = (r, k, due, start) => (!due.length || due.some(v => dueIs(r, k, v))) && (!start.length || start.some(v => startIs(r, k, v)));
   /* a screen's row shows its earliest start, and the next due date still open (the last one once all are done) */
   const screenDates = r => {
@@ -546,6 +552,88 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     return { open, close, draw, isOpen: key => !!spec && anchor === key };
   }
 
+  /* leaving the calendar, by Tab or a click elsewhere, closes it */
+  let openedCal = null;
+  ['pointerdown', 'focusin'].forEach(t => document.addEventListener(t, ev => { if (openedCal && !openedCal.box.contains(ev.target)) openedCal.close(false, ev.type === 'pointerdown'); }, true));
+  addEventListener('resize', () => { if (openedCal && !openedCal.box.hidden) openedCal.place(); });
+
+  /* a month to pick a period from: the first day clicked starts it, the second ends it */
+  function calendar(root) {
+    const box = document.createElement('div');
+    box.className = 'cal'; box.hidden = true; box.setAttribute('role', 'dialog'); box.tabIndex = -1; /* a click on its text keeps the focus, so Escape still works */
+    root.appendChild(box);
+    let anchor = '', month = '', at = '', from = '', to = '', first = '', hover = '', save = null, done = null;
+    const day = v => new Date(v + 'T12:00');
+    const move = (v, n) => { const d = day(v); d.setDate(d.getDate() + n); return iso(d); };
+    const shift = (v, n) => { const d = day(v), want = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(want, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+    const inside = v => { const a = first || from, b = first ? hover || first : to; return !!a && v >= (a < b ? a : b) && v <= (a < b ? b : a); };
+    const paint = () => box.querySelectorAll('[data-day]').forEach(x => { x.classList.toggle('in', inside(x.dataset.day)); x.setAttribute('aria-pressed', inside(x.dataset.day)); });
+    const draw = focusDay => {
+      const m = day(month), lead = (new Date(m.getFullYear(), m.getMonth(), 1).getDay() + 6) % 7, size = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      const title = m.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      let days = '';
+      for (let i = 0; i < lead; i++) days += '<span></span>';
+      for (let n = 1; n <= size; n++) {
+        const v = month.slice(0, 8) + String(n).padStart(2, '0');
+        days += '<button type="button" data-day="' + v + '" tabindex="' + (v === at ? 0 : -1) + '"' + (v === today() ? ' class="now" aria-current="date"' : '') + ' aria-label="' + day(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '">' + n + '</button>';
+      }
+      box.innerHTML = '<div class="top"><button type="button" data-month="-1" aria-label="Previous month">‹</button><b aria-live="polite">' + title + '</b><button type="button" data-month="1" aria-label="Next month">›</button></div>' +
+        '<div class="grid">' + ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => '<i aria-hidden="true">' + d + '</i>').join('') + days + '</div>' +
+        '<p aria-live="polite">' + (first ? 'From ' + fmtDay(first) + '. Now pick the last day.' : 'Pick the first day of the period.') + '</p>';
+      paint();
+      if (focusDay) { const b = box.querySelector('[data-day="' + at + '"]'); if (b) b.focus({ preventScroll: true }); }
+    };
+    const place = () => {
+      const b = root.querySelector('[data-key="' + CSS.escape(anchor) + '"]'); if (!b) return;
+      const r = b.getBoundingClientRect(), o = root.getBoundingClientRect(), below = window.innerHeight - r.bottom - 10;
+      /* above the button only when it fits there and not below */
+      const up = below < box.offsetHeight && r.top > box.offsetHeight + 10;
+      box.style.top = (up ? r.top - o.top - box.offsetHeight - 4 : r.bottom - o.top + 4) + 'px';
+      box.style.left = (Math.max(8, Math.min(r.left, document.documentElement.clientWidth - box.offsetWidth - 8)) - o.left) + 'px';
+    };
+    const close = (focus, midClick) => {
+      if (box.hidden) return;
+      box.hidden = true; const after = done; done = null; save = null;
+      if (focus) { const b = root.querySelector('[data-key="' + CSS.escape(anchor) + '"]'); if (b) b.focus({ preventScroll: true }); }
+      if (after) { if (midClick) document.addEventListener('pointerup', () => setTimeout(after, 0), { once: true }); else after(); }
+    };
+    const pick = v => {
+      if (!first) { first = v; hover = v; at = v; draw(true); return; }
+      const a = first < v ? first : v, b = first < v ? v : first, use = save;
+      done = null; close(false); use(a, b);
+      const btn = root.querySelector('[data-key="' + CSS.escape(anchor) + '"]'); if (btn) btn.focus({ preventScroll: true });
+    };
+    box.addEventListener('click', ev => {
+      const m = ev.target.closest('[data-month]'), d = ev.target.closest('[data-day]');
+      ev.stopPropagation();
+      if (m) { month = shift(month, +m.dataset.month).slice(0, 8) + '01'; at = month; draw(); place(); box.querySelector('[data-month="' + m.dataset.month + '"]').focus({ preventScroll: true }); }
+      if (d) pick(d.dataset.day);
+    });
+    box.addEventListener('mouseover', ev => { const d = ev.target.closest('[data-day]'); if (d && first) { hover = d.dataset.day; paint(); } });
+    box.addEventListener('keydown', ev => {
+      ev.stopPropagation();
+      if (ev.key === 'Escape') { ev.preventDefault(); return close(true); }
+      if (ev.key === 'Tab') { /* Tab goes round inside the calendar */
+        const stops = [...box.querySelectorAll('button:not([tabindex="-1"])')], i = stops.indexOf(document.activeElement);
+        ev.preventDefault(); stops[(i + (ev.shiftKey ? (i < 0 ? 0 : -1) : 1) + stops.length) % stops.length].focus({ preventScroll: true }); return;
+      }
+      const d = ev.target.closest('[data-day]'); if (!d) return;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key], page = { PageUp: -1, PageDown: 1 }[ev.key];
+      if (!step && !page) return;
+      ev.preventDefault();
+      at = step ? move(d.dataset.day, step) : shift(d.dataset.day, page); hover = at;
+      if (at.slice(0, 7) !== month.slice(0, 7)) { month = at.slice(0, 8) + '01'; draw(true); place(); } else { box.querySelectorAll('[data-day]').forEach(x => { x.tabIndex = x.dataset.day === at ? 0 : -1; }); box.querySelector('[data-day="' + at + '"]').focus({ preventScroll: true }); paint(); }
+    });
+    return {
+      open(key, label, range, use, after) {
+        anchor = key; save = use; done = after; first = ''; hover = '';
+        from = range ? range[1] : ''; to = range ? range[2] : ''; at = from || today(); month = at.slice(0, 8) + '01';
+         openedCal = { box, close, place }; box.setAttribute('aria-label', label + ': pick a period'); box.hidden = false; draw(); place(); draw(true);
+      },
+      close
+    };
+  }
+
   /* defs: {k, label, options() -> [[value, label]], icon(value), none, toggle, fixed}. get(k) is a list of values, or true/false for a toggle */
   function filterBar(root, host, cfg) {
     const pop = popover(root), added = new Set();
@@ -558,11 +646,11 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       host.innerHTML = shownDefs().map(d => {
         let face = ico(d.k) + e(d.label);
         if (!d.toggle) {
-          const chosen = cfg.get(d.k), names = new Map(d.options()), labels = chosen.map(v => names.get(v) || v);
+          const chosen = cfg.get(d.k), names = new Map(d.options()), labels = chosen.map(v => names.get(v) || periodName(v) || v);
           const icons = d.icon ? chosen.slice(0, 3).map(d.icon).join('') : '';
           face = ico(d.k) + '<span class="k">' + e(d.label) + ':</span> ' + icons + '<span class="v">' + e(labels.slice(0, 2).join(', ') || d.none) + '</span>' + (labels.length > 2 ? '<span class="more">+' + (labels.length - 2) + '</span>' : '');
         }
-        return '<span class="pill' + (on(d) ? ' set' : '') + '">' + (d.toggle ? '<span class="t">' + face + '</span>' : '<button type="button" class="t" data-key="pill:' + d.k + '" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('pill:' + d.k) + '"' + (cfg.get(d.k).length ? ' title="' + e(cfg.get(d.k).map(v => new Map(d.options()).get(v) || v).join(', ')) + '"' : '') + '>' + face + '</button>') +
+        return '<span class="pill' + (on(d) ? ' set' : '') + '">' + (d.toggle ? '<span class="t">' + face + '</span>' : '<button type="button" class="t" data-key="pill:' + d.k + '" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('pill:' + d.k) + '"' + (cfg.get(d.k).length ? ' title="' + e(cfg.get(d.k).map(v => new Map(d.options()).get(v) || periodName(v) || v).join(', ')) + '"' : '') + '>' + face + '</button>') +
           (d.fixed ? '' : '<button type="button" class="x" data-key="x:' + d.k + '" aria-label="Remove ' + e(d.label) + ' filter">×</button>') + '</span>';
       }).join('') +
         (defs().some(d => !shownDefs().includes(d)) ? '<button type="button" class="add" data-key="add" aria-haspopup="listbox" aria-expanded="' + pop.isOpen('add') + '">' + ico('add') + 'Add filter</button>' : '') +
@@ -572,12 +660,22 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       pop.draw();
     };
     const drop = k => { added.delete(k); const d = defs().find(y => y.k === k); if (d && on(d)) cfg.set(k, d.toggle ? false : []); };
+    const cal = calendar(root);
     const values = k => {
-      const key = 'pill:' + k;
+      const key = 'pill:' + k; cal.close(false);
       pop.open(key, () => {
         const d = defs().find(y => y.k === k), chosen = cfg.get(k);
-        return { label: d.label, multi: true, pick: v => { cfg.set(k, v === null ? [] : chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v]); cfg.changed(); },
-          items: [{ v: null, l: d.none, on: !chosen.length }, ...d.options().map(([v, l]) => ({ v, l, on: chosen.includes(v), icon: d.icon ? d.icon(v) : '' }))] };
+        const range = d.range && chosen.find(period);
+        return { label: d.label, multi: true, pick: v => {
+            if (v === 'period') { /* the list makes way for the calendar; the pill stays meanwhile */
+              const hold = added.has(k) || !on(d); added.add(k); pop.close(false); added.add(k); render();
+              cal.open(key, d.label, range && period(range), (from, to) => { cfg.set(k, [...cfg.get(k).filter(x => !period(x)), 'r:' + from + ':' + to]); cfg.changed(); },
+                () => { if (!d.fixed && added.delete(k) && !on(defs().find(y => y.k === k))) render(); });
+              return;
+            }
+            cfg.set(k, v === null ? [] : chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v]); cfg.changed(); },
+          items: [{ v: null, l: d.none, on: !chosen.length }, ...d.options().map(([v, l]) => ({ v, l, on: chosen.includes(v), icon: d.icon ? d.icon(v) : '' })),
+            ...(d.range ? [...(range ? [{ v: range, l: periodName(range), on: true }] : []), { v: 'period', l: range ? 'Change the period…' : 'Pick a period…', sep: true, icon: ico('due') }] : [])] };
       }, () => { /* a filter added and left empty goes away again */
         const d = defs().find(y => y.k === k); if (d && !d.fixed && added.delete(k) && !on(d)) { const had = document.activeElement && document.activeElement.dataset.key === key; render(); if (had) { const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); } }
       });
@@ -586,8 +684,8 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
       const b = ev.target.closest('button[data-key]'); if (!b) return;
       const [kind, k] = b.dataset.key.split(':');
       if (kind === 'pill') values(k);
-      else if (kind === 'x') { pop.close(false); drop(k); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
-      else if (kind === 'clear') { pop.close(false); defs().forEach(d => { if (!d.fixed) drop(d.k); }); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
+      else if (kind === 'x') { pop.close(false); cal.close(false); drop(k); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
+      else if (kind === 'clear') { pop.close(false); cal.close(false); defs().forEach(d => { if (!d.fixed) drop(d.k); }); cfg.changed(); const a = host.querySelector('[data-key="add"]'); if (a) a.focus(); }
       else if (kind === 'add') pop.open('add', () => ({ label: 'Add filter', multi: false, items: defs().filter(d => !shownDefs().includes(d)).map(d => ({ v: d.k, l: d.label, icon: ico(d.k) })),
         pick: v => {
           const d = defs().find(y => y.k === v); pop.close(false);
@@ -600,7 +698,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
           items: [...c.list.map(([v, l]) => ({ v, l, on: !c.off.includes(v) })), { v: null, l: 'Reset columns and widths', sep: true }] };
       });
     });
-    return { render, reset: () => { added.clear(); pop.close(false); } };
+    return { render, reset: () => { added.clear(); pop.close(false); cal.close(false); } };
   }
 
   /* Hides the chosen columns and sets the widths. Cells carry data-c; defaults are percentages. Dragging a column edge, or the arrow keys on it, resizes. */
@@ -692,8 +790,8 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
           { k: 'act', label: 'Action', none: 'any', hidden: off, options: acts },
           { k: 'j', label: 'Journey', none: 'any', hidden: off, options: () => uniq(all.map(r => r.journey)).map(v => [v, v]) },
           { k: 'pl', label: 'Platform', none: 'any', hidden: off, icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
-          { k: 'due', label: 'Due', none: 'any', hidden: off, options: () => DUE },
-          { k: 'start', label: 'Start', none: 'any', hidden: off, options: () => START }
+          { k: 'due', label: 'Due', none: 'any', range: true, hidden: off, options: () => DUE },
+          { k: 'start', label: 'Start', none: 'any', range: true, hidden: off, options: () => START }
         ];
       },
       get: k => k === 'who' ? mine_ : T[k],
@@ -872,8 +970,8 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
         { k: 'who', label: 'Person', none: 'anyone', icon: bubbleFor, options: () => everyone(all).map(n => [n, n]) },
         { k: 'role', label: 'Role', none: 'any', options: () => ROLES.map(([k, l]) => [k, l]) },
         { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'Something to do'], ['doing', 'Something in progress'], ['done', 'All parts done']] },
-        { k: 'due', label: 'Due', none: 'any', options: () => DUE },
-        { k: 'start', label: 'Start', none: 'any', options: () => START },
+        { k: 'due', label: 'Due', none: 'any', range: true, options: () => DUE },
+        { k: 'start', label: 'Start', none: 'any', range: true, options: () => START },
         { k: 'open', label: 'Has open questions', toggle: true },
         { k: 'gap', label: 'Owner missing', toggle: true }
       ],
@@ -1097,7 +1195,7 @@ header button#taskbtn#taskbtn::before{content:'';-webkit-mask:var(--i) center/co
     $(i).addEventListener('click', () => { if (y !== null) hist[hist.length - 1] = ['reg', y, VIEW]; });
   });
   /* arrow keys must not turn screens while the register is open */
-  document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !ev.target.classList.contains('rz')) ev.stopPropagation(); }, true);
+  document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !ev.target.classList.contains('rz') && !(ev.target.closest && ev.target.closest('.cal'))) ev.stopPropagation(); }, true);
   const _back = $('back').onclick;
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
