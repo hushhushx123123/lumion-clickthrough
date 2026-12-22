@@ -9,6 +9,8 @@
   const AREAS = [...Object.keys(R.slices).map(k => [k, k + '. ' + R.slices[k].name]), ['All', 'All screens and the project']];
   const areaName = k => (AREAS.find(a => a[0] === k) || [, k])[1];
   const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+  /* who was there when it was decided: a list of names. Answers saved earlier hold one name, or several typed with commas */
+  const people = v => uniq((Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[,;]/) : []).filter(n => typeof n === 'string').map(n => n.trim().slice(0, 60)).filter(Boolean));
   const isDay = v => typeof v === 'string' && /^20\d\d-\d\d-\d\d$/.test(v);
   const codeKey = c => c.replace(/\d+/g, n => n.padStart(3, '0'));
   const codes = a => uniq((Array.isArray(a) ? a : []).filter(c => typeof c === 'string' && /^T\d+-\d+$/.test(c))).sort((x, y) => codeKey(x).localeCompare(codeKey(y)));
@@ -19,10 +21,10 @@
     q.added = !!own.added;
     if (typeof own.owner === 'string') q.owner = own.owner.trim().slice(0, 60);
     q.due = isDay(own.due) ? own.due : '';
-    const stored = own.st === 'answered' ? { text: str(own.a, 4000), by: str(own.by, 60), on: isDay(own.on) ? own.on : '' } : null;
-    q.answer = own.st === 'open' ? null : stored || base.ans || null;
+    const stored = own.st === 'answered' ? { text: str(own.a, 4000), by: people(own.by), on: isDay(own.on) ? own.on : '' } : null;
+    q.answer = own.st === 'open' ? null : stored || (base.ans ? Object.assign({}, base.ans, { by: people(base.ans.by) }) : null);
     /* a reopened question keeps what was answered before, as a note */
-    q.earlier = own.st === 'open' && own.a ? { text: str(own.a, 4000), by: str(own.by, 60), on: isDay(own.on) ? own.on : '' } : null;
+    q.earlier = own.st === 'open' && own.a ? { text: str(own.a, 4000), by: people(own.by), on: isDay(own.on) ? own.on : '' } : null;
     return q;
   }
   function all() {
@@ -54,6 +56,13 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg button.qb,.reg-d button.qb{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .reg button.qb.main{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg-d label.qf{display:block;margin:10px 0;font-size:12px;color:var(--mut)}
+.reg-d .qf{margin:10px 0;font-size:12px;color:var(--mut)}
+.reg-d .qby{margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px}
+.reg-d .qby summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px;box-sizing:border-box;padding:5px 28px 5px 8px;cursor:pointer;list-style:none;position:relative}.reg-d .qby summary::-webkit-details-marker{display:none}
+.reg-d .qby summary::after{content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg)}.reg-d .qby[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.reg-d .qby-list{border-top:1px solid var(--line);padding:4px 0;max-height:220px;overflow:auto}
+.reg-d .qby-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;cursor:pointer}.reg-d .qby-list label:hover{background:rgba(127,127,127,.12)}.reg-d .qby-list input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:var(--acc)}
+.reg-d .qby-list p{display:flex;gap:6px;margin:4px 8px}.reg-d .qby-list p input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .reg details.across{margin:14px 0 0;font-size:13px}.reg details.across summary{cursor:pointer;font-weight:600;margin-bottom:6px}
@@ -84,7 +93,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const loadF = () => { linked = false; const f = U.viewOf('questions').f; Object.assign(F, noFilter(), f ? {} : START); if (f) Object.keys(F).forEach(k => { if (k === 'q') return; F[k] = Array.isArray(F[k]) ? (Array.isArray(f[k]) ? f[k].filter(x => typeof x === 'string') : []) : f[k] === true; }); };
   loadF();
   const linkTo = change => { linked = true; Object.assign(F, noFilter(), change); };
-  let sel = '', adding = null, typed = 0, note = '';
+  let sel = '', adding = null, typed = 0, note = '', byOpen = false;
   /* what was typed in the panel and not saved yet, per question; 'new' is the question being added */
   const drafts = {};
   const draft = (of, k, stored) => drafts[of] && k in drafts[of] ? drafts[of][k] : stored;
@@ -106,10 +115,20 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     U.write('questions/' + q.id, own);
   };
   const owners = list => uniq([...everyone(U.rows()), ...list.map(q => q.owner)]).filter(Boolean);
-  const answerText = q => q.answer ? '<span class="ans">' + e(q.answer.text) + '</span><small>' + (q.answer.by ? person(q.answer.by) : '') + (q.answer.by && q.answer.on ? ', ' : '') + (q.answer.on ? e(fmtDay(q.answer.on)) : '') + '</small>' : '';
+  const answerText = q => q.answer ? '<span class="ans">' + e(q.answer.text) + '</span><small>' + q.answer.by.map(person).join(' ') + (q.answer.by.length && q.answer.on ? ', ' : '') + (q.answer.on ? e(fmtDay(q.answer.on)) : '') + '</small>' : '';
 
   /* a person field with the person's bubble beside it */
   const faced = (name, control) => '<span class="qface">' + bubble(name.trim()) + control + '</span>';
+  const chosen = list => list.length ? list.map(person).join(' ') : '<span class="mut">Choose who was there</span>';
+  function byField(q, saved, list, dis) {
+    const on = draft(q.id, 'by', saved), names = uniq([...owners(list), ...saved, ...on]);
+    return '<div class="qf"><span id="qby-l">Decided by</span><details class="qby"' + (byOpen ? ' open' : '') + '><summary aria-describedby="qby-l">' + chosen(on) + '</summary><div class="qby-list" role="group" aria-labelledby="qby-l">' +
+      names.map(n => '<label><input type="checkbox" data-by="' + e(n) + '"' + (on.includes(n) ? ' checked' : '') + dis + '>' + person(n) + '</label>').join('') +
+      '<p><input data-a="add" maxlength="60" placeholder="Someone else" aria-label="Name of someone else who was there" value="' + e(draft(q.id, 'add', '')) + '"' + dis + '> <button type="button" class="qb" data-qbyadd' + dis + '>Add</button></p></div></details></div>';
+  }
+  function setBy(list) {
+    (drafts[sel] = drafts[sel] || {}).by = list;
+  }
   function drawer(list) {
     const dis = U.loaded() ? '' : ' disabled', edit = U.canEdit();
     const top = (code, title) => '<div class="top"><div><code>' + e(code) + '</code><h3>' + e(title) + '</h3></div><button type="button" data-qclose aria-label="Close">×</button></div>';
@@ -127,12 +146,12 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       (q.with ? '<p><b>Decides with:</b> ' + e(q.with) + '</p>' : '');
     const source = '<p class="mut">From ' + e(q.src) + '.</p>';
     if (!edit) return top(areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p>' : '<p>Not answered yet.</p>') + source;
-    const a = q.answer || q.earlier || { text: '', by: 'Horatiu' };
+    const a = q.answer || q.earlier || { text: '', by: [] };
     return top(areaName(q.area), q.text) + facts +
       '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
       '<label class="qf">Due<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31"' + dis + '></label></div>' +
       '<label class="qf">Answer<textarea data-a="text" maxlength="4000"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
-      '<label class="qf">Decided by' + faced(draft(q.id, 'by', a.by), '<input data-a="by" list="qa-who" maxlength="60" value="' + e(draft(q.id, 'by', a.by)) + '"' + dis + '>') + '</label>' + names +
+      byField(q, a.by, list, dis) + names +
       (q.answer ? '<p class="mut">Answered' + (q.answer.on ? ' on ' + e(fmtDay(q.answer.on)) : '') + '.</p>' : '') +
       '<p class="todo" aria-live="polite">' + e(note) + '</p>' +
       '<p><button type="button" class="qb" data-qsave="' + e(q.id) + '"' + dis + '>' + (q.answer ? 'Update answer' : 'Save answer and close question') + '</button> ' +
@@ -198,13 +217,14 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if (at) { const b = box.querySelector('[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (b) b.focus({ preventScroll: true }); }
       /* what is half typed in the panel survives a redraw */
       const of = adding ? 'new' : sel, same = side.dataset.of === of, top = side.scrollTop;
+      if (!same) byOpen = false;
       const on = same && side.contains(document.activeElement) ? document.activeElement : null;
-      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : null), pos = on && on.selectionStart;
+      const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.tagName === 'SUMMARY' ? ['sum'] : null), pos = on && on.selectionStart;
       if (same && side.contains(document.activeElement) && document.activeElement.type === 'date') return;
       const html = of ? drawer(list) : '';
       const had = side.contains(document.activeElement);
       side.dataset.of = of; side.hidden = !html; side.innerHTML = html; side.scrollTop = same ? top : 0;
-      if (where) { const x = side.querySelector('[data-' + where[0] + '="' + where[1] + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null) x.setSelectionRange(pos, pos); } }
+      if (where) { const x = where[0] === 'sum' ? side.querySelector('.qby > summary') : side.querySelector('[data-' + where[0] + '="' + CSS.escape(where[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null) x.setSelectionRange(pos, pos); } }
       /* the button that was pressed is gone with the old panel: keep the focus inside it, so Escape and Tab still work */
       if (had && html && !side.contains(document.activeElement)) side.focus({ preventScroll: true });
     };
@@ -227,10 +247,11 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if (tr && !t.closest('a,button,input,select') && !String(getSelection())) return show(tr.getAttribute('data-row-q'));
       if (!U.loaded() || !U.canEdit()) return;
       const val = k => { const x = side.querySelector('[data-' + k + ']'); return x ? x.value.trim() : ''; };
+      if (t.closest('[data-qbyadd]')) return addName();
       let q;
       if ((q = find1('qsave'))) {
         const text = val('a="text"'); if (!text) { note = 'Write the answer first.'; return fill(); }
-        note = ''; save(q, { st: 'answered', a: text.slice(0, 4000), by: val('a="by"').slice(0, 60), on: q.answer && q.answer.text === text && q.answer.on ? q.answer.on : today() });
+        note = ''; save(q, { st: 'answered', a: text.slice(0, 4000), by: [...side.querySelectorAll('[data-by]:checked')].map(x => x.dataset.by), on: q.answer && q.answer.text === text && q.answer.on ? q.answer.on : today() });
         delete drafts[q.id];
       } else if ((q = find1('qreopen'))) { delete drafts[q.id]; save(q, { st: 'open', a: q.answer.text, by: q.answer.by, on: q.answer.on }); }
       else if ((q = find1('qdel'))) {
@@ -245,6 +266,23 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       } else return;
       fill();
     });
+    const ticked = () => [...side.querySelectorAll('[data-by]:checked')].map(x => x.dataset.by);
+    /* a name that is not in the list is added and ticked; one typed in another case is the same person */
+    function addName() {
+      const i = side.querySelector('[data-a="add"]'), typedName = i.value.trim(); if (!typedName) return i.focus();
+      const known = [...side.querySelectorAll('[data-by]')].map(x => x.dataset.by).find(n => n.toLowerCase() === typedName.toLowerCase());
+      setBy(uniq([...ticked(), ...people(known || typedName)])); drafts[sel].add = ''; i.value = ''; fill();
+      const x = side.querySelector('[data-a="add"]'); if (x) x.focus({ preventScroll: true });
+    }
+    side.addEventListener('toggle', ev => { if (ev.target.classList.contains('qby') && ev.target.isConnected) byOpen = ev.target.open; }, true);
+    side.addEventListener('change', ev => { if (!ev.target.dataset.by) return; setBy(ticked()); side.querySelector('.qby > summary').innerHTML = chosen(ticked()); });
+    side.addEventListener('keydown', ev => {
+      const dd = side.querySelector('.qby[open]');
+      if (ev.key === 'Enter' && ev.target.dataset.a === 'add') { ev.preventDefault(); addName(); }
+      /* Escape closes the list first, the panel second */
+      else if (ev.key === 'Escape' && dd) { ev.preventDefault(); ev.stopPropagation(); dd.open = false; byOpen = false; dd.querySelector('summary').focus(); }
+    });
+    side.addEventListener('click', ev => { const dd = side.querySelector('.qby[open]'); if (dd && !ev.target.closest('.qby') && ev.target.isConnected) { dd.open = false; byOpen = false; } });
     const noteDraft = c => { const k = c.dataset.a || c.dataset.n; if (k) { const of = adding ? 'new' : sel; (drafts[of] = drafts[of] || {})[k] = c.value; } };
     side.addEventListener('input', ev => { noteDraft(ev.target); const f = ev.target.parentNode; if (f && f.className === 'qface') f.firstChild.outerHTML = bubble(ev.target.value.trim()); });
     root.addEventListener('change', ev => {
