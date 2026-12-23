@@ -71,9 +71,9 @@
     ['Done means', 'With a test account the event appears once, with every property, in each tool listed under Goes to.']
   ];
   /* the open questions themselves live in Questions (live/questions-data.js) */
-  const ASK = ['q144', 'q145', 'q146', 'q147', 'q148', 'q149', 'q150', 'q151', 'q152', 'q153', 'q154', 'q005', 'q006', 'q137', 'q141', 'q142'];
+  const ASK = ['q144', 'q145', 'q146', 'q147', 'q148', 'q149', 'q150', 'q151', 'q152', 'q153', 'q154', 'q155', 'q156', 'q157', 'q158', 'q159', 'q160', 'q005', 'q006', 'q137', 'q141', 'q142'];
   const HOWTO = [
-    ['Which tool', 'Anonymous website and sign-up pages send to GA4. Everything after the account exists (web app, Lumion Pro, server) goes to Mixpanel. HubSpot gets only facts about a person that drive email, lists, scoring or Sales.'],
+    ['Which tool', 'Anonymous website and sign-up pages send to GA4. Everything after the account exists (web app, Lumion Pro, server) goes to Mixpanel. An event listed under both goes to GA4 only when it fires on a public page. HubSpot gets only facts about a person that drive email, lists, scoring or Sales.'],
     ['Names', 'Event and parameter names are lower_snake_case, the same in every tool, and case matters. Values come from the fixed lists, never from on-screen text. GA4 names stay within 40 characters and values within 100. No name, email or free text in any event.'],
     ['Mixpanel', 'Send $device_id (the anonymous browser or install ID) on every event, before and after sign-in, and add $user_id (the Lumion identity ID) once signed in, so the two histories join. Give every event a unique $insert_id (so retries are not counted twice) and time. Keep each property\'s type the same everywhere. Set trial_signup_method and account_created_at once on the user profile.'],
     ['GA4', 'Call gtag with the event name and parameters, and set user_id after sign-in. Register each parameter as an event-scoped custom dimension, or a custom metric if it is a number (limit 50 of each on a standard property). Lists and true/false arrive as text. Do not resend page_view, and do not register transaction_id, page or currency (GA4 has its own fields or they have too many values).'],
@@ -226,15 +226,15 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const HSH = ['Property', 'Field type', 'Values', 'Write rule'];
   function specHtml(v) {
     const own = paramsOf(v), name = v.e, id = idOf(v), to = tools(v.to), nat = SPEC.native[id], all = [...own, ...SPEC.common];
-    const sender = SPEC.sender.server.includes(id) ? 'server' : SPEC.sender.desktop.includes(id) ? 'desktop' : to.includes('Mixpanel') && !to.includes('GA4') ? 'cloud' : 'web';
+    const sender = SPEC.sender.server.includes(id) ? 'server' : SPEC.sender.desktop.includes(id) ? 'desktop' : v.team === 'cloud' && to.includes('Mixpanel') || to.includes('Mixpanel') && !to.includes('GA4') ? 'cloud' : 'web';
     if (nat) return '<h4>HubSpot</h4><p>' + e(nat) + '</p>';
     const props = {}; all.forEach(n => { props[n] = sample(n); });
     props.platform = sender;
     props.plan_state = id === 'purchase_completed' ? 'paid' : id === 'trial_ended' || id === 'trial_expired_shown' ? 'trial_expired' : sender === 'web' ? 'anonymous' : 'trial_active';
     const par = table(['Parameter', 'Type', 'Allowed values or format', 'Meaning'], own.map(n => known(n) ? ['<code>' + e(n) + '</code>', SPEC.params[n].t, e(SPEC.params[n].v), e(SPEC.params[n].d)] : ['<code>' + e(n) + '</code>', todo, todo, '']));
     let out = '<h4>Parameters</h4>' + (own.length ? par : '<p>None of its own.</p>') + '<p class="mut">Every event also sends ' + SPEC.common.map(n => '<code>' + n + '</code>').join(', ') + '. Their values are under Properties.</p>';
-    if (to.includes('Mixpanel')) out += '<h4>Mixpanel</h4>' + (sender === 'web' || sender === 'cloud' && to.includes('GA4') ? '<pre>' + e('mixpanel.track("' + name + '", ' + JSON.stringify(props, null, 1) + ')') + '</pre>'
-      : '<p class="mut">' + (sender === 'server' ? 'Sent by the server that makes the change.' : 'Sent to our backend, which forwards it to Mixpanel.') + '</p><pre>' + e(JSON.stringify({ event: name, properties: Object.assign({ $user_id: '<lumion_id>', $device_id: sender === 'desktop' ? '<install ID>' : '<browser ID>', $insert_id: '<unique ID per event>', time: 1797968400 }, props) }, null, 1)) + '</pre>');
+    if (to.includes('Mixpanel')) out += '<h4>Mixpanel</h4>' + (sender === 'web' ? '<pre>' + e('mixpanel.track("' + name + '", ' + JSON.stringify(props, null, 1) + ')') + '</pre>'
+      : '<p class="mut">' + (sender === 'server' ? 'Sent by the server that makes the change.' : 'Sent to our backend, which forwards it to Mixpanel.') + (sender === 'desktop' ? ' Until Q144 is answered, send the install ID only, without the Lumion ID.' : '') + '</p><pre>' + e(JSON.stringify({ event: name, properties: Object.assign(sender === 'desktop' ? {} : { $user_id: '<lumion_id>' }, { $device_id: sender === 'desktop' ? '<install ID>' : '<browser ID>', $insert_id: '<unique ID per event>', time: 1797968400 }, props) }, null, 1)) + '</pre>');
     if (to.includes('GA4')) {
       const flat = {}; all.forEach(n => { const x = props[n]; flat[n] = Array.isArray(x) ? x.join(',') : typeof x === 'boolean' ? String(x) : x; });
       out += '<h4>GA4</h4>' + (name === 'page_view' ? '<p>Collected by GA4 itself. Add the parameters to the page configuration.</p>' : '<pre>' + e('gtag("event", "' + name + '", ' + JSON.stringify(flat, null, 1) + ')') + '</pre>') +
