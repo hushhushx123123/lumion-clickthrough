@@ -119,7 +119,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     (!F.q || ['Q' + q.n, q.text, q.why, q.info, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text, q.apply && q.apply.note].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   const COLS = [['type', 'Type'], ['area', 'Slice'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer'], ['change', 'Change status']];
-  const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14, change: 11 };
+  const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14, change: 13 };
   const HEADF = { type: ['type', 'type'], area: ['area', 'slice'], screens: ['scr', 'screen'], owner: ['who', 'owner'], due: ['due', 'due date'], answer: ['st', 'status'], change: ['ap', 'change status'] };
 
   const dueField = (q, label) => DATEPICK.button('data-qd="' + e(q.id) + '"', q.due, fmtDay(q.due), label, !U.loaded());
