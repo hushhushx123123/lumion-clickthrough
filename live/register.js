@@ -947,6 +947,10 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const T = { type: [], st: ['todo', 'doing'], act: [], j: [], k: [], p: [], s: [], pl: [], ev: [], due: [], start: [], open: false, gap: false };
   { const f = viewOf('tasks').f; if (f) Object.keys(T).forEach(k => { T[k] = Array.isArray(T[k]) ? strings(f[k]) : f[k] === true; }); }
   let tq = '', tqWait = 0;
+  /* Tasks has two tabs: the task list ('') and each person's progress ('people', address #people) */
+  let tasksTab = '';
+  const TASK_TABS = [['', 'Task list', 'Every task: who does it, its status and dates'], ['people', 'By person', 'How much each person has to do']];
+  const taskTabs = () => '<p class="teams etabs ttabs" role="group" aria-label="What to show">' + TASK_TABS.map(([v, l, d]) => '<button type="button" class="pb" data-ttab="' + v + '" aria-pressed="' + (tasksTab === v) + '"><b>' + l + '</b><span>' + d + '</span></button>').join('') + '</p>';
   const ownerGap = r => !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k]);
   const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
     (!T.open || r.questions.length) && (!T.gap || ownerGap(r)) && (!tq || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
@@ -1018,7 +1022,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     ['prev', 'next', 'all'].forEach(i => $(i).hidden = true);
     if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true;
     $('title').textContent = 'Tasks'; $('back').hidden = !hist.length;
-    $('panel').innerHTML = '<div class="reg"><div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search tasks" value="' + e(tq) + '"></span><span class="pills"></span></div><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
+    $('panel').innerHTML = '<div class="reg">' + taskTabs() + '<div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search tasks" value="' + e(tq) + '"></span><span class="pills"></span></div><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
     const root = $('panel').firstElementChild, box = root.querySelector('.reg-t'), side = root.querySelector('.reg-d');
     const many = () => mine_.length !== 1;
     const cols = () => [['type', 'Type'], ['action', 'Action'], ...(many() ? [['owner', 'Owner']] : []), ['journey', 'Journey'], ['platform', 'Platform'], ['status', 'Status'], ['start', 'Start'], ['due', 'Due']];
@@ -1052,7 +1056,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       get: k => k === 'who' ? mine_ : T[k],
       set: (k, v) => { if (k === 'who') remember(v); else T[k] = v; },
       changed: () => { keep('tasks', { f: T }); fill(); },
-      columns: () => colApi('tasks', cols(), () => fill())
+      /* the column chooser belongs to the task list */
+      columns: () => tasksTab === 'people' ? null : colApi('tasks', cols(), () => fill())
     });
     const fill = () => {
       hidePv();
@@ -1077,17 +1082,18 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       const extraF = extra.filter(t => (!mine_.length || mine_.includes(t.n)) && otherOk(t));
       const own = tasks.filter(t => who.includes(t.n)), so = who.flatMap(n => signsOf(all, n).map(r => ({ r, k: 'signoff', l: 'Sign off', n, ready: ready(r) })));
       const ownF = own.filter(pickTask), soF = so.filter(pickTask);
-      if (!mine_.length) {
-        const rowsOf = names.map(n => {
+      if (tasksTab === 'people') {
+        const rowsOf = who.map(n => {
           const mineNow = [...ownF, ...extraF].filter(t => t.n === n), c = count(mineNow), signed = soF.filter(t => t.n === n);
           return { n, todo: c[0], doing: c[1], done: c[2], signs: signed.length, over: mineNow.filter(t => late(t.r, t.k || 'x')).length + signed.filter(t => late(t.r, 'signoff')).length };
         }).filter(x => x.todo + x.doing + x.done + x.signs);
         const sort = sortOf('sum');
         if (sort) rowsOf.sort(byDate(sort, x => sort.c === 'person' ? x.n.toLowerCase() : num(x[sort.c])));
-        if (rowsOf.length) h = '<table class="sum"><thead><tr>' + [['person', 'Person'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['signs', 'Signs off'], ['over', 'Overdue']].map(([c, l]) => c === 'person' ? filterHead(sortHead('sum', c, l), 'who:sum', 'person', false) : sortHead('sum', c, l)).join('') + '</tr></thead><tbody>' +
-          rowsOf.map(x => '<tr><td><button type="button" data-pick="' + e(x.n) + '">' + person(x.n) + '</button></td><td data-l="To do">' + x.todo + '</td><td data-l="In progress">' + x.doing + '</td><td data-l="Done">' + x.done + '</td><td data-l="Signs off">' + x.signs + '</td><td data-l="Overdue">' + (x.over || '') + '</td></tr>').join('') + '</tbody></table>';
-      } else h = mine_.map(n => { const c = count([...ownF, ...extraF].filter(t => t.n === n)); return '<p>' + person(n) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.</p>'; }).join('');
-      {
+        h = rowsOf.length ? '<table class="sum"><thead><tr>' + [['person', 'Person'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['signs', 'Signs off'], ['over', 'Overdue']].map(([c, l]) => c === 'person' ? filterHead(sortHead('sum', c, l), 'who:sum', 'person', mine_.length > 0) : sortHead('sum', c, l)).join('') + '</tr></thead><tbody>' +
+          rowsOf.map(x => '<tr><td><button type="button" data-pick="' + e(x.n) + '">' + person(x.n) + '</button></td><td data-l="To do">' + x.todo + '</td><td data-l="In progress">' + x.doing + '</td><td data-l="Done">' + x.done + '</td><td data-l="Signs off">' + x.signs + '</td><td data-l="Overdue">' + (x.over || '') + '</td></tr>').join('') + '</tbody></table>'
+          : '<p>No one has a task that matches the filters.</p>';
+      } else if (mine_.length) h = mine_.map(n => { const c = count([...ownF, ...extraF].filter(t => t.n === n)); return '<p>' + person(n) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.</p>'; }).join('');
+      if (tasksTab !== 'people') {
         /* one row per action: the parts people own, then the screens they sign off (open work, so hidden when only Done is shown) */
         const want = t => !T.st.length || T.st.includes(t.st || 'todo');
         const items = ownF.filter(want).map(t => ({ r: t.r, k: t.k, l: t.l, n: t.n, st: t.st }))
@@ -1193,7 +1199,10 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     });
     root.addEventListener('click', ev => {
       const pick = ev.target.closest('[data-pick]'), more = ev.target.closest('[data-more]'), a = ev.target.closest('a[data-go]');
-      if (pick) { remember([pick.dataset.pick]); fill(); root.querySelector('[data-key="pill:who"]').focus(); }
+      /* a tab, or a name in the person table, is a step Back returns from */
+      const tab = ev.target.closest('[data-ttab]');
+      if (tab && tab.dataset.ttab !== tasksTab) { step(tab.dataset.ttab); root.querySelector('[data-ttab="' + tasksTab + '"]').focus(); }
+      if (pick) { step('', [pick.dataset.pick]); root.querySelector('[data-key="pill:who"]').focus(); }
       const so = ev.target.closest('[data-sort]');
       if (ev.target.closest('[data-close]')) shut();
       const inPanel = ev.target.closest('.reg-d [data-d]'), tr = ev.target.closest('table.mine tbody tr.m');
@@ -1208,6 +1217,11 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     root.addEventListener('mouseover', over); root.addEventListener('focusin', over);
     root.addEventListener('mouseout', out); root.addEventListener('focusout', out);
     wireRoles(root, () => rows(), fill);
+    const step = (tab, who) => {
+      hist.push(entry()); $('back').hidden = false; tasksTab = tab; taskOpen.clear(); if (who) remember(who);
+      root.querySelectorAll('[data-ttab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ttab === tab)));
+      fill(); try { history.replaceState(null, '', viewHash()); } catch (x) {}
+    };
     let from = '';
     const shut = () => { const x = [...taskOpen].find(k => k.startsWith('task:')); taskOpen.clear(); fill(); const b = x ? box.querySelector('[data-x="' + CSS.escape(x) + '"]') : from && box.querySelector(from); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
     root.addEventListener('keydown', ev => trapTab(ev, side));
@@ -1472,12 +1486,12 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
   /* the Event tracking tab, filters and open specs, so Back finds them as they were */
-  const kept = () => VIEW === 'events' && window.PLAN ? window.PLAN.snapshot() : VIEW === 'questions' && window.QA ? window.QA.snapshot() : undefined;
+  const kept = () => VIEW === 'tasks' ? { tab: tasksTab, who: [...mine_] } : VIEW === 'events' && window.PLAN ? window.PLAN.snapshot() : VIEW === 'questions' && window.QA ? window.QA.snapshot() : undefined;
   /* where Back returns to: scroll, view, its filters, the open details and task panel, and how far that panel was scrolled */
   const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0, openLists(document.getElementById('panel'))]; };
   /* the open task has its own address: #task-<id>, or #task-<screen id>--<part> for a screen's task */
   const viewHash = () => {
-    if (VIEW === 'tasks') { const k = [...taskOpen][0] || ''; if (k.startsWith('task:')) return '#task-' + k.slice(5); const [id, part] = k.split('|'); return part ? '#task-' + id + '--' + part : tasksHash(); }
+    if (VIEW === 'tasks') { const k = [...taskOpen][0] || ''; if (k.startsWith('task:')) return '#task-' + k.slice(5); const [id, part] = k.split('|'); return part ? '#task-' + id + '--' + part : tasksTab === 'people' ? '#people' : tasksHash(); }
     return VIEW === 'questions' ? window.QA.hash() : VIEW === 'events' ? window.PLAN.hash() : '#' + VIEW;
   };
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', viewHash()); } catch (x) {} };
@@ -1551,9 +1565,11 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
     if (p && p[0] === 'reg') {
-      hist.pop(); VIEW = p[2] || 'screens'; if (p[3] && VIEW === 'questions' && window.QA) window.QA.restore(p[3]); else if (p[3] && window.PLAN) window.PLAN.restore(p[3]);
+      hist.pop(); VIEW = p[2] || 'screens'; if (p[3] && VIEW === 'tasks') { tasksTab = p[3].tab; mine_ = p[3].who; try { localStorage.setItem('lumion-me', JSON.stringify(mine_)); } catch (x) {} } else if (p[3] && VIEW === 'questions' && window.QA) window.QA.restore(p[3]); else if (p[3] && window.PLAN) window.PLAN.restore(p[3]);
       const reopen = p[4] && p[5] && p[4].length + p[5].length;
       if (reopen) { shown.clear(); taskOpen.clear(); p[4].forEach(x => shown.add(x)); p[5].forEach(x => taskOpen.add(x)); }
+      /* a task opened since then is closed again */
+      if (VIEW === 'tasks' && p[5] && !p[5].length) taskOpen.clear();
       show(); reopenLists(document.getElementById('panel'), p[7]); scrollTo(0, p[1]);
       const d = reopen && document.querySelector('#panel .reg-d:not([hidden])');
       if (d) { d.scrollTop = p[6]; const c = d.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); }
@@ -1569,13 +1585,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const screenTask = a => { const m = /^task-(.+)--([a-z0-9-]+)$/.exec(a); return m && ROLES.some(x => x[0] === m[2]) && D.flows.some(fl => fl.group === GROUP && fl.steps.some(x => x.id === m[1])) ? m : null; };
   const trackTask = a => { const m = /^task-([a-z0-9]+)$/.exec(a); return m && window.PLAN && window.PLAN.trackTask(m[1]) ? m[1] : ''; };
   /* true if this address leads somewhere; the link check in tools/qa-screens.cjs asks this of every link */
-  const resolve = a => /^(tasks(=.*)?|screens|register|questions(=.*)?)$/.test(a) || /^q\d{3,}$/.test(a) && !!(window.QA && window.QA.exists(a)) || !!trackTask(a) || !!screenTask(a) || !!(window.PLAN && window.PLAN.resolve(a));
+  const resolve = a => /^(tasks(=.*)?|people|screens|register|questions(=.*)?)$/.test(a) || /^q\d{3,}$/.test(a) && !!(window.QA && window.QA.exists(a)) || !!trackTask(a) || !!screenTask(a) || !!(window.PLAN && window.PLAN.resolve(a));
   let openTask = '';
   const mine = (a = location.hash.slice(1)) => {
     const t = /^tasks(?:=(.*))?$/.exec(a);
-    if (t) { VIEW = 'tasks'; taskOpen.clear(); if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
+    if (a === 'people') { VIEW = 'tasks'; tasksTab = 'people'; taskOpen.clear(); return true; }
+    if (t) { VIEW = 'tasks'; tasksTab = ''; taskOpen.clear(); if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
     const track = trackTask(a), own = screenTask(a);
-    if (track || own) { VIEW = 'tasks'; shown.clear(); taskOpen.clear(); openTask = track ? 'task:' + track : own[1] + '|' + own[2]; taskOpen.add(openTask); return true; }
+    if (track || own) { VIEW = 'tasks'; tasksTab = ''; shown.clear(); taskOpen.clear(); openTask = track ? 'task:' + track : own[1] + '|' + own[2]; taskOpen.add(openTask); return true; }
     if (a === 'screens' || a === 'register') { VIEW = 'screens'; return true; }
     const view = window.PLAN && window.PLAN.fromHash(a);
     if (view) { VIEW = view; return true; }
@@ -1601,7 +1618,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if (c) { ev.preventDefault(); ev.stopPropagation(); jrCopy(linkBase() + '#' + c.dataset.copy, c); }
     else if (a && !ev.defaultPrevented && !(ev.metaKey || ev.ctrlKey || ev.shiftKey)) { ev.preventDefault(); ev.stopPropagation(); hidePv(); follow(a.dataset.addr); }
   }, true);
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.cl{font:inherit;font-size:12px;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}details.inl{display:inline}details.inl summary{display:inline;cursor:pointer;color:var(--acc)}.field.trk span{display:block}tr.det li{margin:3px 0}.reg tr.det select[data-mo]{width:auto;display:inline-block;margin-right:12px}' }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.cl{font:inherit;font-size:12px;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}details.inl{display:inline}details.inl summary{display:inline;cursor:pointer;color:var(--acc)}.field.trk span{display:block}tr.det li{margin:3px 0}.reg tr.det select[data-mo]{width:auto;display:inline-block;margin-right:12px}.reg p.etabs.ttabs{grid-template-columns:repeat(2,minmax(0,320px))}' }));
   /* the address of the Map or Tags typed while here */
   addEventListener('hashchange', () => { if (ON && (location.hash === '#map' || location.hash === '#tags')) { const h = location.hash; $(h === '#map' ? 'mapbtn' : 'tagbtn').click(); } });
   addEventListener('hashchange', () => { if (mine()) { if (!ON) hist.push([f, s]); show(); reveal(); } });

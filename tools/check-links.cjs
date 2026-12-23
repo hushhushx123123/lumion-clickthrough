@@ -101,6 +101,13 @@ module.exports = async function checkLinks(browser, BASE) {
   await click('#panel table[data-t="events"] tbody tr.m a[data-addr="task-pro"]'); await expect('event to task', 'Tasks', '#task-pro');
   await click('#back'); await expect('Back to the filtered table', 'Event tracking', '#built-pro');
   if (await shownRows() !== before) fails.push('Back to Event tracking lost its filter');
+  /* the two tabs of Tasks: the list and each person's progress */
+  await p.goto('about:blank'); await p.goto(BASE + '/index.html#people'); await p.waitForTimeout(2500);
+  await expect('address of the By person tab', 'Tasks', '#people');
+  if (!await p.$('#panel table.sum') || await p.$('#panel table.mine')) fails.push('By person tab: expected the person table alone');
+  await click('table.sum [data-pick]');
+  if (await p.$('#panel table.sum') || !await p.$('#panel table.mine')) fails.push('pressing a name should open that person\'s task list');
+  await click('#back'); await expect('Back to By person', 'Tasks', '#people');
   errs.forEach(e => fails.push('page error in link check: ' + e));
   await p.close();
   console.log('link check:', out.tasks, 'tracking tasks |', out.events, 'events (one of them added in the test) |', out.screens, 'screens with events |', out.links, 'links followed or looked up');
