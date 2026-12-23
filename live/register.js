@@ -891,6 +891,9 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 
   /* Hides the chosen columns and sets the widths. Cells carry data-c; defaults are percentages. Dragging a column edge, or the arrow keys on it, resizes. */
   function columns(table, key, defaults) {
+    /* the order the columns were dragged into comes first: widths are then set in that order */
+    table.dataset.ck = key; table.redoColumns = () => columns(table, key, defaults);
+    if (window.COLORDER) COLORDER.apply(table);
     const view = viewOf(key), head = [...table.querySelectorAll(':scope>thead th')];
     table.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('off', view.off.includes(x.dataset.c)));
     const ths = head.filter(th => !view.off.includes(th.dataset.c)), ids = ths.map(th => th.dataset.c);
@@ -936,7 +939,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   }
   const colApi = (key, list, redo) => ({ list, off: viewOf(key).off,
     toggle: c => { const off = viewOf(key).off; keep(key, { off: off.includes(c) ? off.filter(x => x !== c) : [...off, c] }); redo(); },
-    reset: () => { keep(key, { off: [], w: {} }); redo(); } });
+    reset: () => { keep(key, { off: [], w: {} }); if (window.COLORDER) COLORDER.reset(key); redo(); } });
 
   /* Tasks: what people own, one row per action. The names are remembered in this browser.
      Each filter takes several values; none chosen means all (for people, the overview). */
@@ -1392,7 +1395,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           [...table.tHead.rows[0].cells].forEach(x => { x.removeAttribute('aria-sort'); });
           if (next) { th.setAttribute('aria-sort', next); }
           const list = [...first];
-          const text = r => r.cells[i].textContent.trim(), stage = label === 'Stage' && (r => first.findIndex(x => text(x) === text(r)));
+          const text = r => r.cells[th.cellIndex].textContent.trim(), stage = label === 'Stage' && (r => first.findIndex(x => text(x) === text(r)));
           if (next) list.sort((a, b) => (stage ? stage(a) - stage(b) : text(a).localeCompare(text(b), 'en', { numeric: true })) * (next === 'ascending' ? 1 : -1));
           list.forEach(r => body.appendChild(r));
         };
