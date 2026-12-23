@@ -50,10 +50,12 @@
     const label = text(th);
     if (!said && kind === 'raci' && th.classList.contains('p')) said = 'What ' + ((th.querySelector('.who') || th).lastChild.textContent.trim()) + ' does here: R does the work, A signs off, C is consulted, I is kept informed';
     if (!said && t.classList.contains('mx') && label) said = 'Screens on ' + label + ', counted by purpose';
-    const hint = canMove ? 'Drag to move this column' : '';
     th.dataset.tip = '1';
-    const full = [said, hint].filter(Boolean).join('. ');
-    if (full) th.title = full;
+    th.dataset.said = said;
+    th.dataset.head = ((th.querySelector('.who') || {}).lastChild || th).textContent.replace(/\s+/g, ' ').trim();
+    if (canMove) th.dataset.moves = '1';
+    th.removeAttribute('title');
+    if (said) th.setAttribute('aria-description', said);
     if (canMove && !th.querySelector('button,a,input,select')) th.tabIndex = 0;
   }
 
@@ -92,8 +94,46 @@
     if (focus && document.activeElement !== focus) focus.focus({ preventScroll: true });
   }
 
+  /* the heading tooltip: our own, because the browser's appears late and is plain text */
+  const card = document.createElement('div');
+  card.className = 'col-tip'; card.hidden = true; card.setAttribute('role', 'tooltip');
+  let wait = 0, on = null, last = 0;
+  const hideTip = () => { clearTimeout(wait); wait = 0; on = null; if (!card.hidden) { card.hidden = true; last = Date.now(); } };
+  function showTip(el, th) {
+    if (!el.isConnected) return;
+    card.textContent = '';
+    const add = (tag, cls, words) => { if (!words) return; const x = document.createElement(tag); x.className = cls; x.textContent = words; card.appendChild(x); };
+    /* a button inside the heading says what it does; anywhere else the heading says what the column holds */
+    if (el !== th) add('span', 'd', el.dataset.said);
+    else { add('b', 'h', th.dataset.head); add('span', 'd', th.dataset.said); add('small', 'm', th.dataset.moves ? 'Drag to move this column' : ''); }
+    if (!card.childNodes.length) return;
+    card.hidden = false;
+    const r = el.getBoundingClientRect(), W = document.documentElement.clientWidth, w = card.offsetWidth, h = card.offsetHeight;
+    const below = r.bottom + 8 + h <= window.innerHeight;
+    card.style.top = (below ? r.bottom + 8 : r.top - 8 - h) + 'px';
+    card.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, W - w - 8)) + 'px';
+  }
+  function aim(target) {
+    const th = target && target.closest && target.closest('#panel thead th'); if (!th) return hideTip();
+    const inner = target.closest('button[title],[role="separator"][title],button[data-said],[role="separator"][data-said]');
+    /* the browser's own tooltip would show on top of ours */
+    if (inner && inner.title) { inner.dataset.said = inner.title; if (!inner.getAttribute('aria-label')) inner.setAttribute('aria-label', inner.title); inner.removeAttribute('title'); }
+    const el = inner && th.contains(inner) ? inner : th;
+    if (el === on) return;
+    const quick = !card.hidden || Date.now() - last < 300;
+    hideTip(); on = el;
+    wait = setTimeout(() => showTip(el, th), quick ? 0 : 120);
+  }
+  addEventListener('pointerover', ev => { if (ev.pointerType !== 'touch' && !drag) aim(ev.target); }, true);
+  addEventListener('pointerout', ev => { if (!ev.relatedTarget) hideTip(); }, true);
+  addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches(':focus-visible')) aim(ev.target); }, true);
+  addEventListener('focusout', hideTip, true);
+  addEventListener('pointerdown', hideTip, true);
+  addEventListener('scroll', hideTip, true);
+  addEventListener('keydown', ev => { if (ev.key === 'Escape') hideTip(); }, true);
+
   const panel = () => document.getElementById('panel');
-  const all = () => { const p = panel(); if (p) p.querySelectorAll('table').forEach(apply); };
+  const all = () => { const p = panel(); if (p) p.querySelectorAll('table').forEach(apply); if (on && !on.isConnected) hideTip(); };
   new MutationObserver(all).observe(document.body, { childList: true, subtree: true });
 
   /* moves one column to where another is, and remembers it */
@@ -119,8 +159,10 @@
   const css = document.createElement('style');
   css.textContent = '.col-line{position:fixed;z-index:60;width:3px;margin-left:-1px;background:var(--acc);border-radius:2px;pointer-events:none}.col-line[hidden]{display:none}' +
     '#panel th.col-drag{opacity:.45}body.col-moving,body.col-moving *{cursor:grabbing!important;user-select:none!important}#panel th[data-tip][tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}';
+  css.textContent += '.col-tip{position:fixed;z-index:75;box-sizing:border-box;max-width:min(260px,calc(100vw - 16px));display:flex;flex-direction:column;gap:3px;padding:9px 12px;background:#1d2027;color:#fff;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:12.5px;line-height:1.45;font-weight:400;text-align:left;pointer-events:none}' +
+    '.col-tip[hidden]{display:none}.col-tip .h{font-weight:700;font-size:13px}.col-tip .m{color:#aeb4c0;font-size:11.5px;border-top:1px solid rgba(255,255,255,.14);padding-top:5px;margin-top:3px}';
   document.head.appendChild(css);
-  document.body.appendChild(line);
+  document.body.append(line, card);
 
   function end(drop) {
     const d = drag; drag = null; if (!d) return;
