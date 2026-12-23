@@ -16,6 +16,8 @@ The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its
   events per code: the starting values of the RACI and Event tracking pages.
 - `live/spec-data.js`: build spec (parameter types and values, HubSpot properties). An event's parameters are its `send` list in register-data.js.
 - `live/plan.js`: the RACI and Event tracking pages (`#raci`, `#events`). Owner edits are saved in `settings/raci` and `settings/events` and feed All screens.
+- Tracking and links: the 12 tracking tasks, "Built in" (`TEAMS`) and the event/question/task links are `TRACK` and the block after it in `live/plan.js`. An event belongs to the one build task of what it is built in. Owner, status and dates are saved only on the task (`settings/mptasks`, keyed by task id); never store them on events.
+  Addresses use permanent ids and are plain `#name`: `#task-<id>`, `#task-<screen id>--<part>`, `#ev-page-view` (event id, `-` for `_`), `#built-<id>`, `#mp-<id>`, `#q144`. Never rename an id. In-page links use `data-addr` so Back returns. `tools/check-links.cjs` (run by the QA gate) must pass.
 - `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and platform tag (saved with its owners as `tp`, `platform`).
 - `live/datepicker.js`: the start and due date picker (two months, Save, Cancel, Clear, Working Days Only); dates stay `yyyy-mm-dd`.
 - `live/colorder.js`: drag (or Shift + arrows) to reorder any table's columns, remembered in the browser; column heading tips live here too.

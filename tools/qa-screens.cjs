@@ -8,6 +8,8 @@
    4. a screen that has click areas shows none on the page (hot area outside 0..1)
    5. (screens matching NEW) the stage is not tall enough, the drawn screen leaves a black band in the frame (must be 1440 x 978),
       or a click area does not sit over a button or link
+   6. (tools/check-links.cjs) a link between tasks, events, screens and questions points to nothing, an event has no build
+      task or two, a return link is missing, or Back does not return
    Never opens a picture to look at it: it measures them. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -73,6 +75,9 @@ const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.
     if (r.vh && r.ih && Math.abs(r.vh - r.ih) > 3) fails.push('black band on ' + s.id + ': the drawn screen is ' + Math.round(r.ih) + ' px high in a ' + Math.round(r.vh) + ' px frame (draw it at 1440 x 978)');
     r.wrong.forEach(w => fails.push('click area not over a button or link on ' + s.id + ': ' + w));
   }
+  // tasks, events, screens and questions link to each other, both ways
+  stubFor = () => null;
+  fails.push(...await require('./check-links.cjs')(b, BASE));
   await b.close(); server.close();
   console.log('screens checked:', info.steps.length, '| drawn screens measured:', live.length, '| new journey screens opened:', check.length);
   if (fails.length) { console.log('QA FAILED, ' + fails.length + ' problem(s):'); fails.slice(0, 40).forEach(f => console.log('  - ' + f)); process.exit(1); }

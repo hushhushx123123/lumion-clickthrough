@@ -188,7 +188,9 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     const fact = (k, v) => v ? '<dt>' + k + '</dt><dd>' + e(v) + '</dd>' : '';
     const facts = more + '<dl class="qd">' + fact('Slice', areaName(q.area)) + fact('Decide first', q.first ? 'Number ' + q.first : '') +
       fact('Why it blocks', q.why) + fact('What we know', q.info) + fact('Decides with', q.with) + '</dl>' +
-      '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>';
+      '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>' +
+      (window.PLAN && window.PLAN.blockedBy(q.id).length ? '<h4>Tracking tasks waiting on this</h4><p>' + window.PLAN.blockedBy(q.id).map(t => window.PLAN.taskLink(t.id)).join('<br>') + '</p>' : '') +
+      (window.PLAN ? '<p>' + window.PLAN.copyBtn(q.id) + '</p>' : '');
     const title = 'Q' + q.n + ' · ' + q.type;
     const source = '<p class="mut qsrc">From ' + e(q.src) + '.</p>';
     if (!edit) return top(title, head) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p><h4>Change from this answer</h4>' + applyShown(q) : '<p>Not answered yet.</p>') + source;
@@ -416,6 +418,10 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const step0 = drawStep;
   drawStep = function () { step0.apply(this, arguments); try { side(); } catch (x) { console.error(x); } };
 
-  window.QA = { openFor, screenBlock, taskItems, draw, fromHash, side, hash };
+  /* what Back restores: the open question and the filters */
+  const snapshot = () => ({ sel, linked, F: JSON.parse(JSON.stringify(F)) });
+  const restore = o => { sel = o.sel; linked = o.linked; adding = null; Object.assign(F, o.F); };
+  const exists = id => all().some(q => q.id === id), isAnswered = id => all().some(q => q.id === id && !open(q));
+  window.QA = { snapshot, restore, exists, isAnswered, openFor, screenBlock, taskItems, draw, fromHash, side, hash };
   U.ready();
 })();

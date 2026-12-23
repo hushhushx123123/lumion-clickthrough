@@ -33,14 +33,37 @@
 
   /* ---- events ---- */
   const clean = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').map(x => x.trim().slice(0, 120)).filter(Boolean).slice(0, 20);
-  const TEAMS = [['web', 'Website'], ['id', 'Account and identity'], ['lic', 'Licensing'], ['pro', 'Lumion Pro desktop'], ['cloud', 'Lumion Cloud web app and Lumion AI'], ['buy', 'Upgrade and checkout'], ['', 'Added on this page']];
+  /* what an event is "Built in". The keys are permanent: task addresses (#task-web) and saved owners use them. */
+  const TEAMS = [['web', 'Website'], ['id', 'Account'], ['lic', 'Licensing'], ['pro', 'Lumion Pro'], ['cloud', 'Cloud and AI'], ['buy', 'Checkout']];
+  /* The 12 tracking tasks. An event belongs to the one build task of what it is built in; test and funnel only point at the funnel events.
+     Owner, status and dates are saved on the task alone (settings/mptasks, keyed by the id below); every other page reads them from there. */
+  const TRACK = [
+    { id: 'consent', step: 'prepare', title: 'Agree on the user ID and consent rules', about: 'Which ID joins one person across the website, the app and Cloud, and what may be sent without consent.', questions: ['q144', 'q146', 'q155', 'q156'] },
+    { id: 'mixpanel', step: 'prepare', title: 'Set up Mixpanel', about: 'Projects for test and production, access, and how anonymous and signed-in activity are joined.', tab: 'mp', questions: ['q137', 'q160'] },
+    { id: 'ga4', step: 'prepare', title: 'Set up GA4', about: 'Register the parameters before reports need them.', tab: 'ga', questions: ['q153', 'q160'] },
+    { id: 'hubspot', step: 'prepare', title: 'Create the HubSpot properties', about: 'The contact properties the events write to, and how a person is matched.', tab: 'hs', questions: ['q005', 'q148', 'q151', 'q158'] },
+    { id: 'web', step: 'build', title: 'Add the Website events', questions: ['q150'] },
+    { id: 'id', step: 'build', title: 'Add the Account events', questions: ['q140', 'q141', 'q149'] },
+    { id: 'lic', step: 'build', title: 'Add the Licensing events', questions: ['q159'] },
+    { id: 'pro', step: 'build', title: 'Add the Lumion Pro events', questions: ['q138', 'q145'] },
+    { id: 'cloud', step: 'build', title: 'Add the Cloud and AI events', questions: ['q147'] },
+    { id: 'buy', step: 'build', title: 'Add the Checkout events', questions: ['q142', 'q157', 'q161'] },
+    { id: 'test', step: 'finish', title: 'Test the whole path from sign-up to purchase', about: 'Walk the path once and check that every funnel event arrives.', funnel: true, questions: [] },
+    { id: 'funnel', step: 'finish', title: 'Build the funnel report', about: 'One report from sign-up to purchase, on the funnel events.', funnel: true, questions: [] }
+  ];
+  const STEPS = [['prepare', 'Prepare'], ['build', 'Build events'], ['finish', 'Finish']];
+  const isTeam = k => TEAMS.some(t => t[0] === k);
+  const slug = key => String(key).replace(/_/g, '-');
   const tools = v => DEST.filter(d => String(v).includes(d));
   const text = (v, d) => typeof v === 'string' ? v.slice(0, 300) : d;
+  /* an event added on this page is built where the other events of its screen (or its journey) are */
+  const teamFor = code => { const j = code.split('-')[0] + '-'; return ((R.catalog.find(c => c.codes.includes(code)) || R.catalog.find(c => c.codes.some(x => x.startsWith(j))) || {}).team) || 'web'; };
   /* one row per event: the starting list, with what the owner saved on top */
   function eventRows() {
     const stored = saved('events'), mix = row => { const o = stored[row.key]; if (!o) return row; const n = clean(o.e)[0]; return Object.assign({}, row, { e: n || row.e, to: text(o.to, row.to), when: text(o.when, row.when), send: text(o.send, row.send), proposed: false, changed: true }); };
     const base = R.catalog.map(c => mix(Object.assign({ to: '', when: '', send: '' }, c, { key: c.id })));
-    const added = Object.keys(stored).filter(k => /^n-T\d+-\d+$/.test(k)).map(k => mix({ key: k, codes: [k.slice(2)], e: '', to: '', when: '', send: '', team: '', added: true })).filter(v => v.e);
+    const added = Object.keys(stored).filter(k => /^n-T\d+-\d+$/.test(k)).map(k => mix({ key: k, codes: [k.slice(2)], e: '', to: '', when: '', send: '', team: '', added: true })).filter(v => v.e)
+      .map(v => Object.assign(v, { team: isTeam(stored[v.key].team) ? stored[v.key].team : teamFor(v.codes[0]) }));
     return [...base, ...added];
   }
 
@@ -160,7 +183,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const fb = view === 'events' ? U.filterBar(root, root.querySelector('.pills'), {
       key: 'events3', initial: ['team', 'to', 'st', 'param', 'hstype', 'hsst', 'gakind', 'by', 'mpnext', 'mpwho'],
       defs: () => [
-        { k: 'team', label: 'Team', none: 'any', hidden: !onEvents(), options: () => TEAMS.map(([k, l]) => [k || 'added', l]) },
+        { k: 'team', label: 'Built in', none: 'any', hidden: !onEvents() && F.tab !== 'mp', options: () => TEAMS },
         { k: 'to', label: 'Sent to', none: 'any', hidden: !onEvents(), options: () => [...DEST.map(d => [d, d]), ['none', 'Not set']] },
         { k: 'st', label: 'Today', none: 'any', hidden: !onEvents(), options: () => Object.entries(STATE) },
         { k: 'param', label: 'Parameter', none: 'any', hidden: !onEvents(), options: () => uniqSorted(eventRows().flatMap(paramsOf)) },
@@ -170,7 +193,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         { k: 'hsst', label: 'HubSpot property', none: 'any', hidden: not('hs'), options: () => [['Exists', 'Exists'], ['Create', 'Create']] },
         { k: 'gakind', label: 'GA4 register as', none: 'any', hidden: not('ga'), options: () => ['dimension', 'metric', 'do not register'].map(x => [x, x]) },
         { k: 'mpnext', label: 'Next step', none: 'any', hidden: not('mp'), options: () => Object.values(STEP).map(x => [x, x]) },
-        { k: 'mpwho', label: 'Who', none: 'any', hidden: not('mp'), options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes('Mixpanel')).map(whoOf)) },
+        { k: 'mpwho', label: 'Owner', none: 'any', hidden: not('mp'), options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes('Mixpanel')).map(whoOf)) },
         { k: 'by', label: 'Event', none: 'any', hidden: onEvents() || F.tab === 'mp', options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes(TOOL[F.tab]) && (F.tab !== 'hs' || SPEC.eventProps[idOf(v)])).map(v => v.e)) }
       ],
       get: k => F[k], set: (k, v) => { F[k] = v; }, changed: () => fill(),
@@ -191,8 +214,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       box.querySelectorAll('table[data-t]').forEach(t => { U.columns(t, t.dataset.t, Object.fromEntries(COLS_OF[t.dataset.t].map(c => [c[0], c[2]]))); });
       box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
-      if (view === 'events' && location.hash.startsWith('#events')) { try { history.replaceState(null, '', hash()); } catch (x) {} }
+      if (view === 'events' && !want) { try { history.replaceState(null, '', hash()); } catch (x) {} }
       if (toSteps && root.querySelector('#mp-steps')) { toSteps = false; settle(() => { const h = root.querySelector('#mp-steps'); if (h) h.scrollIntoView({ block: 'start' }); }); }
+      if (want && view === 'events' && box.querySelector('tr[data-key="' + CSS.escape(want) + '"]')) { const k = want; want = ''; reveal(k); }
       if (at) { const x = box.querySelector(inT + '[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
     };
     let due = 0;
@@ -232,23 +256,24 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       if (!can()) return;
       const find = k => eventRows().find(v => v.key === k);
       const focusEd = () => box.querySelector('[data-ed="e"]');
-      if (b.dataset.edit) { const v = find(b.dataset.edit); edit = drafts[v.key] = drafts[v.key] || { key: v.key, e: v.e, when: v.when, send: v.send, to: v.to }; fill(); const x = focusEd(); if (x) x.focus(); return; }
-      if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', when: '', send: '', to: 'Mixpanel', fresh: true }; F.tab = ''; fill(); const x = focusEd(); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
+      if (b.dataset.edit) { const v = find(b.dataset.edit); edit = drafts[v.key] = drafts[v.key] || { key: v.key, e: v.e, when: v.when, send: v.send, to: v.to, team: v.team }; fill(); const x = focusEd(); if (x) x.focus(); return; }
+      if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', when: '', send: '', to: 'Mixpanel', team: teamFor(b.dataset.add), fresh: true }; F.tab = ''; fill(); const x = focusEd(); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
       if (b.dataset.cancel) return cancel();
       if (b.dataset.save) {
         const k = edit.key, v = find(k), now = {}; ['e', 'when', 'send', 'to'].forEach(f => { now[f] = String(edit[f]).trim(); });
         /* saving without a change writes nothing, so a proposed name stays proposed; an empty name is not saved */
         if (!now.e && !k.startsWith('n-')) { const x = focusEd(); if (x) x.focus(); return; }
-        if (!now.e && k.startsWith('n-')) writeEvent(k, null); else if (now.e && (!v || ['e', 'when', 'send', 'to'].some(f => now[f] !== v[f]))) writeEvent(k, Object.assign(now, { e: [now.e] }));
+        if (!now.e && k.startsWith('n-')) writeEvent(k, null); else if (now.e && (!v || ['e', 'when', 'send', 'to'].some(f => now[f] !== v[f]) || k.startsWith('n-') && edit.team !== v.team)) writeEvent(k, Object.assign(now, { e: [now.e] }, k.startsWith('n-') ? { team: edit.team } : {}));
         delete drafts[k];
         edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); return;
       }
-      if (b.dataset.confirm) { const v = find(b.dataset.confirm); writeEvent(v.key, { e: [v.e], to: v.to, when: v.when, send: v.send }); fill(); return; }
+      if (b.dataset.confirm) { const v = find(b.dataset.confirm); writeEvent(v.key, Object.assign({ e: [v.e], to: v.to, when: v.when, send: v.send }, v.added ? { team: v.team } : {})); fill(); return; }
       if (b.dataset.reset) { delete drafts[b.dataset.reset]; edit = null; writeEvent(b.dataset.reset, null); fill(); }
     });
     const cancel = () => { const k = edit.key; delete drafts[k]; edit = null; fill(); const x = box.querySelector('[data-edit="' + CSS.escape(k) + '"]'); if (x) x.focus(); };
     root.addEventListener('change', ev => {
-      const c = ev.target; if (!c.dataset.cell || !can()) return;
+      const c = ev.target; if (edit && c.dataset.ed === 'team') edit.team = c.value;
+      if (!c.dataset.cell || !can()) return;
       const [k, n] = c.dataset.cell.split('|'), names = people(), rows = Object.assign({}, saved('raci')), row = RACI.find(x => x.k === k);
       const now = cells(row, names, rows); now[n] = c.value;
       /* one person signs off on each row */
@@ -330,14 +355,15 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
   const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
   const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['now', 'In GA4 today', 13], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
-  const MSC = [['screen', 'Our event', 19], ['inmp', 'In Mixpanel today', 18], ['next', 'Next step', 18, 'mpnext'], ['who', 'Who', 9, 'mpwho'], ['props', 'Properties to send', 36]];
+  const MSC = [['screen', 'Our event', 19, 'team'], ['inmp', 'In Mixpanel today', 18], ['next', 'Next step', 18, 'mpnext'], ['who', 'Owner', 9, 'mpwho'], ['props', 'Properties to send', 36]];
   const COLS_OF = { events: EC, hsprops: HSC, mpsteps: MSC, gaprops: GAC };
   /* what each Mixpanel row asks for, in the order it needs attention */
   const STEP = { hush: 'Decision for Hush', check: 'Team check', change: 'Developer change', build: 'Developer build', done: 'Spec changed to match', none: 'Nothing to do' };
   const stepOf = n => SPEC.mp.steps[n] || (SPEC.mp.events[n] ? ['check', ''] : ['build', 'Add the event.']);
   /* a finished event can still carry a property a team has to settle */
   const stillOpen = v => paramsOf(v).filter(n => SPEC.mp.events[v.e] && !SPEC.common.includes(n) && ['check', 'change'].includes((SPEC.mp.step[n] || [])[0]));
-  const whoOf = v => { const k = stepOf(v.e)[0]; return k === 'hush' ? 'Hush' : k === 'done' && !stillOpen(v).length ? 'Done' : k === 'none' ? 'Nobody' : teamName(v.team) || 'To assign'; };
+  /* the owner is the one on the event's build task; it is set in Tasks only */
+  const whoOf = v => taskState(v.team).owner || 'To assign';
   const qlink = s => e(s).replace(/Q(\d{3})/g, '<a href="#questions=q$1" data-q="q$1">Q$1</a>');
   /* what Mixpanel keeps once per person */
   const PROFILE = [
@@ -349,7 +375,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const RESERVED = [['$user_id', 'text', 'Lumion identity ID', 'Who the person is, after sign-in'], ['$device_id', 'text', 'anonymous browser or install ID', 'The device, before and after sign-in'],
     ['$insert_id', 'text', 'unique ID per event', 'Stops a retry being counted twice'], ['time', 'number', 'Unix time in seconds', 'When it happened']];
   const NO_REG = ['transaction_id', 'page', 'currency'];
-  const headOf = (key, cols) => cols.map(c => { const x = U.sortHead(key, c[0], c[1]); return c[3] ? U.filterHead(x, c[3], c[3] === 'team' ? 'team' : c[1].toLowerCase(), (F[c[3]] || []).length) : x; }).join('');
+  const headOf = (key, cols) => cols.map(c => { const x = U.sortHead(key, c[0], c[1]); return c[3] ? U.filterHead(x, c[3], c[3] === 'team' ? 'built in' : c[1].toLowerCase(), (F[c[3]] || []).length) : x; }).join('');
   const cmp = (s, a, b) => s.d * (typeof a === 'number' ? a - b : String(a).localeCompare(String(b)));
   const has = (f, v) => !f.length || v.some(x => f.includes(x));
   const found = words => !F.q || words.join(' ').toLowerCase().includes(F.q.toLowerCase());
@@ -403,22 +429,22 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const profileOf = v => PROFILE.filter(p => p[4].some(id => sent[v.e].ids.has(id)));
     const rows = [...all].sort((a, b) => order.indexOf(stepOf(a.e)[0]) - order.indexOf(stepOf(b.e)[0]) || whoOf(a).localeCompare(whoOf(b)))
       .map(v => ({ v, m: M.events[v.e], k: stepOf(v.e)[0], who: whoOf(v), text: stepOf(v.e)[1], own: [...sent[v.e].own], prof: profileOf(v), open: stepOf(v.e)[0] === 'done' ? stillOpen(v) : [] }))
-      .filter(x => has(F.mpnext, [STEP[x.k], ...x.own.map(n => mpNext(n)[0]).filter(k => k === 'hush').map(k => STEP[k])]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who,
+      .filter(x => has(F.mpnext, [STEP[x.k], ...x.own.map(n => mpNext(n)[0]).filter(k => k === 'hush').map(k => STEP[k])]) && has(F.mpwho, [x.who]) && has(F.team, [x.v.team]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who,
         ...x.own.flatMap(n => [n, mpState(n), mpNext(n)[1], SPEC.params[n].v, SPEC.params[n].d]), ...x.prof.flatMap(p => [p[0], p[2], p[3]])]))
       .map(x => {
         const props = [...x.own.map(n => mpProp(n, SPEC.params[n], false, !x.m)), ...x.prof.map(p => mpProp(p[0], { t: p[1], v: p[2], d: p[3] }, true, !x.m))], note = SPEC.notes[idOf(x.v)];
         return [[x.v.e, evl(x.v) + (x.v.when ? mpPart('When', e(stop(x.v.when))) : '') + (note ? mpPart('Note', e(stop(note))) : '')],
           [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + mpPart('Project', e(x.m[1])) + (x.m[2] ? mpPart('What we saw', e(stop(x.m[2]))) : '') : '<span class="mut">Not found</span>'],
-          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b>' + (x.text ? '<div class="mpp-t">' + qlink(stop(x.text)) + '</div>' : '') + (x.open.length ? mpPart('Still open', x.open.map(n => '<code>' + e(n) + '</code>').join('<br>')) : '')], [x.who, e(x.who)],
+          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b>' + (x.text ? '<div class="mpp-t">' + qlink(stop(x.text)) + '</div>' : '') + (x.open.length ? mpPart('Still open', x.open.map(n => '<code>' + e(n) + '</code>').join('<br>')) : '')], [x.who, to('task-' + x.v.team, e(x.who), 'Owner ' + x.who + ': open the task ' + trackTask(x.v.team).title)],
           [props.length, props.length ? propList(props) : '<span class="mut">None of its own</span>']];
       });
     /* the page is one table: what a developer needs beside it sits under Instructions */
     return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' + howto('mp', mpNotes()) + BAR +
-      (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b></p>' : '') +
+      (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + (F.team.length ? ' built in ' + e(F.team.map(teamName).join(', ')) : '') + '.</b></p>' : '') +
       sorted('mpsteps', rows, mpEvery());
   }
   function mpNotes() {
-    return '<p>A developer build or change waits for the team named under Who.</p>';
+    return '<p>A developer build or change waits for the owner of its task. Owners are set in Tasks; press a name to open the task.</p>';
   }
   /* what goes on every event is the table's first row, whatever the sort and filters, so it is not repeated in each row */
   function mpEvery() {
@@ -426,9 +452,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     return ['<b>Every event</b>' + mpPart('When', 'With each event below, the finished ones included, on top of its own properties.'),
       M.projects.map(p => '<b>' + e(p[0]) + '</b>' + mpPart(e(p[1]), e(stop((p[2] === null ? '' : p[2] + ' event names, ') + p[3])))).join('<br>') +
         mpPart('Compared', 'On ' + e(M.checked) + '. Counts cover the 30 days up to then.'),
-      '<b>Add to every event</b><div class="mpp-t">Each team adds these to its own events.</div>' +
+      '<b>Add to every event</b><div class="mpp-t">Each build task adds these to its own events.</div>' +
         mpPart('Before Lumion Pro events count', 'The production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.'),
-      'Every team', propList(every)];
+      'Every build task', propList(every)];
   }
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
@@ -471,24 +497,26 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       found([v.e, v.was, v.when, v.send, v.to, v.note, v.codes.map(c => c + ' ' + ((byCode[c] || {}).name || '')).join(' ')]);
     const one = c => byCode[c] ? U.link(byCode[c]) : '<code>' + e(c) + '</code>';
     const where = v => v.codes.slice(0, 4).map(one).join(' ') + (v.codes.length > 4 ? '<details data-d="s-' + e(v.key) + '"><summary>' + (v.codes.length - 4) + ' more</summary>' + v.codes.slice(4).map(one).join(' ') + '</details>' : '') || '–';
-    const fresh = edit && edit.fresh && !list.some(v => v.key === edit.key) ? [{ key: edit.key, codes: [edit.key.slice(2)], e: '', to: edit.to, when: '', send: '', team: '', fresh: true }] : [];
+    const fresh = edit && edit.fresh && !list.some(v => v.key === edit.key) ? [{ key: edit.key, codes: [edit.key.slice(2)], e: '', to: edit.to, when: '', send: '', team: edit.team, fresh: true }] : [];
     const field = (k, label, big) => big ? '<textarea data-ed="' + k + '" aria-label="' + label + '" maxlength="300">' + e(edit[k]) + '</textarea>' : '<input data-ed="' + k + '" aria-label="' + label + '" maxlength="200"' + (k === 'to' ? ' list="ev-to"' : '') + ' value="' + e(edit[k]) + '">';
     const s = U.sortOf('events');
     const tr = v => {
       const on = edit && edit.key === v.key, st = stateOf(v);
       const name = on ? field('e', 'Event name') + '<button type="button" class="pb" data-save="1">Save</button><button type="button" class="pb" data-cancel="1">Cancel</button>' + (v.changed ? '<button type="button" class="pb" data-reset="' + e(v.key) + '">' + (v.added ? 'Remove' : 'Back to the starting value') + '</button>' : '')
-        : '<code class="ev-n">' + e(v.e) + '</code>' + (s ? '<span class="step">' + e(teamName(v.team)) + '</span>' : '') + (v.step ? '<span class="step">Funnel step ' + e(v.step) + '</span>' : v.funnel ? '<span class="step">Funnel</span>' : '') + (v.was ? '<span class="step">Was: ' + e(v.was) + '</span>' : '') +
+        : '<code class="ev-n">' + e(v.e) + '</code>' + (v.step ? '<span class="step">Funnel step ' + e(v.step) + '</span>' : v.funnel ? '<span class="step">Funnel</span>' : '') + (v.was ? '<span class="step">Was: ' + e(v.was) + '</span>' : '') +
           (v.proposed ? '<span class="tagp">Proposed name</span><br>' : '') + (can ? '<button type="button" class="pb" data-edit="' + e(v.key) + '"' + dis + '>Edit</button>' + (v.proposed ? '<button type="button" class="pb" data-confirm="' + e(v.key) + '"' + dis + '>Confirm name</button>' : '') : '');
       const open = F.open.has(v.key);
+      /* what it is built in and the one task that builds it */
+      const built = '<span class="step">Built in ' + e(teamName(v.team)) + '</span><span class="step">Task: ' + taskLink(v.team) + ' · ' + ownerLine(v.team) + '</span>';
       /* the same arrow toggle as the tasks of a screen */
-      const tree = on ? name : '<div class="tree"><button type="button" class="tw" data-spec="' + e(v.key) + '" aria-expanded="' + open + '" aria-label="' + (open ? 'Hide' : 'Show') + ' build spec of ' + e(v.e) + '" title="' + (open ? 'Hide build spec' : 'Show build spec') + '">' + CHEV + '</button><div>' + name + '</div></div>';
+      const tree = on ? name + (v.added || v.fresh ? '<label class="qf">Built in<select data-ed="team">' + TEAMS.map(([k, l]) => opt(k, l, edit.team)).join('') + '</select></label>' : '') : '<div class="tree"><button type="button" class="tw" data-spec="' + e(v.key) + '" aria-expanded="' + open + '" aria-label="' + (open ? 'Hide' : 'Show') + ' build spec of ' + e(v.e) + '" title="' + (open ? 'Hide build spec' : 'Show build spec') + '">' + CHEV + '</button><div>' + name + built + '</div></div>';
       const cell = (c, html) => '<td data-c="' + c[0] + '" data-l="' + c[1] + '">' + html + '</td>';
       return '<tr class="m' + (open && !on ? ' x' : '') + '" data-key="' + e(v.key) + '">' + [tree,
         on ? field('when', 'Fires when', true) : v.when ? e(v.when) : todo,
         on ? field('send', 'Send with it', true) : v.send ? chips(v) : SPEC.native[idOf(v)] ? '<span class="mut">nothing to send</span>' : v.when ? '<span class="mut">common only</span>' : todo,
         on ? field('to', 'Goes to') : v.to ? e(v.to) : todo,
         '<span class="st st-' + st + '">' + STATE[st] + '</span>' + (v.note ? '<br>' + e(v.note) : ''),
-        where(v)].map((h, i) => cell(EC[i], h)).join('') + '</tr>' + (open && !on ? '<tr class="sr"><td colspan="6">' + specHtml(v) + '</td></tr>' : '');
+        where(v)].map((h, i) => cell(EC[i], h)).join('') + '</tr>' + (open && !on ? '<tr class="sr"><td colspan="6"><p>' + copyBtn(slug(v.key)) + '</p>' + specHtml(v) + '</td></tr>' : '');
     };
     const shown = list.filter(match);
     let body;
@@ -502,7 +530,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     /* screens no row names, counting a screen shown in several journeys once */
     const named = new Set(list.flatMap(v => v.codes).map(c => byCode[c] && byCode[c].id));
     const seen = new Set(), missing = all.filter(r => { if (seen.has(r.id) || named.has(r.id)) return false; seen.add(r.id); return true; });
-    return       '<details class="none" data-d="rules"><summary>Rules for every team</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
+    return       '<details class="none" data-d="rules"><summary>Rules for every event</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
       BAR +
       '<p><b>' + shown.length + '</b> shown · ' + list.length + ' events, ' + list.filter(v => v.funnel).length + ' in the funnel, ' + list.filter(v => v.proposed).length + ' with proposed names. Event names and destinations also show on each screen in All screens.</p>' +
       '<datalist id="ev-to">' + ['GA4, HubSpot', ...DEST].map(d => '<option value="' + e(d) + '">').join('') + '</datalist>' +
@@ -527,22 +555,15 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     row.classList.add('hit'); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true });
     settle(() => {
       const r = find(); if (!r) return;
-      const wrap = r.closest('.reg-w'), th = wrap.querySelector('thead th'), head = th && getComputedStyle(th).position === 'sticky' ? th.offsetHeight : 0, top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 56;
+      const wrap = r.closest('.reg-w'), th = wrap.querySelector('thead th'), g = wrap.querySelector('tr.j th'), band = g && getComputedStyle(g).position === 'sticky' ? g.offsetHeight : 0, head = (th && getComputedStyle(th).position === 'sticky' ? th.offsetHeight : 0) + band, top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 56;
       if (wrap.classList.contains('box')) { wrap.scrollIntoView({ block: 'start' }); wrap.scrollTop += r.getBoundingClientRect().top - wrap.getBoundingClientRect().top - head; }
       else scrollBy(0, r.getBoundingClientRect().top - top - head - 4);
     });
   }
   const unfilter = k => { F.tab = ''; F.q = ''; LISTS.forEach(n => { F[n] = []; }); F.open.add(k); };
   /* from a screen's notes: All events, nothing filtered, that event's build spec open. Back returns to the screen */
-  function show(k) { unfilter(k); U.open('events'); reveal(k); }
-  /* #events=mp and #events=mp-pro (web, id, lic, pro, cloud, buy): the Mixpanel tab, filtered to one team's work */
+  function show(k) { if (U.on('events')) U.mark(snapshot()); unfilter(k); U.open('events'); reveal(k); try { history.replaceState(null, '', hash()); } catch (x) {} }
   let toSteps = false;
-  function fromHash(team) {
-    F.tab = 'mp'; F.q = ''; LISTS.forEach(n => { F[n] = []; });
-    const t = TEAMS.find(x => x[0] && x[0] === team); if (t) F.mpwho = [t[1]];
-    toSteps = true;
-  }
-
   /* event names become links into this table, wherever they are written. extra: a second pattern with its own link */
   const EVNAME = '[a-z0-9]+(?:_[a-z0-9]+)+';
   const evLink = (key, name) => '<a href="#events" class="evl" data-evl="' + e(key) + '" title="Show in Event tracking">' + e(name) + '</a>';
@@ -565,23 +586,61 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
   function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
 
-  /* the address of what is on screen, so a reload or a copied link keeps the tab and the team */
-  function hash() {
-    if (F.tab !== 'mp') return '#events';
-    const t = F.mpwho.length === 1 && TEAMS.find(x => x[0] && x[1] === F.mpwho[0]);
-    return '#events=mp' + (t ? '-' + t[0] : '');
-  }
-  /* the developer work in Mixpanel, one bundle per team, for the Tasks page */
-  function devWork() {
-    const byName = {}; eventRows().filter(v => tools(v.to).includes('Mixpanel')).forEach(v => { byName[v.e] = byName[v.e] || v; });
-    const out = {};
-    Object.values(byName).forEach(v => { const k = stepOf(v.e)[0]; if (!['build', 'change', 'check'].includes(k)) return;
-      const t = v.team || 'added', w = out[t] || (out[t] = { team: t, name: teamName(v.team), build: [], change: [], check: [] });
-      w[k].push({ e: v.e, key: v.key, text: stepOf(v.e)[1] }); });
-    return TEAMS.map(([k]) => out[k || 'added']).filter(Boolean);
+  /* ---- tracking tasks and the links between tasks, events, screens and questions ---- */
+  const taskState = id => { const o = obj(obj(U.docs('settings/').mptasks)[id]); return { owner: typeof o.owner === 'string' ? o.owner.trim().slice(0, 60) : '', st: ['doing', 'done', 'na'].includes(o.st) ? o.st : '', s: o.s, d: o.d }; };
+  const ST_NAME = { '': 'To do', doing: 'In progress', done: 'Done', na: 'Not needed' };
+  const tracking = () => {
+    const rows = eventRows();
+    return TRACK.map((t, i) => Object.assign({}, t, { n: i + 1, stepName: STEPS.find(x => x[0] === t.step)[1],
+      events: t.step === 'build' ? rows.filter(v => v.team === t.id) : [], uses: t.funnel ? rows.filter(v => v.funnel) : [] }));
+  };
+  const trackTask = id => TRACK.find(t => t.id === id);
+  /* a link that opens something by its permanent address; Back returns to where it was clicked */
+  const to = (addr, html, label) => '<a href="#' + addr + '" data-addr="' + addr + '"' + (label ? ' aria-label="' + e(label) + '"' : '') + '>' + html + '</a>';
+  const taskLink = (id, text) => to('task-' + id, e(text || trackTask(id).title));
+  const eventLink = v => to(slug(v.key), '<code>' + e(v.e) + '</code>');
+  const copyBtn = addr => '<button type="button" class="cl" data-copy="' + addr + '">Copy link</button>';
+  const ownerLine = id => { const s = taskState(id); return (s.owner ? e(s.owner) : 'no owner yet') + ' · ' + ST_NAME[s.st]; };
+  const blockedBy = qid => TRACK.filter(t => t.questions.includes(qid));
+  /* shown with a screen's notes: whether its events work yet, read from the build tasks */
+  function screenTracking(rows) {
+    if (!rows.length) return '';
+    const teams = TEAMS.map(t => t[0]).filter(k => rows.some(v => v.team === k)), sts = teams.map(k => taskState(k).st).filter(v => v !== 'na');
+    const state = !sts.length ? 'not needed' : sts.every(v => v === 'done') ? 'built' : sts.some(v => v) ? 'being built' : 'not built yet';
+    return '<div class="field trk"><b>Tracking: ' + state + '</b>' + teams.map(k => '<span>' + taskLink(k) + ' (' + ownerLine(k) + ')</span>').join('') + '</div>';
   }
 
-  window.PLAN = { devWork, apply, draw, restore, snapshot, show, fromHash, hash, linkify, linked, evLink, rows: eventRows };
+  /* ---- addresses ---- #ev-first-render, #n-T1-05 (an event added on the page), #built-pro, #mp, #mp-pro, #hs, #ga, #events, #raci */
+  const eventFor = addr => eventRows().find(v => slug(v.key) === addr);
+  const resolve = addr => addr === 'events' || addr === 'raci' || ['mp', 'hs', 'ga'].includes(addr) || /^(mp|built)-/.test(addr) && isTeam(addr.replace(/^(mp|built)-/, '')) || /^(ev|n)-/.test(addr) && !!eventFor(addr);
+  let want = '';
+  /* sets the tab and filters an address asks for; false if it is not one of this page's */
+  function fromHash(addr) {
+    const old = /^events=mp(?:-([a-z]+))?$/.exec(addr); if (old) addr = 'mp' + (old[1] ? '-' + old[1] : '');
+    if (addr === 'raci') return 'raci';
+    const clear = tab => { F.tab = tab; F.q = ''; LISTS.forEach(n => { F[n] = []; }); };
+    if (addr === 'events') return 'events';
+    if (/^(ev|n)-/.test(addr)) {
+      const v = eventFor(addr);
+      /* an event added on the page is only known once saved data has arrived */
+      if (!v && !(/^n-T\d+-\d+$/.test(addr) && !U.loaded())) return false;
+      clear(''); want = v ? v.key : addr; F.open = new Set([want]); return 'events';
+    }
+    const m = /^(mp|built)(?:-([a-z]+))?$/.exec(addr) || /^(hs|ga)$/.exec(addr);
+    if (!m || m[2] && !isTeam(m[2]) || m[1] === 'built' && !m[2]) return false;
+    clear(m[1] === 'built' ? '' : m[1]); if (m[2]) F.team = [m[2]];
+    if (m[1] === 'mp') toSteps = true;
+    return 'events';
+  }
+  /* the address of what is on screen, so a reload or a copied link opens the same thing */
+  function hash() {
+    const team = F.team.length === 1 && isTeam(F.team[0]) ? F.team[0] : '';
+    if (F.tab) return '#' + F.tab + (F.tab === 'mp' && team ? '-' + team : '');
+    if (team) return '#built-' + team;
+    return F.open.size === 1 ? '#' + slug([...F.open][0]) : '#events';
+  }
+
+  window.PLAN = { apply, draw, restore, snapshot, show, fromHash, hash, resolve, linkify, linked, evLink, rows: eventRows, tracking, trackTask, taskState, taskLink, eventLink, copyBtn, to, slug, blockedBy, screenTracking, TEAMS, STEPS, settle, wanted: () => want, gotIt: () => { want = ''; } };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));

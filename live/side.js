@@ -59,7 +59,7 @@
     const mine = window.PLAN ? window.PLAN.rows().filter(v => v.codes.some(c => codes.includes(c))) : [];
     const rows = (data || []).filter(d => !/^events?:/i.test(d[0]) && !(window.PLAN && /^(Page views|Button clicks|Plan clicked)/.test(d[0])));
     const to = t => String(t || '').replace(/^Product telemetry( \(to be set up\))?/, 'Mixpanel').replace(/product telemetry/, 'Mixpanel');
-    const html = rows.map(d => '<div class="field">' + e(d[0]) + '<span>' + e(to(d[1])) + '</span></div>').join('') +
+    const html = (window.PLAN ? window.PLAN.screenTracking(mine) : '') + rows.map(d => '<div class="field">' + e(d[0]) + '<span>' + e(to(d[1])) + '</span></div>').join('') +
       mine.map(v => '<div class="field">Event: ' + window.PLAN.evLink(v.key, v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
         '<span>' + e(v.to || 'destination to define') + '</span></div>').join('');
     const box = document.createElement('div');
