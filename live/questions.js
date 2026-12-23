@@ -77,6 +77,13 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg-d label.qf :is(textarea,input,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .reg-d label.qf textarea{min-height:84px;resize:vertical}.reg-d label.qf .qface{display:flex;align-items:center;gap:6px;margin-top:4px}.reg-d label.qf .qface>.av{margin:0}.reg-d label.qf .qface>:is(input,select){flex:1;min-width:0;margin:0}.reg-d .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .reg ul.qlist,.reg-d ul.qlist{margin:0;padding-left:18px}.qlist li{margin:3px 0}.qlist a{color:var(--acc)}
+.reg-d .qx>b{display:block;font-size:12px;color:var(--mut)}.reg-d p{margin:0 0 10px}
+.reg-d dl.qd{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px}.reg-d dl.qd dt{font-size:12px;font-weight:700;color:var(--mut)}.reg-d dl.qd dd{margin:0}
+.reg-d h4.qsec{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.reg-d .two{align-items:start}.reg-d .two>label.qf{margin-bottom:0;min-width:0}.reg-d label.qf .qface>select,.reg-d label.qf .qface>input{height:34px}
+.reg-d label.qf>.dp{display:block;box-sizing:border-box;width:100%;height:34px;margin-top:4px;padding:0 8px;font-size:13px;background:var(--card)}
+.reg-d .qgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.reg-d p.todo:empty{display:none}.reg-d .qsrc{margin-top:18px;font-size:12px}
+@media(max-width:480px){.reg-d .two,.reg-d dl.qd{grid-template-columns:1fr}.reg-d dl.qd{gap:2px}.reg-d dl.qd dd{margin-bottom:8px}}
 #side .qadd{margin:6px 0;font-size:12px}#side .qadd a{color:var(--acc)}
 `;
   document.head.appendChild(st);
@@ -156,7 +163,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     (q.apply.stale ? '<p class="mut">The answer changed after this was marked, so it is to apply again.</p>' : '') +
     (q.apply.note ? '<p class="ans">' + linked_(q.apply.note) + '</p>' : '');
   function applyField(q, dis) {
-    return '<h4>Change from this answer</h4>' + applyShown(q) +
+    return '<h4 class="qsec">Change from this answer</h4>' + applyShown(q) +
       '<label class="qf">Status<select data-a="ap">' + APPLY.map(([k, l]) => opt(k, l, draft(q.id, 'ap', q.apply.st))).join('') + '</select></label>' +
       '<label class="qf">What changed<textarea data-a="apn" maxlength="1000" placeholder="Screen codes such as T1-05 become links"' + dis + '>' + e(draft(q.id, 'apn', q.apply.stale ? '' : q.apply.note)) + '</textarea></label>' +
       '<p class="todo" aria-live="polite">' + e(apNote) + '</p><p><button type="button" class="qb" data-qap="' + e(q.id) + '"' + dis + '>Save status</button></p>';
@@ -170,24 +177,30 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<div class="two"><label class="qf">Type<select data-n="type">' + TYPES.map(t => opt(t, t, draft('new', 'type', adding.type))).join('') + '</select></label><label class="qf">Slice<select data-n="area">' + AREAS.map(([k, l]) => opt(k, l, draft('new', 'area', adding.area))).join('') + '</select></label></div>' +
       codeField(dis) +
       '<label class="qf">Owner' + faced(draft('new', 'owner', adding.owner), '<input data-n="owner" list="qa-who" maxlength="60" value="' + e(draft('new', 'owner', adding.owner)) + '">') + '</label>' + names +
-      '<p class="todo" aria-live="polite">' + e(note) + '</p><p><button type="button" class="qb" data-qsave-new' + dis + '>Add question</button></p>';
+      '<p class="todo" aria-live="polite">' + e(note) + '</p><p><button type="button" class="qb main" data-qsave-new' + dis + '>Add question</button></p>';
     const q = list.find(x => x.id === sel); if (!q) return '';
-    const facts = '<p><b>' + e(q.type) + '</b> · ' + e(areaName(q.area)) + (q.first ? ' · Decide first, number ' + q.first : '') + '</p>' +
-      (q.why ? '<p><b>Why it blocks:</b> ' + e(q.why) + '</p>' : '') +
-      (q.info ? '<p><b>What we know:</b> ' + e(q.info) + '</p>' : '') +
-      '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>' +
-      (q.with ? '<p><b>Decides with:</b> ' + e(q.with) + '</p>' : '');
-    const source = '<p class="mut">From ' + e(q.src) + '.</p>';
-    if (!edit) return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p><h4>Change from this answer</h4>' + applyShown(q) : '<p>Not answered yet.</p>') + source;
+    /* the heading is the question itself; its background, options and recommendation read as text below it */
+    const cut = q.text.indexOf('? '), head = cut < 0 ? q.text : q.text.slice(0, cut + 1), rest = cut < 0 ? '' : q.text.slice(cut + 2);
+    const more = rest.split(/(?=Options: |Recommended: )/).map(x => x.trim()).filter(Boolean).map(x => {
+      const m = x.match(/^(Options|Recommended): (.*)$/s);
+      return m ? '<p class="qx"><b>' + m[1] + '</b>' + e(m[2].charAt(0).toUpperCase() + m[2].slice(1)) + '</p>' : '<p>' + e(x) + '</p>';
+    }).join('');
+    const fact = (k, v) => v ? '<dt>' + k + '</dt><dd>' + e(v) + '</dd>' : '';
+    const facts = more + '<dl class="qd">' + fact('Slice', areaName(q.area)) + fact('Decide first', q.first ? 'Number ' + q.first : '') +
+      fact('Why it blocks', q.why) + fact('What we know', q.info) + fact('Decides with', q.with) + '</dl>' +
+      '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>';
+    const title = 'Q' + q.n + ' · ' + q.type;
+    const source = '<p class="mut qsrc">From ' + e(q.src) + '.</p>';
+    if (!edit) return top(title, head) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p><h4>Change from this answer</h4>' + applyShown(q) : '<p>Not answered yet.</p>') + source;
     const a = q.answer || q.earlier || { text: '', by: [] };
-    return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts +
-      '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
+    return top(title, head) + facts +
+      '<h4 class="qsec">Answer</h4><div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
       '<label class="qf">Due' + dueField(q, 'Due date') + '</label></div>' +
-      '<label class="qf">Answer<textarea data-a="text" maxlength="4000"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
+      '<label class="qf">Answer<textarea data-a="text" maxlength="4000" placeholder="What was decided?"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
       byField(q, a.by, list, dis) + names +
       (q.answer ? '<p class="mut">Answered' + (q.answer.on ? ' on ' + e(fmtDay(q.answer.on)) : '') + '.</p>' : '') +
       '<p class="todo" aria-live="polite">' + e(note) + '</p>' +
-      '<p><button type="button" class="qb" data-qsave="' + e(q.id) + '"' + dis + '>' + (q.answer ? 'Update answer' : 'Save answer and close question') + '</button> ' +
+      '<p class="qgo"><button type="button" class="qb main" data-qsave="' + e(q.id) + '"' + dis + '>' + (q.answer ? 'Update answer' : 'Save answer and close question') + '</button> ' +
       (q.answer ? '<button type="button" class="qb" data-qreopen="' + e(q.id) + '"' + dis + '>Reopen</button> ' : '') +
       (q.added ? '<button type="button" class="qb" data-qdel="' + e(q.id) + '"' + dis + '>Delete question</button>' : '') + '</p>' + (q.answer ? applyField(q, dis) : '') + source;
   }
