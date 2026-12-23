@@ -135,7 +135,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
 .reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
-.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg ul.mpp{list-style:none;margin:0 0 12px;padding:0}.reg .mpp li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}.reg .mpp li>div+div{margin-top:3px}.reg .mpl{display:grid;grid-template-columns:52px 1fr;gap:0 8px}.reg .lb{color:var(--mut);font-size:11px;font-weight:700}.reg .mpp-t{margin-top:7px}.reg .mpp-t .lb{display:block}.reg td .mpp li:first-child{padding-top:0;border-top:0}.reg td .mpp{margin:0}.reg td .mpp li:last-child{margin:0}.reg .mpp .mut{color:var(--mut)}.reg div+ul.mpp,.reg p+ul.mpp{columns:2 420px;column-gap:32px}.reg .mpp li{break-inside:avoid}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
+.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg ul.mpp{list-style:none;margin:0 0 12px;padding:0}.reg table.prop tr.every>td{background:var(--bg)}.reg .mpp li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}.reg .mpp li>div+div{margin-top:3px}.reg .mpl{display:grid;grid-template-columns:52px 1fr;gap:0 8px}.reg .lb{color:var(--mut);font-size:11px;font-weight:700}.reg .mpp-t{margin-top:7px}.reg .mpp-t .lb{display:block}.reg td .mpp li:first-child{padding-top:0;border-top:0}.reg td .mpp{margin:0}.reg td .mpp li:last-child{margin:0}.reg .mpp .mut{color:var(--mut)}.reg div+ul.mpp,.reg p+ul.mpp{columns:2 420px;column-gap:32px}.reg .mpp li{break-inside:avoid}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
 .reg .reg-w table.sp thead th{position:static}a.evl{color:var(--acc);overflow-wrap:anywhere;font-weight:600}.reg button.evl{max-width:100%}.reg button.evl code{white-space:normal;overflow-wrap:anywhere}.reg .teams button[aria-pressed="true"] .lg svg{fill:currentColor!important}.reg ul.how,.reg ol.how{margin:6px 0;padding-left:20px;max-width:760px}.reg ol.how li{margin:0 0 4px}
 @media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
@@ -353,10 +353,11 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const has = (f, v) => !f.length || v.some(x => f.includes(x));
   const found = words => !F.q || words.join(' ').toLowerCase().includes(F.q.toLowerCase());
   /* a cell is [value to sort by, html] */
-  function sorted(key, rows) {
+  function sorted(key, rows, first) {
     const cols = COLS_OF[key], s = U.sortOf(key), i = s ? cols.findIndex(c => c[0] === s.c) : -1;
     if (i >= 0) rows = [...rows].sort((a, b) => cmp(s, a[i][0], b[i][0]));
     return '<div class="reg-w"><table class="prop" data-t="' + key + '"><colgroup></colgroup><thead><tr>' + headOf(key, cols) + '</tr></thead><tbody>' +
+      (first ? '<tr class="m every">' + first.map((c, n) => '<td data-c="' + cols[n][0] + '"' + (n ? ' data-l="' + cols[n][1] + '"' : '') + '>' + c + '</td>').join('') + '</tr>' : '') +
       (rows.map(r => '<tr class="m">' + r.map((c, n) => '<td data-c="' + cols[n][0] + '"' + (n ? ' data-l="' + cols[n][1] + '"' : '') + '>' + c[1] + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="' + cols.length + '">No rows match the search and filters.</td></tr>') + '</tbody></table></div>';
   }
   const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
@@ -413,13 +414,20 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     /* the page is one table: what a developer needs beside it sits under Instructions */
     return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' + howto('mp', mpNotes()) + BAR +
       (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b></p>' : '') +
-      sorted('mpsteps', rows);
+      sorted('mpsteps', rows, mpEvery());
   }
   function mpNotes() {
+    return '<p>A developer build or change waits for the team named under Who.</p>';
+  }
+  /* what goes on every event is the table's first row, whatever the sort and filters, so it is not repeated in each row */
+  function mpEvery() {
     const M = SPEC.mp, every = [...SPEC.common.map(n => mpProp(n, SPEC.params[n])), ...RESERVED.map(([n, t, v, d]) => mpProp(n, { t, v, d }))];
-    return '<p><b>Send these on every event</b>, the finished ones included. Each team adds them, so the table does not repeat them.</p>' + propList(every) +
-      '<p>A developer build or change waits for the team named under Who. Before any of the Lumion Pro events count: the production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.</p>' +
-      '<p class="mut">Compared with Mixpanel on ' + e(M.checked) + '. Projects read: ' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + ' Counts cover the 30 days up to ' + e(M.checked) + '.</p>';
+    return ['<b>Every event</b>' + mpPart('When', 'With each event below, the finished ones included, on top of its own properties.'),
+      M.projects.map(p => '<b>' + e(p[0]) + '</b>' + mpPart(e(p[1]), e(stop((p[2] === null ? '' : p[2] + ' event names, ') + p[3])))).join('<br>') +
+        mpPart('Compared', 'On ' + e(M.checked) + '. Counts cover the 30 days up to then.'),
+      '<b>Add to every event</b><div class="mpp-t">Each team adds these to its own events.</div>' +
+        mpPart('Before Lumion Pro events count', 'The production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.'),
+      'Every team', propList(every)];
   }
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
