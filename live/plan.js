@@ -361,7 +361,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   }
   const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
   const links = (rows, key) => !rows.length ? '–' : rows.slice(0, 4).map(evl).join(' ') + (rows.length > 4 ? '<details data-d="' + e(key) + '"><summary>' + (rows.length - 4) + ' more</summary>' + rows.slice(4).map(evl).join(' ') + '</details>' : '');
-  const howto = k => '<details class="none" data-d="i-' + k + '"><summary>Instructions</summary><ol class="how">' + HOWTO[k].steps.map(x => '<li>' + e(x) + '</li>').join('') + '</ol><p><b>For every tool</b></p><ul class="how">' + GENERAL.map(x => '<li>' + e(x) + '</li>').join('') + '</ul><p class="mut">Checked 23 Dec 2026: ' + HOWTO[k].sources.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p></details>';
+  const howto = (k, extra) => '<details class="none" data-d="i-' + k + '"><summary>Instructions</summary>' + (extra || '') + '<ol class="how">' + HOWTO[k].steps.map(x => '<li>' + e(x) + '</li>').join('') + '</ol><p><b>For every tool</b></p><ul class="how">' + GENERAL.map(x => '<li>' + e(x) + '</li>').join('') + '</ul><p class="mut">Checked 23 Dec 2026: ' + HOWTO[k].sources.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p></details>';
   const ga4State = n => NO_REG.includes(n) ? 'Built in' : [...SPEC.ga4.dimensions, ...SPEC.ga4.metrics].includes(n) ? 'Registered' : 'To register';
   function ga4Has(events, names) {
     const G = SPEC.ga4, code = a => a.map(n => '<code>' + e(n) + '</code>').join(', ');
@@ -403,15 +403,16 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
           [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text) + (x.open.length ? '<br>Still open: ' + x.open.map(n => '<code>' + e(n) + '</code>').join(' ') : '')], [x.who, e(x.who)],
           [props.length, props.length ? propList(props) : '<span class="mut">None of its own</span>']];
       });
-    const every = [...SPEC.common.map(n => mpProp(n, SPEC.params[n])), ...RESERVED.map(([n, t, v, d]) => mpProp(n, { t, v, d }))];
-    return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' +
-      (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b> The counts below are for all ' + all.length + '.</p>' : '') +
-      '<p>Compared with Mixpanel on ' + e(M.checked) + '. ' + order.filter(k => count(k)).map(k => '<b>' + count(k) + '</b> ' + e(STEP[k].toLowerCase())).join(' · ') + '. A developer build or change waits for the team named under Who.</p>' +
-      '<p><b>One decision for Hush:</b> ' + qlink('whether to rename the property prompt to upgrade_prompt (Q161). The spec on staging already does, as a proposal.') + '</p>' +
-      '<p><b>Before any of the Lumion Pro events count:</b> the production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.</p>' +
-      '<p><b>Send these on every event</b>, the finished ones included. Each team adds them, so the table does not repeat them.</p>' + propList(every) +
-      sorted('mpsteps', rows) +
-      '<details class="none" data-d="has-mp"><summary>Which projects were read</summary><p class="mut">' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + ' Counts cover the 30 days up to ' + e(M.checked) + '.</p></details>';
+    /* the page is one table: what a developer needs beside it sits under Instructions */
+    return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' + howto('mp', mpNotes()) + BAR +
+      (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b></p>' : '') +
+      sorted('mpsteps', rows);
+  }
+  function mpNotes() {
+    const M = SPEC.mp, every = [...SPEC.common.map(n => mpProp(n, SPEC.params[n])), ...RESERVED.map(([n, t, v, d]) => mpProp(n, { t, v, d }))];
+    return '<p><b>Send these on every event</b>, the finished ones included. Each team adds them, so the table does not repeat them.</p>' + propList(every) +
+      '<p>A developer build or change waits for the team named under Who. Before any of the Lumion Pro events count: the production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.</p>' +
+      '<p class="mut">Compared with Mixpanel on ' + e(M.checked) + '. Projects read: ' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + ' Counts cover the 30 days up to ' + e(M.checked) + '.</p>';
   }
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
@@ -434,7 +435,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const count = k => gaNames.filter(n => kindOf(n) === k).length;
 
     if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + BAR + sorted('hsprops', hsRows);
-    if (F.tab === 'mp') return howto('mp') + BAR + mpHas(inTool('Mixpanel'));
+    if (F.tab === 'mp') return mpHas(inTool('Mixpanel'));
     return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + ga4Has(gaEv, gaNames) + BAR + sorted('gaprops', gaRows);
   }
   const tabsHtml = () => '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['hs', 'HubSpot'], ['mp', 'Mixpanel'], ['ga', 'GA4']].map(([v, l]) => '<button type="button" class="pb" data-tab="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
