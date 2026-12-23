@@ -146,12 +146,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   /* what was typed and not saved, per row, so opening another row loses nothing */
   const drafts = {};
 
+  const BAR = '<!--bar-->';
   function draw(view) {
     const panel = document.getElementById('panel'), title = view === 'raci' ? 'RACI' : 'Event tracking';
     U.page(title);
-    panel.innerHTML = '<div class="reg">' + (view === 'events' ? tabsHtml() + '<div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
+    panel.innerHTML = '<div class="reg">' + (view === 'events' ? tabsHtml() + '<div class="ph"></div><div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
       '<p class="reg-s" aria-live="polite"></p><div class="pl"></div></div>';
-    const root = panel.firstElementChild, box = root.querySelector('.pl');
+    const root = panel.firstElementChild, box = root.querySelector('.pl'), head = root.querySelector('.ph');
     const uniqSorted = a => [...new Set(a)].sort().map(x => [x, x]);
     const onEvents = () => !F.tab, not = t => F.tab !== t;
     const fb = view === 'events' ? U.filterBar(root, root.querySelector('.pills'), {
@@ -178,10 +179,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === F.tab)));
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ed', 'data-edit', 'data-add', 'data-sort'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
       const inT = at && at[0] === 'data-sort' ? 'table[data-t="' + document.activeElement.closest('table').dataset.t + '"] ' : '';
-      const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, opened = [...box.querySelectorAll('details[data-d][open]')].map(d => d.dataset.d);
+      const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, opened = [...root.querySelectorAll('details[data-d][open]')].map(d => d.dataset.d);
       root.querySelector('.reg-s').textContent = U.status() || '';
-      box.innerHTML = view === 'raci' ? raciHtml() : eventsHtml();
-      opened.forEach(k => { const d = box.querySelector('details[data-d="' + CSS.escape(k) + '"]'); if (d) d.open = true; });
+      /* what stands above the search and filter bar (title, instructions) is apart from what stands below it */
+      const parts = (view === 'raci' ? raciHtml() : eventsHtml()).split(BAR);
+      if (head) head.innerHTML = parts.length > 1 ? parts.shift() : '';
+      box.innerHTML = parts.join('');
+      opened.forEach(k => { const d = root.querySelector('details[data-d="' + CSS.escape(k) + '"]'); if (d) d.open = true; });
       box.querySelectorAll('table[data-t]').forEach(t => { U.columns(t, t.dataset.t, Object.fromEntries(COLS_OF[t.dataset.t].map(c => [c[0], c[2]]))); });
       box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
@@ -307,7 +311,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
   const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
   const MPC = [['screen', 'Property', 17], ['level', 'Stored on', 11, 'level'], ['type', 'Type', 9, 'ptype'], ['values', 'Allowed values or format', 28], ['meaning', 'Meaning', 20], ['by', 'Sent by', 15, 'by']];
-  const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
+  const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['now', 'In GA4 today', 13], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
   const COLS_OF = { events: EC, hsprops: HSC, mpprops: MPC, gaprops: GAC };
   /* what Mixpanel keeps once per person */
   const PROFILE = [
@@ -333,6 +337,19 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
   const links = (rows, key) => !rows.length ? '–' : rows.slice(0, 4).map(evl).join(' ') + (rows.length > 4 ? '<details data-d="' + e(key) + '"><summary>' + (rows.length - 4) + ' more</summary>' + rows.slice(4).map(evl).join(' ') + '</details>' : '');
   const howto = k => '<details class="none" data-d="i-' + k + '"><summary>Instructions</summary><ol class="how">' + HOWTO[k].steps.map(x => '<li>' + e(x) + '</li>').join('') + '</ol><p><b>For every tool</b></p><ul class="how">' + GENERAL.map(x => '<li>' + e(x) + '</li>').join('') + '</ul><p class="mut">Checked 23 Dec 2026: ' + HOWTO[k].sources.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p></details>';
+  const ga4State = n => NO_REG.includes(n) ? 'Built in' : [...SPEC.ga4.dimensions, ...SPEC.ga4.metrics].includes(n) ? 'Registered' : 'To register';
+  function ga4Has(events, names) {
+    const G = SPEC.ga4, code = a => a.map(n => '<code>' + e(n) + '</code>').join(', ');
+    const want = [...new Set(events.map(v => v.e))], have = want.filter(n => G.events.some(x => x[0] === n));
+    const need = m => names.filter(n => !NO_REG.includes(n) && (SPEC.params[n].t === 'number') === m && ga4State(n) === 'To register').length;
+    return '<details class="none" data-d="has-ga"><summary>What GA4 already has</summary>' +
+      '<p>Lumion Main Site property, events of the 30 days before ' + e(G.checked) + '. Of the ' + want.length + ' events planned for GA4, ' + have.length + (have.length === 1 ? ' exists' : ' exist') + ' under that name' + (have.length ? ': ' + code(have) : '') + '.</p>' +
+      '<p><b>Close to planned ones, check before building:</b> ' + code(['purchase', 'file_download', 'form_submit_validation_free_trial_form']) + '.</p>' +
+      '<p><b>Events (' + G.events.length + '), with their counts:</b> ' + G.events.map(x => '<code>' + e(x[0]) + '</code> ' + x[1].toLocaleString('en-US')).join(', ') + '.</p>' +
+      '<p><b>Custom dimensions (' + G.dimensions.length + ' of 50):</b> ' + code(G.dimensions) + '.</p>' +
+      '<p><b>Custom metrics (' + G.metrics.length + ' of 50):</b> ' + code(G.metrics) + '.</p>' +
+      '<p>Adding ours would make ' + (G.dimensions.length + need(false)) + ' dimensions and ' + (G.metrics.length + need(true)) + ' metrics, with a limit of 50 each. Parameters that are sent but not registered cannot be seen here.</p></details>';
+  }
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
     const sends = (rows, n) => SPEC.common.includes(n) ? rows : rows.filter(v => paramsOf(v).includes(n));
@@ -359,12 +376,12 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const kindOf = n => NO_REG.includes(n) ? 'do not register' : SPEC.params[n].t === 'number' ? 'metric' : 'dimension';
     const gaRows = gaNames.map(n => ({ n, d: SPEC.params[n], k: kindOf(n), rows: sends(gaEv, n) }))
       .filter(x => has(F.gakind, [x.k]) && byOk(x.rows) && found([x.n, x.k, x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
-      .map(x => [[x.n, code(x.n)], [x.k, x.k], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], by(x.rows, x.n)]);
+      .map(x => [[x.n, code(x.n)], [x.k, x.k], [ga4State(x.n), ga4State(x.n)], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], by(x.rows, x.n)]);
     const count = k => gaNames.filter(n => kindOf(n) === k).length;
 
-    if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + sorted('hsprops', hsRows);
-    if (F.tab === 'mp') return '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + howto('mp') + sorted('mpprops', mpRows);
-    return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + sorted('gaprops', gaRows);
+    if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + BAR + sorted('hsprops', hsRows);
+    if (F.tab === 'mp') return '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + '<p class="mut">Existing Mixpanel properties and events have not been checked yet, so treat this list as what is needed, not what is missing.</p>' + howto('mp') + BAR + sorted('mpprops', mpRows);
+    return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + ga4Has(gaEv, gaNames) + BAR + sorted('gaprops', gaRows);
   }
   const tabsHtml = () => '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['hs', 'HubSpot'], ['mp', 'Mixpanel'], ['ga', 'GA4']].map(([v, l]) => '<button type="button" class="pb" data-tab="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
   const teamName = k => (TEAMS.find(t => t[0] === (k || '')) || ['', ''])[1];
@@ -409,6 +426,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const named = new Set(list.flatMap(v => v.codes).map(c => byCode[c] && byCode[c].id));
     const seen = new Set(), missing = all.filter(r => { if (seen.has(r.id) || named.has(r.id)) return false; seen.add(r.id); return true; });
     return       '<details class="none" data-d="rules"><summary>Rules for every team</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
+      BAR +
       '<p><b>' + shown.length + '</b> shown · ' + list.length + ' events, ' + list.filter(v => v.funnel).length + ' in the funnel, ' + list.filter(v => v.proposed).length + ' with proposed names. Event names and destinations also show on each screen in All screens.</p>' +
       '<datalist id="ev-to">' + ['GA4, HubSpot', ...DEST].map(d => '<option value="' + e(d) + '">').join('') + '</datalist>' +
       '<div class="reg-w"><table class="dv" data-t="events"><colgroup></colgroup><thead><tr>' + headOf('events', EC) + '</tr></thead><tbody>' +
