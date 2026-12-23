@@ -30,14 +30,14 @@
   /* Platform = where the screen lives and gets built (the former Source and Platform, merged 23 Dec 2026). "where" is the
      address or place; a live screen with a browser bar shows its exact address too. */
   var PLATFORMS = [
-    { id: 'website', label: 'Website (Storyblok)', color: '#2f5fc4', where: 'The public website, lumion.com (home, /pricing, /download, /product/free-trial)' },
-    { id: 'webapp', label: 'Lumion web app', color: '#0b7a5c', where: 'cloud.lumion.com: the account pages (/register, /sign-in, /welcome), the signed-in app and its verification email' },
-    { id: 'desktop', label: 'Lumion desktop app', color: '#b4531f', where: 'Lumion Pro, the desktop app on Windows' },
-    { id: 'installer', label: 'Windows installer', color: '#8a5a00', where: 'The Windows installer, LumionPro-Setup.exe' },
-    { id: 'paddle', label: 'Paddle (checkout)', color: '#7a4bc4', where: 'The Paddle checkout on the website' },
-    { id: 'hubspot', label: 'HubSpot (emails, forms)', color: '#b0306b', where: "Emails HubSpot sends, in the visitor's inbox" },
-    { id: 'provider', label: 'Google / Microsoft', color: '#5b6472', where: 'The Google or Microsoft sign-in window (accounts.google.com, login.microsoftonline.com)' },
-    { id: 'support', label: 'Support site', color: '#0e7490', where: 'The Lumion support site' }
+    { id: 'website', short: 'Website', label: 'Website (Storyblok)', color: '#2f5fc4', where: 'The public website, lumion.com (home, /pricing, /download, /product/free-trial)' },
+    { id: 'webapp', short: 'Web app', label: 'Lumion web app', color: '#0b7a5c', where: 'cloud.lumion.com: the account pages (/register, /sign-in, /welcome), the signed-in app and its verification email' },
+    { id: 'desktop', short: 'Desktop app', label: 'Lumion desktop app', color: '#b4531f', where: 'Lumion Pro, the desktop app on Windows' },
+    { id: 'installer', short: 'Installer', label: 'Windows installer', color: '#8a5a00', where: 'The Windows installer, LumionPro-Setup.exe' },
+    { id: 'paddle', short: 'Paddle', label: 'Paddle (checkout)', color: '#7a4bc4', where: 'The Paddle checkout on the website' },
+    { id: 'hubspot', short: 'HubSpot', label: 'HubSpot (emails, forms)', color: '#b0306b', where: "Emails HubSpot sends, in the visitor's inbox" },
+    { id: 'provider', short: 'Google / MS', label: 'Google / Microsoft', color: '#5b6472', where: 'The Google or Microsoft sign-in window (accounts.google.com, login.microsoftonline.com)' },
+    { id: 'support', short: 'Support', label: 'Support site', color: '#0e7490', where: 'The Lumion support site' }
   ];
 
   var ROWS = [];
@@ -124,10 +124,11 @@
       return out;
     },
     missing: function () { return this.screens().filter(function (x) { var t = TAGS.table(x.id); return !t.p || !t.s; }); },
-    chip: function (kind, id) {
+    /* short: the map's narrow tag strip has no room for the full platform name */
+    chip: function (kind, id, short) {
       var o = kind === 'p' ? PI[id] : SI[id]; if (!o) return '';
       var c = kind === 'p' ? this.color(id) : o.color;
-      return kind === 'p' ? '<i class="tp" style="background:' + c + '">' + o.label + '</i>' : '<i class="ts"><u style="background:' + c + '"></u>' + o.label + '</i>';
+      return kind === 'p' ? '<i class="tp" style="background:' + c + '">' + o.label + '</i>' : '<i class="ts"><u style="background:' + c + '"></u>' + ((short && o.short) || o.label) + '</i>';
     }
   };
   window.TAGS = TAGS;
