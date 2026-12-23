@@ -18,9 +18,8 @@
   const used = (r, k) => !extraPart(k) || !!(r.roles[k] || r.st[k]);
   const STATUS = [['', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['na', 'Not needed']];
   const stLabel = v => (STATUS.find(x => x[0] === v) || STATUS[0])[1];
-  /* Where each screen gets built. The default is read off the screen (source tag, checkout, sender); the owner can change it. */
-  const PLATFORMS = [['', 'To decide'], ['website', 'Website (Storyblok)'], ['webapp', 'Lumion web app'], ['desktop', 'Lumion desktop app'], ['installer', 'Windows installer'],
-    ['paddle', 'Paddle (checkout)'], ['hubspot', 'HubSpot (emails, forms)'], ['provider', 'Google / Microsoft']];
+  /* Where each screen gets built. The default is the screen's platform tag (live/tags.js); the owner can change it. */
+  const PLATFORMS = [['', 'To decide'], ...TAGS.platforms.map(v => [v.id, v.label])];
   /* favicons beside each platform: Lumion's own from lumion.com, the others from simple-icons (CC0) */
   const svg = (body, box) => '<svg class="fav" viewBox="' + (box || '0 0 24 24') + '" aria-hidden="true">' + body + '</svg>';
   const glyph = (d, fill) => svg('<path fill="' + fill + '" d="' + d + '"/>');
@@ -30,14 +29,13 @@
     website: glyph('M13.953 11.462H9.088v2.34h4.748c.281 0 .538-.118.749-.305.187-.187.304-.468.304-.819a1.404 1.404 0 0 0-.257-.842c-.188-.234-.398-.374-.679-.374zm.164-2.83c.21-.14.304-.445.304-.843 0-.35-.094-.608-.257-.771a.935.935 0 0 0-.608-.234H9.088v2.105h4.374c.234 0 .468-.117.655-.257zM21.251 0H2.89c-.585 0-1.053.468-1.053 1.03v18.385c0 .562.468.912 1.03.912H5.58V24l3.368-3.65h12.304c.562 0 .913-.35.913-.935V1.053c0-.562-.351-1.03-.936-1.03zm-3.087 14.9a2.827 2.827 0 0 1-1.006 1.03c-.445.28-.936.538-1.497.655-.562.14-1.17.257-1.801.257H5.579v-13.1h9.403c.468 0 .866.094 1.24.305.351.187.679.444.936.748.524.64.806 1.443.795 2.27 0 .608-.164 1.192-.468 1.754a2.924 2.924 0 0 1-1.403 1.263c.748.21 1.333.585 1.778 1.123.42.561.631 1.286.631 2.199 0 .584-.117 1.076-.35 1.497z', '#09b3af'), webapp: LUMION, desktop: LUMION, installer: WINDOWS,
     paddle: svg('<rect width="24" height="24" rx="5" fill="#ffdd35"/><path transform="translate(4 4) scale(.667)" fill="#111" d="M2.363 7.904v.849a3.95 3.95 0 0 1 3.65 2.425c.198.476.3.987.299 1.502h.791c0-1.04.416-2.037 1.157-2.772a3.962 3.962 0 0 1 2.792-1.149V7.91a3.959 3.959 0 0 1-3.65-2.425 3.893 3.893 0 0 1-.299-1.502h-.791c0 1.04-.416 2.037-1.157 2.772a3.96 3.96 0 0 1-2.792 1.149M13.105 2.51H6.312V0h6.793c4.772 0 8.532 3.735 8.532 8.314 0 4.58-3.76 8.314-8.532 8.314H9.156V24H6.312v-9.882h6.793c3.319 0 5.688-2.352 5.688-5.804 0-3.451-2.37-5.804-5.688-5.804"/>'),
     hubspot: glyph('M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z', '#ff7a59'),
+    support: svg('<circle cx="12" cy="12" r="10" fill="none" stroke="#0e7490" stroke-width="2.4"/><path fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" d="M9.2 9.3a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9M12 17.4v.1"/>'),
     provider: glyph('M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z', '#4285f4') + svg('<path fill="#f25022" d="M2 2h9.500v9.500H2z"/><path fill="#7fba00" d="M12.500 2H22v9.500h-9.500z"/><path fill="#00a4ef" d="M2 12.500h9.500V22H2z"/><path fill="#ffb900" d="M12.500 12.500H22V22h-9.500z"/>')
   };
   const favicon = v => ICONS[v] || '';
   const platLabel = v => (PLATFORMS.find(x => x[0] === v) || PLATFORMS[0])[1];
-  const platformDefault = (codes, source) => codes.some(c => /^T14-0[234578]$/.test(c)) ? 'paddle' : codes.some(c => c === 'T1-13' || /^T15-/.test(c)) ? 'hubspot' :
-    ({ site: 'website', account: 'webapp', webapp: 'webapp', desktop: 'desktop', installer: 'installer', provider: 'provider', email: 'webapp' })[source] || '';
-  const platformFor = (id, codes, source) => {
-    const base = platformDefault(codes, source), v = ownOf(id).platform, set = PLATFORMS.some(x => x[0] === v);
+  const platformFor = id => {
+    const base = TAGS.table(id).s, v = ownOf(id).platform, set = PLATFORMS.some(x => x[0] === v);
     return { platform: set ? v : base, platBase: base, platChanged: set };
   };
   const TEAM = ['Horatiu', 'Matteo', 'Mads', 'Dimitris', 'Marili', 'David', 'Mehak'];
@@ -97,7 +95,7 @@
       /* a screen shown again in another journey belongs to the slice of its first appearance */
       const codes = [x.code, ...list.filter(y => y.id === x.id).map(y => y.code)];
       const k = codes.map(c => Object.keys(R.slices).find(s => R.slices[s].codes.includes(c))).find(Boolean), sl = R.slices[k] || { name: '', team: '', A: [], R: [], C: [] };
-      const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p), S = TAGS.source(tag.s);
+      const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p);
       const data = (t.data || []).filter(r => !/^events?:/i.test(r[0]));
       const notes = (t.data || []).filter(r => /^events?:/i.test(r[0]));
       const spec = R.events.filter(v => v.codes.some(c => codes.includes(c)));
@@ -108,9 +106,9 @@
       const nx = x.fl.steps[x.si + 1];
       return {
         code: x.code, id: x.id, name: x.st.name, journey: x.fl.name,
-        slice: k || '', sliceName: sl.name, team: sl.team, ...rolesFor(x.id, sl.A), ...platformFor(x.id, codes, tag.s), R: sl.R, C: sl.C,
-        stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, s: tag.s, purpose: P ? P.label : '', purposeText: P ? P.d : '',
-        source: S ? S.label : '', where: TAGS.where(x.id),
+        slice: k || '', sliceName: sl.name, team: sl.team, ...rolesFor(x.id, sl.A), ...platformFor(x.id), R: sl.R, C: sl.C,
+        stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, purpose: P ? P.label : '', purposeText: P ? P.d : '',
+        where: TAGS.where(x.id),
         goes: links(x.id).map(id => ref(byId[id] || anywhere[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
         from: (from[x.id] || []).map(ref),
         events, to, evFrom, data, rules: t.rules || [], questions: window.QA ? window.QA.openFor(codes).map(q => q.text) : t.questions || []
@@ -289,7 +287,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   };
   const keep = (k, part) => { VIEWS[k] = Object.assign({}, VIEWS[k], part); try { localStorage.setItem('lumion-view', JSON.stringify(VIEWS)); } catch (x) {} };
 
-  const noFilter = () => ({ q: '', j: [], k: [], p: [], s: [], who: [], role: [], st: [], pl: [], due: [], start: [], ev: [], open: false, gap: false });
+  const noFilter = () => ({ q: '', j: [], k: [], p: [], who: [], role: [], st: [], pl: [], due: [], start: [], ev: [], open: false, gap: false });
   const F = noFilter(), shown = new Set(), openTasks = new Set(), picked = new Set();
   let lastPick = '', typed_ = 0;
   /* the viewer's last filters come back; the search text does not */
@@ -344,7 +342,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   /* each chosen person in each chosen role is tried on its own, so a further choice only ever adds screens */
   const ownerMatch = r => (F.who.length ? F.who : ['']).some(who => (F.role.length ? F.role : ['']).some(role =>
     (!who || (role ? r.roles[role] === who : ROLES.some(([k]) => r.roles[k] === who) || (r.R || []).includes(who))) && stMatch(r, who, role) && dateMatch(r, who, role)));
-  const match = r => has(F.j, r.journey) && has(F.k, r.slice) && has(F.p, r.p) && has(F.s, r.s) && ownerMatch(r) && has(F.pl, r.platform || 'none') && (!F.ev.length || r.events.some(v => F.ev.includes(v))) &&
+  const match = r => has(F.j, r.journey) && has(F.k, r.slice) && has(F.p, r.p) && ownerMatch(r) && has(F.pl, r.platform || 'none') && (!F.ev.length || r.events.some(v => F.ev.includes(v))) &&
     (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k])) &&
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
@@ -604,6 +602,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (fresh.size === 3) { loaded = true; note = ''; }
       redraw();
       if (!ON && window.QA) window.QA.side();
+      /* the Tags page counts follow the owner's saved tags */
+      if (!ON && document.querySelector('#panel:not([hidden]) .tgpage')) { const y = window.scrollY; draw(); scrollTo(0, y); }
     }, err => { note = 'Saved owner changes stopped loading (' + (err && err.code || 'error') + ').'; loaded = false; redraw(); }));
   }
 
@@ -941,7 +941,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   { const f = viewOf('tasks').f; if (f) Object.keys(T).forEach(k => { T[k] = Array.isArray(T[k]) ? strings(f[k]) : f[k] === true; }); }
   let tq = '', tqWait = 0;
   const ownerGap = r => !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k]);
-  const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.s, r.s) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
+  const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
     (!T.open || r.questions.length) && (!T.gap || ownerGap(r)) && (!tq || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
   const taskOpen = new Set();
   try { const was = localStorage.getItem('lumion-me') || ''; mine_ = was.startsWith('[') ? JSON.parse(was).map(String) : was ? [was] : []; } catch (x) {}
@@ -985,7 +985,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           { k: 'k', label: 'Slice', none: 'any', options: () => Object.keys(R.slices).map(k => [k, k + '. ' + R.slices[k].name]) },
           { k: 'pl', label: 'Platform', none: 'any', icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
           { k: 'p', label: 'Purpose', none: 'any', options: () => TAGS.purposes.map(v => [v.id, v.label]) },
-          { k: 's', label: 'Source', none: 'any', options: () => TAGS.sources.map(v => [v.id, v.label]) },
           { k: 'ev', label: 'Events', none: 'any', options: () => uniq(all.flatMap(r => r.events)).sort().map(v => [v, v]) },
           { k: 'open', label: 'Has open questions', toggle: true },
           { k: 'gap', label: 'Owner missing', toggle: true }
@@ -1228,7 +1227,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         { k: 'k', label: 'Slice', none: 'any', options: () => Object.keys(R.slices).map(k => [k, k + '. ' + R.slices[k].name]) },
         { k: 'pl', label: 'Platform', none: 'any', icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
         { k: 'p', label: 'Purpose', none: 'any', options: () => TAGS.purposes.map(v => [v.id, v.label]) },
-        { k: 's', label: 'Source', none: 'any', options: () => TAGS.sources.map(v => [v.id, v.label]) },
         { k: 'who', label: 'Owner', none: 'anyone', icon: bubbleFor, options: () => everyone(all).map(n => [n, n]) },
         { k: 'role', label: 'Role', none: 'any', options: () => ROLES.map(([k, l]) => [k, l]) },
         { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'Something to do'], ['doing', 'Something in progress'], ['done', 'All parts done']] },
@@ -1375,7 +1373,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0]; };
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else if (VIEW === 'raci' || VIEW === 'events') window.PLAN.draw(VIEW); else drawReg(); } else { _draw(); linkFromTags(); } };
-  /* the Tags page: sortable tables, and links into All screens filtered by one purpose or source */
+  /* the Tags page: sortable tables, and links into All screens filtered by one purpose or platform */
   let tagsAt = 0;
   function fromTags(change) {
     Object.assign(F, noFilter(), change); keepF(); shown.clear();
@@ -1404,7 +1402,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     });
     const all = rows();
     document.querySelectorAll('#panel .tgpage button.mp[data-p], #panel .tgpage button.mp[data-s]').forEach(m => {
-      const key = m.dataset.p ? 'p' : 's', val = m.dataset[key], n = all.filter(r => r[key] === val).length;
+      const key = m.dataset.p ? 'p' : 'pl', val = m.dataset.p || m.dataset.s, n = all.filter(r => r[m.dataset.p ? 'p' : 'platform'] === val).length;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ls'; b.textContent = 'Show screen list (' + n + ')';
       b.disabled = !n; b.title = n ? n + (n === 1 ? ' screen in ' : ' screens in ') + GROUP : 'No screens with this tag in ' + GROUP;
       b.onclick = () => { tagsAt = window.scrollY; fromTags({ [key]: [val] }); };

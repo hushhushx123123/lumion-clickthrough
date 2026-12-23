@@ -1,6 +1,6 @@
 /* 22 Dec 2026: the notes beside a screen. Each section opens and closes (remembered in this browser), one button does all of them,
-   and the owner can give a screen of Free trial · proposed another purpose or source tag. A changed tag is saved in the artifact
-   database with the screen's owners (roles/<screen id>: tp, ts), so All screens, Tasks and the Tags page follow it. */
+   and the owner can give a screen of Free trial · proposed another purpose or platform tag. A changed tag is saved in the artifact
+   database with the screen's owners (roles/<screen id>: tp, platform), so All screens, Tasks and the Tags page follow it. */
 (function () {
   const U = window.REGUI, T = window.TAGS, side = document.getElementById('side');
   if (!U || !T || !side) return;
@@ -12,7 +12,7 @@
   const defaults = T.of;
   T.of = function (id) {
     const t = defaults.call(T, id), o = U.own(id);
-    return { p: T.purpose(o.tp) ? o.tp : t.p, s: T.source(o.ts) ? o.ts : t.s };
+    return { p: T.purpose(o.tp) ? o.tp : t.p, s: T.platform(o.platform) ? o.platform : t.s };
   };
 
   const css = document.createElement('style');
@@ -45,7 +45,7 @@
     const t = T.of(step.id), dis = U.loaded() ? '' : ' disabled';
     const pick = (k, label, list, cur) => '<label for="tag-' + k + '">' + label + '</label><select id="tag-' + k + '" data-tag="' + k + '" data-id="' + e(step.id) + '"' + dis + '>' + list.map(v => U.opt(v.id, v.label, cur)).join('') + '</select>';
     let end = head; while (end.nextElementSibling && end.nextElementSibling.tagName !== 'H4') end = end.nextElementSibling;
-    end.insertAdjacentHTML('afterend', '<div class="tagpick">' + pick('tp', 'Purpose', T.purposes, t.p) + pick('ts', 'Source', T.sources, t.s) + '</div><p class="tagmsg" aria-live="polite">' + e(U.status()) + '</p>');
+    end.insertAdjacentHTML('afterend', '<div class="tagpick">' + pick('tp', 'Purpose', T.purposes, t.p) + pick('platform', 'Platform', [T.platform(''), ...T.platforms], t.s) + '</div><p class="tagmsg" aria-live="polite">' + e(U.status()) + '</p>');
   }
 
   /* Events in "Data collected" come from the Event tracking table (with the owner's saved changes), so the two cannot differ.
