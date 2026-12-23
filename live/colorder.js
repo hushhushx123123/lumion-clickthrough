@@ -136,11 +136,13 @@
     const th = movableHead(ev.target); if (th) drag = { th, x: ev.clientX, on: false, over: null };
   }, true);
   addEventListener('pointermove', ev => {
-    if (!drag) return;
+    if (!drag || drag.dead) return;
     if (!drag.th.isConnected || !(ev.buttons & 1)) return end(false);
     if (!drag.on) { if (Math.abs(ev.clientX - drag.x) < 6) return; drag.on = true; drag.th.classList.add('col-drag'); document.body.classList.add('col-moving'); }
     const cells = [...drag.th.parentElement.cells], can = movable(cells);
-    drag.over = can.find(c => { const r = c.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX < r.right; }) || null;
+    /* what is really under the pointer, so a column hidden behind the fixed first one is not a target */
+    const box = drag.th.getBoundingClientRect(), under = document.elementFromPoint(ev.clientX, box.top + box.height / 2);
+    drag.over = can.find(c => c.contains(under)) || null;
     line.hidden = !drag.over || drag.over === drag.th;
     if (!line.hidden) {
       const r = drag.over.getBoundingClientRect(), t = drag.th.closest('table').getBoundingClientRect();
@@ -152,16 +154,18 @@
   addEventListener('pointercancel', () => end(false), true);
   addEventListener('dragstart', ev => { if (drag) ev.preventDefault(); }, true);
   addEventListener('keydown', ev => {
-    if (ev.key === 'Escape' && drag) { ev.preventDefault(); ev.stopPropagation(); return end(false); }
+    /* a cancelled drag stays until the button is let go, so that letting go does not sort */
+    if (ev.key === 'Escape' && drag && drag.on) { ev.preventDefault(); ev.stopPropagation(); drag.dead = true; drag.over = null; line.hidden = true; document.body.classList.remove('col-moving'); drag.th.classList.remove('col-drag'); return; }
     if (!ev.shiftKey || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') || ev.target.closest('input,select,textarea,.rz')) return;
     const th = movableHead(ev.target); if (!th) return;
     ev.preventDefault(); ev.stopPropagation();
     const t = th.closest('table'), can = movable([...th.parentElement.cells]).sort((a, b) => a.cellIndex - b.cellIndex), to = can[can.indexOf(th) + (ev.key === 'ArrowLeft' ? -1 : 1)];
     if (!to) return;
-    const sort = ev.target.dataset && ev.target.dataset.sort, name = nameOf(th);
+    const d = ev.target.dataset || {}, mark = d.sort ? '[data-sort="' + d.sort + '"]' : d.key ? '[data-key="' + d.key + '"]' : '', name = nameOf(th), at = [...panel().querySelectorAll('table')].indexOf(t);
     moveColumn(t, th, to);
-    const again = [...panel().querySelectorAll('thead th')].find(c => nameOf(c) === name);
-    if (again) ((sort && again.querySelector('[data-sort="' + sort + '"]')) || again.querySelector('button') || again).focus({ preventScroll: true });
+    /* the same table again: a redraw may have replaced it */
+    const table = t.isConnected ? t : panel().querySelectorAll('table')[at], again = table && table.tHead && [...table.tHead.rows[0].cells].find(c => nameOf(c) === name);
+    if (again) ((mark && again.querySelector(mark)) || again.querySelector('button') || again).focus({ preventScroll: true });
   }, true);
 
   window.COLORDER = { apply, reset: kind => { delete saved[kind]; keep(); } };
