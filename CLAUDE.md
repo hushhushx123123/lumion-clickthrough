@@ -9,12 +9,12 @@ The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
 - `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
 - `live/questions-data.js`: starting list of questions (ids are permanent, answers are keyed by them). `live/questions.js`: the Questions view. Answers live in the artifact database, collection `questions`.
-- `live/tags.js`: purpose and source tag per screen. `live/tips.js`: hover tips.
+- `live/tags.js`: purpose and platform tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
   events per code: the starting values of the RACI and Event tracking pages.
 - `live/spec-data.js`: build spec (parameter types and values, HubSpot properties). An event's parameters are its `send` list in register-data.js.
 - `live/plan.js`: the RACI and Event tracking pages (`#raci`, `#events`). Owner edits are saved in `settings/raci` and `settings/events` and feed All screens.
-- `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and source tag (saved with its owners as `tp`, `ts`).
+- `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and platform tag (saved with its owners as `tp`, `platform`).
 - `live/icons.js`: viewer only. Tool logos before HubSpot, GA4, Mixpanel and Paddle in pages and side notes.
 - `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `live/find.js`: viewer only. Header search by screen code or name, and the "Show on map" button.

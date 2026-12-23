@@ -18,9 +18,8 @@
   const used = (r, k) => !extraPart(k) || !!(r.roles[k] || r.st[k]);
   const STATUS = [['', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['na', 'Not needed']];
   const stLabel = v => (STATUS.find(x => x[0] === v) || STATUS[0])[1];
-  /* Where each screen gets built. The default is read off the screen (source tag, checkout, sender); the owner can change it. */
-  const PLATFORMS = [['', 'To decide'], ['website', 'Website (Storyblok)'], ['webapp', 'Lumion web app'], ['desktop', 'Lumion desktop app'], ['installer', 'Windows installer'],
-    ['paddle', 'Paddle (checkout)'], ['hubspot', 'HubSpot (emails, forms)'], ['provider', 'Google / Microsoft']];
+  /* Where each screen gets built. The default is the screen's platform tag (live/tags.js); the owner can change it. */
+  const PLATFORMS = [['', 'To decide'], ...TAGS.platforms.map(v => [v.id, v.label])];
   /* favicons beside each platform: Lumion's own from lumion.com, the others from simple-icons (CC0) */
   const svg = (body, box) => '<svg class="fav" viewBox="' + (box || '0 0 24 24') + '" aria-hidden="true">' + body + '</svg>';
   const glyph = (d, fill) => svg('<path fill="' + fill + '" d="' + d + '"/>');
@@ -34,10 +33,8 @@
   };
   const favicon = v => ICONS[v] || '';
   const platLabel = v => (PLATFORMS.find(x => x[0] === v) || PLATFORMS[0])[1];
-  const platformDefault = (codes, source) => codes.some(c => /^T14-0[234578]$/.test(c)) ? 'paddle' : codes.some(c => c === 'T1-13' || /^T15-/.test(c)) ? 'hubspot' :
-    ({ site: 'website', account: 'webapp', webapp: 'webapp', desktop: 'desktop', installer: 'installer', provider: 'provider', email: 'webapp' })[source] || '';
-  const platformFor = (id, codes, source) => {
-    const base = platformDefault(codes, source), v = ownOf(id).platform, set = PLATFORMS.some(x => x[0] === v);
+  const platformFor = id => {
+    const base = TAGS.table(id).s, v = ownOf(id).platform, set = PLATFORMS.some(x => x[0] === v);
     return { platform: set ? v : base, platBase: base, platChanged: set };
   };
   const TEAM = ['Horatiu', 'Matteo', 'Mads', 'Dimitris', 'Marili', 'David', 'Mehak'];
@@ -97,7 +94,7 @@
       /* a screen shown again in another journey belongs to the slice of its first appearance */
       const codes = [x.code, ...list.filter(y => y.id === x.id).map(y => y.code)];
       const k = codes.map(c => Object.keys(R.slices).find(s => R.slices[s].codes.includes(c))).find(Boolean), sl = R.slices[k] || { name: '', team: '', A: [], R: [], C: [] };
-      const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p), S = TAGS.source(tag.s);
+      const t = D.topics[x.st.topic] || {}, tag = TAGS.of(x.id), P = TAGS.purpose(tag.p);
       const data = (t.data || []).filter(r => !/^events?:/i.test(r[0]));
       const notes = (t.data || []).filter(r => /^events?:/i.test(r[0]));
       const spec = R.events.filter(v => v.codes.some(c => codes.includes(c)));
@@ -108,9 +105,9 @@
       const nx = x.fl.steps[x.si + 1];
       return {
         code: x.code, id: x.id, name: x.st.name, journey: x.fl.name,
-        slice: k || '', sliceName: sl.name, team: sl.team, ...rolesFor(x.id, sl.A), ...platformFor(x.id, codes, tag.s), R: sl.R, C: sl.C,
-        stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, s: tag.s, purpose: P ? P.label : '', purposeText: P ? P.d : '',
-        source: S ? S.label : '', where: TAGS.where(x.id),
+        slice: k || '', sliceName: sl.name, team: sl.team, ...rolesFor(x.id, sl.A), ...platformFor(x.id), R: sl.R, C: sl.C,
+        stage: P ? TAGS.stages[P.stage].label : '', p: tag.p, purpose: P ? P.label : '', purposeText: P ? P.d : '',
+        where: TAGS.where(x.id),
         goes: links(x.id).map(id => ref(byId[id] || anywhere[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
         from: (from[x.id] || []).map(ref),
         events, to, evFrom, data, rules: t.rules || [], questions: window.QA ? window.QA.openFor(codes).map(q => q.text) : t.questions || []
@@ -289,7 +286,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   };
   const keep = (k, part) => { VIEWS[k] = Object.assign({}, VIEWS[k], part); try { localStorage.setItem('lumion-view', JSON.stringify(VIEWS)); } catch (x) {} };
 
-  const noFilter = () => ({ q: '', j: [], k: [], p: [], s: [], who: [], role: [], st: [], pl: [], due: [], start: [], ev: [], open: false, gap: false });
+  const noFilter = () => ({ q: '', j: [], k: [], p: [], who: [], role: [], st: [], pl: [], due: [], start: [], ev: [], open: false, gap: false });
   const F = noFilter(), shown = new Set(), openTasks = new Set(), picked = new Set();
   let lastPick = '', typed_ = 0;
   /* the viewer's last filters come back; the search text does not */
@@ -344,7 +341,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   /* each chosen person in each chosen role is tried on its own, so a further choice only ever adds screens */
   const ownerMatch = r => (F.who.length ? F.who : ['']).some(who => (F.role.length ? F.role : ['']).some(role =>
     (!who || (role ? r.roles[role] === who : ROLES.some(([k]) => r.roles[k] === who) || (r.R || []).includes(who))) && stMatch(r, who, role) && dateMatch(r, who, role)));
-  const match = r => has(F.j, r.journey) && has(F.k, r.slice) && has(F.p, r.p) && has(F.s, r.s) && ownerMatch(r) && has(F.pl, r.platform || 'none') && (!F.ev.length || r.events.some(v => F.ev.includes(v))) &&
+  const match = r => has(F.j, r.journey) && has(F.k, r.slice) && has(F.p, r.p) && ownerMatch(r) && has(F.pl, r.platform || 'none') && (!F.ev.length || r.events.some(v => F.ev.includes(v))) &&
     (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k])) &&
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
@@ -922,7 +919,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   { const f = viewOf('tasks').f; if (f) Object.keys(T).forEach(k => { T[k] = Array.isArray(T[k]) ? strings(f[k]) : f[k] === true; }); }
   let tq = '', tqWait = 0;
   const ownerGap = r => !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k]);
-  const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.s, r.s) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
+  const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
     (!T.open || r.questions.length) && (!T.gap || ownerGap(r)) && (!tq || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
   const taskOpen = new Set();
   try { const was = localStorage.getItem('lumion-me') || ''; mine_ = was.startsWith('[') ? JSON.parse(was).map(String) : was ? [was] : []; } catch (x) {}
@@ -966,7 +963,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           { k: 'k', label: 'Slice', none: 'any', options: () => Object.keys(R.slices).map(k => [k, k + '. ' + R.slices[k].name]) },
           { k: 'pl', label: 'Platform', none: 'any', icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
           { k: 'p', label: 'Purpose', none: 'any', options: () => TAGS.purposes.map(v => [v.id, v.label]) },
-          { k: 's', label: 'Source', none: 'any', options: () => TAGS.sources.map(v => [v.id, v.label]) },
           { k: 'ev', label: 'Events', none: 'any', options: () => uniq(all.flatMap(r => r.events)).sort().map(v => [v, v]) },
           { k: 'open', label: 'Has open questions', toggle: true },
           { k: 'gap', label: 'Owner missing', toggle: true }
@@ -1209,7 +1205,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         { k: 'k', label: 'Slice', none: 'any', options: () => Object.keys(R.slices).map(k => [k, k + '. ' + R.slices[k].name]) },
         { k: 'pl', label: 'Platform', none: 'any', icon: v => favicon(v), options: () => PLATFORMS.map(([v, t]) => [v || 'none', t]) },
         { k: 'p', label: 'Purpose', none: 'any', options: () => TAGS.purposes.map(v => [v.id, v.label]) },
-        { k: 's', label: 'Source', none: 'any', options: () => TAGS.sources.map(v => [v.id, v.label]) },
         { k: 'who', label: 'Owner', none: 'anyone', icon: bubbleFor, options: () => everyone(all).map(n => [n, n]) },
         { k: 'role', label: 'Role', none: 'any', options: () => ROLES.map(([k, l]) => [k, l]) },
         { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'Something to do'], ['doing', 'Something in progress'], ['done', 'All parts done']] },
@@ -1352,7 +1347,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else if (VIEW === 'raci' || VIEW === 'events') window.PLAN.draw(VIEW); else drawReg(); } else { _draw(); linkFromTags(); } };
-  /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
+  /* the Tags page points to the table of all screens, whole or filtered by one purpose or platform */
   let tagsAt = 0;
   function fromTags(change) {
     Object.assign(F, noFilter(), change); keepF(); shown.clear();
@@ -1382,7 +1377,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     });
     const all = rows();
     document.querySelectorAll('#panel .tgpage button.mp[data-p], #panel .tgpage button.mp[data-s]').forEach(m => {
-      const key = m.dataset.p ? 'p' : 's', val = m.dataset[key], n = all.filter(r => r[key] === val).length;
+      const key = m.dataset.p ? 'p' : 'pl', val = m.dataset.p || m.dataset.s, n = all.filter(r => r[m.dataset.p ? 'p' : 'platform'] === val).length;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ls'; b.textContent = 'Show screen list (' + n + ')';
       b.disabled = !n; b.title = n ? n + (n === 1 ? ' screen in ' : ' screens in ') + GROUP : 'No screens with this tag in ' + GROUP;
       b.onclick = () => { tagsAt = window.scrollY; fromTags({ [key]: [val] }); };
