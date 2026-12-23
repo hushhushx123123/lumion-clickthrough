@@ -120,6 +120,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14 };
   const HEADF = { type: ['type', 'type'], area: ['area', 'slice'], screens: ['scr', 'screen'], owner: ['who', 'owner'], due: ['due', 'due date'], answer: ['st', 'status'] };
 
+  const dueField = (q, label) => DATEPICK.button('data-qd="' + e(q.id) + '"', q.due, fmtDay(q.due), label, !U.loaded());
   const save = (q, change) => {
     const own = Object.assign({}, U.docs('questions/')[q.id] || {}, change);
     if (q.added) { own.added = true; own.n = q.n; }
@@ -182,7 +183,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     const a = q.answer || q.earlier || { text: '', by: [] };
     return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts +
       '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
-      '<label class="qf">Due<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31"' + dis + '></label></div>' +
+      '<label class="qf">Due' + dueField(q, 'Due date') + '</label></div>' +
       '<label class="qf">Answer<textarea data-a="text" maxlength="4000"' + dis + '>' + e(draft(q.id, 'text', a.text)) + '</textarea></label>' +
       byField(q, a.by, list, dis) + names +
       (q.answer ? '<p class="mut">Answered' + (q.answer.on ? ' on ' + e(fmtDay(q.answer.on)) : '') + '.</p>' : '') +
@@ -218,7 +219,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       columns: () => U.colApi('questions', COLS, () => fill())
     });
     const fill = () => {
-      if (U.typingDate(root, fill)) return;
       U.hidePv(); screens();
       const list = all(), edit = U.canEdit(), dis = U.loaded() ? '' : ' disabled';
       const ids = new Set(F.scr.map(c => byCode[c] && byCode[c].id));
@@ -241,7 +241,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
           '<span class="qc"><button type="button" class="qt" data-qrow="' + e(q.id) + '">' + e(q.text) + '</button>' + (q.first ? '<small class="df">Decide first, number ' + q.first + '</small>' : '') + (q.why ? '<small>' + e(q.why) + '</small>' : '') + '</span></span></td>' +
           '<td data-c="type" data-l="Type">' + e(q.type) + '</td><td data-c="area" data-l="Slice">' + e(areaName(q.area)) + '</td><td data-c="screens" data-l="Screens">' + chips(q.codes, 4) + '</td>' +
           '<td data-c="owner" data-l="Owner">' + (edit ? '<span class="pick">' + bubble(q.owner) + U.wrapping(q.owner || 'To assign', '<select data-qo="' + e(q.id) + '" aria-label="Owner of this question"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</span>' : person(q.owner)) + '</td>' +
-          '<td data-c="due" data-l="Due">' + (edit ? '<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31" aria-label="Due date of this question"' + dis + '>' : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
+          '<td data-c="due" data-l="Due">' + (edit ? dueField(q, 'Due date of question ' + q.n) : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
           '<td data-c="answer" data-l="Answer">' + (q.answer ? answerText(q) + applyTag(q) : edit ? '<button type="button" class="qb" data-qrow="' + e(q.id) + '">Answer</button>' : '<span class="mut">Open</span>') + '</td></tr>').join('') +
         '</tbody></table></div>';
       U.columns(box.querySelector('table.qs'), 'questions', WIDTHS);
@@ -254,7 +254,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if (!same) byOpen = false;
       const on = same && side.contains(document.activeElement) ? document.activeElement : null;
       const where = on && (on.dataset.a ? ['a', on.dataset.a] : on.dataset.n ? ['n', on.dataset.n] : on.dataset.by ? ['by', on.dataset.by] : on.dataset.code ? ['code', on.dataset.code] : on.tagName === 'SUMMARY' ? ['sum'] : on.hasAttribute('data-qbyadd') ? ['addbtn'] : null), pos = on && on.selectionStart;
-      if (same && side.contains(document.activeElement) && document.activeElement.type === 'date') return;
       const html = of ? drawer(list) : '';
       const listTop = same ? (side.querySelector('.qby-list') || {}).scrollTop || 0 : 0;
       const had = side.contains(document.activeElement);
@@ -281,6 +280,14 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if (t.closest('[data-qany]')) { Object.assign(F, noFilter(), { q: F.q }); keepF(); return fill(); }
       if (t.closest('[data-qfirst]')) { F.first = true; F.ap = []; keepF(); return fill(); }
       if (t.closest('[data-qnew]')) return add('');
+      const day = t.closest('button[data-qd]');
+      if (day) {
+        if (!U.loaded() || !U.canEdit()) return;
+        const id = day.dataset.qd, x = all().find(y => y.id === id), inPanel = side.contains(day);
+        DATEPICK.open(day, { range: false, d: x.due, name: 'Due date of question ' + x.n, find: (inPanel ? '.reg-d ' : 'tbody ') + 'button[data-qd="' + CSS.escape(id) + '"]',
+          onSave: (_, d) => { const now = all().find(y => y.id === id); if (now && d !== x.due) { save(now, { due: d }); fill(); } } });
+        return;
+      }
       if (row) return show(row.dataset.qrow);
       if (tr && !t.closest('a,button,input,select') && !String(getSelection())) return show(tr.getAttribute('data-row-q'));
       if (!U.loaded() || !U.canEdit()) return;
@@ -341,7 +348,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const c = ev.target; noteDraft(c); if (!U.loaded() || !U.canEdit()) return;
       const id = c.dataset.qo || c.dataset.qd, q = id && all().find(x => x.id === id); if (!q) return;
       if (c.dataset.qo) save(q, { owner: c.value });
-      else if (isDay(c.value) || !c.value && !c.validity.badInput) save(q, { due: c.value }); else return;
+      else return;
       fill();
     });
     root.addEventListener('input', ev => { if (ev.target.dataset.f !== 'q') return; F.q = ev.target.value; clearTimeout(typed); typed = setTimeout(() => { if (U.on('questions') && root.isConnected) fill(); }, 150); });
