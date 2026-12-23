@@ -87,12 +87,9 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const listFor = list => { const l = openFor(list); return l.length ? '<ul class="qlist">' + l.map(qLink).join('') + '</ul>' : '<p>No open questions.</p>'; };
   const screenBlock = r => listFor([r.code, ...U.rows().filter(y => y.id === r.id).map(y => y.code)]) +
     (U.canEdit() ? '<p><button type="button" class="qb" data-qadd="' + e(r.code) + '">Add a question</button></p>' : '');
-  function tasksHtml(people) {
-    const mine = all().filter(q => open(q) && q.owner && (!people.length || people.includes(q.owner)));
-    if (!mine.length) return '';
-    mine.sort((a, b) => (a.first || 999) - (b.first || 999));
-    if (!people.length) return '<p>' + mine.length + ' open questions have an owner. <a href="#questions" data-qall>Open Questions</a></p>';
-    return '<h3>Questions to answer <small>' + mine.length + '</small></h3><ul class="qlist">' + mine.map(q => '<li>' + num(q) + (people.length > 1 ? person(q.owner) + ' ' : '') + '<a href="#questions" data-q="' + e(q.id) + '">' + e(q.text) + '</a>' + (q.due ? ' <small>due ' + e(fmtDay(q.due)) + (q.due < today() ? ', overdue' : '') + '</small>' : '') + '</li>').join('') + '</ul>';
+  function taskItems() {
+    return all().filter(q => open(q) && q.owner).sort((a, b) => (a.first || 999) - (b.first || 999))
+      .map(q => ({ id: q.id, n: q.n, text: q.text, owner: q.owner, due: q.due || '', area: q.area || '' }));
   }
 
   /* the view */
@@ -406,6 +403,6 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const step0 = drawStep;
   drawStep = function () { step0.apply(this, arguments); try { side(); } catch (x) { console.error(x); } };
 
-  window.QA = { openFor, screenBlock, tasksHtml, draw, fromHash, side, hash };
+  window.QA = { openFor, screenBlock, taskItems, draw, fromHash, side, hash };
   U.ready();
 })();

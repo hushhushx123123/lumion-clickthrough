@@ -505,7 +505,18 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
   function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
 
-  window.PLAN = { apply, draw, restore, snapshot, show, linkify, linked, evLink, rows: eventRows };
+  /* the developer work in Mixpanel, one bundle per team, for the Tasks page */
+  function devWork() {
+    const byName = {}; eventRows().filter(v => tools(v.to).includes('Mixpanel')).forEach(v => { byName[v.e] = byName[v.e] || v; });
+    const out = {};
+    Object.values(byName).forEach(v => { const k = stepOf(v.e)[0]; if (!['build', 'change', 'check'].includes(k)) return;
+      const t = v.team || 'added', w = out[t] || (out[t] = { team: t, name: teamName(v.team), build: [], change: [], check: [] });
+      w[k].push({ e: v.e, key: v.key, text: stepOf(v.e)[1] }); });
+    return TEAMS.map(([k]) => out[k || 'added']).filter(Boolean);
+  }
+  const showTeam = name => { F.tab = 'mp'; F.q = ''; LISTS.forEach(k => { F[k] = []; }); F.mpwho = [name]; U.open('events'); };
+
+  window.PLAN = { devWork, showTeam, apply, draw, restore, snapshot, show, linkify, linked, evLink, rows: eventRows };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));
