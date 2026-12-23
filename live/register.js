@@ -111,7 +111,7 @@
         where: TAGS.where(x.id),
         goes: links(x.id).map(id => ref(byId[id] || anywhere[id])), next: nx ? { code: pcAt(x.fi, x.si + 1), id: nx.id, name: nx.name } : null,
         from: (from[x.id] || []).map(ref),
-        events, to, evFrom, data, rules: t.rules || [], questions: window.QA ? window.QA.openFor(codes).map(q => q.text) : t.questions || []
+        events, to, evFrom, data, notes: t.data || [], numbers: t.numbers || [], rules: t.rules || [], questions: window.QA ? window.QA.openFor(codes).map(q => q.text) : t.questions || []
       };
     });
   }
@@ -347,7 +347,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   /* the sections of a screen's details open and close, remembered in this browser */
-  const SECTIONS = ['What it should do', 'Data captured, and where it goes', 'Open questions', 'Flow and roles'], SECKEY = 'lumion.detail.closed';
+  const SECTIONS = ['Tags', 'Data collected · where it goes', 'Conversion numbers', 'Business rules', 'Open questions', 'Flow and roles'], SECKEY = 'lumion.detail.closed';
   let secShut = [];
   try { const v = JSON.parse(localStorage.getItem(SECKEY)); if (Array.isArray(v)) secShut = v; } catch (x) {}
   document.addEventListener('click', ev => {
@@ -365,10 +365,13 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const ul = (a, f) => a.length ? '<ul>' + a.map(x => '<li>' + f(x) + '</li>').join('') + '</ul>' : '<p>None noted.</p>';
     const block = (h, b) => { const shut = secShut.includes(h); return '<div class="sec"><h4><button type="button" data-sec="' + e(h) + '" aria-expanded="' + !shut + '">' + h + '</button></h4><div class="sb"' + (shut ? ' hidden' : '') + '>' + b + '</div></div>'; };
     const html = '<button type="button" class="sec-all">' + (SECTIONS.every(h => secShut.includes(h)) ? 'Open all sections' : 'Close all sections') + '</button>' +
-      block(SECTIONS[0], ul(r.rules, e)) +
-      block(SECTIONS[1], (r.events.length ? '<p><b>Events:</b> ' + r.events.map(evText).join(', ') + '</p>' : '') + (r.data.length || !r.events.length ? ul(r.data, d => e(d[0]) + (d[1] ? ' <small>' + e(d[1]) + '</small>' : '')) : '')) +
-      block(SECTIONS[2], window.QA ? window.QA.screenBlock(r) : ul(r.questions, e)) +
-      block(SECTIONS[3], '<p><b>Lives in:</b> ' + e(r.where) + '</p><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Reached from:</b> ' + (r.from.map(x => link(x)).join(' ') || 'no click area leads here') +
+      /* the same sections, in the same order, as the notes beside the screen; Flow and roles is extra */
+      block(SECTIONS[0], '<div class="tgrow">' + TAGS.chip('p', r.p) + TAGS.chip('s', r.s) + '</div><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Where:</b> ' + e(r.where) + '</p>') +
+      block(SECTIONS[1], window.NOTES ? window.NOTES.fields(r.id, r.notes) : ul(r.data, d => e(d[0]))) +
+      block(SECTIONS[2], ul(r.numbers, e)) +
+      block(SECTIONS[3], ul(r.rules, e)) +
+      block(SECTIONS[4], window.QA ? window.QA.screenBlock(r) : ul(r.questions, e)) +
+      block(SECTIONS[5], '<p><b>Reached from:</b> ' + (r.from.map(x => link(x)).join(' ') || 'no click area leads here') +
         '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>');
     /* events and screen codes named in the text are links */
     const box = document.createElement('div'); box.className = 'dg'; box.innerHTML = html;

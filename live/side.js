@@ -51,28 +51,31 @@
   }
 
   /* Events in "Data collected" come from the Event tracking table (with the owner's saved changes), so the two cannot differ.
-     Only screens of Free trial · proposed; hand-written rows about other data stay. */
+     Only screens of Free trial · proposed; hand-written rows about other data stay. The same list is shown in a screen's
+     details on All screens, so the two sidebars cannot differ either. */
+  function fields(id, data) {
+    /* a screen shown in several journeys has several codes: its events are those of all of them */
+    const codes = U.rows().filter(r => r.id === id).map(r => r.code);
+    const mine = window.PLAN ? window.PLAN.rows().filter(v => v.codes.some(c => codes.includes(c))) : [];
+    const rows = (data || []).filter(d => !/^events?:/i.test(d[0]) && !(window.PLAN && /^(Page views|Button clicks|Plan clicked)/.test(d[0])));
+    const to = t => String(t || '').replace(/^Product telemetry( \(to be set up\))?/, 'Mixpanel').replace(/product telemetry/, 'Mixpanel');
+    const html = rows.map(d => '<div class="field">' + e(d[0]) + '<span>' + e(to(d[1])) + '</span></div>').join('') +
+      mine.map(v => '<div class="field">Event: ' + window.PLAN.evLink(v.key, v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
+        '<span>' + e(v.to || 'destination to define') + '</span></div>').join('');
+    const box = document.createElement('div');
+    box.innerHTML = html || '<div class="field">No event is tracked on this screen.</div>';
+    /* an event named in a hand-written row is a link too */
+    if (window.PLAN) window.PLAN.linkify(box);
+    return box.innerHTML;
+  }
+  window.NOTES = { fields };
   function events() {
     const fl = D.flows[f], step = fl && fl.steps[s], head = heads().find(h => nameOf(h).startsWith('Data collected'));
     if (!head || !step || fl.group !== U.GROUP || !window.PLAN || head.dataset.ev) return;
-    const row = U.rows().find(r => r.id === step.id); if (!row) return;
+    if (!U.rows().some(r => r.id === step.id)) return;
     head.dataset.ev = '1';
-    const mine = window.PLAN.rows().filter(v => v.codes.includes(row.code)), has = n => mine.some(v => v.e === n);
-    const fields = [];
-    for (let n = head.nextElementSibling; n && n.tagName !== 'H4'; n = n.nextElementSibling) if (n.classList.contains('field')) fields.push(n);
-    let left = 0;
-    fields.forEach(x => {
-      const label = x.firstChild ? x.firstChild.textContent : '', to = x.querySelector('span');
-      if (/^Events?:/.test(label) || /^(Page views|Button clicks|Plan clicked)/.test(label)) { x.remove(); return; }
-      if (to) to.textContent = to.textContent.replace(/^Product telemetry( \(to be set up\))?/, 'Mixpanel').replace(/product telemetry/, 'Mixpanel');
-      left++;
-    });
-    const html = mine.map(v => '<div class="field">Event: ' + window.PLAN.evLink(v.key, v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
-      '<span>' + e(v.to || 'destination to define') + '</span></div>').join('');
-    let end = head; while (end.nextElementSibling && end.nextElementSibling.tagName !== 'H4') end = end.nextElementSibling;
-    end.insertAdjacentHTML('afterend', html || (left ? '' : '<div class="field">No event is tracked on this screen.</div>'));
-    /* an event named in a hand-written row is a link too */
-    for (let n = head.nextElementSibling; n && n.tagName !== 'H4'; n = n.nextElementSibling) window.PLAN.linkify(n);
+    while (head.nextElementSibling && head.nextElementSibling.tagName !== 'H4') head.nextElementSibling.remove();
+    head.insertAdjacentHTML('afterend', fields(step.id, (D.topics[step.topic] || {}).data));
   }
 
   function decorate() {
