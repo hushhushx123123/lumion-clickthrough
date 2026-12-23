@@ -10,7 +10,7 @@
      the other parts start unassigned. The owner of the
      clickthrough can change them; choices are kept in the artifact database (collection "roles", one document
      per screen id), so they survive publishes. Others only read them. */
-  const ROLES = [['signoff', 'Screen owner'], ['copy', 'Copy'], ['design', 'Design'], ['dev', 'Dev'], ['qa', 'QA'], ['tracking', 'Tracking']];
+  const ROLES = [['signoff', 'Screen owner'], ['copy', 'Copy'], ['design', 'Design'], ['dev', 'Dev'], ['qa', 'QA'], ['tracking', 'Check tracking']];
   const PARTS = ROLES.slice(1), BUILTIN = ROLES.length;
   /* The owner can add people and responsibilities of their own (settings/lists). An added responsibility is optional:
      it only shows in the table, and only counts as missing or to do, on screens where it has an owner or a status. */
@@ -214,7 +214,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg tr.c>td{background:var(--bg);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding-top:4px;padding-bottom:4px;vertical-align:middle}
 .reg tr.c>td[data-c="screen"]{position:relative;padding-left:44px}.reg tr.c>td[data-c="screen"]::before{content:'';position:absolute;left:15px;top:0;bottom:0;border-left:1.500px solid var(--line)}.reg tr.c>td[data-c="screen"]::after{content:'';position:absolute;left:15px;top:50%;width:18px;border-top:1.500px solid var(--line)}
 .reg tr.c.end>td[data-c="screen"]::before{bottom:50%}.reg tr.c .sub{font-weight:500}
-.reg tr.same>td{border-top-color:transparent}.reg tr.same>td[data-c="screen"] a,.reg tr.same>td[data-c="journey"],.reg tr.same>td[data-c="platform"]{opacity:0}.reg tr.same:hover>td,.reg tr.same:hover>td[data-c="screen"] a,.reg tr.same>td[data-c="screen"] a:focus-visible{opacity:1}
+.reg .ty{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.reg tr.grp>td{background:var(--bg);padding:6px 8px}.reg tr.grp button{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:inherit;cursor:pointer}.reg tr.grp small{display:inline;color:var(--mut);font-weight:400}.reg table.mine button.tt{display:inline;text-align:left;white-space:normal;font-weight:600}.reg tr.x{cursor:pointer}.reg tr.det>td{padding:6px 16px 10px 32px;white-space:normal}.reg tr.det ul{margin:4px 0 8px;padding-left:18px}.reg tr.det li{margin:3px 0}.reg tr.det p{margin:6px 0 0}.reg tr.same>td{border-top-color:transparent}.reg tr.same>td[data-c="screen"] a,.reg tr.same>td[data-c="journey"],.reg tr.same>td[data-c="platform"]{opacity:0}.reg tr.same:hover>td,.reg tr.same:hover>td[data-c="screen"] a,.reg tr.same>td[data-c="screen"] a:focus-visible{opacity:1}
 .reg tbody select,.reg tbody select.plat{font:inherit;font-size:13px;height:28px;color:var(--ink);background-color:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;max-width:100%;min-width:0}
 .reg tbody select{appearance:none;-webkit-appearance:none;width:100%;padding-right:20px;text-overflow:ellipsis;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M2 3.5 5 6.5 8 3.5%27 fill=%27none%27 stroke=%27%23868c96%27 stroke-width=%271.4%27/%3E%3C/svg%3E") right 6px center/10px no-repeat}
 .reg tbody button.dp{max-width:100%;font-size:12px;padding:2px 6px;border-color:transparent}.reg tbody button.dp:hover{border-color:var(--line)}
@@ -944,13 +944,45 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   /* Tasks: what people own, one row per action. The names are remembered in this browser.
      Each filter takes several values; none chosen means all (for people, the overview). */
   let mine_ = [];
-  const T = { st: ['todo', 'doing'], act: [], j: [], k: [], p: [], s: [], pl: [], ev: [], due: [], start: [], open: false, gap: false };
+  const T = { type: [], st: ['todo', 'doing'], act: [], j: [], k: [], p: [], s: [], pl: [], ev: [], due: [], start: [], open: false, gap: false };
   { const f = viewOf('tasks').f; if (f) Object.keys(T).forEach(k => { T[k] = Array.isArray(T[k]) ? strings(f[k]) : f[k] === true; }); }
   let tq = '', tqWait = 0;
   const ownerGap = r => !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k]);
   const screenOk = r => has(T.j, r.journey) && has(T.k, r.slice) && has(T.p, r.p) && has(T.pl, r.platform || 'none') && (!T.ev.length || r.events.some(v => T.ev.includes(v))) &&
     (!T.open || r.questions.length) && (!T.gap || ownerGap(r)) && (!tq || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
   const taskOpen = new Set();
+  /* Tasks also lists work that is not one screen's: Mixpanel developer work by team, and open questions.
+     What the owner sets for a team's work is saved in settings/mptasks; a question is edited in Questions. */
+  const TYPES = [['track', 'Event tracking'], ['question', 'Question'], ['screen', 'Screen']];
+  const TYPE_ICO = { screen: 'M2 3h12v8H2zM6 14h4M8 11v3', track: 'M2 13h12M4 11V7M8 11V3M12 11V9', question: 'M5.5 6a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M8 12.500v.500' };
+  const typeCell = t => '<span class="ty"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="' + TYPE_ICO[t] + '"/></svg>' + TYPES.find(x => x[0] === t)[1] + '</span>';
+  const MP_TEAM = { web: 'website', id: 'account and identity', lic: 'licensing', pro: 'Lumion Pro desktop', cloud: 'Lumion Cloud and Lumion AI', buy: 'upgrade and checkout', added: 'other' };
+  const mpOwn = k => (docOf('settings/mptasks') || {})[k] || {};
+  const mpTitle = w => {
+    const parts = [['Build', w.build], ['change', w.change], ['check', w.check]].filter(x => x[1].length);
+    const said = parts.map(([v, l]) => v + ' ' + l.length);
+    const head = said.length > 1 ? said.slice(0, -1).join(', ') + ' and ' + said[said.length - 1] : said[0];
+    const total = parts.reduce((n, x) => n + x[1].length, 0);
+    return head.charAt(0).toUpperCase() + head.slice(1) + ' ' + (MP_TEAM[w.team] || w.name) + (total === 1 ? ' event' : ' events') + ' in Mixpanel';
+  };
+  /* shaped like a screen row where dates and lateness are concerned, with one part called x */
+  const asRow = (s, d, st) => ({ dt: { x: { s: isDay(s) ? s : '', d: isDay(d) ? d : '' } }, st: { x: st }, roles: {} });
+  const otherTasks = () => {
+    const out = [];
+    (window.PLAN && window.PLAN.devWork ? window.PLAN.devWork() : []).forEach(w => {
+      const own = mpOwn(w.team), st = STATUS.some(x => x[0] === own.st) ? own.st : '';
+      out.push({ type: 'track', key: 'mp:' + w.team, w, title: mpTitle(w), l: 'Dev', act: 'dev', n: clean(own.owner) || '', st, r: asRow(own.s, own.d, st), events: [...w.build, ...w.change, ...w.check].map(x => x.e) });
+    });
+    (window.QA && window.QA.taskItems ? window.QA.taskItems() : []).forEach(q => {
+      out.push({ type: 'question', key: 'q:' + q.id, q, title: 'Q' + q.n + ' ' + q.text, l: 'Answer', act: 'ans', n: q.owner, st: '', r: asRow('', q.due, ''), events: [] });
+    });
+    return out;
+  };
+  /* a filter that only screens can satisfy leaves the other work out */
+  const otherOk = t => has(T.type, t.type) && has(T.act, t.act) && !T.j.length && !T.k.length && !T.p.length && !T.open &&
+    (!T.pl.length || (t.type === 'track' && T.pl.includes('mixpanel'))) && (!T.ev.length || t.events.some(v => T.ev.includes(v))) && (!T.gap || !t.n) &&
+    dated(t.r, 'x', T.due, T.start) && (!tq || [t.title, t.n, t.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
+  const shutGroups = new Set(strings(viewOf('tasks').shut));
   try { const was = localStorage.getItem('lumion-me') || ''; mine_ = was.startsWith('[') ? JSON.parse(was).map(String) : was ? [was] : []; } catch (x) {}
   const tasksHash = () => '#tasks' + (mine_.length ? '=' + mine_.map(encodeURIComponent).join(',') : '');
   const remember = list => { mine_ = list; try { localStorage.setItem('lumion-me', JSON.stringify(list)); history.replaceState(null, '', tasksHash()); } catch (x) {} };
@@ -975,15 +1007,20 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     $('panel').innerHTML = '<div class="reg"><div class="reg-f"><span class="q">' + ico('search') + '<input type="search" data-f="q" placeholder="Search code, name, event" size="28" aria-label="Search tasks" value="' + e(tq) + '"></span><span class="pills"></span></div><p class="reg-s" aria-live="polite"></p><div class="reg-t"></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
     const root = $('panel').firstElementChild, box = root.querySelector('.reg-t'), side = root.querySelector('.reg-d');
     const many = () => mine_.length !== 1;
-    const cols = () => [['action', 'Action'], ...(many() ? [['owner', 'Owner']] : []), ['journey', 'Journey'], ['platform', 'Platform'], ['status', 'Status'], ['start', 'Start'], ['due', 'Due']];
-    const WIDTHS = { screen: 22, action: 11, owner: 11, journey: 14, platform: 13, status: 13, start: 10, due: 11 };
-    const acts = () => [...PARTS, ['signoff', 'Sign off']];
+    const cols = () => [['type', 'Type'], ['action', 'Action'], ...(many() ? [['owner', 'Owner']] : []), ['journey', 'Journey'], ['platform', 'Platform'], ['status', 'Status'], ['start', 'Start'], ['due', 'Due']];
+    const WIDTHS = { screen: 24, type: 10, action: 11, owner: 11, journey: 14, platform: 13, status: 13, start: 10, due: 11 };
+    /* only the actions the chosen types of work have; one already ticked stays, so it can be unticked */
+    const acts = () => {
+      const want = t => !T.type.length || T.type.includes(t);
+      return [...PARTS, ['signoff', 'Sign off'], ['ans', 'Answer']].filter(([k]) => T.act.includes(k) || (want('screen') && k !== 'ans') || (want('track') && k === 'dev') || (want('question') && k === 'ans'));
+    };
     const fb = filterBar(root, root.querySelector('.pills'), {
-      key: 'tasks', initial: ['st', 'act', 'due'],
+      key: 'tasks', initial: ['type', 'st', 'act', 'due'],
       defs: () => {
         const all = rows();
         return [
-          { k: 'who', label: 'Owner', none: 'everyone', fixed: true, icon: bubbleFor, options: () => uniq([...everyone(all), ...mine_]).map(n => [n, n]) },
+          { k: 'who', label: 'Owner', none: 'everyone', fixed: true, icon: bubbleFor, options: () => uniq([...everyone(all), ...otherTasks().map(t => t.n), ...mine_]).filter(Boolean).map(n => [n, n]) },
+          { k: 'type', label: 'Type', none: 'any', options: () => TYPES },
           { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']] },
           { k: 'act', label: 'Action', none: 'any', options: acts },
           { k: 'due', label: 'Due', none: 'any', range: true, options: () => DUE },
@@ -1004,7 +1041,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     });
     const fill = () => {
       hidePv();
-      const all = rows(), tasks = tasksOf(all), names = everyone(all);
+      const all = rows(), tasks = tasksOf(all), extra = otherTasks(), names = uniq([...everyone(all), ...extra.map(t => t.n)]).filter(Boolean);
       /* remember the row and control in focus, and anything half typed in an opened Details */
       const ctl = 'a[href],button,input,select';
       const at = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
@@ -1020,19 +1057,21 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       let h = '';
       const who = mine_.length ? mine_ : names;
       /* everything but the status filter, so the counts stay complete */
-      const pickTask = t => has(T.act, t.k) && screenOk(t.r) && dated(t.r, t.k, T.due, T.start);
+      const pickTask = t => has(T.type, 'screen') && has(T.act, t.k) && screenOk(t.r) && dated(t.r, t.k, T.due, T.start);
+      /* work with no owner yet shows when no person is picked */
+      const extraF = extra.filter(t => (!mine_.length || mine_.includes(t.n)) && otherOk(t));
       const own = tasks.filter(t => who.includes(t.n)), so = who.flatMap(n => signsOf(all, n).map(r => ({ r, k: 'signoff', l: 'Sign off', n, ready: ready(r) })));
       const ownF = own.filter(pickTask), soF = so.filter(pickTask);
       if (!mine_.length) {
         const rowsOf = names.map(n => {
-          const mineNow = ownF.filter(t => t.n === n), c = count(mineNow), signed = soF.filter(t => t.n === n);
-          return { n, todo: c[0], doing: c[1], done: c[2], signs: signed.length, over: mineNow.filter(t => late(t.r, t.k)).length + signed.filter(t => late(t.r, 'signoff')).length };
+          const mineNow = [...ownF, ...extraF].filter(t => t.n === n), c = count(mineNow), signed = soF.filter(t => t.n === n);
+          return { n, todo: c[0], doing: c[1], done: c[2], signs: signed.length, over: mineNow.filter(t => late(t.r, t.k || 'x')).length + signed.filter(t => late(t.r, 'signoff')).length };
         }).filter(x => x.todo + x.doing + x.done + x.signs);
         const sort = sortOf('sum');
         if (sort) rowsOf.sort(byDate(sort, x => sort.c === 'person' ? x.n.toLowerCase() : num(x[sort.c])));
         if (rowsOf.length) h = '<table class="sum"><thead><tr>' + [['person', 'Person'], ['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['signs', 'Signs off'], ['over', 'Overdue']].map(([c, l]) => c === 'person' ? filterHead(sortHead('sum', c, l), 'who:sum', 'person', false) : sortHead('sum', c, l)).join('') + '</tr></thead><tbody>' +
           rowsOf.map(x => '<tr><td><button type="button" data-pick="' + e(x.n) + '">' + person(x.n) + '</button></td><td data-l="To do">' + x.todo + '</td><td data-l="In progress">' + x.doing + '</td><td data-l="Done">' + x.done + '</td><td data-l="Signs off">' + x.signs + '</td><td data-l="Overdue">' + (x.over || '') + '</td></tr>').join('') + '</tbody></table>';
-      } else h = mine_.map(n => { const c = count(ownF.filter(t => t.n === n)); return '<p>' + person(n) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.</p>'; }).join('');
+      } else h = mine_.map(n => { const c = count([...ownF, ...extraF].filter(t => t.n === n)); return '<p>' + person(n) + ': <b>' + c[0] + '</b> to do, <b>' + c[1] + '</b> in progress, <b>' + c[2] + '</b> done.</p>'; }).join('');
       {
         /* one row per action: the parts people own, then the screens they sign off (open work, so hidden when only Done is shown) */
         const want = t => !T.st.length || T.st.includes(t.st || 'todo');
@@ -1044,25 +1083,53 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           if (t) items.push(t); });
         const sort = sortOf('tasks');
         const val = {
-          screen: t => codeKey(t.r.code), action: t => t.l, owner: t => t.n || '', journey: t => t.r.journey, platform: t => t.r.platform ? platLabel(t.r.platform) : '',
+          screen: t => codeKey(t.r.code), type: () => '', action: t => t.l, owner: t => t.n || '', journey: t => t.r.journey, platform: t => t.r.platform ? platLabel(t.r.platform) : '',
           status: t => t.k === 'signoff' ? (t.ready ? '4' : '5') : String(STATUS.findIndex(x => x[0] === (t.st || ''))), start: t => dtOf(t.r, t.k).s, due: t => dtOf(t.r, t.k).d
         };
         /* unsorted, a screen's tasks sit together under its name */
         if (sort && val[sort.c]) items.sort(byDate(sort, val[sort.c]));
         else items.sort((a, b) => codeKey(a.r.code).localeCompare(codeKey(b.r.code), undefined, { numeric: true }));
-        const HEADF = { action: ['act', 'action'], owner: ['who', 'person'], journey: ['j', 'journey'], platform: ['pl', 'platform'], status: ['st', 'status'], start: ['start', 'start date'], due: ['due', 'due date'] };
-        const th = ([c, l]) => { const f = HEADF[c], x = sortHead('tasks', c, l); return f ? filterHead(x, f[0], f[1], (f[0] === 'who' ? mine_ : T[f[0]]).length) : x; };
-        if (own.length || so.length) h += '<div class="reg-w"><table class="mine"><colgroup></colgroup><thead><tr>' + th(['screen', 'Screen']) + cols().map(th).join('') + '</tr></thead><tbody>' + (items.length ? '' : '<tr><td colspan="9">No tasks match the filters.</td></tr>') + items.map((t, i) => {
+        const xs = extraF.filter(t => want(t));
+        const xval = { screen: t => t.type === 'question' ? codeKey('Q' + t.q.n) : t.title, action: t => t.l, owner: t => t.n, journey: t => t.q ? t.q.area : '', platform: t => t.w ? 'Mixpanel' : '',
+          status: t => String(STATUS.findIndex(x => x[0] === t.st)), start: t => t.r.dt.x.s, due: t => t.r.dt.x.d };
+        if (sort && xval[sort.c]) xs.sort(byDate(sort, xval[sort.c]));
+        const off = loaded ? '' : ' disabled';
+        const cell = (c, l, v) => '<td data-c="' + c + '" data-l="' + l + '">' + v + '</td>';
+        const xrow = t => {
+          const open = taskOpen.has(t.key), due = t.r.dt.x.d, isLate = late(t.r, 'x') ? lateMark : '';
+          const name = t.w ? '<button type="button" class="sub tt" data-x="' + e(t.key) + '" aria-expanded="' + open + '">' + e(t.title) + '</button>'
+            : '<a href="#questions=' + e(t.q.id) + '" data-q="' + e(t.q.id) + '"><span class="qn">Q' + t.q.n + '</span> ' + e(t.q.text) + '</a>';
+          const owner = t.w && canEdit ? '<select data-mo="' + e(t.w.team) + '" aria-label="' + e('Owner of ' + t.title) + '"' + off + '>' + opt('', 'to assign', t.n) + uniq([...everyone(all), t.n]).filter(Boolean).map(v => opt(v, v, t.n)).join('') + '</select>' : person(t.n);
+          const status = t.w && canEdit ? '<select class="state st-' + (t.st || 'todo') + '" data-ms="' + e(t.w.team) + '" aria-label="' + e('Status of ' + t.title) + '"' + off + '>' + STATUS.map(([v, x]) => opt(v, x, t.st)).join('') + '</select>' : e(t.q ? 'To answer' : stLabel(t.st));
+          const day = f => !t.w ? (f === 'd' ? e(fmtDay(due)) : '') : canEdit ? DATEPICK.button('data-md="' + f + '" data-mk="' + e(t.w.team) + '"', t.r.dt.x[f], fmtDay(t.r.dt.x[f]), (f === 's' ? 'Start' : 'Due') + ' date, ' + t.title, !loaded) : e(fmtDay(t.r.dt.x[f]));
+          const by = { type: typeCell(t.type), action: e(t.l), owner, journey: t.q ? e(t.q.area) : '<span class="todo">–</span>', platform: t.w ? 'Mixpanel' : '<span class="todo">–</span>', status, start: day('s'), due: day('d') + isLate };
+          let row = '<tr class="x' + (open ? ' cur' : '') + '" data-key="' + e(t.key) + '"><td data-c="screen" data-l="Task">' + name + '</td>' + cols().map(([c, l]) => cell(c, l, by[c])).join('') + '</tr>';
+          if (open && t.w) row += '<tr class="det"><td colspan="' + (cols().length + 1) + '">' + [['Build', t.w.build], ['Change', t.w.change], ['Check', t.w.check]].filter(x => x[1].length)
+            .map(([v, l]) => '<p><b>' + v + ' (' + l.length + ')</b></p><ul>' + l.map(x => '<li><button type="button" class="evl" data-ev="' + e(x.key) + '" title="Show in the events table"><code>' + e(x.e) + '</code></button> ' + e(x.text) + '</li>').join('') + '</ul>').join('') +
+            '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events" data-mpteam="' + e(t.w.name) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
+          return row;
+        };
+        const screenRows = items.map((t, i) => {
           const { r, k, l, st } = t, key = r.id + '|' + k, open = taskOpen.has(key), grouped = !(sort && val[sort.c]), same = grouped && i > 0 && items[i - 1].r.id === r.id, more = grouped && i < items.length - 1 && items[i + 1].r.id === r.id;
           const status = k === 'signoff' ? (t.ready ? 'Ready to sign off' : '<small>Waiting for its parts</small>') :
             canEdit ? '<select class="state st-' + (st || 'todo') + '" data-ts="' + e(r.id) + '" data-k="' + k + '" aria-label="Status of ' + e(l + ' on ' + r.code) + '"' + (loaded ? '' : ' disabled') + '>' + STATUS.map(([v, x]) => opt(v, x, st)).join('') + '</select>' : e(stLabel(st));
           const when = dtOf(r, k), day = (f, label) => canEdit ? dateInput(r, k, f, l) : e(fmtDay(when[f]));
-          return '<tr class="m' + (same ? ' same' : '') + (more ? ' next' : '') + (open ? ' cur' : '') + '" data-key="' + e(key) + '"><td data-c="screen" data-l="Screen">' + link(r, true) + infoBtn('data-more="' + e(r.id) + '|"', r, taskOpen.has(r.id + '|')) + '</td><td data-c="action" data-l="Action"><button type="button" class="sub" data-more="' + e(key) + '" aria-expanded="' + open + '" title="Open this task">' + e(l) + '</button>' + (many() ? '</td><td data-c="owner" data-l="Owner">' + person(t.n) : '') + '</td><td data-c="journey" data-l="Journey">' + e(r.journey) + '</td><td data-c="platform" data-l="Platform">' + where(r) + '</td><td data-c="status" data-l="Status">' + status +
+          return '<tr class="m' + (same ? ' same' : '') + (more ? ' next' : '') + (open ? ' cur' : '') + '" data-key="' + e(key) + '"><td data-c="screen" data-l="Screen">' + link(r, true) + infoBtn('data-more="' + e(r.id) + '|"', r, taskOpen.has(r.id + '|')) + '</td><td data-c="type" data-l="Type">' + typeCell('screen') + '</td><td data-c="action" data-l="Action"><button type="button" class="sub" data-more="' + e(key) + '" aria-expanded="' + open + '" title="Open this task">' + e(l) + '</button>' + (many() ? '</td><td data-c="owner" data-l="Owner">' + person(t.n) : '') + '</td><td data-c="journey" data-l="Journey">' + e(r.journey) + '</td><td data-c="platform" data-l="Platform">' + where(r) + '</td><td data-c="status" data-l="Status">' + status +
             '</td><td data-c="start" data-l="Start">' + day('s') + '</td><td data-c="due" data-l="Due">' + day('d') + (late(r, k) ? lateMark : '') + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
-        if (!own.length && !so.length) h += '<p>Nothing is assigned ' + (mine_.length ? 'to ' + (mine_.length > 1 ? 'these names' : 'this name') + ' ' : '') + 'yet.</p>';
+        }).join('');
+        const HEADF = { type: ['type', 'type'], action: ['act', 'action'], owner: ['who', 'person'], journey: ['j', 'journey'], platform: ['pl', 'platform'], status: ['st', 'status'], start: ['start', 'start date'], due: ['due', 'due date'] };
+        const th = ([c, l]) => { const f = HEADF[c], x = sortHead('tasks', c, l); return f ? filterHead(x, f[0], f[1], (f[0] === 'who' ? mine_ : T[f[0]]).length) : x; };
+        const counts = { track: xs.filter(t => t.type === 'track').length, question: xs.filter(t => t.type === 'question').length, screen: items.length };
+        const group = k => {
+          if (!counts[k]) return '';
+          const shut = shutGroups.has(k), name = TYPES.find(x => x[0] === k)[1];
+          return '<tr class="grp"><td colspan="' + (cols().length + 1) + '"><button type="button" data-grp="' + k + '" aria-expanded="' + !shut + '">' + (shut ? '▸ ' : '▾ ') + name + ' <small>' + counts[k] + '</small></button></td></tr>' +
+            (shut ? '' : k === 'screen' ? screenRows : xs.filter(t => t.type === k).map(xrow).join(''));
+        };
+        if (own.length || so.length || extra.length) h += '<div class="reg-w"><table class="mine"><colgroup></colgroup><thead><tr>' + th(['screen', 'Task']) + cols().map(th).join('') + '</tr></thead><tbody>' +
+          (items.length + xs.length ? TYPES.map(x => group(x[0])).join('') : '<tr><td colspan="' + (cols().length + 1) + '">No tasks match the filters.</td></tr>') + '</tbody></table></div>';
+        if (!own.length && !so.length && !extra.some(t => mine_.includes(t.n))) h += '<p>Nothing is assigned ' + (mine_.length ? 'to ' + (mine_.length > 1 ? 'these names' : 'this name') + ' ' : '') + 'yet.</p>';
       }
-      if (window.QA) h += window.QA.tasksHtml(mine_);
       box.innerHTML = h;
       const table = box.querySelector('table.mine'); if (table) columns(table, 'tasks', WIDTHS);
       const wrap = box.querySelector('.reg-w'); if (wrap) { freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = top; }
@@ -1080,11 +1147,31 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         if (caret && el.type === 'text') el.setSelectionRange(caret[0], caret[1]);
       }
     };
+    const saveMp = (team, f, v) => {
+      const next = Object.assign({}, docOf('settings/mptasks')), one = Object.assign({}, next[team]);
+      if (v) one[f] = v; else delete one[f];
+      if (Object.keys(one).length) next[team] = one; else delete next[team];
+      write('settings/mptasks', next);
+    };
+    root.addEventListener('click', ev => {
+      const g = ev.target.closest('[data-grp]'), x = ev.target.closest('[data-x]'), md = ev.target.closest('[data-md]'), team = ev.target.closest('[data-mpteam]'), evb = ev.target.closest('.reg-t [data-ev]'), row = ev.target.closest('table.mine tbody tr.x');
+      if (g) { const k = g.dataset.grp; if (!shutGroups.delete(k)) shutGroups.add(k); keep('tasks', { shut: [...shutGroups] }); fill(); const b = box.querySelector('[data-grp="' + k + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+      if (md && loaded && canEdit) { const k = md.dataset.mk, now = mpOwn(k);
+        DATEPICK.open(md, { range: true, s: now.s || '', d: now.d || '', active: md.dataset.md, name: md.getAttribute('aria-label'), find: 'button[data-md="' + md.dataset.md + '"][data-mk="' + CSS.escape(k) + '"]',
+          onSave: (s, d) => { const next = Object.assign({}, docOf('settings/mptasks')), one = Object.assign({}, next[k]); if (s) one.s = s; else delete one.s; if (d) one.d = d; else delete one.d; if (Object.keys(one).length) next[k] = one; else delete next[k]; write('settings/mptasks', next); fill(); } });
+        return; }
+      if (team) { ev.preventDefault(); hist.push(entry()); ON = false; window.PLAN.showTeam(team.dataset.mpteam); return; }
+      if (evb) { window.PLAN.show(evb.dataset.ev); return; }
+      const key = x ? x.dataset.x : row && !ev.target.closest('a,button,input,select') && !String(getSelection()) && row.querySelector('[data-x]') ? row.dataset.key : '';
+      if (key) { if (!taskOpen.delete(key)) { taskOpen.clear(); taskOpen.add(key); } fill(); const b = box.querySelector('[data-x="' + CSS.escape(key) + '"]'); if (b) b.focus({ preventScroll: true }); }
+    });
     let due = 0;
     redraw = () => { if (!due) due = setTimeout(() => { due = 0; if (ON && root.isConnected) fill(); }, 50); };
     root.addEventListener('change', ev => {
       const c = ev.target;
       if (c.dataset.ts && loaded && canEdit) save(c.dataset.ts, withStatus(ownOf(c.dataset.ts), c.dataset.k, c.value));
+      else if (c.dataset.ms !== undefined && loaded && canEdit) saveMp(c.dataset.ms, 'st', c.value);
+      else if (c.dataset.mo !== undefined && loaded && canEdit) saveMp(c.dataset.mo, 'owner', c.value);
       else return;
       fill();
     });
