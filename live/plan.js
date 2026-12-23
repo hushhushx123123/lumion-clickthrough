@@ -104,13 +104,14 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg .fun{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0;padding:0}.reg .fun li{flex:1 1 118px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card);font-size:13px}.reg .fun li b{color:var(--acc)}.reg .fun li span{display:block;font-size:11px;color:var(--mut)}
 .reg dl.rules{margin:6px 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}.reg dl.rules dt{font-weight:700}.reg dl.rules dd{margin:0}
 .reg .pm{display:inline-block;margin:0 4px 3px 0}.reg .pm i{font-size:11px;color:var(--mut);font-style:normal}.reg button.spb{display:block}
-.reg table.sp{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px}.reg table.sp th,.reg table.sp td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.reg table.sp{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px}.reg table.sp th,.reg table.sp td{padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .reg table.dv tr.sr>td{background:var(--card);padding:8px 14px 14px}.reg tr.sr h4{margin:10px 0 4px;font-size:13px}.reg tr.sr pre{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px}
 @media(max-width:900px){.reg table.sp,.reg table.sp tbody,.reg table.sp tr,.reg table.sp td{display:block}.reg table.sp thead{display:none}.reg table.sp tr{margin:0 0 6px;border:1px solid var(--line);border-radius:6px}.reg table.sp td{border:0}.reg table.sp td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}}
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
-.reg table.dv{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}.reg table.dv th,.reg table.dv td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.reg table.dv th{background:var(--card)}
+.reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
+.reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
 .reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
-@media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup,.reg table.dv thead{display:none}.reg table.dv tr{border:1px solid var(--line);border-radius:8px;margin:0 0 8px}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
+@media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup,.reg table.dv thead{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
   document.head.appendChild(st);
 
@@ -136,13 +137,15 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     }) : null;
     const fill = () => {
       U.hidePv(); apply();
-      const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ed', 'data-edit', 'data-add'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
+      const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ed', 'data-edit', 'data-add', 'data-sort'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
+      const inT = at && at[0] === 'data-sort' ? 'table[data-t="' + document.activeElement.closest('table').dataset.t + '"] ' : '';
       const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, open = !!box.querySelector('details[data-d="missing"][open]'), ruleOpen = !!box.querySelector('details[data-d="rules"][open]');
       root.querySelector('.reg-s').textContent = U.status() || '';
       box.innerHTML = view === 'raci' ? raciHtml() : eventsHtml(open, ruleOpen);
-      const wrap = box.querySelector('.reg-w'); if (wrap) { U.freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = up; }
+      box.querySelectorAll('table.prop').forEach(t => { const cols = t.dataset.t === 'hsprops' ? HSC : PC; U.columns(t, t.dataset.t, Object.fromEntries(cols.map(c => [c[0], c[2]]))); });
+      box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
-      if (at) { const x = box.querySelector('[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
+      if (at) { const x = box.querySelector(inT + '[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
     };
     let due = 0;
     U.setRedraw(() => { if (!due) due = setTimeout(() => { due = 0; if ((U.on('raci') || U.on('events')) && root.isConnected) fill(); }, 50); });
@@ -151,6 +154,16 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     root.addEventListener('click', ev => {
       const t = ev.target, a = t.closest('a[data-go]'); if (a) { ev.preventDefault(); U.goTo(a.dataset.go); return; }
       const b = t.closest('button'); if (!b) return;
+      if (b.dataset.sort) { U.sortBy(b.closest('table').dataset.t, b.dataset.sort); fill(); return; }
+      if (b.dataset.ev) {
+        /* from the Properties tab to the event's row: all events, no filters, its build spec open */
+        const k = b.dataset.ev; F.tab = ''; F.funnel = false; F.q = ''; F.team = []; F.to = []; F.state = []; F.open.add(k);
+        const input = root.querySelector('[data-f="q"]'); if (input) input.value = '';
+        fill();
+        const row = box.querySelector('tr[data-key="' + CSS.escape(k) + '"]');
+        if (row) { row.classList.add('hit'); row.scrollIntoView({ block: 'start' }); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true }); }
+        return;
+      }
       if (b.dataset.spec) { const k = b.dataset.spec; if (F.open.has(k)) F.open.delete(k); else F.open.add(k); fill(); const x = box.querySelector('[data-spec="' + CSS.escape(k) + '"]'); if (x) x.focus(); return; }
       if (b.dataset.funnel !== undefined) { F.tab = b.dataset.funnel; F.funnel = F.tab === '1'; fill(); const x = root.querySelector('[data-funnel="' + b.dataset.funnel + '"]'); if (x) x.focus(); return; }
       if (!can()) return;
@@ -247,17 +260,32 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     if (SPEC.notes[id]) out += '<p><b>Note:</b> ' + e(SPEC.notes[id]) + '</p>';
     return out;
   }
+  /* columns: [id, heading, default width]; a cell is [value to sort by, html] */
+  const HSC = [['screen', 'Property', 20], ['type', 'Field type', 15], ['values', 'Values', 30], ['rule', 'Write rule', 20], ['by', 'Set by', 15]];
+  const PC = [['screen', 'Parameter', 16], ['type', 'Mixpanel type', 11], ['ga', 'GA4', 9], ['values', 'Allowed values or format', 33], ['meaning', 'Meaning', 23], ['used', 'Events', 8]];
+  function sorted(key, cols, rows) {
+    const s = U.sortOf(key), i = s ? cols.findIndex(c => c[0] === s.c) : -1;
+    if (i >= 0) rows = [...rows].sort((a, b) => s.d * (typeof a[i][0] === 'number' ? a[i][0] - b[i][0] : String(a[i][0]).localeCompare(String(b[i][0]))));
+    return '<div class="reg-w"><table class="prop" data-t="' + key + '"><colgroup></colgroup><thead><tr>' + cols.map(c => U.sortHead(key, c[0], c[1])).join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr class="m">' + r.map((c, n) => '<td data-c="' + cols[n][0] + '"' + (n ? ' data-l="' + cols[n][1] + '"' : '') + '>' + c[1] + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
   function propsHtml(list) {
     const used = n => list.filter(v => SPEC.common.includes(n) || paramsOf(v).includes(n));
     const names = Object.keys(SPEC.params).filter(n => used(n).length).sort((a, b) => (SPEC.common.includes(b) - SPEC.common.includes(a)) || a.localeCompare(b));
     const ga = names.filter(n => !['transaction_id', 'page', 'currency'].includes(n) && used(n).some(v => tools(v.to).includes('GA4')));
     const setBy = id => list.filter(v => (SPEC.eventProps[idOf(v)] || []).includes(id) && tools(v.to).includes('HubSpot')).map(v => '<code>' + e(v.e) + '</code>').join(' ');
     const hs = Object.keys(SPEC.hubspot), made = hs.filter(i => !SPEC.hubspot[i].exists).length;
+    const setters = id => list.filter(v => (SPEC.eventProps[idOf(v)] || []).includes(id) && tools(v.to).includes('HubSpot'));
+    const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
+    const hsRows = hs.map(i => { const h = SPEC.hubspot[i], by = setters(i), cells = hsRow(i);
+      return [[h.label.replace('★ ', ''), cells[0]], [h.type, cells[1]], [h.v, cells[2]], [h.rule, cells[3]], [by.map(v => v.e).join(' '), by.map(evl).join(' ') || '–']]; });
+    const pRows = names.map(n => { const d = SPEC.params[n], g = ga.includes(n) ? (d.t === 'number' ? 'metric' : 'dimension') : '–';
+      return [[n, '<code>' + n + '</code>' + (SPEC.common.includes(n) ? '<br><span class="tagp">Every event</span>' : '')], [d.t, d.t], [g, g], [d.v, e(d.v)], [d.d, e(d.d)], [used(n).length, String(used(n).length)]]; });
     return '<h3>How each tool receives it</h3><dl class="rules">' + HOWTO.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl>' +
       '<p class="mut">Best practice checked 22 Dec 2026: ' + SOURCES.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p>' +
-      '<h3>HubSpot contact properties (' + made + ' to create, ' + (hs.length - made) + ' exist)</h3>' + table([...HSH, 'Set by'], hs.map(i => [...hsRow(i), setBy(i)])) +
+      '<h3>HubSpot contact properties (' + made + ' to create, ' + (hs.length - made) + ' exist)</h3>' + sorted('hsprops', HSC, hsRows) +
       '<h3>Parameters (' + names.length + ')</h3><p class="mut">GA4 needs ' + ga.filter(n => SPEC.params[n].t !== 'number').length + ' custom dimensions and ' + ga.filter(n => SPEC.params[n].t === 'number').length + ' custom metrics.</p>' +
-      table(['Parameter', 'Mixpanel type', 'GA4', 'Allowed values or format', 'Meaning', 'Events'], names.map(n => { const d = SPEC.params[n]; return ['<code>' + n + '</code>' + (SPEC.common.includes(n) ? '<br><span class="tagp">Every event</span>' : ''), d.t, ga.includes(n) ? (d.t === 'number' ? 'metric' : 'dimension') : '–', e(d.v), e(d.d), String(used(n).length)]; }));
+      sorted('evparams', PC, pRows);
   }
   function eventsHtml(isOpen, ruleOpen) {
     const all = U.rows(), byCode = {}; all.forEach(r => { byCode[r.code] = r; });
@@ -295,7 +323,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       '<details class="none" data-d="rules"' + (ruleOpen ? ' open' : '') + '><summary>Rules for every team, and open questions</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl><ul class="ask">' + qs.map(q => '<li><a href="#questions" data-q="' + e(q.id) + '">Q' + Number(q.id.slice(1)) + '. ' + e(q.text) + '</a></li>').join('') + '</ul></details>' +
       '<p><b>' + shown.length + '</b> shown · ' + list.length + ' events, ' + list.filter(v => v.funnel).length + ' in the funnel, ' + list.filter(v => v.proposed).length + ' with proposed names. Event names and destinations also show on each screen in All screens.</p>' +
       '<datalist id="ev-to">' + ['GA4, HubSpot', ...DEST].map(d => '<option value="' + e(d) + '">').join('') + '</datalist>' +
-      '<div class="dv-w"><table class="dv"><colgroup><col style="width:21%"><col style="width:16%"><col style="width:15%"><col style="width:18%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr><th>Event</th><th>Fires when</th><th>Send with it</th><th>Goes to</th><th>Today</th><th>Screens</th></tr></thead><tbody>' +
+      '<div class="reg-w"><table class="dv"><colgroup><col style="width:21%"><col style="width:16%"><col style="width:15%"><col style="width:18%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr><th>Event</th><th>Fires when</th><th>Send with it</th><th>Goes to</th><th>Today</th><th>Screens</th></tr></thead><tbody>' +
       (body || '<tr><td colspan="6">No events match.</td></tr>') + '</tbody></table></div>' +
       '<details class="none" data-d="missing"' + (isOpen ? ' open' : '') + '><summary>Screens not in this table (' + missing.length + ')</summary><p class="mut">All screens shows what their screen notes say, where there is anything.</p>' +
       missing.map(r => '<span>' + U.link(r) + ' ' + e(r.name) + (r.events.length ? ' <span class="mut">(' + e(r.events.join(', ')) + ')</span>' : '') + (can ? ' <button type="button" class="pb" data-add="' + e(r.code) + '"' + dis + '>Add event</button>' : '') + '</span>').join('') + '</details>';
