@@ -329,12 +329,14 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
   const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
   const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['now', 'In GA4 today', 13], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
-  const MSC = [['screen', 'Our event', 15], ['inmp', 'In Mixpanel today', 21], ['next', 'Next step', 19, 'mpnext'], ['who', 'Who', 9, 'mpwho'], ['props', 'Properties to send', 36]];
+  const MSC = [['screen', 'Our event', 19], ['inmp', 'In Mixpanel today', 18], ['next', 'Next step', 18, 'mpnext'], ['who', 'Who', 9, 'mpwho'], ['props', 'Properties to send', 36]];
   const COLS_OF = { events: EC, hsprops: HSC, mpsteps: MSC, gaprops: GAC };
   /* what each Mixpanel row asks for, in the order it needs attention */
   const STEP = { hush: 'Decision for Hush', check: 'Team check', change: 'Developer change', build: 'Developer build', done: 'Spec changed to match', none: 'Nothing to do' };
   const stepOf = n => SPEC.mp.steps[n] || (SPEC.mp.events[n] ? ['check', ''] : ['build', 'Add the event.']);
-  const whoOf = v => { const k = stepOf(v.e)[0]; return k === 'hush' ? 'Hush' : k === 'done' ? 'Done' : k === 'none' ? 'Nobody' : teamName(v.team) || 'To assign'; };
+  /* a finished event can still carry a property a team has to settle */
+  const stillOpen = v => paramsOf(v).filter(n => SPEC.mp.events[v.e] && !SPEC.common.includes(n) && ['check', 'change'].includes((SPEC.mp.step[n] || [])[0]));
+  const whoOf = v => { const k = stepOf(v.e)[0]; return k === 'hush' ? 'Hush' : k === 'done' && !stillOpen(v).length ? 'Done' : k === 'none' ? 'Nobody' : teamName(v.team) || 'To assign'; };
   const qlink = s => e(s).replace(/Q(\d{3})/g, '<a href="#questions=q$1" data-q="q$1">Q$1</a>');
   /* what Mixpanel keeps once per person */
   const PROFILE = [
@@ -376,11 +378,12 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const mpState = n => SPEC.mp.params[n] || 'Not found';
   const mpNext = n => SPEC.mp.step[n] || ['build', 'Developer adds it'];
   /* one property as a developer needs it: name, what to do about it, what it holds */
-  function mpProp(n, d, profile) {
-    const [k, t] = mpNext(n), today = mpState(n);
+  function mpProp(n, d, profile, fresh) {
+    /* an event Mixpanel does not have yet needs every property added, whatever other events already send */
+    const next = mpNext(n), [k, t] = fresh && (next[0] === 'done' || next[0] === 'none') && n[0] !== '$' ? ['build', ''] : next, today = mpState(n);
     const todo = k === 'build' ? 'Add' : k === 'none' ? 'Already there' : k === 'done' ? t : STEP[k] + ': ' + t;
     return '<li><code>' + e(n) + '</code> <span class="mut">' + e(d.t) + (profile ? ', on the user profile' : '') + '</span> <b>' + qlink(todo) + '</b>' +
-      (['check', 'change', 'hush'].includes(k) && today !== 'Not found' ? ' <span class="mut">Today: ' + e(today) + '</span>' : '') +
+      (k !== 'done' && k !== 'none' && !/^Not found/.test(today) ? ' <span class="mut">Today in Mixpanel: ' + e(today) + '</span>' : '') +
       '<br><span class="mut">' + e([d.d, d.v].filter(Boolean).map(x => String(x).replace(/\.$/, '')).join('. ')) + '</span></li>';
   }
   const propList = items => '<ul class="mpp">' + items.join('') + '</ul>';
@@ -390,14 +393,14 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const all = Object.values(byName), count = k => all.filter(v => stepOf(v.e)[0] === k).length, order = Object.keys(STEP);
     const profileOf = v => PROFILE.filter(p => p[4].some(id => sent[v.e].ids.has(id)));
     const rows = [...all].sort((a, b) => order.indexOf(stepOf(a.e)[0]) - order.indexOf(stepOf(b.e)[0]) || whoOf(a).localeCompare(whoOf(b)))
-      .map(v => ({ v, m: M.events[v.e], k: stepOf(v.e)[0], who: whoOf(v), text: stepOf(v.e)[1], own: [...sent[v.e].own], prof: profileOf(v) }))
-      .filter(x => has(F.mpnext, [STEP[x.k]]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who,
+      .map(v => ({ v, m: M.events[v.e], k: stepOf(v.e)[0], who: whoOf(v), text: stepOf(v.e)[1], own: [...sent[v.e].own], prof: profileOf(v), open: stepOf(v.e)[0] === 'done' ? stillOpen(v) : [] }))
+      .filter(x => has(F.mpnext, [STEP[x.k], ...x.own.map(n => mpNext(n)[0]).filter(k => k === 'hush').map(k => STEP[k])]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who,
         ...x.own.flatMap(n => [n, mpState(n), mpNext(n)[1], SPEC.params[n].v, SPEC.params[n].d]), ...x.prof.flatMap(p => [p[0], p[2], p[3]])]))
       .map(x => {
-        const props = [...x.own.map(n => mpProp(n, SPEC.params[n])), ...x.prof.map(p => mpProp(p[0], { t: p[1], v: p[2], d: p[3] }, true))];
-        return [[x.v.e, evl(x.v)],
+        const props = [...x.own.map(n => mpProp(n, SPEC.params[n], false, !x.m)), ...x.prof.map(p => mpProp(p[0], { t: p[1], v: p[2], d: p[3] }, true, !x.m))], note = SPEC.notes[idOf(x.v)];
+        return [[x.v.e, evl(x.v) + (x.v.when ? '<br><span class="mut">When: ' + e(x.v.when) + '</span>' : '') + (note ? '<br><span class="mut">Note: ' + e(note) + '</span>' : '')],
           [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + ' <span class="mut">' + e(x.m[1]) + '</span><br>' + e(x.m[2]) : '<span class="mut">Not found</span>'],
-          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)],
+          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text) + (x.open.length ? '<br>Still open: ' + x.open.map(n => '<code>' + e(n) + '</code>').join(' ') : '')], [x.who, e(x.who)],
           [props.length, props.length ? propList(props) : '<span class="mut">None of its own</span>']];
       });
     const every = [...SPEC.common.map(n => mpProp(n, SPEC.params[n])), ...RESERVED.map(([n, t, v, d]) => mpProp(n, { t, v, d }))];
