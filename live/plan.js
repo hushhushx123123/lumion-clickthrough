@@ -65,7 +65,7 @@
      Checked 22 Dec 2026: GA4 (last 30 days, through Windsor.ai), HubSpot, Slack and the telemetry sheets and drafts in Drive.
      Mixpanel EU was read on 23 Dec 2026 (SPEC.mp in spec-data.js). */
   const RULES = [
-    ['One user ID', 'Proposed: after sign-in every event carries the Lumion identity ID as the Mixpanel user ID, the same ID as in HubSpot. No email or name in event properties. Desktop keeps the anonymous install ID until privacy has answered.'],
+    ['One user ID', 'Proposed: after sign-in every event carries the Lumion identity ID as the Mixpanel user ID, the same ID as in HubSpot. No email or name in event properties. Desktop should send only the anonymous install ID until privacy has answered; today\'s Lumion Pro builds already send a user ID (Q144).'],
     ['On every event', 'platform (web, desktop, cloud), app version, plan or trial state, source tag, and a flag for test and internal use.'],
     ['How it is sent', 'Website events go to GA4. Desktop and Cloud send to our backend, which forwards to Mixpanel. Account, licensing and payment events are sent by the server that makes the change. Only the backend writes to HubSpot, and each first-time date is written once.'],
     ['Done means', 'With a test account the event appears once, with every property, in each tool listed under Goes to.']
@@ -356,7 +356,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const M = SPEC.mp, code = s => String(s).split(', ').map(n => '<code>' + e(n) + '</code>').join(' ');
     const want = [...new Set(events.map(v => v.e))], found = want.filter(n => M.events[n]), same = found.filter(n => M.events[n][0] === n);
     return '<details class="none" data-d="has-mp" open><summary>What Mixpanel already has</summary>' +
-      '<p>Read on ' + e(M.checked) + ' from the EU projects. Of the ' + want.length + ' events planned for Mixpanel, ' + found.length + ' have a counterpart (' + same.length + ' under the same name) and ' + (want.length - found.length) + ' were not found. Counts and builds are of the 30 days before.</p>' +
+      '<p>Read on ' + e(M.checked) + ' from the EU projects. Of the ' + want.length + ' events planned for Mixpanel, ' + found.length + ' have a counterpart (' + same.length + ' under the same name) and ' + (want.length - found.length) + ' were not found. Counts cover the 30 days up to then.</p>' +
       '<p class="mut">' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + '</p>' +
       '<div class="reg-w"><table class="par"><thead><tr><th>Our event</th><th>In Mixpanel</th><th>Project</th><th>What differs</th></tr></thead><tbody>' +
       found.map(n => '<tr><td><code>' + e(n) + '</code></td><td>' + code(M.events[n][0]) + '</td><td>' + e(M.events[n][1]) + '</td><td>' + e(M.events[n][2]) + '</td></tr>').join('') +
