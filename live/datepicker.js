@@ -86,7 +86,14 @@
 
   /* the months only: the typed fields stay as they are while someone is in them */
   function paint(focusDay) {
-    box.querySelector('.ms').innerHTML = month(st.month, 0) + month(addMonths(st.month, 1), 1);
+    const ms = box.querySelector('.ms'), next = document.createElement('div');
+    next.innerHTML = month(st.month, 0) + month(addMonths(st.month, 1), 1);
+    const key = x => [...x.querySelectorAll('[data-day]')].map(b => b.dataset.day).join();
+    /* the same months are marked in place: a click that is under way when a typed field is left still lands */
+    if (key(ms) === key(next)) {
+      const now = ms.querySelectorAll('[data-day]');
+      next.querySelectorAll('[data-day]').forEach((b, i) => { ['class', 'tabindex', 'aria-pressed'].forEach(a => now[i].setAttribute(a, b.getAttribute(a))); now[i].disabled = b.disabled; });
+    } else ms.innerHTML = next.innerHTML;
     box.querySelectorAll('.f input').forEach(i => i.classList.toggle('on', i.dataset.f === st.active));
     if (focusDay) { const b = box.querySelector('[data-day="' + st.at + '"]'); if (b && !b.disabled) b.focus({ preventScroll: true }); }
   }
@@ -106,14 +113,15 @@
   }
 
   /* reads what is typed; false leaves the picker open with the reason */
-  function read(input) {
+  function read(input, leaving) {
     const f = input.dataset.f, v = typed(input.value);
-    if (v === null) { fail('Write the date as dd/mm/yyyy.', f); return false; }
+    if (v === null) { fail('Write the date as dd/mm/yyyy.', !leaving && f); if (leaving) input.setAttribute('aria-invalid', 'true'); return false; }
     input.removeAttribute('aria-invalid'); box.querySelector('.err').textContent = '';
     st[f] = v; input.value = shown(v);
-    if (v) { st.at = v; if (first(v) !== st.month && first(v) !== addMonths(st.month, 1)) st.month = first(v); }
+    if (v && !leaving) goTo(v);
     return true;
   }
+  const goTo = v => { st.at = v; if (first(v) !== st.month && (narrow() || first(v) !== addMonths(st.month, 1))) st.month = first(v); };
   function save() {
     for (const i of box.querySelectorAll('.f input')) if (i.value !== shown(st[i.dataset.f]) && !read(i)) return;
     const changed = f => st[f] !== st.was[f];
@@ -159,9 +167,21 @@
     box.addEventListener('change', ev => {
       const t = ev.target;
       if (t.classList.contains('wd')) { st.work = t.checked; try { localStorage.setItem(KEY, t.checked ? '1' : '0'); } catch (x) {} box.querySelector('.err').textContent = ''; paint(); }
-      else if (t.dataset.f && read(t)) paint();
+      else if (t.dataset.f && read(t, true)) {
+        /* a start typed with no due date yet: the next day clicked is the due date */
+        if (st.range && t.dataset.f === 's' && st.s && !st.d) st.active = 'd';
+        paint();
+      }
     });
-    box.addEventListener('focusin', ev => { if (ev.target.dataset.f && st.active !== ev.target.dataset.f) { st.active = ev.target.dataset.f; const v = st[st.active]; if (v) show(v); paint(); } });
+    /* a click or typing makes a field the one the calendar fills; tabbing past it on the way to the calendar does not */
+    const take = f => { if (st.active === f) return; st.active = f; if (st[f]) show(st[f]); paint(); };
+    box.addEventListener('pointerdown', ev => { if (ev.target.dataset.f) take(ev.target.dataset.f); });
+    box.addEventListener('input', ev => {
+      const f = ev.target.dataset.f; if (!f) return;
+      take(f);
+      /* a date typed out in full turns to its month at once */
+      const v = /\d{4}\s*$/.test(ev.target.value) && typed(ev.target.value); if (v) { goTo(v); paint(); }
+    });
     box.addEventListener('keydown', ev => {
       ev.stopPropagation();
       if (ev.key === 'Escape') { ev.preventDefault(); return close(true); }

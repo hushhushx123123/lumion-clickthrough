@@ -1435,7 +1435,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     $(i).addEventListener('click', () => { if (y !== null) hist[hist.length - 1] = ['reg', y, VIEW]; });
   });
   /* arrow keys must not turn screens while the register is open */
-  document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !ev.target.classList.contains('rz') && !(ev.target.closest && ev.target.closest('.cal'))) ev.stopPropagation(); }, true);
+  document.addEventListener('keydown', ev => { if (ON && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !ev.target.classList.contains('rz') && !(ev.target.closest && ev.target.closest('.cal,.dpk'))) ev.stopPropagation(); }, true);
   const _back = $('back').onclick;
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
