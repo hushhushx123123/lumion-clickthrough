@@ -1601,7 +1601,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if (c) { ev.preventDefault(); ev.stopPropagation(); jrCopy(linkBase() + '#' + c.dataset.copy, c); }
     else if (a && !ev.defaultPrevented && !(ev.metaKey || ev.ctrlKey || ev.shiftKey)) { ev.preventDefault(); ev.stopPropagation(); hidePv(); follow(a.dataset.addr); }
   }, true);
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.cl{font:inherit;font-size:12px;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}details.inl{display:inline}details.inl summary{display:inline;cursor:pointer;color:var(--acc)}.field.trk span{display:block}tr.det li{margin:3px 0}' }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.cl{font:inherit;font-size:12px;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}details.inl{display:inline}details.inl summary{display:inline;cursor:pointer;color:var(--acc)}.field.trk span{display:block}tr.det li{margin:3px 0}.reg tr.det select[data-mo]{width:auto;display:inline-block;margin-right:12px}' }));
   /* the address of the Map or Tags typed while here */
   addEventListener('hashchange', () => { if (ON && (location.hash === '#map' || location.hash === '#tags')) { const h = location.hash; $(h === '#map' ? 'mapbtn' : 'tagbtn').click(); } });
   addEventListener('hashchange', () => { if (mine()) { if (!ON) hist.push([f, s]); show(); reveal(); } });
