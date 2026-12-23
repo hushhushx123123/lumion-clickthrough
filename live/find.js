@@ -97,6 +97,15 @@
   btn.id = 'onmap'; btn.type = 'button'; btn.textContent = 'Show on map';
   document.getElementById('back').before(btn);
   btn.after(document.getElementById('all')); /* click areas toggle sits next to Show on map */
+  /* Back stays in the top header on every page, greyed out while there is nowhere to go back to */
+  const back = document.getElementById('back');
+  document.querySelector('header h1').after(back);
+  const backState = () => { back.hidden = false; back.disabled = !hist.length; };
+  new MutationObserver(backState).observe(back, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(backState).observe(document.querySelector('main'), { childList: true, subtree: true, characterData: true });
+  document.addEventListener('click', () => setTimeout(backState)); addEventListener('hashchange', () => setTimeout(backState));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: 'header #back:disabled{opacity:.45;cursor:default}@media(max-width:600px){header #back{order:1}}' }));
+  backState();
   const current = () => f >= 0 && s >= 0 ? D.flows[f].steps[s] : null;
   const onTheMap = id => D.flows.some(fl => fl.group === MAP_GROUP && fl.steps.some(x => x.id === id));
   function sync() {
