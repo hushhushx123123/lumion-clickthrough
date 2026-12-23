@@ -57,7 +57,12 @@
   const tools = v => DEST.filter(d => String(v).includes(d));
   const text = (v, d) => typeof v === 'string' ? v.slice(0, 300) : d;
   /* an event added on this page is built where the other events of its screen (or its journey) are */
-  const teamFor = code => { const j = code.split('-')[0] + '-'; return ((R.catalog.find(c => c.codes.includes(code)) || R.catalog.find(c => c.codes.some(x => x.startsWith(j))) || {}).team) || 'web'; };
+  const teamFor = code => {
+    const [j, n] = code.split('-'), near = [];
+    R.catalog.forEach(c => c.codes.forEach(x => { const [k, m] = x.split('-'); if (k === j) near.push([Math.abs(m - n), c.team === 'web' ? 1 : 0, c.team]); }));
+    near.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return near.length ? near[0][2] : 'web';
+  };
   /* one row per event: the starting list, with what the owner saved on top */
   function eventRows() {
     const stored = saved('events'), mix = row => { const o = stored[row.key]; if (!o) return row; const n = clean(o.e)[0]; return Object.assign({}, row, { e: n || row.e, to: text(o.to, row.to), when: text(o.when, row.when), send: text(o.send, row.send), proposed: false, changed: true }); };

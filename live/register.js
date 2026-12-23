@@ -993,11 +993,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   function trackDetail(t) {
     const P = window.PLAN, byCode = {}; rows().forEach(r => { byCode[r.code] = r; });
     const chip = c => byCode[c] ? link(byCode[c]) : '<code>' + e(c) + '</code>';
-    const screens = v => v.codes.length ? ' <span class="mut">on</span> ' + v.codes.slice(0, 3).map(chip).join(' ') + (v.codes.length > 3 ? ' <details class="inl"><summary>' + (v.codes.length - 3) + ' more</summary>' + v.codes.slice(3).map(chip).join(' ') + '</details>' : '') : '';
+    const screens = v => v.codes.length ? ' <span class="mut">on</span> ' + v.codes.slice(0, 3).map(chip).join(' ') + (v.codes.length > 3 ? ' <details class="inl" data-d="t-' + e(v.key) + '"><summary>' + (v.codes.length - 3) + ' more</summary>' + v.codes.slice(3).map(chip).join(' ') + '</details>' : '') : '';
     const list = a => '<ul>' + a.map(v => '<li>' + P.eventLink(v) + ' <span class="mut">to ' + e(v.to || 'not set') + '</span>' + screens(v) + '</li>').join('') + '</ul>';
     const qs = (window.QDATA ? window.QDATA.questions : []).filter(q => t.questions.includes(q.id));
     const answered = id => !!(window.QA && window.QA.isAnswered(id));
-    let h = '<p>' + P.copyBtn('task-' + t.id) + '</p>' + (t.about ? '<p>' + e(t.about) + '</p>' : '');
+    const own = P.taskState(t.id).owner, item = otherTasks().find(x => x.key === 'task:' + t.id);
+    const outside = item && (mine_.length && !mine_.includes(own) || !otherOk(item) || T.st.length && !T.st.includes(item.st || 'todo'));
+    const who = canEdit ? '<select data-mo="' + e(t.id) + '" aria-label="' + e('Owner of ' + t.title) + '"' + (loaded ? '' : ' disabled') + '>' + opt('', 'to assign', own) + uniq([...everyone(rows()), own]).filter(Boolean).map(v => opt(v, v, own)).join('') + '</select>' : person(own);
+    let h = (outside ? '<p class="pr">Shown because you opened it. It does not match your filters.</p>' : '') + '<p><b>Owner:</b> ' + who + ' ' + P.copyBtn('task-' + t.id) + '</p>' + (t.about ? '<p>' + e(t.about) + '</p>' : '');
     if (t.step === 'build') h += '<p><b>' + t.events.length + ' events</b>, for every tool they go to. ' + P.to('built-' + t.id, 'See them in Event tracking') +
       (t.events.some(v => String(v.to).includes('Mixpanel')) ? ' · ' + P.to('mp-' + t.id, 'Mixpanel next steps') : '') + '</p>' + list(t.events);
     if (t.tab) h += '<p>' + P.to(t.tab, 'Open the ' + { mp: 'Mixpanel', ga: 'GA4', hs: 'HubSpot' }[t.tab] + ' tab in Event tracking') + '</p>';
@@ -1006,6 +1009,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     return h;
   }
   const bubbleFor = v => v ? bubble(v) : '';
+  const openLists = root => [...root.querySelectorAll('details[data-d][open]')].map(d => d.dataset.d);
+  const reopenLists = (root, keys) => (keys || []).forEach(k => { const d = root.querySelector('details[data-d="' + CSS.escape(k) + '"]'); if (d) d.open = true; });
   function drawTasks() {
     const $ = id => document.getElementById(id);
     $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev();
@@ -1031,7 +1036,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         return [
           { k: 'who', label: 'Owner', none: 'everyone', fixed: true, icon: bubbleFor, options: () => uniq([...everyone(all), ...otherTasks().map(t => t.n), ...mine_]).filter(Boolean).map(n => [n, n]) },
           { k: 'type', label: 'Type', none: 'any', options: () => TYPES },
-          { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']] },
+          { k: 'st', label: 'Status', none: 'any', options: () => [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done'], ['na', 'Not needed']] },
           { k: 'act', label: 'Action', none: 'any', options: acts },
           { k: 'due', label: 'Due', none: 'any', range: true, options: () => DUE },
           { k: 'start', label: 'Start', none: 'any', range: true, options: () => START },
@@ -1141,7 +1146,9 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           (items.length + xs.length ? TYPES.map(x => group(x[0])).join('') : '<tr><td colspan="' + (cols().length + 1) + '">No tasks match the filters.</td></tr>') + '</tbody></table></div>';
         if (!own.length && !so.length && !extra.some(t => mine_.includes(t.n))) h += '<p>Nothing is assigned ' + (mine_.length ? 'to ' + (mine_.length > 1 ? 'these names' : 'this name') + ' ' : '') + 'yet.</p>';
       }
+      const unfolded = openLists(box);
       box.innerHTML = h;
+      reopenLists(box, unfolded);
       const table = box.querySelector('table.mine'); if (table) columns(table, 'tasks', WIDTHS);
       const wrap = box.querySelector('.reg-w'); if (wrap) { freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = top; }
       fb.render();
@@ -1467,7 +1474,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   /* the Event tracking tab, filters and open specs, so Back finds them as they were */
   const kept = () => VIEW === 'events' && window.PLAN ? window.PLAN.snapshot() : VIEW === 'questions' && window.QA ? window.QA.snapshot() : undefined;
   /* where Back returns to: scroll, view, its filters, the open details and task panel, and how far that panel was scrolled */
-  const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0]; };
+  const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0, openLists(document.getElementById('panel'))]; };
   /* the open task has its own address: #task-<id>, or #task-<screen id>--<part> for a screen's task */
   const viewHash = () => {
     if (VIEW === 'tasks') { const k = [...taskOpen][0] || ''; if (k.startsWith('task:')) return '#task-' + k.slice(5); const [id, part] = k.split('|'); return part ? '#task-' + id + '--' + part : tasksHash(); }
@@ -1547,7 +1554,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       hist.pop(); VIEW = p[2] || 'screens'; if (p[3] && VIEW === 'questions' && window.QA) window.QA.restore(p[3]); else if (p[3] && window.PLAN) window.PLAN.restore(p[3]);
       const reopen = p[4] && p[5] && p[4].length + p[5].length;
       if (reopen) { shown.clear(); taskOpen.clear(); p[4].forEach(x => shown.add(x)); p[5].forEach(x => taskOpen.add(x)); }
-      show(); scrollTo(0, p[1]);
+      show(); reopenLists(document.getElementById('panel'), p[7]); scrollTo(0, p[1]);
       const d = reopen && document.querySelector('#panel .reg-d:not([hidden])');
       if (d) { d.scrollTop = p[6]; const c = d.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); }
       return;
