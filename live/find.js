@@ -104,7 +104,9 @@
   new MutationObserver(backState).observe(back, { attributes: true, attributeFilter: ['hidden'] });
   new MutationObserver(backState).observe(document.querySelector('main'), { childList: true, subtree: true, characterData: true });
   document.addEventListener('click', () => setTimeout(backState)); addEventListener('hashchange', () => setTimeout(backState));
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: 'header #back:disabled{opacity:.45;cursor:default}@media(max-width:600px){header #back{order:1}}' }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: 'header #back:disabled{opacity:.45;cursor:default}@media(min-width:1101px) and (max-width:1600px){header{column-gap:6px}header h1{font-size:14px}header button{padding-left:9px;padding-right:9px}#find{flex-basis:180px;min-width:150px}}@media(max-width:600px){header #back{order:1}}' }));
+  /* All journeys while already there is not a step to go back to */
+  document.addEventListener('click', e => { if (e.target.closest('#home') && document.getElementById('title').textContent === 'All journeys') e.stopPropagation(); }, true);
   backState();
   const current = () => f >= 0 && s >= 0 ? D.flows[f].steps[s] : null;
   const onTheMap = id => D.flows.some(fl => fl.group === MAP_GROUP && fl.steps.some(x => x.id === id));
