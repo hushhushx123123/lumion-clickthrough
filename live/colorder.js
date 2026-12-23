@@ -47,7 +47,7 @@
     const kind = kindOf(t), name = nameOf(th); if (th.dataset.c === 'sel' || !name) return;
     let said = (TIPS[kind] && TIPS[kind][name]) || TIPS['*'][name] || '';
     const label = text(th);
-    if (!said && kind === 'raci' && th.classList.contains('p')) said = 'What ' + label.replace(/^\S /, '') + ' does here: R does the work, A signs off, C is consulted, I is kept informed';
+    if (!said && kind === 'raci' && th.classList.contains('p')) said = 'What ' + ((th.querySelector('.who') || th).lastChild.textContent.trim()) + ' does here: R does the work, A signs off, C is consulted, I is kept informed';
     if (!said && t.classList.contains('mx') && label) said = 'Screens on ' + label + ', counted by purpose';
     const hint = canMove ? 'Drag to move this column' : '';
     th.dataset.tip = '1';
