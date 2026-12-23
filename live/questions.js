@@ -193,7 +193,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   }
 
   /* the address names the open question, or the one screen a link asked for, so it can be copied */
-  const hash = () => '#questions' + (sel ? '=' + encodeURIComponent(sel) : linked && F.scr.length === 1 ? '=' + F.scr[0] : linked && F.ap.join() === 'toapply' ? '=to-apply' : '');
+  const hash = () => /^q\d{3,}$/.test(sel) ? '#' + sel : '#questions' + (sel ? '=' + encodeURIComponent(sel) : linked && F.scr.length === 1 ? '=' + F.scr[0] : linked && F.ap.join() === 'toapply' ? '=to-apply' : '');
   let paint = () => {};
   function draw() {
     const $ = id => document.getElementById(id);

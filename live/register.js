@@ -214,7 +214,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg tr.c>td{background:var(--bg);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding-top:4px;padding-bottom:4px;vertical-align:middle}
 .reg tr.c>td[data-c="screen"]{position:relative;padding-left:44px}.reg tr.c>td[data-c="screen"]::before{content:'';position:absolute;left:15px;top:0;bottom:0;border-left:1.500px solid var(--line)}.reg tr.c>td[data-c="screen"]::after{content:'';position:absolute;left:15px;top:50%;width:18px;border-top:1.500px solid var(--line)}
 .reg tr.c.end>td[data-c="screen"]::before{bottom:50%}.reg tr.c .sub{font-weight:500}
-.reg .ty{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.reg tr.grp>td{background:var(--bg);padding:6px 8px}.reg tr.grp button{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:inherit;cursor:pointer}.reg tr.grp small{display:inline;color:var(--mut);font-weight:400}.reg table.mine button.tt{display:inline;text-align:left;white-space:normal;font-weight:600}.reg tr.x{cursor:pointer}.reg tr.det>td{padding:6px 16px 10px 32px;white-space:normal}.reg tr.det ul{margin:4px 0 8px;padding-left:18px}.reg tr.det li{margin:3px 0}.reg tr.det p{margin:6px 0 0}.reg tr.same>td{border-top-color:transparent}.reg tr.same>td[data-c="screen"] a,.reg tr.same>td[data-c="journey"],.reg tr.same>td[data-c="platform"]{opacity:0}.reg tr.same:hover>td,.reg tr.same:hover>td[data-c="screen"] a,.reg tr.same>td[data-c="screen"] a:focus-visible{opacity:1}
+.reg .ty{display:flex;align-items:flex-start;gap:5px;white-space:normal}.reg .ty .ico{flex:none}.reg tr.grp>td{background:var(--bg);padding:6px 8px}.reg tr.grp button{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:inherit;cursor:pointer}.reg tr.grp small{display:inline;color:var(--mut);font-weight:400}.reg table.mine button.tt{display:inline;text-align:left;white-space:normal;font-weight:600}.reg tr.x{cursor:pointer}.reg tr.det>td{padding:6px 16px 10px 32px;white-space:normal;background:var(--bg)}.reg tr.det ul{margin:4px 0 8px;padding-left:18px}.reg tr.det li{margin:3px 0}.reg tr.det p{margin:6px 0 0}.reg tr.same>td{border-top-color:transparent}.reg tr.same>td[data-c="screen"] a,.reg tr.same>td[data-c="journey"],.reg tr.same>td[data-c="platform"]{opacity:0}.reg tr.same:hover>td,.reg tr.same:hover>td[data-c="screen"] a,.reg tr.same>td[data-c="screen"] a:focus-visible{opacity:1}
 .reg tbody select,.reg tbody select.plat{font:inherit;font-size:13px;height:28px;color:var(--ink);background-color:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;max-width:100%;min-width:0}
 .reg tbody select{appearance:none;-webkit-appearance:none;width:100%;padding-right:20px;text-overflow:ellipsis;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M2 3.5 5 6.5 8 3.5%27 fill=%27none%27 stroke=%27%23868c96%27 stroke-width=%271.4%27/%3E%3C/svg%3E") right 6px center/10px no-repeat}
 .reg tbody button.dp{max-width:100%;font-size:12px;padding:2px 6px;border-color:transparent}.reg tbody button.dp:hover{border-color:var(--line)}
@@ -956,15 +956,13 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const TYPES = [['track', 'Event tracking'], ['question', 'Question'], ['screen', 'Screen']];
   const TYPE_ICO = { screen: 'M2 3h12v8H2zM6 14h4M8 11v3', track: 'M2 13h12M4 11V7M8 11V3M12 11V9', question: 'M5.5 6a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M8 12.500v.500' };
   const typeCell = t => '<span class="ty"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="' + TYPE_ICO[t] + '"/></svg>' + TYPES.find(x => x[0] === t)[1] + '</span>';
-  const MP_TEAM = { web: 'website', id: 'account and identity', lic: 'licensing', pro: 'Lumion Pro desktop', cloud: 'Lumion Cloud and Lumion AI', buy: 'upgrade and checkout', added: 'other' };
+  /* a task is named after what people do that we want to measure; counts and the tool sit in its details. Stored under the team key, not the name */
+  const MP_TASK = { web: 'Track repeat downloads and benchmark runs on the website', id: 'Track new accounts, email checks and sign-up questions',
+    lic: 'Track when a trial starts and ends', pro: 'Track first steps in Lumion Pro: welcome, guide, cloud upload', cloud: 'Track sharing and AI edits in Lumion Cloud',
+    buy: 'Track upgrade prompts, trial reminders and purchases', added: 'Track the other events added to the plan' };
   const mpOwn = k => (docOf('settings/mptasks') || {})[k] || {};
-  const mpTitle = w => {
-    const parts = [['Build', w.build], ['change', w.change], ['check', w.check]].filter(x => x[1].length);
-    const said = parts.map(([v, l]) => v + ' ' + l.length);
-    const head = said.length > 1 ? said.slice(0, -1).join(', ') + ' and ' + said[said.length - 1] : said[0];
-    const total = parts.reduce((n, x) => n + x[1].length, 0);
-    return head.charAt(0).toUpperCase() + head.slice(1) + ' ' + (MP_TEAM[w.team] || w.name) + (total === 1 ? ' event' : ' events') + ' in Mixpanel';
-  };
+  const mpTitle = w => MP_TASK[w.team] || 'Track ' + w.name + ' events';
+  const mpCount = w => [['to build', w.build], ['to change', w.change], ['to check', w.check]].filter(x => x[1].length).map(x => x[1].length + ' ' + x[0]).join(', ');
   /* shaped like a screen row where dates and lateness are concerned, with one part called x */
   const asRow = (s, d, st) => ({ dt: { x: { s: isDay(s) ? s : '', d: isDay(d) ? d : '' } }, st: { x: st }, roles: {} });
   const areaName = a => R.slices[a] ? R.slices[a].name : a;
@@ -1105,7 +1103,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           const day = f => !t.w ? (f === 'd' ? e(fmtDay(due)) : '') : canEdit ? DATEPICK.button('data-md="' + f + '" data-mk="' + e(t.w.team) + '"', t.r.dt.x[f], fmtDay(t.r.dt.x[f]), (f === 's' ? 'Start' : 'Due') + ' date, ' + t.title, !loaded) : e(fmtDay(t.r.dt.x[f]));
           const by = { type: typeCell(t.type), action: e(t.l), owner, journey: t.q ? e(areaName(t.q.area)) : '<span class="todo">–</span>', platform: t.w ? 'Mixpanel' : '<span class="todo">–</span>', status, start: day('s'), due: day('d') + isLate };
           let row = '<tr class="x' + (open ? ' cur' : '') + '" data-key="' + e(t.key) + '"><td data-c="screen" data-l="Task">' + name + '</td>' + cols().map(([c, l]) => cell(c, l, by[c])).join('') + '</tr>';
-          if (open && t.w) row += '<tr class="det"><td colspan="' + (cols().length + 1) + '">' + [['Build', t.w.build], ['Change', t.w.change], ['Check', t.w.check]].filter(x => x[1].length)
+          if (open && t.w) row += '<tr class="det"><td colspan="' + (cols().length + 1) + '">' + '<p>Events in Mixpanel: ' + mpCount(t.w) + '.</p>' + [['Build', t.w.build], ['Change', t.w.change], ['Check', t.w.check]].filter(x => x[1].length)
             .map(([v, l]) => '<p><b>' + v + ' (' + l.length + ')</b></p><ul>' + l.map(x => '<li><button type="button" class="evl" data-ev="' + e(x.key) + '" title="Show in the events table"><code>' + e(x.e) + '</code></button> ' + e(x.text) + '</li>').join('') + '</ul>').join('') +
             '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events=mp' + (t.w.team === 'added' ? '' : '-' + e(t.w.team)) + '" data-mpteam="' + e(t.w.team) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
           return row;
@@ -1553,7 +1551,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if ((h === '#raci' || h === '#events') && window.PLAN) { VIEW = h.slice(1); return true; }
     const m = /^#events=mp(?:-([a-z]+))?$/.exec(h);
     if (m && window.PLAN) { VIEW = 'events'; window.PLAN.fromHash(m[1]); return true; }
-    const q = /^#questions(?:=(.*))?$/.exec(h);
+    /* #q154 is the form of a question link that survives the artifact address: only a plain #name is passed on */
+    const q = /^#questions(?:=(.*))?$/.exec(h) || /^#(q\d{3,})$/.exec(h);
     if (q && window.QA) { VIEW = 'questions'; window.QA.fromHash(q[1]); return true; }
     return false;
   };
