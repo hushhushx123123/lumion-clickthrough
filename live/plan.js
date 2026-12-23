@@ -292,6 +292,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const sender = SPEC.sender.server.includes(id) ? 'server' : SPEC.sender.desktop.includes(id) ? 'desktop' : v.team === 'cloud' && to.includes('Mixpanel') || to.includes('Mixpanel') && !to.includes('GA4') ? 'cloud' : 'web';
     if (nat) return '<h4>HubSpot</h4><p>' + e(nat) + '</p>';
     const props = {}; all.forEach(n => { props[n] = sample(n); });
+    /* allowed values differ by event, so the example takes this event's */
+    if (id === 'photo_mode_opened') { props.mode = 'photo'; props.state = 'enter'; }
+    if (id === 'cloud_uploaded') props.result = 'done';
     props.platform = sender;
     props.plan_state = id === 'purchase_completed' ? 'paid' : id === 'trial_ended' || id === 'trial_expired_shown' ? 'trial_expired' : sender === 'web' ? 'anonymous' : 'trial_active';
     const par = table(['Parameter', 'Type', 'Allowed values or format', 'Meaning'], own.map(n => known(n) ? ['<code>' + e(n) + '</code>', SPEC.params[n].t, e(SPEC.params[n].v), e(SPEC.params[n].d)] : ['<code>' + e(n) + '</code>', todo, todo, '']));
@@ -372,11 +375,18 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)]]);
     return '<h3>What to do, event by event (' + all.length + ')</h3>' +
       '<p>Compared with Mixpanel on ' + e(M.checked) + '. ' + order.filter(k => count(k)).map(k => '<b>' + count(k) + '</b> ' + e(STEP[k].toLowerCase())).join(' · ') + '. A developer build or change waits for the team named under Who.</p>' +
+      '<p><b>Also on every event, the finished ones included:</b> each team still adds platform, plan_state, source_tag and is_internal.</p>' +
+      '<p><b>One decision for Hush:</b> ' + qlink('whether to rename the property prompt to upgrade_prompt (Q161). The spec on staging already does, as a proposal.') + '</p>' +
       '<p><b>Before any of the Lumion Pro events count:</b> the production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.</p>' +
-      sorted('mpsteps', rows) +
+      '<p class="mut">The Next step and Who filters apply to this table. Stored on, Type and Event apply to the properties table below.</p>' + sorted('mpsteps', rows) +
       '<details class="none" data-d="has-mp"><summary>Which projects were read</summary><p class="mut">' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + ' Counts cover the 30 days up to ' + e(M.checked) + '.</p></details>';
   }
   const mpNext = n => SPEC.mp.step[n] || ['build', 'Developer adds it'];
+  const mpTeams = x => {
+    if (!['check', 'change', 'build'].includes(mpNext(x.n)[0])) return '';
+    const t = [...new Set(x.rows.map(v => teamName(v.team)).filter(Boolean))];
+    return t.length ? '<br><span class="mut">Who: ' + e(x.all || SPEC.common.includes(x.n) || t.length > 2 ? 'every sending team' : t.join(', ')) + '</span>' : '';
+  };
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
     const sends = (rows, n) => SPEC.common.includes(n) ? rows : rows.filter(v => paramsOf(v).includes(n));
@@ -397,7 +407,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       ...RESERVED.map(([n, t, v, d]) => ({ n, level: 'Every event, reserved', d: { t, v, d }, rows: mpEv, all: true }))
     ];
     const mpRows = mpAll.filter(x => has(F.level, [x.level]) && has(F.ptype, [x.d.t]) && byOk(x.rows) && found([x.n, x.level, x.d.t, mpState(x.n), mpNext(x.n)[1], x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
-      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [mpState(x.n), e(mpState(x.n))], [STEP[mpNext(x.n)[0]], '<b>' + e(STEP[mpNext(x.n)[0]]) + '</b><br>' + qlink(mpNext(x.n)[1])], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
+      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [mpState(x.n), e(mpState(x.n))], [STEP[mpNext(x.n)[0]], '<b>' + e(STEP[mpNext(x.n)[0]]) + '</b><br>' + qlink(mpNext(x.n)[1]) + mpTeams(x)], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
 
     const gaEv = inTool('GA4'), gaNames = paramNames(gaEv);
     const kindOf = n => NO_REG.includes(n) ? 'do not register' : SPEC.params[n].t === 'number' ? 'metric' : 'dimension';
