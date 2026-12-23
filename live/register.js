@@ -1372,7 +1372,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const kept = () => VIEW === 'events' && window.PLAN ? window.PLAN.snapshot() : undefined;
   /* where Back returns to: scroll, view, its filters, the open details and task panel, and how far that panel was scrolled */
   const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0]; };
-  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
+  const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : VIEW === 'events' ? window.PLAN.hash() : '#' + VIEW); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else if (VIEW === 'raci' || VIEW === 'events') window.PLAN.draw(VIEW); else drawReg(); } else { _draw(); linkFromTags(); } };
   /* the Tags page: sortable tables, and links into All screens filtered by one purpose or platform */
   let tagsAt = 0;

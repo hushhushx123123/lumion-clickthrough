@@ -192,6 +192,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       box.querySelectorAll('table[data-t]').forEach(t => { U.columns(t, t.dataset.t, Object.fromEntries(COLS_OF[t.dataset.t].map(c => [c[0], c[2]]))); });
       box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
+      if (view === 'events' && location.hash.startsWith('#events')) { try { history.replaceState(null, '', hash()); } catch (x) {} }
       if (toSteps && root.querySelector('#mp-steps')) { toSteps = false; settle(() => { const h = root.querySelector('#mp-steps'); if (h) h.scrollIntoView({ block: 'start' }); }); }
       if (at) { const x = box.querySelector(inT + '[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
     };
@@ -387,6 +388,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       .map(x => [[x.v.e, evl(x.v)], [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + '<br><span class="mut">' + e(x.m[1]) + '</span>' : '<span class="mut">Not found</span>'], [x.m ? x.m[2] : '', x.m ? e(x.m[2]) : '–'],
         [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)]]);
     return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' +
+      (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b> The counts below are for all ' + all.length + '.</p>' : '') +
       '<p>Compared with Mixpanel on ' + e(M.checked) + '. ' + order.filter(k => count(k)).map(k => '<b>' + count(k) + '</b> ' + e(STEP[k].toLowerCase())).join(' · ') + '. A developer build or change waits for the team named under Who.</p>' +
       '<p><b>Also on every event, the finished ones included:</b> each team still adds platform, plan_state, source_tag and is_internal.</p>' +
       '<p><b>One decision for Hush:</b> ' + qlink('whether to rename the property prompt to upgrade_prompt (Q161). The spec on staging already does, as a proposal.') + '</p>' +
@@ -539,7 +541,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
   function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
 
-  window.PLAN = { apply, draw, restore, snapshot, show, fromHash, linkify, linked, evLink, rows: eventRows };
+  /* the address of what is on screen, so a reload or a copied link keeps the tab and the team */
+  function hash() {
+    if (F.tab !== 'mp') return '#events';
+    const t = F.mpwho.length === 1 && TEAMS.find(x => x[0] && x[1] === F.mpwho[0]);
+    return '#events=mp' + (t ? '-' + t[0] : '');
+  }
+  window.PLAN = { apply, draw, restore, snapshot, show, fromHash, hash, linkify, linked, evLink, rows: eventRows };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));
