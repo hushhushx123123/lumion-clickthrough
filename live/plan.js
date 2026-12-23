@@ -135,7 +135,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
 .reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
-.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
+.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
 .reg .reg-w table.sp thead th{position:static}a.evl{color:var(--acc);overflow-wrap:anywhere;font-weight:600}.reg button.evl{max-width:100%}.reg button.evl code{white-space:normal;overflow-wrap:anywhere}.reg .teams button[aria-pressed="true"] .lg svg{fill:currentColor!important}.reg ul.how,.reg ol.how{margin:6px 0;padding-left:20px;max-width:760px}.reg ol.how li{margin:0 0 4px}
 @media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
@@ -192,6 +192,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       box.querySelectorAll('table[data-t]').forEach(t => { U.columns(t, t.dataset.t, Object.fromEntries(COLS_OF[t.dataset.t].map(c => [c[0], c[2]]))); });
       box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
+      if (toSteps && root.querySelector('#mp-steps')) { toSteps = false; settle(() => { const h = root.querySelector('#mp-steps'); if (h) h.scrollIntoView({ block: 'start' }); }); }
       if (at) { const x = box.querySelector(inT + '[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
     };
     let due = 0;
@@ -200,7 +201,12 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const writeEvent = (key, v) => { const rows = Object.assign({}, saved('events')); if (v) rows[key] = v; else delete rows[key]; U.write('settings/events', Object.keys(rows).length ? { rows } : {}); };
     root.addEventListener('click', ev => {
       const t = ev.target, a = t.closest('a[data-go]'); if (a) { ev.preventDefault(); U.goTo(a.dataset.go); return; }
-      const b = t.closest('button'); if (!b) return;
+      const b = t.closest('button');
+      if (!b) {
+        const row = t.closest('table[data-t="events"] tbody tr.m'), tw = row && row.querySelector('[data-spec]');
+        if (tw && !t.closest('a,input,select,textarea,label,summary') && !String(getSelection())) tw.click();
+        return;
+      }
       if (b.dataset.sort) { U.sortBy(b.closest('table').dataset.t, b.dataset.sort); fill(); return; }
       if (b.dataset.ev) {
         U.mark(snapshot());
@@ -211,7 +217,14 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         reveal(k);
         return;
       }
-      if (b.dataset.spec) { const k = b.dataset.spec; if (F.open.has(k)) F.open.delete(k); else F.open.add(k); fill(); const x = box.querySelector('[data-spec="' + CSS.escape(k) + '"]'); if (x) x.focus(); return; }
+      if (b.dataset.spec) {
+        const k = b.dataset.spec, at = b.closest('tr').getBoundingClientRect().top;
+        if (F.open.has(k)) F.open.delete(k); else F.open.add(k);
+        fill(); const x = box.querySelector('[data-spec="' + CSS.escape(k) + '"]'); if (x) x.focus({ preventScroll: true });
+        /* the row stays where it was, also after the tool logos have been put in and rows have grown */
+        settle(() => { const row = box.querySelector('tr[data-key="' + CSS.escape(k) + '"]'); if (!row) return; const by = row.getBoundingClientRect().top - at, wrap = row.closest('.reg-w'); if (wrap.classList.contains('box')) wrap.scrollTop += by; else scrollBy(0, by); });
+        return;
+      }
       if (b.dataset.tab !== undefined) {
         if (F.tab === b.dataset.tab) return;
         U.mark(snapshot()); F.tab = b.dataset.tab; F.by = []; fill(); scrollTo(0, 0); const x = root.querySelector('[data-tab="' + b.dataset.tab + '"]'); if (x) x.focus({ preventScroll: true }); return;
@@ -373,7 +386,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       .filter(x => has(F.mpnext, [STEP[x.k]]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who]))
       .map(x => [[x.v.e, evl(x.v)], [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + '<br><span class="mut">' + e(x.m[1]) + '</span>' : '<span class="mut">Not found</span>'], [x.m ? x.m[2] : '', x.m ? e(x.m[2]) : '–'],
         [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)]]);
-    return '<h3>What to do, event by event (' + all.length + ')</h3>' +
+    return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' +
       '<p>Compared with Mixpanel on ' + e(M.checked) + '. ' + order.filter(k => count(k)).map(k => '<b>' + count(k) + '</b> ' + e(STEP[k].toLowerCase())).join(' · ') + '. A developer build or change waits for the team named under Who.</p>' +
       '<p><b>Also on every event, the finished ones included:</b> each team still adds platform, plan_state, source_tag and is_internal.</p>' +
       '<p><b>One decision for Hush:</b> ' + qlink('whether to rename the property prompt to upgrade_prompt (Q161). The spec on staging already does, as a proposal.') + '</p>' +
@@ -475,13 +488,34 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 
   const TOOL = { hs: 'HubSpot', mp: 'Mixpanel', ga: 'GA4' };
   /* brings an event's row into view and marks it */
+  /* run now and again once the page has stopped changing under it, unless the reader has started to scroll */
+  function settle(place) {
+    let moved = false; const stop = () => { moved = true; }, types = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    types.forEach(t => addEventListener(t, stop, { passive: true, once: true }));
+    place(); requestAnimationFrame(() => { if (!moved) place(); });
+    setTimeout(() => { if (!moved) place(); types.forEach(t => removeEventListener(t, stop)); }, 160);
+  }
+  /* puts a row right under the header and the table's own headings */
   function reveal(k) {
-    const row = document.querySelector('#panel tr[data-key="' + CSS.escape(k) + '"]'); if (!row) return;
-    row.classList.add('hit'); row.scrollIntoView({ block: 'start' }); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true });
+    const find = () => document.querySelector('#panel tr[data-key="' + CSS.escape(k) + '"]'), row = find(); if (!row) return;
+    row.classList.add('hit'); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true });
+    settle(() => {
+      const r = find(); if (!r) return;
+      const wrap = r.closest('.reg-w'), th = wrap.querySelector('thead th'), head = th && getComputedStyle(th).position === 'sticky' ? th.offsetHeight : 0, top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 56;
+      if (wrap.classList.contains('box')) { wrap.scrollIntoView({ block: 'start' }); wrap.scrollTop += r.getBoundingClientRect().top - wrap.getBoundingClientRect().top - head; }
+      else scrollBy(0, r.getBoundingClientRect().top - top - head - 4);
+    });
   }
   const unfilter = k => { F.tab = ''; F.q = ''; LISTS.forEach(n => { F[n] = []; }); F.open.add(k); };
   /* from a screen's notes: All events, nothing filtered, that event's build spec open. Back returns to the screen */
   function show(k) { unfilter(k); U.open('events'); reveal(k); }
+  /* #events=mp and #events=mp-pro (web, id, lic, pro, cloud, buy): the Mixpanel tab, filtered to one team's work */
+  let toSteps = false;
+  function fromHash(team) {
+    F.tab = 'mp'; F.q = ''; LISTS.forEach(n => { F[n] = []; });
+    const t = TEAMS.find(x => x[0] && x[0] === team); if (t) F.mpwho = [t[1]];
+    toSteps = true;
+  }
 
   /* event names become links into this table, wherever they are written. extra: a second pattern with its own link */
   const EVNAME = '[a-z0-9]+(?:_[a-z0-9]+)+';
@@ -505,7 +539,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
   function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
 
-  window.PLAN = { apply, draw, restore, snapshot, show, linkify, linked, evLink, rows: eventRows };
+  window.PLAN = { apply, draw, restore, snapshot, show, fromHash, linkify, linked, evLink, rows: eventRows };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));

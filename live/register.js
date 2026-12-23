@@ -1462,6 +1462,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if (t) { VIEW = 'tasks'; if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
     if (h === '#screens' || h === '#register') { VIEW = 'screens'; return true; }
     if ((h === '#raci' || h === '#events') && window.PLAN) { VIEW = h.slice(1); return true; }
+    const m = /^#events=mp(?:-([a-z]+))?$/.exec(h);
+    if (m && window.PLAN) { VIEW = 'events'; window.PLAN.fromHash(m[1]); return true; }
     const q = /^#questions(?:=(.*))?$/.exec(h);
     if (q && window.QA) { VIEW = 'questions'; window.QA.fromHash(q[1]); return true; }
     return false;
