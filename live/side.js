@@ -23,7 +23,9 @@
     '#side .sec-all{font:inherit;font-size:12px;color:var(--acc);background:none;border:0;padding:0;margin:2px 0;cursor:pointer}' +
     '#side .tagpick{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;margin:8px 0;font-size:12px}' +
     '#side .tagpick select{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 6px;min-width:0}' +
-    '#side .tagmsg{font-size:12px;color:var(--mut)}';
+    '#side .tagmsg{font-size:12px;color:var(--mut)}' +
+    /* Free trial · proposed: section titles as in a screen's details on All screens */
+    '#side.proposed>h4{margin:22px 0 8px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)}';
   document.head.appendChild(css);
 
   const heads = () => [...side.querySelectorAll(':scope>h4')];
@@ -77,6 +79,7 @@
     const title = side.querySelector(':scope>h2'); if (!title || !heads().length) return;
     heads().forEach(h => { if (!h.querySelector(':scope>button')) { const b = document.createElement('button'); b.type = 'button'; b.textContent = h.textContent; h.textContent = ''; h.appendChild(b); } });
     if (!side.querySelector('.sec-all')) title.insertAdjacentHTML('afterend', '<button type="button" class="sec-all"></button>');
+    side.classList.toggle('proposed', !!D.flows[f] && D.flows[f].group === U.GROUP);
     events(); picker(); paint();
   }
 
