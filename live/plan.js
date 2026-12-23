@@ -75,7 +75,7 @@
     'Copy event and property names exactly as written here. They are lowercase with underscores, and capital letters count.',
     'Send only the values from the lists. Never send the text shown on a button or screen.',
     'Never send a name, an email address or anything a person typed.',
-    'Open an event in All events and press Build spec to see a ready-made example of what to send.'
+    'Open an event in All events and open its arrow to see a ready-made example of what to send.'
   ];
   const HOWTO = {
     hs: { steps: [
@@ -128,9 +128,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg .none{margin:12px 0;font-size:13px}.reg .none summary{cursor:pointer;font-weight:600}.reg .none>span{display:block;margin:4px 0 0}.reg .none p{margin:4px 0}
 .reg .fun{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0;padding:0}.reg .fun li{flex:1 1 118px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card);font-size:13px}.reg .fun li b{color:var(--acc)}.reg .fun li span{display:block;font-size:11px;color:var(--mut)}
 .reg dl.rules{margin:6px 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}.reg dl.rules dt{font-weight:700}.reg dl.rules dd{margin:0}
-.reg .pm{display:inline-block;margin:0 4px 3px 0}.reg .pm i{font-size:11px;color:var(--mut);font-style:normal}.reg button.spb{display:block}
+.reg .pm{display:inline-block;margin:0 4px 3px 0}.reg .pm i{font-size:11px;color:var(--mut);font-style:normal}
 .reg table.sp{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px}.reg table.sp th,.reg table.sp td{padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-.reg table.dv tr.sr>td{background:var(--card);padding:8px 14px 14px}.reg tr.sr h4{margin:10px 0 4px;font-size:13px}.reg tr.sr pre{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px}
+.reg table.dv tr.sr>td{background:var(--bg);position:relative;padding:8px 14px 14px 44px}.reg table.dv tr.sr>td::before{content:"";position:absolute;left:15px;top:0;bottom:14px;border-left:1.5px solid var(--line)}.reg tr.sr pre{background:var(--card)}.reg tr.sr h4{margin:10px 0 4px;font-size:13px}.reg tr.sr pre{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:560px}
 @media(max-width:900px){.reg table.sp,.reg table.sp tbody,.reg table.sp tr,.reg table.sp td{display:block}.reg table.sp thead{display:none}.reg table.sp tr{margin:0 0 6px;border:1px solid var(--line);border-radius:6px}.reg table.sp td{border:0}.reg table.sp td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}}
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
@@ -147,6 +147,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   const drafts = {};
 
   const BAR = '<!--bar-->';
+  const CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>';
   function draw(view) {
     const panel = document.getElementById('panel'), title = view === 'raci' ? 'RACI' : 'Event tracking';
     U.page(title);
@@ -404,9 +405,10 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         : '<code class="ev-n">' + e(v.e) + '</code>' + (s ? '<span class="step">' + e(teamName(v.team)) + '</span>' : '') + (v.step ? '<span class="step">Funnel step ' + e(v.step) + '</span>' : v.funnel ? '<span class="step">Funnel</span>' : '') + (v.was ? '<span class="step">Was: ' + e(v.was) + '</span>' : '') +
           (v.proposed ? '<span class="tagp">Proposed name</span><br>' : '') + (can ? '<button type="button" class="pb" data-edit="' + e(v.key) + '"' + dis + '>Edit</button>' + (v.proposed ? '<button type="button" class="pb" data-confirm="' + e(v.key) + '"' + dis + '>Confirm name</button>' : '') : '');
       const open = F.open.has(v.key);
-      const more = on ? '' : '<button type="button" class="pb spb" data-spec="' + e(v.key) + '" aria-expanded="' + open + '">' + (open ? 'Hide build spec' : 'Build spec') + '</button>';
+      /* the same arrow toggle as the tasks of a screen */
+      const tree = on ? name : '<div class="tree"><button type="button" class="tw" data-spec="' + e(v.key) + '" aria-expanded="' + open + '" aria-label="' + (open ? 'Hide' : 'Show') + ' build spec of ' + e(v.e) + '" title="' + (open ? 'Hide build spec' : 'Show build spec') + '">' + CHEV + '</button><div>' + name + '</div></div>';
       const cell = (c, html) => '<td data-c="' + c[0] + '" data-l="' + c[1] + '">' + html + '</td>';
-      return '<tr class="m" data-key="' + e(v.key) + '">' + [name + more,
+      return '<tr class="m' + (open && !on ? ' x' : '') + '" data-key="' + e(v.key) + '">' + [tree,
         on ? field('when', 'Fires when', true) : v.when ? e(v.when) : todo,
         on ? field('send', 'Send with it', true) : v.send ? chips(v) : SPEC.native[idOf(v)] ? '<span class="mut">nothing to send</span>' : v.when ? '<span class="mut">common only</span>' : todo,
         on ? field('to', 'Goes to') : v.to ? e(v.to) : todo,

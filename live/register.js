@@ -902,8 +902,10 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     let px = null;
     const apply = () => {
       if (!px) { [...group.children].forEach((col, i) => { col.style.width = (defaults[ids[i]] / total * 100) + '%'; }); table.style.width = ''; return; }
-      [...group.children].forEach((col, i) => { col.style.width = px[i] + 'px'; });
-      table.style.width = px.reduce((a, b) => a + b, 0) + 'px';
+      /* narrowed columns never leave the table short of the page: the last one takes up the rest */
+      const sum = px.reduce((a, b) => a + b, 0), spare = Math.max(0, table.parentElement.clientWidth - 2 - sum);
+      [...group.children].forEach((col, i) => { col.style.width = px[i] + (i === px.length - 1 ? spare : 0) + 'px'; });
+      table.style.width = sum + spare + 'px';
     };
     if (ids.some(c => view.w[c])) { const room = table.parentElement.clientWidth || 1000; px = ids.map(c => view.w[c] || Math.round(defaults[c] / total * room)); }
     apply();
