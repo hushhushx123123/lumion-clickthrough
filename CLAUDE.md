@@ -17,6 +17,7 @@ The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its
 - `live/spec-data.js`: build spec (parameter types and values, HubSpot properties). An event's parameters are its `send` list in register-data.js.
 - `live/plan.js`: the RACI and Event tracking pages (`#raci`, `#events`). Owner edits are saved in `settings/raci` and `settings/events` and feed All screens.
 - `live/side.js`: the notes beside a screen. Sections open and close, and the owner can change a screen's purpose and platform tag (saved with its owners as `tp`, `platform`).
+- `live/datepicker.js`: the start and due date picker (two months, Save, Cancel, Clear, Working Days Only); dates stay `yyyy-mm-dd`.
 - `live/icons.js`: viewer only. Tool logos before HubSpot, GA4, Mixpanel and Paddle in pages and side notes.
 - `live/layout.js`: viewer only. Sticky header, and the journeys and notes sidebars can be minimized (remembered in the browser).
 - `live/find.js`: viewer only. Header search by screen code or name, and the "Show on map" button.

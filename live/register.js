@@ -188,7 +188,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg .pop[aria-multiselectable] .tick{font-size:0;margin-right:4px}.reg .pop[aria-multiselectable] li.sep[aria-selected=false] .tick{visibility:hidden}@media(forced-colors:active){.reg input[type=checkbox]{appearance:auto;-webkit-appearance:auto}.reg .pop[aria-multiselectable] .tick{font-size:12px}}
 .reg th button.sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.reg th[aria-sort] button.sort{color:var(--ink);font-weight:600}
 .reg .late{display:inline-block;color:#fff;background:#c0392b;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;white-space:nowrap}
-.reg input[type=date]{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:100%;min-width:0}.reg label.dt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);min-width:0}.reg label.dt[hidden],.reg-b [hidden]{display:none}
+.reg label.dt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);min-width:0}.reg label.dt[hidden],.reg-b [hidden]{display:none}
 .reg-s{color:var(--mut);font-size:12px;margin:0 0 6px;min-height:1em}
 .reg .roles{margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}.reg .roles h4{margin:4px 0;font-size:12px;color:var(--mut)}.reg .roles p{margin:4px 0}
 .reg .part{display:grid;grid-template-columns:110px minmax(0,180px) minmax(0,140px) auto auto auto;justify-content:start;gap:6px;align-items:center;margin:0 0 4px}@media(max-width:900px){.reg .part{display:flex;flex-wrap:wrap}.reg .part>b{width:100%}}
@@ -215,12 +215,12 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg tr.c>td[data-c="screen"]{position:relative;padding-left:44px}.reg tr.c>td[data-c="screen"]::before{content:'';position:absolute;left:15px;top:0;bottom:0;border-left:1.500px solid var(--line)}.reg tr.c>td[data-c="screen"]::after{content:'';position:absolute;left:15px;top:50%;width:18px;border-top:1.500px solid var(--line)}
 .reg tr.c.end>td[data-c="screen"]::before{bottom:50%}.reg tr.c .sub{font-weight:500}
 .reg tr.same>td{border-top-color:transparent}.reg tr.same>td[data-c="screen"] a,.reg tr.same>td[data-c="journey"],.reg tr.same>td[data-c="platform"]{opacity:0}.reg tr.same:hover>td,.reg tr.same:hover>td[data-c="screen"] a,.reg tr.same>td[data-c="screen"] a:focus-visible{opacity:1}
-.reg tbody select,.reg tbody input[type=date],.reg tbody select.plat{font:inherit;font-size:13px;height:28px;color:var(--ink);background-color:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;max-width:100%;min-width:0}
+.reg tbody select,.reg tbody select.plat{font:inherit;font-size:13px;height:28px;color:var(--ink);background-color:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;max-width:100%;min-width:0}
 .reg tbody select{appearance:none;-webkit-appearance:none;width:100%;padding-right:20px;text-overflow:ellipsis;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M2 3.5 5 6.5 8 3.5%27 fill=%27none%27 stroke=%27%23868c96%27 stroke-width=%271.4%27/%3E%3C/svg%3E") right 6px center/10px no-repeat}
-.reg tbody input[type=date]{width:100%;font-size:12px;padding:2px 0 2px 2px}
-.reg tbody select:hover,.reg tbody input[type=date]:hover,.reg tbody select:focus,.reg tbody input[type=date]:focus{border-color:var(--line);background-color:var(--card)}
+.reg tbody button.dp{max-width:100%;font-size:12px;padding:2px 6px;border-color:transparent}.reg tbody button.dp:hover{border-color:var(--line)}
+.reg tbody select:hover,.reg tbody button.dp:hover,.reg tbody select:focus,.reg tbody button.dp:focus{border-color:var(--line);background-color:var(--card)}
 .reg tbody select option{background:var(--card);color:var(--ink)}
-.reg tbody input[type=date][value=""]:not(:focus)::-webkit-datetime-edit{opacity:.35}.reg tbody input[type=date]::-webkit-calendar-picker-indicator{opacity:.45;margin:0;padding:0;width:12px}
+
 .reg tbody select.state{font-weight:500}.reg tbody select.state.st-doing{color:var(--acc)}.reg tbody select.state.st-done{color:var(--mut)}
 .reg tbody td .pick{display:flex;align-items:center;min-width:0;gap:2px}.reg tbody td .pick>select{flex:1}
 .reg tbody td[data-c="platform"] .pick{margin-top:-3px}
@@ -234,13 +234,13 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg-d h4{margin:14px 0 6px;font-size:12px;color:var(--mut)}.reg .dg h4>button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.reg .dg h4>button::after{content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:2px}.reg .dg h4>button[aria-expanded="false"]::after{transform:rotate(-45deg)}.reg .dg h4>button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.reg .dg .sec-all{font:inherit;font-size:12px;color:var(--acc);background:none;border:0;padding:0;margin:6px 0 0;cursor:pointer;justify-self:start;grid-column:1/-1;text-align:left}.reg-d .dg{grid-template-columns:1fr;gap:0;margin-top:14px}.reg-d .dg .sec{margin-top:22px}.reg-d .dg .sec h4{margin:0 0 8px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)}.reg-d p{margin:6px 0}
 .reg-d .roles .part{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .reg-d .roles .part>.pick{display:flex;align-items:center;min-width:0}.reg-d .roles .part>.pick select{flex:1;min-width:0}
-.reg-d .roles .part>label.dt:first-of-type{grid-column:2}.reg-d .roles .part>label.dt input{flex:1}.reg-d .roles .part>.late{justify-self:start;grid-column:2}.reg-d .roles .part>span:empty{display:none}
+.reg-d .roles .part>label.dt:first-of-type{grid-column:2}.reg-d .roles .part>label.dt .dp{flex:1}.reg-d .roles .part>.late{justify-self:start;grid-column:2}.reg-d .roles .part>span:empty{display:none}
 .reg-d .roles select,.reg-d .roles input{font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 6px;min-width:0}
 .reg-d button[data-add],.reg-d button[data-reset]{font:inherit;font-size:12px;padding:4px 10px}
 .reg tbody td button.sub{font:inherit;font-weight:500;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg tbody tr.c td button.sub{padding-top:4px}.reg tbody td button.sub:hover,.reg tbody td button.sub:focus-visible{color:var(--acc);text-decoration:underline}
 .reg tbody tr.m{cursor:pointer}
 .reg tr.same>td[data-c="screen"] button.info{opacity:0}.reg tr.same:hover>td[data-c="screen"] button.info,.reg tr.same>td[data-c="screen"] button.info:focus-visible{opacity:1}
-.reg-d .roles{border-bottom:0}.reg-d .roles .part{border-top:0;padding-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reg-d .roles .part>b{display:none}.reg-d .roles .part>label.dt:first-of-type,.reg-d .roles .part>label.dt,.reg-d .roles .part>.late{grid-column:1/-1}.reg-d .roles .part>label.dt{width:100%;justify-content:flex-start}.reg-d .roles .part>label.dt input{margin-left:0;flex:none;width:170px}.reg-d .roles .part>label.dt{gap:8px}
+.reg-d .roles{border-bottom:0}.reg-d .roles .part{border-top:0;padding-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reg-d .roles .part>b{display:none}.reg-d .roles .part>label.dt:first-of-type,.reg-d .roles .part>label.dt,.reg-d .roles .part>.late{grid-column:1/-1}.reg-d .roles .part>label.dt{width:100%;justify-content:flex-start}.reg-d .roles .part>label.dt .dp{margin-left:0;flex:none;width:170px}.reg-d .roles .part>label.dt{gap:8px}
 .reg tbody td button.info{display:inline-flex;align-items:center;gap:3px;height:20px;margin:-2px 0 0 4px;padding:0 4px;vertical-align:middle;font:inherit;font-size:11px;color:var(--mut);background:none;border:0;border-radius:5px;cursor:pointer}
 .reg button.info svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.reg button.info b{font-weight:600;color:var(--warn)}
 .reg tbody tr.m:hover button.info,.reg tbody td button.info:focus-visible,.reg tbody td button.info[aria-expanded=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -268,8 +268,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg td[data-c="stage"] .tgrow,.reg td[data-c="stage"] .tgrow *{white-space:nowrap}
 @media(min-width:901px){.reg-w>table{min-width:1240px}.reg-w>table.mine{min-width:1040px}}
 .reg tr.c>td{vertical-align:top}.reg tr.c .sub,.reg tr.c>td[data-c="owner"]>.who,.reg tr.c>td[data-c="tasks"]>span{display:inline-block;padding-top:4px}.reg tr.c>td[data-c="screen"]::after{top:18px}.reg tr.c.end>td[data-c="screen"]::before{bottom:auto;height:18px}
-.reg-d .roles .part>label.dt:first-of-type,.reg-d .roles .part>label.dt{grid-column:2/-1}.reg-d .roles .part>label.dt{min-width:0}.reg-d .roles .part>label.dt input{flex:none;width:170px}.reg-d .roles .part>label.dt{justify-content:flex-start}.reg-d .roles .part>label.dt::first-line{color:var(--mut)}.reg-d .roles .part>label.dt input{margin-left:auto}.reg-d .roles .part>label.dt{width:206px}
-@media(max-width:900px){.reg table{border-collapse:collapse;border-radius:0}.reg tbody td{padding:3px 8px}.reg tr.c>td:empty,.reg tr.c>td[data-c="sel"]{display:none}.reg tr.c{border-top:1px solid var(--line)}.reg tbody tr.c>td[data-c]{padding-left:44px;padding-right:8px;border:0}.reg td[data-l]:empty{display:none}.reg tbody tr.c td .pick{display:inline-flex;max-width:calc(100% - 52px)}.reg tbody select,.reg tbody input[type=date]{width:auto;border-color:var(--line)}.reg td[data-c="more"]{text-align:left}.reg tr.same>td{opacity:1}.reg-d{width:100vw}}
+.reg-d .roles .part>label.dt:first-of-type,.reg-d .roles .part>label.dt{grid-column:2/-1}.reg-d .roles .part>label.dt{min-width:0}.reg-d .roles .part>label.dt .dp{flex:none;width:170px}.reg-d .roles .part>label.dt{justify-content:flex-start}.reg-d .roles .part>label.dt::first-line{color:var(--mut)}.reg-d .roles .part>label.dt .dp{margin-left:auto}.reg-d .roles .part>label.dt{width:206px}
+@media(max-width:900px){.reg table{border-collapse:collapse;border-radius:0}.reg tbody td{padding:3px 8px}.reg tr.c>td:empty,.reg tr.c>td[data-c="sel"]{display:none}.reg tr.c{border-top:1px solid var(--line)}.reg tbody tr.c>td[data-c]{padding-left:44px;padding-right:8px;border:0}.reg td[data-l]:empty{display:none}.reg tbody tr.c td .pick{display:inline-flex;max-width:calc(100% - 52px)}.reg tbody select,.reg tbody button.dp{width:auto;border-color:var(--line)}.reg td[data-c="more"]{text-align:left}.reg tr.same>td{opacity:1}.reg-d{width:100vw}}
 `;
   document.head.appendChild(st);
 
@@ -562,25 +562,24 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   };
   const filterHead = (th, k, label, on) => th.replace('<th data-c=', '<th class="s" data-c=').replace('</th>', '<button type="button" class="flt' + (on ? ' on' : '') + '" data-key="th:' + k + '" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by ' + label + (on ? ' (on)' : '') + '" title="Filter by ' + label + '">' + ico('flt') + '</button></th>');
   const sortBy = (key, c) => { const s = viewOf(key).sort; keep(key, { sort: !s || s.c !== c ? { c, d: 1 } : s.d > 0 ? { c, d: -1 } : null }); };
-  const dateInput = (r, k, f, label) => '<input type="date" data-dt="' + f + '" data-dk="' + k + '" data-id="' + e(r.id) + '" value="' + dtOf(r, k)[f] + '" min="2000-01-01" max="2099-12-31" aria-label="' + e((f === 's' ? 'Start' : 'Due') + ' date, ' + label + ' on ' + r.code) + '"' + (loaded ? '' : ' disabled') + '>';
+  const dateInput = (r, k, f, label) => DATEPICK.button('data-dt="' + f + '" data-dk="' + k + '" data-id="' + e(r.id) + '"', dtOf(r, k)[f], fmtDay(dtOf(r, k)[f]), (f === 's' ? 'Start' : 'Due') + ' date, ' + label + ' on ' + r.code, !loaded);
+  /* the field opens the picker on both dates of that task; only the date that was changed is written */
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button.dp[data-dt]'); if (!b || !loaded || !canEdit) return;
+    ev.stopPropagation(); ev.preventDefault();
+    const id = b.dataset.id, k = b.dataset.dk;
+    const own = rows().find(r => r.id === id); if (!own) return;
+    const cur = dtOf(own, k), q = v => '[data-' + v + '="' + CSS.escape(b.dataset[v]) + '"]';
+    DATEPICK.open(b, { range: true, s: cur.s, d: cur.d, active: b.dataset.dt, name: b.getAttribute('aria-label').split(':')[0].replace(/^(Start|Due) date/, 'Dates'),
+      find: 'button.dp' + q('dt') + q('dk') + q('id'),
+      onSave: (s, d) => {
+        const now = ownOf(id); let next = now;
+        if (s !== cur.s) next = withDate(next, k, 's', s);
+        if (d !== cur.d) next = withDate(next, k, 'd', d);
+        if (next !== now) { save(id, next); redraw(); }
+      } });
+  }, true);
   const dateText = (r, k) => { const v = dtOf(r, k); return (v.s ? ', starts ' + fmtDay(v.s) : '') + (v.d ? ', due ' + fmtDay(v.d) : '') + (late(r, k) ? ' ' + lateMark : ''); };
-  /* rebuilding the table would break a date that is being typed, so it waits until the field is left (and any click that left it has landed) */
-  let pressed = false;
-  document.addEventListener('pointerdown', () => { pressed = true; }, true);
-  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { pressed = false; }, true));
-  const typingDate = (root, again) => {
-    const f = document.activeElement;
-    if (!f || f.type !== 'date' || !root.contains(f)) return false;
-    const n = root.querySelector('.reg-s'); if (n) n.textContent = status();
-    if (!f.dataset.wait) {
-      f.dataset.wait = '1';
-      f.addEventListener('blur', () => {
-        const run = () => setTimeout(() => { if (ON && root.isConnected) again(); }, 0);
-        if (pressed) document.addEventListener('pointerup', run, { once: true }); else run();
-      }, { once: true });
-    }
-    return true;
-  };
   const withPlatform = (own, r, v) => {
     const next = Object.assign({}, own);
     if (v === r.platBase) delete next.platform; else next.platform = v;
@@ -1001,7 +1000,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       columns: () => colApi('tasks', cols(), () => fill())
     });
     const fill = () => {
-      if (typingDate(root, fill)) return;
       hidePv();
       const all = rows(), tasks = tasksOf(all), names = everyone(all);
       /* remember the row and control in focus, and anything half typed in an opened Details */
@@ -1166,23 +1164,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     root.addEventListener('change', ev => {
       const c = ev.target, k = c.dataset.role || c.dataset.st || c.dataset.pl || c.dataset.dk; if (!k || !c.dataset.id || !loaded || !canEdit) return;
       const r = all().find(y => y.id === c.dataset.id);
-      if (c.dataset.dt) {
-        /* emptied, or half typed: typing 0 over a saved date does this too, so nothing is removed until the field is left */
-        if (isDay(c.value)) { save(r.id, withDate(ownOf(r.id), k, c.dataset.dt, c.value)); setTimeout(() => { if (ON && root.isConnected) refill(); }, 0); }
-        return;
-      }
-      else if (c.dataset.pl) save(r.id, withPlatform(ownOf(r.id), r, c.value)); else if (c.dataset.role) setRole(r, k, c.value); else save(r.id, withStatus(ownOf(r.id), k, c.value));
+      if (c.dataset.pl) save(r.id, withPlatform(ownOf(r.id), r, c.value)); else if (c.dataset.role) setRole(r, k, c.value); else save(r.id, withStatus(ownOf(r.id), k, c.value));
       refill();
-    });
-    root.addEventListener('focusout', ev => {
-      const c = ev.target; if (!c.dataset.dt) return;
-      const run = () => setTimeout(() => {
-        /* still focused means the focus only moved between day, month and year */
-        if (document.activeElement === c || c.value || c.validity.badInput || !loaded || !canEdit) return;
-        const r = all().find(y => y.id === c.dataset.id); if (!r || !dtOf(r, c.dataset.dk)[c.dataset.dt]) return;
-        save(r.id, withDate(ownOf(r.id), c.dataset.dk, c.dataset.dt, '')); if (ON && root.isConnected) refill();
-      }, 0);
-      if (pressed) document.addEventListener('pointerup', run, { once: true }); else run();
     });
     root.addEventListener('click', ev => {
       const add = ev.target.closest('[data-add]'), back = ev.target.closest('[data-reset]');
@@ -1217,7 +1200,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       '<select data-b="plat" aria-label="Platform to set" hidden><option value="keep">Choose platform</option>' + PLATFORMS.map(([v, t]) => opt(v, t, 'keep')).join('') + '</select>' +
       '<input type="text" data-b="name" list="reg-people" placeholder="Owner" aria-label="Owner to set" maxlength="60"><datalist id="reg-people"></datalist>' +
       '<select data-b="st" aria-label="Status to set" hidden><option value="keep">Status: no change</option>' + STATUS.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select>' +
-      '<label class="dt">Start <input type="date" data-b="s" min="2000-01-01" max="2099-12-31" aria-label="Start date to set"></label><label class="dt">Due <input type="date" data-b="d" min="2000-01-01" max="2099-12-31" aria-label="Due date to set"></label>' +
+      '<button type="button" class="dp empty" data-b="dates" data-from="" data-to="" aria-haspopup="dialog">Start and due dates</button>' +
       '<button type="button" data-bulk="set">Apply</button><button type="button" data-bulk="reset">Default owner</button><button type="button" data-bulk="nodates">Clear dates</button><button type="button" data-none>Clear selection</button></div><div class="reg-shade" data-close></div><aside class="reg-d" role="dialog" aria-modal="true" tabindex="-1" hidden></aside></div>';
     const root = $('panel').querySelector('.reg'), tb = root.querySelector('tbody');
     const table = root.querySelector('table'), thead = table.querySelector('thead'), side = root.querySelector('.reg-d');
@@ -1250,7 +1233,6 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const disarm = () => bar.querySelectorAll('[data-bulk]').forEach(x => { x.textContent = labels[x.dataset.bulk] || (labels[x.dataset.bulk] = x.textContent); delete x.dataset.sure; });
     disarm();
     const fill = () => {
-      if (typingDate(root, fill)) return;
       hidePv(); all = rows();
       /* keep focus, typed names and picked roles where they are while the rows are rebuilt */
       const ctl = 'a[href],button,input,select';
@@ -1289,13 +1271,24 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     };
     let due = 0; /* many writes in a row redraw once */
     redraw = () => { if (!due) due = setTimeout(() => { due = 0; if (ON && root.isConnected) fill(); }, 50); };
+    const setBulk = (from, due) => {
+      const b = bar.querySelector('[data-b="dates"]'); b.dataset.from = from; b.dataset.to = due;
+      b.classList.toggle('empty', !from && !due);
+      b.textContent = from && due ? fmtDay(from) + ' – ' + fmtDay(due) : from ? 'Start ' + fmtDay(from) : due ? 'Due ' + fmtDay(due) : 'Start and due dates';
+    };
     bar.addEventListener('click', ev => {
+      const pickDates = ev.target.closest('[data-b="dates"]');
+      if (pickDates) {
+        /* nothing is written yet: the dates go on with Apply */
+        DATEPICK.open(pickDates, { range: true, s: pickDates.dataset.from, d: pickDates.dataset.to, name: 'Dates to set', find: '.reg-b [data-b="dates"]', onSave: (from, due) => { setBulk(from, due); disarm(); } });
+        return;
+      }
       if (ev.target.closest('[data-none]')) { picked.clear(); lastPick = ''; disarm(); fill(); const h = thead.querySelector('[data-selall]'); if (h) h.focus(); return; }
       const x = ev.target.closest('[data-bulk]'); if (!x || !loaded || !canEdit) return;
       const state = bar.querySelector('[data-b="st"]').value;
       const what = x.dataset.bulk, role = bar.querySelector('[data-b="role"]').value, name = bar.querySelector('[data-b="name"]').value.trim();
       const plat = bar.querySelector('[data-b="plat"]').value;
-      const from = bar.querySelector('[data-b="s"]').value, due = bar.querySelector('[data-b="d"]').value;
+      const dates_ = bar.querySelector('[data-b="dates"]'), from = dates_.dataset.from, due = dates_.dataset.to;
       if (what === 'set' && role !== 'platform' && !name && !isDay(from) && !isDay(due) && (state === 'keep' || role === 'signoff')) { bar.querySelector('[data-b="name"]').focus(); return; }
       if (what === 'nodates' && role === 'platform') return;
       if (what === 'set' && role === 'platform' && plat === 'keep') { bar.querySelector('[data-b="plat"]').focus(); return; }
@@ -1321,10 +1314,10 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
         }
         if (JSON.stringify(next) !== JSON.stringify(own)) save(id, next);
       });
-      if (what === 'set') { bar.querySelectorAll('input[type=date]').forEach(i => { i.value = ''; }); bar.querySelector('[data-b="name"]').value = ''; bar.querySelector('[data-b="st"]').value = 'keep'; }
+      if (what === 'set') { setBulk('', ''); bar.querySelector('[data-b="name"]').value = ''; bar.querySelector('[data-b="st"]').value = 'keep'; }
       fill();
     });
-    bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="st"]').hidden = pl || bar.querySelector('[data-b="role"]').value === 'signoff'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; bar.querySelectorAll('.dt, [data-bulk="nodates"]').forEach(x => { x.hidden = pl; }); disarm(); });
+    bar.addEventListener('input', () => { const pl = bar.querySelector('[data-b="role"]').value === 'platform'; bar.querySelector('[data-b="st"]').hidden = pl || bar.querySelector('[data-b="role"]').value === 'signoff'; bar.querySelector('[data-b="plat"]').hidden = !pl; bar.querySelector('[data-b="name"]').hidden = pl; bar.querySelectorAll('[data-b="dates"], [data-bulk="nodates"]').forEach(x => { x.hidden = pl; }); disarm(); });
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
     root.addEventListener('mouseover', over); root.addEventListener('focusin', over);
@@ -1477,7 +1470,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const openAddress = () => { if (mine()) { const start = () => setTimeout(show, 0); document.readyState === 'complete' ? start() : addEventListener('load', start); } };
   /* what live/questions.js borrows: the table controls, people and saving */
   window.REGUI = {
-    GROUP, e, uniq, person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
+    GROUP, e, uniq, person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
     dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
     docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
     canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { const from = ON ? entry() : null; shown.clear(); taskOpen.clear(); if (ON && VIEW === view) { draw(); return; } const n = hist.length; open(view); if (from && hist.length > n) hist[n] = from; },
