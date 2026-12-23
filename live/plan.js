@@ -135,7 +135,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
 .reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
-.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg ul.mpp{list-style:none;margin:0 0 12px;padding:0}.reg .mpp li{margin:0 0 7px;overflow-wrap:anywhere}.reg td .mpp{margin:0}.reg td .mpp li:last-child{margin:0}.reg .mpp .mut{color:var(--mut)}.reg div+ul.mpp,.reg p+ul.mpp{columns:2 420px;column-gap:32px}.reg .mpp li{break-inside:avoid}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
+.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg ul.mpp{list-style:none;margin:0 0 12px;padding:0}.reg .mpp li{margin:0 0 10px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}.reg .mpp li>div+div{margin-top:3px}.reg .mpl{display:grid;grid-template-columns:52px 1fr;gap:0 8px}.reg .lb{color:var(--mut);font-size:11px;font-weight:700}.reg .mpp-t{margin-top:7px}.reg .mpp-t .lb{display:block}.reg td .mpp li:first-child{padding-top:0;border-top:0}.reg td .mpp{margin:0}.reg td .mpp li:last-child{margin:0}.reg .mpp .mut{color:var(--mut)}.reg div+ul.mpp,.reg p+ul.mpp{columns:2 420px;column-gap:32px}.reg .mpp li{break-inside:avoid}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
 .reg .reg-w table.sp thead th{position:static}a.evl{color:var(--acc);overflow-wrap:anywhere;font-weight:600}.reg button.evl{max-width:100%}.reg button.evl code{white-space:normal;overflow-wrap:anywhere}.reg .teams button[aria-pressed="true"] .lg svg{fill:currentColor!important}.reg ul.how,.reg ol.how{margin:6px 0;padding-left:20px;max-width:760px}.reg ol.how li{margin:0 0 4px}
 @media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
@@ -382,10 +382,17 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     /* an event Mixpanel does not have yet needs every property added, whatever other events already send */
     const next = mpNext(n), [k, t] = fresh && (next[0] === 'done' || next[0] === 'none') && n[0] !== '$' ? ['build', ''] : next, today = mpState(n);
     const todo = k === 'build' ? 'Add' : k === 'none' ? 'Already there' : k === 'done' ? t : STEP[k] + ': ' + t;
-    return '<li><code>' + e(n) + '</code> <span class="mut">' + e(d.t) + (profile ? ', on the user profile' : '') + '</span> <b>' + qlink(todo) + '</b>' +
-      (k !== 'done' && k !== 'none' && !/^Not found/.test(today) ? ' <span class="mut">Today in Mixpanel: ' + e(today) + '</span>' : '') +
-      '<br><span class="mut">' + e([d.d, d.v].filter(Boolean).map(x => String(x).replace(/\.$/, '')).join('. ')) + '</span></li>';
+    const values = String(d.v || '').split('; ').filter(Boolean).map(x => x === 'as the event parameter' ? 'Same as the event parameter' : x.split(' | ').join(', '));
+    return '<li><div><code>' + e(n) + '</code> <span class="mut">' + e(d.t) + (profile ? ', on the user profile' : '') + '</span></div>' +
+      mpLine('Holds', e(stop(d.d))) +
+      (values.length ? mpLine('Values', values.map(x => e(stop(x))).join('<br>')) : '') +
+      (k !== 'done' && k !== 'none' && !/^Not found/.test(today) ? mpLine('Today', qlink(stop(today))) : '') +
+      mpLine('To do', '<b>' + qlink(stop(todo)) + '</b>') + '</li>';
   }
+  /* every piece of a cell gets its own labelled line and ends like a sentence, so it is clear where one stops */
+  const stop = t => { const x = String(t || '').trim(); return !x || /[.?!]$/.test(x) ? x : x + '.'; };
+  const mpLine = (label, html) => '<div class="mpl"><span class="lb">' + label + '</span><span>' + html + '</span></div>';
+  const mpPart = (label, html) => '<div class="mpp-t"><span class="lb">' + label + '</span>' + html + '</div>';
   const propList = items => '<ul class="mpp">' + items.join('') + '</ul>';
   function mpHas(events) {
     const M = SPEC.mp, code = t => String(t).split(', ').map(n => '<code>' + e(n) + '</code>').join(' ');
@@ -398,9 +405,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         ...x.own.flatMap(n => [n, mpState(n), mpNext(n)[1], SPEC.params[n].v, SPEC.params[n].d]), ...x.prof.flatMap(p => [p[0], p[2], p[3]])]))
       .map(x => {
         const props = [...x.own.map(n => mpProp(n, SPEC.params[n], false, !x.m)), ...x.prof.map(p => mpProp(p[0], { t: p[1], v: p[2], d: p[3] }, true, !x.m))], note = SPEC.notes[idOf(x.v)];
-        return [[x.v.e, evl(x.v) + (x.v.when ? '<br><span class="mut">When: ' + e(x.v.when) + '</span>' : '') + (note ? '<br><span class="mut">Note: ' + e(note) + '</span>' : '')],
-          [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + ' <span class="mut">' + e(x.m[1]) + '</span><br>' + e(x.m[2]) : '<span class="mut">Not found</span>'],
-          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text) + (x.open.length ? '<br>Still open: ' + x.open.map(n => '<code>' + e(n) + '</code>').join(' ') : '')], [x.who, e(x.who)],
+        return [[x.v.e, evl(x.v) + (x.v.when ? mpPart('When', e(stop(x.v.when))) : '') + (note ? mpPart('Note', e(stop(note))) : '')],
+          [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + mpPart('Project', e(x.m[1])) + (x.m[2] ? mpPart('What we saw', e(stop(x.m[2]))) : '') : '<span class="mut">Not found</span>'],
+          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b>' + (x.text ? '<div class="mpp-t">' + qlink(stop(x.text)) + '</div>' : '') + (x.open.length ? mpPart('Still open', x.open.map(n => '<code>' + e(n) + '</code>').join('<br>')) : '')], [x.who, e(x.who)],
           [props.length, props.length ? propList(props) : '<span class="mut">None of its own</span>']];
       });
     /* the page is one table: what a developer needs beside it sits under Instructions */
