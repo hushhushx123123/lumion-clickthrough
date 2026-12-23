@@ -233,7 +233,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 .reg aside.reg-d{max-height:none;border-radius:0;border:0;position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(520px,100vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:var(--card);border-left:1px solid var(--line);box-sizing:border-box;box-shadow:-12px 0 32px rgba(0,0,0,.18);padding:0 20px 24px;font-size:13px;line-height:1.45}.reg aside.reg-d[hidden]{display:none}
 .reg-d .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--card);margin:0 -20px 12px;padding:14px 20px 12px;border-bottom:1px solid var(--line)}.reg-d .top h3{margin:2px 0 0;font-size:16px}
 .reg-d .top button{font:inherit;font-size:20px;line-height:1;width:30px;height:30px;flex:none;color:var(--mut);background:none;border:0;border-radius:6px;cursor:pointer}.reg-d .top button:hover{background:rgba(127,127,127,.18);color:var(--ink)}
-.reg-d h4{margin:14px 0 6px;font-size:12px;color:var(--mut)}.reg-d .dg{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin-top:14px}.reg-d p{margin:6px 0}
+.reg-d h4{margin:14px 0 6px;font-size:12px;color:var(--mut)}.reg .dg h4>button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.reg .dg h4>button::after{content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:2px}.reg .dg h4>button[aria-expanded="false"]::after{transform:rotate(-45deg)}.reg .dg h4>button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.reg .dg .sec-all{font:inherit;font-size:12px;color:var(--acc);background:none;border:0;padding:0;margin:6px 0 0;cursor:pointer;justify-self:start;grid-column:1/-1;text-align:left}.reg-d .dg{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin-top:14px}.reg-d p{margin:6px 0}
 .reg-d .roles .part{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .reg-d .roles .part>.pick{display:flex;align-items:center;min-width:0}.reg-d .roles .part>.pick select{flex:1;min-width:0}
 .reg-d .roles .part>label.dt:first-of-type{grid-column:2}.reg-d .roles .part>label.dt input{flex:1}.reg-d .roles .part>.late{justify-self:start;grid-column:2}.reg-d .roles .part>span:empty{display:none}
@@ -348,15 +348,34 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     (!F.open || r.questions.length) && (!F.gap || !r.roles.signoff || PARTS.some(([k]) => r.st[k] !== 'na' && used(r, k) && !r.roles[k])) &&
     (!F.q || [r.code, r.name, r.id, r.team, r.purpose, r.stage, r.events.join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
+  /* the sections of a screen's details open and close, remembered in this browser */
+  const SECTIONS = ['What it should do', 'Data captured, and where it goes', 'Open questions', 'Flow and roles'], SECKEY = 'lumion.detail.closed';
+  let secShut = [];
+  try { const v = JSON.parse(localStorage.getItem(SECKEY)); if (Array.isArray(v)) secShut = v; } catch (x) {}
+  document.addEventListener('click', ev => {
+    const h = ev.target.closest('.dg [data-sec]'), all = ev.target.closest('.dg .sec-all'); if (!h && !all) return;
+    const box = ev.target.closest('.dg');
+    if (h) { const n = h.dataset.sec, i = secShut.indexOf(n); if (i < 0) secShut.push(n); else secShut.splice(i, 1); }
+    else secShut = SECTIONS.every(n => secShut.includes(n)) ? [] : [...SECTIONS];
+    try { localStorage.setItem(SECKEY, JSON.stringify(secShut)); } catch (x) {}
+    box.querySelectorAll('[data-sec]').forEach(b => { const shut = secShut.includes(b.dataset.sec); b.setAttribute('aria-expanded', String(!shut)); b.closest('.sec').querySelector('.sb').hidden = shut; });
+    box.querySelector('.sec-all').textContent = SECTIONS.every(n => secShut.includes(n)) ? 'Open all sections' : 'Close all sections';
+  });
+  const evText = v => window.PLAN ? window.PLAN.linked(v) : e(v);
+
   function detail(r) {
     const ul = (a, f) => a.length ? '<ul>' + a.map(x => '<li>' + f(x) + '</li>').join('') + '</ul>' : '<p>None noted.</p>';
-    const block = (h, b) => '<div><h4>' + h + '</h4>' + b + '</div>';
-    return '<div class="dg">' +
-      block('What it should do', ul(r.rules, e)) +
-      block('Data captured, and where it goes', ul(r.data, d => e(d[0]) + (d[1] ? ' <small>' + e(d[1]) + '</small>' : ''))) +
-      block('Open questions', window.QA ? window.QA.screenBlock(r) : ul(r.questions, e)) +
-      block('Flow and roles', '<p><b>Lives in:</b> ' + e(r.where) + '</p><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Reached from:</b> ' + (r.from.map(x => link(x)).join(' ') || 'no click area leads here') +
-        '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>') + '</div>';
+    const block = (h, b) => { const shut = secShut.includes(h); return '<div class="sec"><h4><button type="button" data-sec="' + e(h) + '" aria-expanded="' + !shut + '">' + h + '</button></h4><div class="sb"' + (shut ? ' hidden' : '') + '>' + b + '</div></div>'; };
+    const html = '<button type="button" class="sec-all">' + (SECTIONS.every(h => secShut.includes(h)) ? 'Open all sections' : 'Close all sections') + '</button>' +
+      block(SECTIONS[0], ul(r.rules, e)) +
+      block(SECTIONS[1], (r.events.length ? '<p><b>Events:</b> ' + r.events.map(evText).join(', ') + '</p>' : '') + (r.data.length || !r.events.length ? ul(r.data, d => e(d[0]) + (d[1] ? ' <small>' + e(d[1]) + '</small>' : '')) : '')) +
+      block(SECTIONS[2], window.QA ? window.QA.screenBlock(r) : ul(r.questions, e)) +
+      block(SECTIONS[3], '<p><b>Lives in:</b> ' + e(r.where) + '</p><p><b>Purpose:</b> ' + e(r.purposeText) + '</p><p><b>Reached from:</b> ' + (r.from.map(x => link(x)).join(' ') || 'no click area leads here') +
+        '</p><p><b>Events sent to:</b> ' + e(r.to.join('; ') || 'not decided') + '</p><p><b>Slice:</b> ' + e(r.slice + '. ' + r.sliceName) + '</p><p><b>Consulted:</b> ' + people(r.C) + '</p>');
+    /* events and screen codes named in the text are links */
+    const box = document.createElement('div'); box.className = 'dg'; box.innerHTML = html;
+    if (window.PLAN) { const codes = /T\d+-\d+/, all = rows(); codes.html = c => { const x = all.find(y => y.code === c); return x && c !== r.code ? link(x) : ''; }; window.PLAN.linkify(box, codes); }
+    return box.outerHTML;
   }
   const opt = (v, t, cur) => '<option value="' + e(v) + '"' + (v === cur ? ' selected' : '') + '>' + e(t) + '</option>';
   const everyone = all => uniq([...TEAM, ...lists().people, ...all.flatMap(r => ROLES.map(([k]) => r.roles[k]))]).filter(Boolean);
@@ -604,7 +623,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (!sort && r.journey !== j) { j = r.journey; h += '<tr class="j"><th colspan="9">' + (canEdit ? '<label><input type="checkbox" data-selj="' + e(j) + '"' + (list.filter(y => y.journey === j).every(y => picked.has(y.id)) ? ' checked' : '') + '> ' + e(j) + '</label>' : '<span>' + e(j) + '</span>') + '</th></tr>'; }
       const when = screenDates(r);
       const goes = r.goes.length ? r.goes.map(x => link(x)).join(' ') : r.next ? link(r.next) + ' <small>next step, no click area</small>' : '<small>end of journey</small>';
-      const ev = r.events.length ? r.events.map(v => '<div>' + e(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">from screen notes</span>' : '') : '<small>none named</small>';
+      const ev = r.events.length ? r.events.map(v => '<div>' + evText(v) + '</div>').join('') + (r.evFrom === 'proposed' ? '<span class="pr">proposed</span>' : r.evFrom === 'notes' ? '<span class="pr">from screen notes</span>' : '') : '<small>none named</small>';
       const open = [...shown].some(x => x.split('|')[0] === r.code), tk = openTasks.has(r.code);
       h += '<tr class="m' + (picked.has(r.id) ? ' sel' : '') + (tk ? ' x' : '') + (open ? ' cur' : '') + '">' + (canEdit ? '<td data-c="sel"><input type="checkbox" data-sel="' + e(r.id) + '" data-code="' + e(r.code) + '" aria-label="Select ' + e(r.code + ' ' + r.name) + '"' + (picked.has(r.id) ? ' checked' : '') + '></td>' : '') + '<td data-c="screen"><div class="tree"><button type="button" class="tw" data-tk="' + e(r.code) + '" aria-expanded="' + tk + '" aria-label="' + (tk ? 'Hide' : 'Show') + ' tasks on ' + e(r.code) + '" title="' + (tk ? 'Hide tasks' : 'Show tasks') + '">' + CHEV + '</button><div>' + link(r, true) + infoBtn('data-d="' + e(r.code) + '"', r, shown.has(r.code)) + '<small>' + e(r.source) + (sort ? ' · ' + e(r.journey) : '') + '</small></div></div></td>' +
         '<td data-c="platform" data-l="Platform">' + (canEdit ? '<span class="pick">' + favicon(r.platform) + wrapping(platLabel(r.platform) || (PLATFORMS.find(x => !x[0]) || [, 'To decide'])[1], '<select class="plat" data-pl="1" data-id="' + e(r.id) + '" aria-label="Platform for ' + e(r.code) + '"' + (loaded ? '' : ' disabled') + '>' + PLATFORMS.map(([v, t]) => opt(v, t, r.platform)).join('') + '</select>') + '</span>' : (r.platform ? favicon(r.platform) + e(platLabel(r.platform)) : '<span class="todo">to decide</span>')) + '</td>' +
@@ -870,7 +889,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
 
   /* Hides the chosen columns and sets the widths. Cells carry data-c; defaults are percentages. Dragging a column edge, or the arrow keys on it, resizes. */
   function columns(table, key, defaults) {
-    const view = viewOf(key), head = [...table.querySelectorAll('thead th')];
+    const view = viewOf(key), head = [...table.querySelectorAll(':scope>thead th')];
     table.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('off', view.off.includes(x.dataset.c)));
     const ths = head.filter(th => !view.off.includes(th.dataset.c)), ids = ths.map(th => th.dataset.c);
     table.querySelectorAll('[colspan]').forEach(x => { x.colSpan = ths.length; });
@@ -1074,7 +1093,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       if (tr && !ev.target.closest('a,button,input,select') && !String(getSelection())) tr.querySelector('.info').click();
       if (so) { sortBy(so.closest('table.sum') ? 'sum' : 'tasks', so.dataset.sort); fill(); const b = root.querySelector('[data-sort="' + so.dataset.sort + '"]'); if (b) b.focus(); }
       if (more) { const k = more.dataset.more, was = taskOpen.has(k), tr0 = more.closest('tr[data-key]'); if (tr0) from = 'tr[data-key="' + CSS.escape(tr0.dataset.key) + '"] [data-more="' + CSS.escape(k) + '"]'; taskOpen.clear(); if (!was) taskOpen.add(k); fill(); (was ? box.querySelector(from) || root.querySelector('[data-key="pill:who"]') : side.querySelector('[data-close]')).focus({ preventScroll: true }); }
-      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
+      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(entry()); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
     });
     const over = ev => { const a = ev.target.closest('a[data-pv]'); if (a) showPv(a); };
     const out = ev => { const a = ev.target.closest('a[data-pv]'); if (a && !a.contains(ev.relatedTarget)) hidePv(); };
@@ -1344,15 +1363,19 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       /* the rest of a screen's row opens its details too */
       const row = ev.target.closest('tbody tr.m');
       if (row && !ev.target.closest('a,button,input,select,label,td[data-c="sel"]') && !String(getSelection())) row.querySelector('[data-d]').click();
-      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
+      if (a) { ev.preventDefault(); const at = find(a.dataset.go); if (at) { hist.push(entry()); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + a.dataset.go); } catch (x) {} } }
     });
     fill();
   }
 
   connect().catch(err => { note = 'Saved owner changes could not be loaded.'; console.error(err); });
+  /* the Event tracking tab, filters and open specs, so Back finds them as they were */
+  const kept = () => VIEW === 'events' && window.PLAN ? window.PLAN.snapshot() : undefined;
+  /* where Back returns to: scroll, view, its filters, the open details and task panel, and how far that panel was scrolled */
+  const entry = () => { const d = document.querySelector('#panel .reg-d:not([hidden])'); return ['reg', window.scrollY, VIEW, kept(), [...shown], [...taskOpen], d ? d.scrollTop : 0]; };
   const show = () => { ON = true; draw(); try { history.replaceState(null, '', VIEW === 'tasks' ? tasksHash() : VIEW === 'questions' ? window.QA.hash() : '#' + VIEW); } catch (x) {} };
   const _draw = draw; draw = function () { hidePv(); if (ON) { if (VIEW === 'tasks') drawTasks(); else if (VIEW === 'questions') window.QA.draw(); else if (VIEW === 'raci' || VIEW === 'events') window.PLAN.draw(VIEW); else drawReg(); } else { _draw(); linkFromTags(); } };
-  /* the Tags page points to the table of all screens, whole or filtered by one purpose or source */
+  /* the Tags page: sortable tables, and links into All screens filtered by one purpose or source */
   let tagsAt = 0;
   function fromTags(change) {
     Object.assign(F, noFilter(), change); keepF(); shown.clear();
@@ -1360,9 +1383,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   }
   function linkFromTags() {
     const h = document.querySelector('#panel .tgpage h2');
-    if (!h || document.getElementById('toreg')) return;
-    h.insertAdjacentHTML('afterend', '<p><button type="button" id="toreg" class="mp">Open All screens</button> Every screen of ' + e(GROUP) + ' with its stage, purpose, links, events and owners.</p>');
-    document.getElementById('toreg').onclick = () => fromTags({});
+    if (!h || h.dataset.linked) return;
+    h.dataset.linked = '1';
     /* Tags: click a heading to sort that table; a third click brings back the original order */
     document.querySelectorAll('#panel .tgpage table:not(.mx)').forEach(table => {
       const body = table.tBodies[0], first = [...body.rows];
@@ -1396,12 +1418,12 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const mineBtn = document.createElement('button'); mineBtn.id = 'taskbtn'; mineBtn.type = 'button'; mineBtn.textContent = 'Tasks';
   btn.after(mineBtn);
   const open = view => {
-    if (ON) { if (VIEW !== view) { hist.push(['reg', window.scrollY, VIEW]); VIEW = view; show(); scrollTo(0, 0); } return; }
+    if (ON) { if (VIEW !== view) { hist.push(entry()); VIEW = view; show(); scrollTo(0, 0); } return; }
     VIEW = view;
     const t = $('title').textContent;
     if (t === 'Tagging system') hist.push(['tags']);
     else if (t.startsWith('Journey map') && window.mapView) hist.push(['map', mapView()]);
-    else hist.push([f, s]);
+    else hist.push([f, s, window.scrollY]);
     show();
   };
   btn.onclick = () => open('screens');
@@ -1421,7 +1443,17 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const _back = $('back').onclick;
   $('back').onclick = function () {
     const p = hist[hist.length - 1];
-    if (p && p[0] === 'reg') { hist.pop(); VIEW = p[2] || 'screens'; show(); scrollTo(0, p[1]); return; }
+    if (p && p[0] === 'reg') {
+      hist.pop(); VIEW = p[2] || 'screens'; if (p[3] && window.PLAN) window.PLAN.restore(p[3]);
+      const reopen = p[4] && p[5] && p[4].length + p[5].length;
+      if (reopen) { shown.clear(); taskOpen.clear(); p[4].forEach(x => shown.add(x)); p[5].forEach(x => taskOpen.add(x)); }
+      show(); scrollTo(0, p[1]);
+      const d = reopen && document.querySelector('#panel .reg-d:not([hidden])');
+      if (d) { d.scrollTop = p[6]; const c = d.querySelector('[data-close]'); if (c) c.focus({ preventScroll: true }); }
+      return;
+    }
+    /* a screen left through a link in its notes comes back where the reader was */
+    if (p && typeof p[0] === 'number' && p[2]) { const r = _back.apply(this, arguments); scrollTo(0, p[2]); return r; }
     if (p && p[0] === 'tags') { hist.pop(); $('tagbtn').click(); hist.pop(); scrollTo(0, p[1] || 0); return; }
     return _back.apply(this, arguments);
   };
@@ -1445,9 +1477,11 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     GROUP, e, uniq, person, bubble, everyone, opt, fmtDay, today, rows, link, wrapping, columns, colApi, sortHead, sortOf, sortBy, byDate, filterHead, filterBar, freeze, keep, viewOf, typingDate, trapTab, showPv, hidePv, DUE, write, status, own: ownOf,
     dueIs: (d, v, open) => { const m = period(v); return m ? within(d, m) : v === 'none' ? !d : !d ? false : v === 'over' ? open && d < today() : v === 'week' ? d >= weekDay(0) && d <= weekDay(6) : v === 'next' ? d >= weekDay(7) && d <= weekDay(13) : d > weekDay(13); },
     docs: prefix => { const out = {}; uniq([...Object.keys(stored), ...Object.keys(pend)]).forEach(p => { if (p.startsWith(prefix)) { const v = docOf(p); if (Object.keys(v).length) out[p.slice(prefix.length)] = v; } }); return out; },
-    canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { shown.clear(); taskOpen.clear(); if (ON && VIEW === view) draw(); else open(view); },
+    canEdit: () => canEdit, loaded: () => loaded, on: view => ON && VIEW === view, setRedraw: fn => { redraw = fn; }, open: view => { const from = ON ? entry() : null; shown.clear(); taskOpen.clear(); if (ON && VIEW === view) { draw(); return; } const n = hist.length; open(view); if (from && hist.length > n) hist[n] = from; },
     ico: k => ico(k),
-    goTo: code => { const at = find(code); if (at) { hist.push(['reg', window.scrollY, VIEW]); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + code); } catch (x) {} } },
+    /* a step inside a view that Back returns from */
+    mark: state => { hist.push(['reg', window.scrollY, VIEW, state]); document.getElementById('back').hidden = false; },
+    goTo: code => { const at = find(code); if (at) { hist.push(entry()); ON = false; go(at[0], at[1], false); try { history.replaceState(null, '', '#' + code); } catch (x) {} } },
     page: title => { const $ = id => document.getElementById(id); $('panel').hidden = false; $('screen').hidden = true; $('side').hidden = true; if (window.hidePrev) hidePrev(); document.querySelector('main').classList.add('wide', 'mapmode'); ['prev', 'next', 'all'].forEach(i => $(i).hidden = true); if ($('copy')) $('copy').hidden = true; if ($('onmap')) $('onmap').hidden = true; $('title').textContent = title; $('back').hidden = !hist.length; },
     ready: openAddress
   };

@@ -65,10 +65,12 @@
       if (to) to.textContent = to.textContent.replace(/^Product telemetry( \(to be set up\))?/, 'Mixpanel').replace(/product telemetry/, 'Mixpanel');
       left++;
     });
-    const html = mine.map(v => '<div class="field">Event: ' + e(v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
+    const html = mine.map(v => '<div class="field">Event: ' + window.PLAN.evLink(v.key, v.e) + (v.send && v.send !== 'to define' ? ' (' + e(v.send) + ')' : '') + (v.proposed ? ' · name to confirm' : '') +
       '<span>' + e(v.to || 'destination to define') + '</span></div>').join('');
     let end = head; while (end.nextElementSibling && end.nextElementSibling.tagName !== 'H4') end = end.nextElementSibling;
     end.insertAdjacentHTML('afterend', html || (left ? '' : '<div class="field">No event is tracked on this screen.</div>'));
+    /* an event named in a hand-written row is a link too */
+    for (let n = head.nextElementSibling; n && n.tagName !== 'H4'; n = n.nextElementSibling) window.PLAN.linkify(n);
   }
 
   function decorate() {
