@@ -114,7 +114,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   /* a screen shown in several journeys has several codes: asking for one of them means the screen */
   let scrWant = new Set();
   const match = q => (!F.first || q.first) && (!F.ap.length || !!q.apply && F.ap.includes(q.apply.st)) && has(F.st, open(q) ? 'open' : 'answered') && has(F.type, q.type) && has(F.area, q.area) && has(F.who, q.owner || 'none') && (!F.scr.length || q.codes.some(c => scrWant.has(c))) && dueOk(q) &&
-    (!F.q || ['Q' + q.n, q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text, q.apply && q.apply.note].join(' ').toLowerCase().includes(F.q.toLowerCase()));
+    (!F.q || ['Q' + q.n, q.text, q.why, q.info, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text, q.apply && q.apply.note].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   const COLS = [['type', 'Type'], ['area', 'Slice'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer']];
   const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14 };
@@ -174,6 +174,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     const q = list.find(x => x.id === sel); if (!q) return '';
     const facts = '<p><b>' + e(q.type) + '</b> · ' + e(areaName(q.area)) + (q.first ? ' · Decide first, number ' + q.first : '') + '</p>' +
       (q.why ? '<p><b>Why it blocks:</b> ' + e(q.why) + '</p>' : '') +
+      (q.info ? '<p><b>What we know:</b> ' + e(q.info) + '</p>' : '') +
       '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>' +
       (q.with ? '<p><b>Decides with:</b> ' + e(q.with) + '</p>' : '');
     const source = '<p class="mut">From ' + e(q.src) + '.</p>';

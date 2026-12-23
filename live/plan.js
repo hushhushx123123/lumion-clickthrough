@@ -63,7 +63,7 @@
 
   /* ---- the text around the table ----
      Checked 22 Dec 2026: GA4 (last 30 days, through Windsor.ai), HubSpot, Slack and the telemetry sheets and drafts in Drive.
-     Mixpanel itself was not readable, so names that come from a sheet or draft still need that team's yes. */
+     Mixpanel EU was read on 23 Dec 2026 (SPEC.mp in spec-data.js). */
   const RULES = [
     ['One user ID', 'Proposed: after sign-in every event carries the Lumion identity ID as the Mixpanel user ID, the same ID as in HubSpot. No email or name in event properties. Desktop keeps the anonymous install ID until privacy has answered.'],
     ['On every event', 'platform (web, desktop, cloud), app version, plan or trial state, source tag, and a flag for test and internal use.'],
@@ -311,7 +311,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   /* columns: [id, heading, default width, header filter] */
   const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
   const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
-  const MPC = [['screen', 'Property', 17], ['level', 'Stored on', 11, 'level'], ['type', 'Type', 9, 'ptype'], ['values', 'Allowed values or format', 28], ['meaning', 'Meaning', 20], ['by', 'Sent by', 15, 'by']];
+  const MPC = [['screen', 'Property', 17], ['level', 'Stored on', 11, 'level'], ['type', 'Type', 8, 'ptype'], ['now', 'In Mixpanel today', 18], ['values', 'Allowed values or format', 21], ['meaning', 'Meaning', 16], ['by', 'Sent by', 9, 'by']];
   const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['now', 'In GA4 today', 13], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
   const COLS_OF = { events: EC, hsprops: HSC, mpprops: MPC, gaprops: GAC };
   /* what Mixpanel keeps once per person */
@@ -351,6 +351,18 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       '<p><b>Custom metrics (' + G.metrics.length + ' of 50):</b> ' + code(G.metrics) + '.</p>' +
       '<p>Adding ours would make ' + (G.dimensions.length + need(false)) + ' dimensions and ' + (G.metrics.length + need(true)) + ' metrics, with a limit of 50 each. Parameters that are sent but not registered cannot be seen here.</p></details>';
   }
+  const mpState = n => SPEC.mp.params[n] || 'Not found';
+  function mpHas(events) {
+    const M = SPEC.mp, code = s => String(s).split(', ').map(n => '<code>' + e(n) + '</code>').join(' ');
+    const want = [...new Set(events.map(v => v.e))], found = want.filter(n => M.events[n]), same = found.filter(n => M.events[n][0] === n);
+    return '<details class="none" data-d="has-mp" open><summary>What Mixpanel already has</summary>' +
+      '<p>Read on ' + e(M.checked) + ' from the EU projects. Of the ' + want.length + ' events planned for Mixpanel, ' + found.length + ' have a counterpart (' + same.length + ' under the same name) and ' + (want.length - found.length) + ' were not found. Counts and builds are of the 30 days before.</p>' +
+      '<p class="mut">' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + '</p>' +
+      '<div class="reg-w"><table class="par"><thead><tr><th>Our event</th><th>In Mixpanel</th><th>Project</th><th>What differs</th></tr></thead><tbody>' +
+      found.map(n => '<tr><td><code>' + e(n) + '</code></td><td>' + code(M.events[n][0]) + '</td><td>' + e(M.events[n][1]) + '</td><td>' + e(M.events[n][2]) + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<p><b>Not found (' + (want.length - found.length) + '):</b> ' + want.filter(n => !M.events[n]).map(n => '<code>' + e(n) + '</code>').join(' ') + '.</p></details>';
+  }
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
     const sends = (rows, n) => SPEC.common.includes(n) ? rows : rows.filter(v => paramsOf(v).includes(n));
@@ -370,8 +382,8 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       ...PROFILE.map(([n, t, v, d, from]) => ({ n, level: 'User profile', d: { t, v, d }, rows: mpEv.filter(x => from.includes(idOf(x))) })),
       ...RESERVED.map(([n, t, v, d]) => ({ n, level: 'Every event, reserved', d: { t, v, d }, rows: mpEv, all: true }))
     ];
-    const mpRows = mpAll.filter(x => has(F.level, [x.level]) && has(F.ptype, [x.d.t]) && byOk(x.rows) && found([x.n, x.level, x.d.t, x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
-      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
+    const mpRows = mpAll.filter(x => has(F.level, [x.level]) && has(F.ptype, [x.d.t]) && byOk(x.rows) && found([x.n, x.level, x.d.t, mpState(x.n), x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
+      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [mpState(x.n), e(mpState(x.n))], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
 
     const gaEv = inTool('GA4'), gaNames = paramNames(gaEv);
     const kindOf = n => NO_REG.includes(n) ? 'do not register' : SPEC.params[n].t === 'number' ? 'metric' : 'dimension';
@@ -381,7 +393,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const count = k => gaNames.filter(n => kindOf(n) === k).length;
 
     if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + BAR + sorted('hsprops', hsRows);
-    if (F.tab === 'mp') return '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + '<p class="mut">Existing Mixpanel properties and events have not been checked yet, so treat this list as what is needed, not what is missing.</p>' + howto('mp') + BAR + sorted('mpprops', mpRows);
+    if (F.tab === 'mp') return '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + howto('mp') + mpHas(mpEv) + BAR + sorted('mpprops', mpRows);
     return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + ga4Has(gaEv, gaNames) + BAR + sorted('gaprops', gaRows);
   }
   const tabsHtml = () => '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['hs', 'HubSpot'], ['mp', 'Mixpanel'], ['ga', 'GA4']].map(([v, l]) => '<button type="button" class="pb" data-tab="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
