@@ -96,7 +96,8 @@
   const btn = document.createElement('button');
   btn.id = 'onmap'; btn.type = 'button'; btn.textContent = 'Show on map';
   document.getElementById('back').before(btn);
-  btn.after(document.getElementById('all')); /* click areas toggle sits next to Show on map */
+  /* Prev and Next open the bar, so they stay put on a screen and on a journey cover; the screen's own buttons follow them, then the title */
+  document.querySelector('.bar').prepend(document.getElementById('prev'), document.getElementById('next'), btn, document.getElementById('all'));
   /* Back stays in the top header on every page, greyed out while there is nowhere to go back to */
   const back = document.getElementById('back');
   document.querySelector('header h1').after(back);
