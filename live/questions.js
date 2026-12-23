@@ -24,6 +24,9 @@
     const stored = own.st === 'answered' ? { text: str(own.a, 4000), by: people(own.by), on: isDay(own.on) ? own.on : '' } : null;
     q.answer = own.st === 'open' ? null : stored || (base.ans ? Object.assign({}, base.ans, { by: people(base.ans.by) }) : null);
     /* a reopened question keeps what was answered before, as a note */
+    /* whether the change an answer calls for has been made. It counts for the answer it was set on: a new answer is to apply again */
+    const set = q.answer && (own.ap === 'applied' || own.ap === 'none'), same = set && own.apfor === q.answer.text;
+    q.apply = q.answer ? { st: same ? own.ap : 'toapply', note: str(own.apn, 1000), on: same && isDay(own.apon) ? own.apon : '', stale: !!set && !same } : null;
     q.earlier = own.st === 'open' && own.a ? { text: str(own.a, 4000), by: people(own.by), on: isDay(own.on) ? own.on : '' } : null;
     return q;
   }
@@ -40,6 +43,8 @@
     return out;
   }
   const open = q => !q.answer;
+  const APPLY = [['toapply', 'To apply'], ['applied', 'Applied'], ['none', 'No change needed']];
+  const applyTag = q => '<span class="ap ap-' + q.apply.st + '">' + APPLY.find(a => a[0] === q.apply.st)[1] + '</span>';
   /* above every number ever given, so a deleted question's number is not used again */
   const nextNo = () => Math.max(...all().map(q => q.n), ...Object.values(U.docs('questions/')).map(d => Number.isInteger(d.n) ? d.n : 0)) + 1;
   const openFor = list => { const want = new Set(list); return all().filter(q => open(q) && q.codes.some(c => want.has(c))); };
@@ -57,6 +62,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
 .reg table.qs button.qt{font:inherit;font-weight:500;color:var(--ink);background:none;border:0;padding:0;text-align:left;white-space:normal;cursor:pointer}.reg table.qs button.qt:hover{color:var(--acc)}
 .reg table.qs a{display:inline-block;margin-right:4px}.reg .qr{display:flex;align-items:flex-start}.reg .qc{min-width:0}.reg .rank{flex:none;min-width:42px;font-weight:700;color:var(--acc)}.reg table.qs small.df{color:var(--acc)}.qn{font-weight:700;color:var(--acc)}
 .reg .ans{white-space:pre-wrap;overflow-wrap:anywhere}
+.reg .ap{display:inline-block;margin-top:3px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.5;color:var(--mut);white-space:nowrap}.reg .ap-toapply{border-color:var(--acc);color:var(--acc);font-weight:600}
 .reg .qa-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.reg .qa-top p{margin:0;color:var(--mut);font-size:13px}
 .reg button.qb,.reg-d button.qb{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .reg button.qb.main{background:var(--acc);border-color:var(--acc);color:var(--card)}
@@ -90,7 +96,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   }
 
   /* the view */
-  const noFilter = () => ({ q: '', first: false, st: [], type: [], area: [], who: [], scr: [], due: [] });
+  const noFilter = () => ({ q: '', first: false, st: [], type: [], area: [], who: [], scr: [], due: [], ap: [] });
   const F = Object.assign(noFilter(), { first: true, st: ['open'] });
   const START = Object.assign({}, F);
   /* a link may show its own list for the moment; the viewer's saved filters come back with the header button */
@@ -98,7 +104,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const loadF = () => { linked = false; const f = U.viewOf('questions').f; Object.assign(F, noFilter(), f ? {} : START); if (f) Object.keys(F).forEach(k => { if (k === 'q') return; F[k] = Array.isArray(F[k]) ? (Array.isArray(f[k]) ? f[k].filter(x => typeof x === 'string') : []) : f[k] === true; }); };
   loadF();
   const linkTo = change => { linked = true; Object.assign(F, noFilter(), change); };
-  let sel = '', adding = null, typed = 0, note = '', byOpen = false;
+  let sel = '', adding = null, typed = 0, note = '', apNote = '', byOpen = false;
   /* what was typed in the panel and not saved yet, per question; 'new' is the question being added */
   const drafts = {};
   const draft = (of, k, stored) => drafts[of] && k in drafts[of] ? drafts[of][k] : stored;
@@ -107,8 +113,8 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   const dueOk = q => !F.due.length || F.due.some(v => U.dueIs(q.due, v, open(q)));
   /* a screen shown in several journeys has several codes: asking for one of them means the screen */
   let scrWant = new Set();
-  const match = q => (!F.first || q.first) && has(F.st, open(q) ? 'open' : 'answered') && has(F.type, q.type) && has(F.area, q.area) && has(F.who, q.owner || 'none') && (!F.scr.length || q.codes.some(c => scrWant.has(c))) && dueOk(q) &&
-    (!F.q || ['Q' + q.n, q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text].join(' ').toLowerCase().includes(F.q.toLowerCase()));
+  const match = q => (!F.first || q.first) && (!F.ap.length || !!q.apply && F.ap.includes(q.apply.st)) && has(F.st, open(q) ? 'open' : 'answered') && has(F.type, q.type) && has(F.area, q.area) && has(F.who, q.owner || 'none') && (!F.scr.length || q.codes.some(c => scrWant.has(c))) && dueOk(q) &&
+    (!F.q || ['Q' + q.n, q.text, q.why, q.owner, q.codes.join(' '), areaName(q.area), q.answer && q.answer.text, q.apply && q.apply.note].join(' ').toLowerCase().includes(F.q.toLowerCase()));
 
   const COLS = [['type', 'Type'], ['area', 'Slice'], ['screens', 'Screens'], ['owner', 'Owner'], ['due', 'Due'], ['answer', 'Answer']];
   const WIDTHS = { screen: 34, type: 9, area: 13, screens: 13, owner: 12, due: 11, answer: 14 };
@@ -144,6 +150,17 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
   function setBy(list) {
     (drafts[sel] = drafts[sel] || {}).by = list;
   }
+  /* a note on what changed: screen codes and web addresses in it become links */
+  const linked_ = t => e(t).replace(/https:\/\/[^\s<]*[^\s<.,;:)]|\bT\d+-\d+\b/g, m => m[0] === 'T' ? (byCode[m] ? chip(m) : m) : '<a href="' + m + '" target="_blank" rel="noopener">' + m + '</a>');
+  const applyShown = q => '<p>' + applyTag(q) + (q.apply.on ? ' <span class="mut">' + e(fmtDay(q.apply.on)) + '</span>' : '') + '</p>' +
+    (q.apply.stale ? '<p class="mut">The answer changed after this was marked, so it is to apply again.</p>' : '') +
+    (q.apply.note ? '<p class="ans">' + linked_(q.apply.note) + '</p>' : '');
+  function applyField(q, dis) {
+    return '<h4>Change from this answer</h4>' + applyShown(q) +
+      '<label class="qf">Status<select data-a="ap">' + APPLY.map(([k, l]) => opt(k, l, draft(q.id, 'ap', q.apply.st))).join('') + '</select></label>' +
+      '<label class="qf">What changed<textarea data-a="apn" maxlength="1000" placeholder="Screen codes such as T1-05 become links"' + dis + '>' + e(draft(q.id, 'apn', q.apply.stale ? '' : q.apply.note)) + '</textarea></label>' +
+      '<p class="todo" aria-live="polite">' + e(apNote) + '</p><p><button type="button" class="qb" data-qap="' + e(q.id) + '"' + dis + '>Save status</button></p>';
+  }
   function drawer(list) {
     const dis = U.loaded() ? '' : ' disabled', edit = U.canEdit();
     const top = (code, title) => '<div class="top"><div><code>' + e(code) + '</code><h3>' + e(title) + '</h3></div><button type="button" data-qclose aria-label="Close">×</button></div>';
@@ -160,7 +177,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<h4>Screens</h4><p>' + (q.codes.length ? q.codes.map(c => chip(c) + (byCode[c] ? ' <span class="mut">' + e(byCode[c].name) + '</span>' : '')).join('<br>') : 'No single screen') + '</p>' +
       (q.with ? '<p><b>Decides with:</b> ' + e(q.with) + '</p>' : '');
     const source = '<p class="mut">From ' + e(q.src) + '.</p>';
-    if (!edit) return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p>' : '<p>Not answered yet.</p>') + source;
+    if (!edit) return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts + '<p><b>Owner:</b> ' + person(q.owner) + (q.due ? ', due ' + e(fmtDay(q.due)) : '') + '</p><h4>Answer</h4>' + (q.answer ? '<p>' + answerText(q) + '</p><h4>Change from this answer</h4>' + applyShown(q) : '<p>Not answered yet.</p>') + source;
     const a = q.answer || q.earlier || { text: '', by: [] };
     return top('Q' + q.n + ' · ' + areaName(q.area), q.text) + facts +
       '<div class="two"><label class="qf">Owner' + faced(q.owner, '<select data-qo="' + e(q.id) + '"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</label>' +
@@ -171,11 +188,11 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<p class="todo" aria-live="polite">' + e(note) + '</p>' +
       '<p><button type="button" class="qb" data-qsave="' + e(q.id) + '"' + dis + '>' + (q.answer ? 'Update answer' : 'Save answer and close question') + '</button> ' +
       (q.answer ? '<button type="button" class="qb" data-qreopen="' + e(q.id) + '"' + dis + '>Reopen</button> ' : '') +
-      (q.added ? '<button type="button" class="qb" data-qdel="' + e(q.id) + '"' + dis + '>Delete question</button>' : '') + '</p>' + source;
+      (q.added ? '<button type="button" class="qb" data-qdel="' + e(q.id) + '"' + dis + '>Delete question</button>' : '') + '</p>' + (q.answer ? applyField(q, dis) : '') + source;
   }
 
   /* the address names the open question, or the one screen a link asked for, so it can be copied */
-  const hash = () => '#questions' + (sel ? '=' + encodeURIComponent(sel) : linked && F.scr.length === 1 ? '=' + F.scr[0] : '');
+  const hash = () => '#questions' + (sel ? '=' + encodeURIComponent(sel) : linked && F.scr.length === 1 ? '=' + F.scr[0] : linked && F.ap.join() === 'toapply' ? '=to-apply' : '');
   let paint = () => {};
   function draw() {
     const $ = id => document.getElementById(id);
@@ -184,10 +201,11 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       '<p class="reg-s" aria-live="polite"></p><div class="qa-top"></div><div class="reg-t"></div><div class="reg-shade"></div><aside class="reg-d" hidden tabindex="-1" role="dialog" aria-label="Question"></aside></div>';
     const root = $('panel').firstElementChild, box = root.querySelector('.reg-t'), side = root.querySelector('.reg-d');
     const fb = U.filterBar(root, root.querySelector('.pills'), {
-      key: 'questions', initial: ['first', 'st', 'type', 'area', 'who'],
+      key: 'questions', initial: ['first', 'st', 'ap', 'type', 'area', 'who'],
       defs: () => [
         { k: 'first', label: 'Decide first', toggle: true },
         { k: 'st', label: 'Status', none: 'any', options: () => [['open', 'Open'], ['answered', 'Answered']] },
+        { k: 'ap', label: 'Change', none: 'any', options: () => APPLY },
         { k: 'type', label: 'Type', none: 'any', options: () => TYPES.map(t => [t, t]) },
         { k: 'area', label: 'Slice', none: 'any', options: () => AREAS },
         { k: 'who', label: 'Owner', none: 'anyone', icon: n => n !== 'none' ? bubble(n) : '', options: () => [...owners(all()).map(n => [n, n]), ['none', 'No owner']] },
@@ -209,9 +227,9 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       const sort = U.sortOf('questions');
       if (sort && val[sort.c]) shown.sort(U.byDate(sort, val[sort.c]));
       else shown.sort((a, b) => (a.first || 999) - (b.first || 999) || val.area(a).localeCompare(val.area(b)) || val.screens(a).localeCompare(val.screens(b)));
-      const nOpen = list.filter(open).length, firstOpen = list.filter(q => q.first && open(q)).length;
-      root.querySelector('.qa-top').innerHTML = '<p><b>' + shown.length + '</b> shown · ' + nOpen + ' open, ' + firstOpen + ' of them to decide first · ' + (list.length - nOpen) + ' answered</p>' +
-        '<span>' + (F.first ? '<button type="button" class="qb" data-qevery>Show all questions</button> ' : '<button type="button" class="qb" data-qfirst>Decide first only</button> ') + (edit ? '<button type="button" class="qb main" data-qnew' + dis + '>Add question</button>' : '') + '</span>';
+      const nOpen = list.filter(open).length, firstOpen = list.filter(q => q.first && open(q)).length, nApply = list.filter(q => q.apply && q.apply.st === 'toapply').length;
+      root.querySelector('.qa-top').innerHTML = '<p><b>' + shown.length + '</b> shown · ' + nOpen + ' open, ' + firstOpen + ' of them to decide first · ' + (list.length - nOpen) + ' answered, ' + nApply + ' of them to apply</p>' +
+        '<span>' + (F.ap.join() === 'toapply' ? '<button type="button" class="qb" data-qback>Back to open questions</button> ' : nApply ? '<button type="button" class="qb" data-qtoapply>To apply (' + nApply + ')</button> ' : '') + (F.first ? '<button type="button" class="qb" data-qevery>Show all questions</button> ' : '<button type="button" class="qb" data-qfirst>Decide first only</button> ') + (edit ? '<button type="button" class="qb main" data-qnew' + dis + '>Add question</button>' : '') + '</span>';
       root.querySelector('.reg-s').textContent = [U.status(), sel && U.loaded() && !list.some(q => q.id === sel) ? 'There is no question with the id ' + sel + '.' : ''].filter(Boolean).join(' ');
       const th = ([c, l]) => { const f = HEADF[c], x = U.sortHead('questions', c, l); return f ? U.filterHead(x, f[0], f[1], F[f[0]].length) : x; };
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-qrow', 'data-qo', 'data-qd', 'data-sort', 'data-key'].map(k => [k, document.activeElement.getAttribute(k)]).find(x => x[1]) : null;
@@ -223,7 +241,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
           '<td data-c="type" data-l="Type">' + e(q.type) + '</td><td data-c="area" data-l="Slice">' + e(areaName(q.area)) + '</td><td data-c="screens" data-l="Screens">' + chips(q.codes, 4) + '</td>' +
           '<td data-c="owner" data-l="Owner">' + (edit ? '<span class="pick">' + bubble(q.owner) + U.wrapping(q.owner || 'To assign', '<select data-qo="' + e(q.id) + '" aria-label="Owner of this question"' + dis + '>' + opt('', 'To assign', q.owner) + owners(list).map(n => opt(n, n, q.owner)).join('') + '</select>') + '</span>' : person(q.owner)) + '</td>' +
           '<td data-c="due" data-l="Due">' + (edit ? '<input type="date" data-qd="' + e(q.id) + '" value="' + q.due + '" min="2000-01-01" max="2099-12-31" aria-label="Due date of this question"' + dis + '>' : e(fmtDay(q.due))) + (q.due && open(q) && q.due < today() ? '<span class="late">Overdue</span>' : '') + '</td>' +
-          '<td data-c="answer" data-l="Answer">' + (q.answer ? answerText(q) : edit ? '<button type="button" class="qb" data-qrow="' + e(q.id) + '">Answer</button>' : '<span class="mut">Open</span>') + '</td></tr>').join('') +
+          '<td data-c="answer" data-l="Answer">' + (q.answer ? answerText(q) + applyTag(q) : edit ? '<button type="button" class="qb" data-qrow="' + e(q.id) + '">Answer</button>' : '<span class="mut">Open</span>') + '</td></tr>').join('') +
         '</tbody></table></div>';
       U.columns(box.querySelector('table.qs'), 'questions', WIDTHS);
       const wrap = box.querySelector('.reg-w'); U.freeze(wrap); wrap.scrollLeft = left; wrap.scrollTop = up;
@@ -248,17 +266,19 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     paint = fill;
     let due = 0;
     U.setRedraw(() => { if (!due) due = setTimeout(() => { due = 0; if (U.on('questions') && root.isConnected) fill(); }, 50); });
-    const shut = () => { const was = sel; sel = ''; adding = null; note = ''; fill(); const b = was && box.querySelector('[data-qrow="' + CSS.escape(was) + '"]'); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
-    const show = id => { sel = id; adding = null; note = ''; fill(); const c = side.querySelector('[data-qclose]'); if (c) c.focus({ preventScroll: true }); };
+    const shut = () => { const was = sel; sel = ''; adding = null; note = apNote = ''; fill(); const b = was && box.querySelector('[data-qrow="' + CSS.escape(was) + '"]'); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
+    const show = id => { sel = id; adding = null; note = apNote = ''; fill(); const c = side.querySelector('[data-qclose]'); if (c) c.focus({ preventScroll: true }); };
     root.addEventListener('click', ev => {
       const t = ev.target, row = t.closest('[data-qrow]'), a = t.closest('a[data-go]'), so = t.closest('[data-sort]'), tr = t.closest('tbody tr.m');
       const find1 = k => { const b = t.closest('[data-' + k + ']'); return b && all().find(q => q.id === b.getAttribute('data-' + k)); };
       if (a) { ev.preventDefault(); U.goTo(a.dataset.go); return; }
       if (so) { U.sortBy('questions', so.dataset.sort); fill(); return; }
       if (t.closest('[data-qclose]') || t.classList.contains('reg-shade')) return shut();
-      if (t.closest('[data-qevery]')) { F.first = false; keepF(); return fill(); }
+      if (t.closest('[data-qtoapply]')) { linkTo({ ap: ['toapply'] }); return fill(); }
+      if (t.closest('[data-qback]')) { loadF(); if (F.ap.length) { F.ap = []; keepF(); } return fill(); }
+      if (t.closest('[data-qevery]')) { F.first = false; F.ap = []; keepF(); return fill(); }
       if (t.closest('[data-qany]')) { Object.assign(F, noFilter(), { q: F.q }); keepF(); return fill(); }
-      if (t.closest('[data-qfirst]')) { F.first = true; keepF(); return fill(); }
+      if (t.closest('[data-qfirst]')) { F.first = true; F.ap = []; keepF(); return fill(); }
       if (t.closest('[data-qnew]')) return add('');
       if (row) return show(row.dataset.qrow);
       if (tr && !t.closest('a,button,input,select') && !String(getSelection())) return show(tr.getAttribute('data-row-q'));
@@ -269,8 +289,15 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
       if ((q = find1('qsave'))) {
         const text = val('a="text"'); if (!text) { note = 'Write the answer first.'; return fill(); }
         note = ''; save(q, { st: 'answered', a: text.slice(0, 4000), by: withTyped(), on: q.answer && q.answer.text === text && q.answer.on ? q.answer.on : today() });
-        delete drafts[q.id];
-      } else if ((q = find1('qreopen'))) { delete drafts[q.id]; save(q, { st: 'open', a: q.answer.text, by: q.answer.by, on: q.answer.on }); }
+        /* what is typed about the change is saved by its own button, so it stays */
+        if (drafts[q.id]) ['text', 'by', 'add'].forEach(k => delete drafts[q.id][k]);
+      } else if ((q = find1('qap'))) {
+        const st = val('a="ap"'), text = val('a="apn"');
+        if (st === 'applied' && !text) { apNote = 'Say what changed first.'; return fill(); }
+        apNote = ''; /* 'to apply' on a changed answer keeps the record of what it was marked for; an unchanged status keeps its date */
+        save(q, st !== 'toapply' ? { ap: st, apfor: q.answer.text, apn: text.slice(0, 1000), apon: q.apply.st === st && q.apply.on || today() } : q.apply.stale ? { apn: text.slice(0, 1000) || q.apply.note } : { ap: '', apfor: '', apn: text.slice(0, 1000), apon: '' });
+        if (drafts[q.id]) { delete drafts[q.id].ap; delete drafts[q.id].apn; }
+      } else if ((q = find1('qreopen'))) { if (drafts[q.id]) ['text', 'by', 'add'].forEach(k => delete drafts[q.id][k]); save(q, { st: 'open', a: q.answer.text, by: q.answer.by, on: q.answer.on }); }
       else if ((q = find1('qdel'))) {
         const b = t.closest('[data-qdel]'); if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Click again to delete'; return; }
         sel = ''; U.write('questions/' + q.id, { n: q.n });
@@ -345,6 +372,7 @@ header button#qbtn#qbtn::before{content:'';-webkit-mask:var(--i) center/contain 
     try { t = decodeURIComponent(t); } catch (x) {}
     adding = null; note = '';
     if (!t) { sel = ''; if (linked) loadF(); return; }
+    if (t === 'to-apply') { sel = ''; linkTo({ ap: ['toapply'] }); return; }
     if (/^T\d+-\d+$/i.test(t)) { sel = ''; linkTo({ scr: [t.toUpperCase()] }); } else sel = t.slice(0, 60);
   }
   document.addEventListener('click', ev => {

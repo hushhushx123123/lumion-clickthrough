@@ -9,6 +9,8 @@ The old plan doc ("Free trial flows: dev scope") was deleted on 22 Dec 2026; its
 - `live/screens-r5..r11.js`, `ca-flow.js`: layers that add journeys at page load (T5 to T13, alpha).
 - `live/screens-r12.js` (T14 Buy on the website checkout), `live/screens-r13.js` (T15 trial emails): drawn screens, not captures.
 - `live/questions-data.js`: starting list of questions (ids are permanent, answers are keyed by them). `live/questions.js`: the Questions view. Answers live in the artifact database, collection `questions`.
+  An answered question is "to apply" until marked: `ap` = `applied` or `none`, `apfor` = the exact answer text it was marked for (a changed answer is to apply again), `apn` = what changed (screen codes become links), `apon` = date.
+  To apply answers, when Hush asks: read the shared `questions` collection (owner answers: `st` = `answered`, `a`, `by`, `on`; a few start as `ans` in questions-data.js), make the changes, then add only the `ap*` fields to each doc. Never change the answers. `#questions=to-apply` lists what is left.
 - `live/tags.js`: purpose and platform tag per screen. `live/tips.js`: hover tips.
 - `live/register.js`: the "All screens" table (`#screens`), one row per screen of Free trial · proposed. `live/register-data.js`: owners per slice and
   events per code: the starting values of the RACI and Event tracking pages.
