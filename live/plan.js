@@ -70,20 +70,45 @@
     ['How it is sent', 'Website events go to GA4. Desktop and Cloud send to our backend, which forwards to Mixpanel. Account, licensing and payment events are sent by the server that makes the change. Only the backend writes to HubSpot, and each first-time date is written once.'],
     ['Done means', 'With a test account the event appears once, with every property, in each tool listed under Goes to.']
   ];
-  /* the open questions themselves live in Questions (live/questions-data.js) */
-  const ASK = ['q144', 'q145', 'q146', 'q147', 'q148', 'q149', 'q150', 'q151', 'q152', 'q153', 'q154', 'q155', 'q156', 'q157', 'q158', 'q159', 'q160', 'q005', 'q006', 'q137', 'q141', 'q142'];
-  const HOWTO = [
-    ['Which tool', 'Anonymous website and sign-up pages send to GA4. Everything after the account exists (web app, Lumion Pro, server) goes to Mixpanel. An event listed under both goes to GA4 only when it fires on a public page. HubSpot gets only facts about a person that drive email, lists, scoring or Sales.'],
-    ['Names', 'Event and parameter names are lower_snake_case, the same in every tool, and case matters. Values come from the fixed lists, never from on-screen text. GA4 names stay within 40 characters and values within 100. No name, email or free text in any event.'],
-    ['Mixpanel', 'Send $device_id (the anonymous browser or install ID) on every event, before and after sign-in, and add $user_id (the Lumion identity ID) once signed in, so the two histories join. Give every event a unique $insert_id (so retries are not counted twice) and time. Keep each property\'s type the same everywhere. Set trial_signup_method and account_created_at once on the user profile.'],
-    ['GA4', 'Call gtag with the event name and parameters, and set user_id after sign-in. Register each parameter as an event-scoped custom dimension, or a custom metric if it is a number (limit 50 of each on a standard property). Lists and true/false arrive as text. Do not resend page_view, and do not register transaction_id, page or currency (GA4 has its own fields or they have too many values).'],
-    ['HubSpot', 'Write contact properties from the backend only, through the CRM API, finding the contact by Lumion identity ID or email. Send dates as ISO 8601 UTC, dropdowns as the stored value, and multiple checkboxes separated by ";". No custom events are needed, and HubSpot\'s own custom events need an Enterprise subscription.']
+  const GENERAL = [
+    'Decide where an event goes: pages a visitor sees without an account send to GA4. Everything after the account exists (web app, Lumion Pro, our servers) sends to Mixpanel. An event listed under both goes to GA4 only when it happens on a public page. HubSpot only receives a few facts about a person.',
+    'Copy event and property names exactly as written here. They are lowercase with underscores, and capital letters count.',
+    'Send only the values from the lists. Never send the text shown on a button or screen.',
+    'Never send a name, an email address or anything a person typed.',
+    'Open an event in All events and press Build spec to see a ready-made example of what to send.'
   ];
-  const SOURCES = [['HubSpot property field types', 'https://knowledge.hubspot.com/properties/property-field-types-in-hubspot'], ['HubSpot custom events', 'https://developers.hubspot.com/docs/api-reference/events-send-event-completions-v3/guide'],
-    ['Mixpanel events and properties', 'https://docs.mixpanel.com/docs/data-structure/events-and-properties'], ['Mixpanel reserved properties', 'https://docs.mixpanel.com/docs/data-structure/property-reference/reserved-properties'],
-    ['GA4 naming rules', 'https://support.google.com/analytics/answer/13316687'], ['GA4 collection limits', 'https://support.google.com/analytics/answer/9267744'], ['GA4 custom dimension limits', 'https://support.google.com/analytics/answer/12229528']];
+  const HOWTO = {
+    hs: { steps: [
+      'Create the properties first. In HubSpot open Settings, then Properties, choose Contact properties and press Create property.',
+      'Copy the label, the field type and, for dropdowns, every option from the table. Check the internal name before saving, because it cannot be changed afterwards. Properties marked Exists only need the new options added.',
+      'Only our server writes to HubSpot, never the website or the app. Use a private app token that may read and write contacts.',
+      'When an event happens, find the contact by Lumion identity ID, or by email if there is no ID yet. If neither finds one, create the contact with the email (proposed, see Q158). Then update the contact by its HubSpot record ID.',
+      'Dates are sent like 2026-12-23T09:30:00Z. Dropdowns take the stored value, not the label. Several checkboxes are joined with ";".',
+      'Follow the write rule: "Write only if empty" means read the contact first and leave a filled value alone.',
+      'Test with one test account and check the contact record shows the values.'
+    ], sources: [['Property field types', 'https://knowledge.hubspot.com/properties/property-field-types-in-hubspot'], ['Create and edit properties', 'https://knowledge.hubspot.com/properties/create-and-edit-properties'], ['HubSpot custom events, which we do not use', 'https://developers.hubspot.com/docs/api-reference/events-send-event-completions-v3/guide']] },
+    mp: { steps: [
+      'Nothing has to be created first. Mixpanel adds an event or property the first time it receives it, so a spelling mistake creates a second property. Copy names exactly.',
+      'There are two kinds of property. An event property describes one action, such as which plan was clicked. A user profile property describes the person, such as how they signed up, and is stored once per person.',
+      'On the website, use the Mixpanel JavaScript library: call mixpanel.identify with the Lumion identity ID after sign-in and mixpanel.reset on sign-out. It then adds the IDs itself.',
+      'Lumion Pro, Cloud and our servers send through our backend.',
+      'From the backend, send $device_id (the anonymous browser or install ID) whenever it is known, and after sign-in also $user_id (the Lumion identity ID), so the two histories join. Until Q144 (privacy) is answered, Lumion Pro sends the install ID only.',
+      'Give every event its own $insert_id, so a retry is not counted twice, and the time it happened.',
+      'Keep the type the same every time: a number is never sent as text.',
+      'Set profile properties with the people or engage call: "set once" for facts that never change, "set" for plan_state.',
+      'After the first test events, check them in Mixpanel\'s live events view and add a short description for each in Lexicon.'
+    ], sources: [['Events and properties', 'https://docs.mixpanel.com/docs/data-structure/events-and-properties'], ['Reserved properties', 'https://docs.mixpanel.com/docs/data-structure/property-reference/reserved-properties'], ['Identifying users', 'https://docs.mixpanel.com/docs/tracking-methods/id-management/identifying-users-simplified'], ['Lexicon', 'https://docs.mixpanel.com/docs/data-governance/lexicon']] },
+    ga: { steps: [
+      'Register the parameters first, or reports will not show them. In GA4 open Admin, then Data display, then Custom definitions.',
+      'For each row marked dimension, create a custom dimension with scope Event, using the parameter name exactly. For each row marked metric, create a custom metric. Rows marked "do not register" need nothing.',
+      'On the page, call gtag("event", name, parameters) when the thing happens. Do not send page_view yourself: GA4 already does.',
+      'After sign-in set user_id to the Lumion identity ID.',
+      'True or false and lists arrive as text. Keep names within 40 characters and values within 100.',
+      'For test users also send traffic_type "internal", so the internal traffic filter can remove them.',
+      'Test with DebugView, which only shows events sent in debug mode (turn it on with Tag Assistant or the debug_mode parameter). New dimensions can take a day or two to show in reports.'
+    ], sources: [['Naming rules', 'https://support.google.com/analytics/answer/13316687'], ['Collection limits', 'https://support.google.com/analytics/answer/9267744'], ['Custom dimension limits', 'https://support.google.com/analytics/answer/12229528']] }
+  };
   const STATE = { Sending: 'Exists', Change: 'Exists, needs change', Check: 'Confirm with team', New: 'New', None: 'Not checked' };
-  const FUNNEL = [['1', 'Visits trial page', 'GA4'], ['2', 'Account created', 'HubSpot'], ['3', 'Email verified', 'HubSpot'], ['4', 'Trial started', 'HubSpot'], ['5', 'First render', 'HubSpot'], ['6', 'First AI edit', 'HubSpot'], ['7', 'Purchase', 'HubSpot']];
 
   /* ---- the views ---- */
   const icon = path => 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 16 16\' fill=\'none\' stroke=\'%23000\' stroke-width=\'1.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'' + path + '\'/%3E%3C/svg%3E")';
@@ -111,11 +136,12 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
 .reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
 .reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
-@media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup,.reg table.dv thead{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
+.reg .reg-w table.sp thead th{position:static}a.evl{color:var(--acc);overflow-wrap:anywhere;font-weight:600}.reg button.evl{max-width:100%}.reg button.evl code{white-space:normal;overflow-wrap:anywhere}.reg .teams button[aria-pressed="true"] .lg svg{fill:currentColor!important}.reg ul.how,.reg ol.how{margin:6px 0;padding-left:20px;max-width:760px}.reg ol.how li{margin:0 0 4px}
+@media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
   document.head.appendChild(st);
 
-  const F = { q: '', team: [], to: [], state: [], funnel: false, tab: '', open: new Set() };
+  const F = { q: '', tab: '', open: new Set(), team: [], to: [], state: [], st: [], param: [], scr: [], hstype: [], hsst: [], level: [], ptype: [], gakind: [], by: [] };
   let edit = null;
   /* what was typed and not saved, per row, so opening another row loses nothing */
   const drafts = {};
@@ -126,23 +152,36 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     panel.innerHTML = '<div class="reg">' + (view === 'events' ? '<div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
       '<p class="reg-s" aria-live="polite"></p><div class="pl"></div></div>';
     const root = panel.firstElementChild, box = root.querySelector('.pl');
+    const uniqSorted = a => [...new Set(a)].sort().map(x => [x, x]);
+    const onEvents = () => !F.tab, not = t => F.tab !== t;
     const fb = view === 'events' ? U.filterBar(root, root.querySelector('.pills'), {
-      key: 'events2', initial: ['team', 'to', 'state'],
+      key: 'events3', initial: ['team', 'to', 'st', 'param', 'hstype', 'hsst', 'level', 'gakind', 'by'],
       defs: () => [
-        { k: 'team', label: 'Team', none: 'any', options: () => TEAMS.map(([k, l]) => [k || 'added', l]) },
-        { k: 'to', label: 'Sent to', none: 'any', options: () => [...DEST.map(d => [d, d]), ['none', 'Not set']] },
-        { k: 'state', label: 'Names', none: 'any', options: () => [['set', 'Confirmed'], ['proposed', 'Proposed']] }
+        { k: 'team', label: 'Team', none: 'any', hidden: !onEvents(), options: () => TEAMS.map(([k, l]) => [k || 'added', l]) },
+        { k: 'to', label: 'Sent to', none: 'any', hidden: !onEvents(), options: () => [...DEST.map(d => [d, d]), ['none', 'Not set']] },
+        { k: 'st', label: 'Today', none: 'any', hidden: !onEvents(), options: () => Object.entries(STATE) },
+        { k: 'param', label: 'Parameter', none: 'any', hidden: !onEvents(), options: () => uniqSorted(eventRows().flatMap(paramsOf)) },
+        { k: 'scr', label: 'Screen', none: 'any', hidden: !onEvents(), options: () => { const names = {}; U.rows().forEach(r => { names[r.code] = r.name; }); return uniqSorted(eventRows().flatMap(v => v.codes)).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).map(([c]) => [c, c + ' ' + (names[c] || '')]); } },
+        { k: 'state', label: 'Names', none: 'any', hidden: !onEvents(), options: () => [['set', 'Confirmed'], ['proposed', 'Proposed']] },
+        { k: 'hstype', label: 'HubSpot field type', none: 'any', hidden: not('hs'), options: () => uniqSorted(Object.values(SPEC.hubspot).map(h => h.type)) },
+        { k: 'hsst', label: 'HubSpot property', none: 'any', hidden: not('hs'), options: () => [['Exists', 'Exists'], ['Create', 'Create']] },
+        { k: 'level', label: 'Mixpanel stored on', none: 'any', hidden: not('mp'), options: () => ['Event', 'User profile', 'Every event, reserved'].map(x => [x, x]) },
+        { k: 'ptype', label: 'Mixpanel type', none: 'any', hidden: not('mp'), options: () => uniqSorted(Object.values(SPEC.params).map(d => d.t).concat('date')) },
+        { k: 'gakind', label: 'GA4 register as', none: 'any', hidden: not('ga'), options: () => ['dimension', 'metric', 'do not register'].map(x => [x, x]) },
+        { k: 'by', label: 'Event', none: 'any', hidden: onEvents(), options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes(TOOL[F.tab]) && (F.tab !== 'hs' || SPEC.eventProps[idOf(v)])).map(v => v.e)) }
       ],
-      get: k => F[k], set: (k, v) => { F[k] = v; }, changed: () => fill()
+      get: k => F[k], set: (k, v) => { F[k] = v; }, changed: () => fill(),
+      columns: () => { const key = F.tab ? F.tab + 'props' : 'events'; return U.colApi(key, COLS_OF[key].slice(1).map(c => [c[0], c[1]]), () => fill()); }
     }) : null;
     const fill = () => {
       U.hidePv(); apply();
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ed', 'data-edit', 'data-add', 'data-sort'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
       const inT = at && at[0] === 'data-sort' ? 'table[data-t="' + document.activeElement.closest('table').dataset.t + '"] ' : '';
-      const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, open = !!box.querySelector('details[data-d="missing"][open]'), ruleOpen = !!box.querySelector('details[data-d="rules"][open]');
+      const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, opened = [...box.querySelectorAll('details[data-d][open]')].map(d => d.dataset.d);
       root.querySelector('.reg-s').textContent = U.status() || '';
-      box.innerHTML = view === 'raci' ? raciHtml() : eventsHtml(open, ruleOpen);
-      box.querySelectorAll('table.prop').forEach(t => { const cols = t.dataset.t === 'hsprops' ? HSC : PC; U.columns(t, t.dataset.t, Object.fromEntries(cols.map(c => [c[0], c[2]]))); });
+      box.innerHTML = view === 'raci' ? raciHtml() : eventsHtml();
+      opened.forEach(k => { const d = box.querySelector('details[data-d="' + CSS.escape(k) + '"]'); if (d) d.open = true; });
+      box.querySelectorAll('table[data-t]').forEach(t => { U.columns(t, t.dataset.t, Object.fromEntries(COLS_OF[t.dataset.t].map(c => [c[0], c[2]]))); });
       box.querySelectorAll('.reg-w').forEach(U.freeze); const wrap = box.querySelector('.reg-w'); if (wrap) { wrap.scrollLeft = left; wrap.scrollTop = up; }
       if (fb) fb.render();
       if (at) { const x = box.querySelector(inT + '[' + at[0] + '="' + CSS.escape(at[1]) + '"]'); if (x) { x.focus({ preventScroll: true }); if (pos != null && x.setSelectionRange) x.setSelectionRange(pos, pos); } }
@@ -156,21 +195,24 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       const b = t.closest('button'); if (!b) return;
       if (b.dataset.sort) { U.sortBy(b.closest('table').dataset.t, b.dataset.sort); fill(); return; }
       if (b.dataset.ev) {
+        U.mark(snapshot());
         /* from the Properties tab to the event's row: all events, no filters, its build spec open */
-        const k = b.dataset.ev; F.tab = ''; F.funnel = false; F.q = ''; F.team = []; F.to = []; F.state = []; F.open.add(k);
+        const k = b.dataset.ev; unfilter(k);
         const input = root.querySelector('[data-f="q"]'); if (input) input.value = '';
         fill();
-        const row = box.querySelector('tr[data-key="' + CSS.escape(k) + '"]');
-        if (row) { row.classList.add('hit'); row.scrollIntoView({ block: 'start' }); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true }); }
+        reveal(k);
         return;
       }
       if (b.dataset.spec) { const k = b.dataset.spec; if (F.open.has(k)) F.open.delete(k); else F.open.add(k); fill(); const x = box.querySelector('[data-spec="' + CSS.escape(k) + '"]'); if (x) x.focus(); return; }
-      if (b.dataset.funnel !== undefined) { F.tab = b.dataset.funnel; F.funnel = F.tab === '1'; fill(); const x = root.querySelector('[data-funnel="' + b.dataset.funnel + '"]'); if (x) x.focus(); return; }
+      if (b.dataset.tab !== undefined) {
+        if (F.tab === b.dataset.tab) return;
+        U.mark(snapshot()); F.tab = b.dataset.tab; F.by = []; fill(); scrollTo(0, 0); const x = root.querySelector('[data-tab="' + b.dataset.tab + '"]'); if (x) x.focus({ preventScroll: true }); return;
+      }
       if (!can()) return;
       const find = k => eventRows().find(v => v.key === k);
       const focusEd = () => box.querySelector('[data-ed="e"]');
       if (b.dataset.edit) { const v = find(b.dataset.edit); edit = drafts[v.key] = drafts[v.key] || { key: v.key, e: v.e, when: v.when, send: v.send, to: v.to }; fill(); const x = focusEd(); if (x) x.focus(); return; }
-      if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', when: '', send: '', to: 'Mixpanel', fresh: true }; F.funnel = false; F.tab = ''; fill(); const x = focusEd(); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
+      if (b.dataset.add) { const k = 'n-' + b.dataset.add; edit = drafts[k] = drafts[k] || { key: k, e: '', when: '', send: '', to: 'Mixpanel', fresh: true }; F.tab = ''; fill(); const x = focusEd(); if (x) { x.focus(); x.scrollIntoView({ block: 'center' }); } return; }
       if (b.dataset.cancel) return cancel();
       if (b.dataset.save) {
         const k = edit.key, v = find(k), now = {}; ['e', 'when', 'send', 'to'].forEach(f => { now[f] = String(edit[f]).trim(); });
@@ -245,13 +287,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     props.platform = sender;
     props.plan_state = id === 'purchase_completed' ? 'paid' : id === 'trial_ended' || id === 'trial_expired_shown' ? 'trial_expired' : sender === 'web' ? 'anonymous' : 'trial_active';
     const par = table(['Parameter', 'Type', 'Allowed values or format', 'Meaning'], own.map(n => known(n) ? ['<code>' + e(n) + '</code>', SPEC.params[n].t, e(SPEC.params[n].v), e(SPEC.params[n].d)] : ['<code>' + e(n) + '</code>', todo, todo, '']));
-    let out = '<h4>Parameters</h4>' + (own.length ? par : '<p>None of its own.</p>') + '<p class="mut">Every event also sends ' + SPEC.common.map(n => '<code>' + n + '</code>').join(', ') + '. Their values are under Properties.</p>';
+    let out = '<h4>Parameters</h4>' + (own.length ? par : '<p>None of its own.</p>') + '<p class="mut">Every event also sends ' + SPEC.common.map(n => '<code>' + n + '</code>').join(', ') + '. Their values are listed under the Mixpanel and GA4 tabs.</p>';
     if (to.includes('Mixpanel')) out += '<h4>Mixpanel</h4>' + (sender === 'web' ? '<pre>' + e('mixpanel.track("' + name + '", ' + JSON.stringify(props, null, 1) + ')') + '</pre>'
       : '<p class="mut">' + (sender === 'server' ? 'Sent by the server that makes the change.' : 'Sent to our backend, which forwards it to Mixpanel.') + (sender === 'desktop' ? ' Until Q144 is answered, send the install ID only, without the Lumion ID.' : '') + '</p><pre>' + e(JSON.stringify({ event: name, properties: Object.assign(sender === 'desktop' ? {} : { $user_id: '<lumion_id>' }, { $device_id: sender === 'desktop' ? '<install ID>' : '<browser ID>', $insert_id: '<unique ID per event>', time: 1797968400 }, props) }, null, 1)) + '</pre>');
     if (to.includes('GA4')) {
       const flat = {}; all.forEach(n => { const x = props[n]; flat[n] = Array.isArray(x) ? x.join(',') : typeof x === 'boolean' ? String(x) : x; });
       out += '<h4>GA4</h4>' + (name === 'page_view' ? '<p>Collected by GA4 itself. Add the parameters to the page configuration.</p>' : '<pre>' + e('gtag("event", "' + name + '", ' + JSON.stringify(flat, null, 1) + ')') + '</pre>') +
-        '<p class="mut">Register as custom dimensions or metrics: see Properties.</p>';
+        '<p class="mut">Register as custom dimensions or metrics: see the GA4 tab.</p>';
     }
     if (to.includes('HubSpot')) {
       const ids = SPEC.eventProps[id] || [];
@@ -260,76 +302,154 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     if (SPEC.notes[id]) out += '<p><b>Note:</b> ' + e(SPEC.notes[id]) + '</p>';
     return out;
   }
-  /* columns: [id, heading, default width]; a cell is [value to sort by, html] */
-  const HSC = [['screen', 'Property', 20], ['type', 'Field type', 15], ['values', 'Values', 30], ['rule', 'Write rule', 20], ['by', 'Set by', 15]];
-  const PC = [['screen', 'Parameter', 16], ['type', 'Mixpanel type', 11], ['ga', 'GA4', 9], ['values', 'Allowed values or format', 33], ['meaning', 'Meaning', 23], ['used', 'Events', 8]];
-  function sorted(key, cols, rows) {
-    const s = U.sortOf(key), i = s ? cols.findIndex(c => c[0] === s.c) : -1;
-    if (i >= 0) rows = [...rows].sort((a, b) => s.d * (typeof a[i][0] === 'number' ? a[i][0] - b[i][0] : String(a[i][0]).localeCompare(String(b[i][0]))));
-    return '<div class="reg-w"><table class="prop" data-t="' + key + '"><colgroup></colgroup><thead><tr>' + cols.map(c => U.sortHead(key, c[0], c[1])).join('') + '</tr></thead><tbody>' +
-      rows.map(r => '<tr class="m">' + r.map((c, n) => '<td data-c="' + cols[n][0] + '"' + (n ? ' data-l="' + cols[n][1] + '"' : '') + '>' + c[1] + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  /* columns: [id, heading, default width, header filter] */
+  const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
+  const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
+  const MPC = [['screen', 'Property', 17], ['level', 'Stored on', 11, 'level'], ['type', 'Type', 9, 'ptype'], ['values', 'Allowed values or format', 28], ['meaning', 'Meaning', 20], ['by', 'Sent by', 15, 'by']];
+  const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
+  const COLS_OF = { events: EC, hsprops: HSC, mpprops: MPC, gaprops: GAC };
+  /* what Mixpanel keeps once per person */
+  const PROFILE = [
+    ['account_created_at', 'date', 'ISO 8601 UTC', 'When the account was created. Set once', ['account_created']],
+    ['trial_signup_method', 'text', 'email | google | microsoft', 'How the person signed up. Set once', ['account_created']],
+    ['source_tag', 'text', 'as the event parameter', 'Marketing source at sign-up. Set once', ['account_created']],
+    ['plan_state', 'text', 'free | trial_active | trial_expired | paid', 'Current plan. Set again at each change', ['account_created', 'trial_started', 'trial_ended', 'purchase_completed']]
+  ];
+  const RESERVED = [['$user_id', 'text', 'Lumion identity ID', 'Who the person is, after sign-in'], ['$device_id', 'text', 'anonymous browser or install ID', 'The device, before and after sign-in'],
+    ['$insert_id', 'text', 'unique ID per event', 'Stops a retry being counted twice'], ['time', 'number', 'Unix time in seconds', 'When it happened']];
+  const NO_REG = ['transaction_id', 'page', 'currency'];
+  const headOf = (key, cols) => cols.map(c => { const x = U.sortHead(key, c[0], c[1]); return c[3] ? U.filterHead(x, c[3], c[3] === 'team' ? 'team' : c[1].toLowerCase(), (F[c[3]] || []).length) : x; }).join('');
+  const cmp = (s, a, b) => s.d * (typeof a === 'number' ? a - b : String(a).localeCompare(String(b)));
+  const has = (f, v) => !f.length || v.some(x => f.includes(x));
+  const found = words => !F.q || words.join(' ').toLowerCase().includes(F.q.toLowerCase());
+  /* a cell is [value to sort by, html] */
+  function sorted(key, rows) {
+    const cols = COLS_OF[key], s = U.sortOf(key), i = s ? cols.findIndex(c => c[0] === s.c) : -1;
+    if (i >= 0) rows = [...rows].sort((a, b) => cmp(s, a[i][0], b[i][0]));
+    return '<div class="reg-w"><table class="prop" data-t="' + key + '"><colgroup></colgroup><thead><tr>' + headOf(key, cols) + '</tr></thead><tbody>' +
+      (rows.map(r => '<tr class="m">' + r.map((c, n) => '<td data-c="' + cols[n][0] + '"' + (n ? ' data-l="' + cols[n][1] + '"' : '') + '>' + c[1] + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="' + cols.length + '">No rows match the search and filters.</td></tr>') + '</tbody></table></div>';
   }
+  const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
+  const links = (rows, key) => !rows.length ? '–' : rows.slice(0, 4).map(evl).join(' ') + (rows.length > 4 ? '<details data-d="' + e(key) + '"><summary>' + (rows.length - 4) + ' more</summary>' + rows.slice(4).map(evl).join(' ') + '</details>' : '');
+  const howto = k => '<details class="none" data-d="i-' + k + '"><summary>Instructions</summary><ol class="how">' + HOWTO[k].steps.map(x => '<li>' + e(x) + '</li>').join('') + '</ol><p><b>For every tool</b></p><ul class="how">' + GENERAL.map(x => '<li>' + e(x) + '</li>').join('') + '</ul><p class="mut">Checked 23 Dec 2026: ' + HOWTO[k].sources.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p></details>';
   function propsHtml(list) {
-    const used = n => list.filter(v => SPEC.common.includes(n) || paramsOf(v).includes(n));
-    const names = Object.keys(SPEC.params).filter(n => used(n).length).sort((a, b) => (SPEC.common.includes(b) - SPEC.common.includes(a)) || a.localeCompare(b));
-    const ga = names.filter(n => !['transaction_id', 'page', 'currency'].includes(n) && used(n).some(v => tools(v.to).includes('GA4')));
-    const setBy = id => list.filter(v => (SPEC.eventProps[idOf(v)] || []).includes(id) && tools(v.to).includes('HubSpot')).map(v => '<code>' + e(v.e) + '</code>').join(' ');
-    const hs = Object.keys(SPEC.hubspot), made = hs.filter(i => !SPEC.hubspot[i].exists).length;
-    const setters = id => list.filter(v => (SPEC.eventProps[idOf(v)] || []).includes(id) && tools(v.to).includes('HubSpot'));
-    const evl = v => '<button type="button" class="evl" data-ev="' + e(v.key) + '" title="Show in the events table"><code>' + e(v.e) + '</code></button>';
-    const hsRows = hs.map(i => { const h = SPEC.hubspot[i], by = setters(i), cells = hsRow(i);
-      return [[h.label.replace('★ ', ''), cells[0]], [h.type, cells[1]], [h.v, cells[2]], [h.rule, cells[3]], [by.map(v => v.e).join(' '), by.map(evl).join(' ') || '–']]; });
-    const pRows = names.map(n => { const d = SPEC.params[n], g = ga.includes(n) ? (d.t === 'number' ? 'metric' : 'dimension') : '–';
-      return [[n, '<code>' + n + '</code>' + (SPEC.common.includes(n) ? '<br><span class="tagp">Every event</span>' : '')], [d.t, d.t], [g, g], [d.v, e(d.v)], [d.d, e(d.d)], [used(n).length, String(used(n).length)]]; });
-    return '<h3>How each tool receives it</h3><dl class="rules">' + HOWTO.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl>' +
-      '<p class="mut">Best practice checked 22 Dec 2026: ' + SOURCES.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a>').join(', ') + '.</p>' +
-      '<h3>HubSpot contact properties (' + made + ' to create, ' + (hs.length - made) + ' exist)</h3>' + sorted('hsprops', HSC, hsRows) +
-      '<h3>Parameters (' + names.length + ')</h3><p class="mut">GA4 needs ' + ga.filter(n => SPEC.params[n].t !== 'number').length + ' custom dimensions and ' + ga.filter(n => SPEC.params[n].t === 'number').length + ' custom metrics.</p>' +
-      sorted('evparams', PC, pRows);
+    const inTool = t => list.filter(v => tools(v.to).includes(t));
+    const sends = (rows, n) => SPEC.common.includes(n) ? rows : rows.filter(v => paramsOf(v).includes(n));
+    const byOk = rows => !F.by.length || rows.some(v => F.by.includes(v.e));
+    const by = (rows, n) => [SPEC.common.includes(n) ? 'Every event' : rows.map(v => v.e).join(' '), SPEC.common.includes(n) ? '<span class="mut">Every event</span>' : links(rows, n)];
+    const paramNames = rows => Object.keys(SPEC.params).filter(n => sends(rows, n).length).sort((a, b) => (SPEC.common.includes(b) - SPEC.common.includes(a)) || a.localeCompare(b));
+    const code = n => '<code>' + e(n) + '</code>';
+
+    const hsEv = inTool('HubSpot'), hsIds = Object.keys(SPEC.hubspot), made = hsIds.filter(i => !SPEC.hubspot[i].exists).length;
+    const hsRows = hsIds.map(i => ({ i, h: SPEC.hubspot[i], by: hsEv.filter(v => (SPEC.eventProps[idOf(v)] || []).includes(i)) }))
+      .filter(x => has(F.hstype, [x.h.type]) && has(F.hsst, [x.h.exists ? 'Exists' : 'Create']) && byOk(x.by) && found([x.i, x.h.label, x.h.type, x.h.v, x.h.rule, ...x.by.map(v => v.e)]))
+      .map(x => { const c = hsRow(x.i); return [[x.h.label.replace('★ ', ''), c[0]], [x.h.type, c[1]], [x.h.v, c[2]], [x.h.rule, c[3]], [x.by.map(v => v.e).join(' '), links(x.by, 'hs-' + x.i)]]; });
+
+    const mpEv = inTool('Mixpanel');
+    const mpAll = [
+      ...paramNames(mpEv).map(n => ({ n, level: 'Event', d: SPEC.params[n], rows: sends(mpEv, n) })),
+      ...PROFILE.map(([n, t, v, d, from]) => ({ n, level: 'User profile', d: { t, v, d }, rows: mpEv.filter(x => from.includes(idOf(x))) })),
+      ...RESERVED.map(([n, t, v, d]) => ({ n, level: 'Every event, reserved', d: { t, v, d }, rows: mpEv, all: true }))
+    ];
+    const mpRows = mpAll.filter(x => has(F.level, [x.level]) && has(F.ptype, [x.d.t]) && byOk(x.rows) && found([x.n, x.level, x.d.t, x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
+      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
+
+    const gaEv = inTool('GA4'), gaNames = paramNames(gaEv);
+    const kindOf = n => NO_REG.includes(n) ? 'do not register' : SPEC.params[n].t === 'number' ? 'metric' : 'dimension';
+    const gaRows = gaNames.map(n => ({ n, d: SPEC.params[n], k: kindOf(n), rows: sends(gaEv, n) }))
+      .filter(x => has(F.gakind, [x.k]) && byOk(x.rows) && found([x.n, x.k, x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
+      .map(x => [[x.n, code(x.n)], [x.k, x.k], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], by(x.rows, x.n)]);
+    const count = k => gaNames.filter(n => kindOf(n) === k).length;
+
+    if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + sorted('hsprops', hsRows);
+    if (F.tab === 'mp') return '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + howto('mp') + sorted('mpprops', mpRows);
+    return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + sorted('gaprops', gaRows);
   }
-  function eventsHtml(isOpen, ruleOpen) {
+  const tabsHtml = () => '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['hs', 'HubSpot'], ['mp', 'Mixpanel'], ['ga', 'GA4']].map(([v, l]) => '<button type="button" class="pb" data-tab="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
+  const teamName = k => (TEAMS.find(t => t[0] === (k || '')) || ['', ''])[1];
+  const stateOf = v => STATE[v.st] ? v.st : 'None';
+  function eventsHtml() {
     const all = U.rows(), byCode = {}; all.forEach(r => { byCode[r.code] = r; });
     const list = eventRows(), can = U.canEdit(), dis = U.loaded() ? '' : ' disabled';
-    const has = (f, v) => !f.length || v.some(x => f.includes(x));
-    const match = v => (!F.funnel || v.funnel) && has(F.team, [v.team || 'added']) && has(F.to, tools(v.to).length ? tools(v.to) : ['none']) && has(F.state, [v.proposed ? 'proposed' : 'set']) &&
-      (!F.q || [v.e, v.was, v.when, v.send, v.to, v.note, v.codes.map(c => c + ' ' + ((byCode[c] || {}).name || '')).join(' ')].join(' ').toLowerCase().includes(F.q.toLowerCase()));
+    if (F.tab) return tabsHtml() + propsHtml(list);
+    const match = v => has(F.team, [v.team || 'added']) && has(F.to, tools(v.to).length ? tools(v.to) : ['none']) && has(F.state, [v.proposed ? 'proposed' : 'set']) &&
+      has(F.st, [stateOf(v)]) && has(F.param, paramsOf(v)) && has(F.scr, v.codes) &&
+      found([v.e, v.was, v.when, v.send, v.to, v.note, v.codes.map(c => c + ' ' + ((byCode[c] || {}).name || '')).join(' ')]);
     const one = c => byCode[c] ? U.link(byCode[c]) : '<code>' + e(c) + '</code>';
-    const where = v => v.codes.slice(0, 4).map(one).join(' ') + (v.codes.length > 4 ? '<details><summary>' + (v.codes.length - 4) + ' more</summary>' + v.codes.slice(4).map(one).join(' ') + '</details>' : '') || '–';
+    const where = v => v.codes.slice(0, 4).map(one).join(' ') + (v.codes.length > 4 ? '<details data-d="s-' + e(v.key) + '"><summary>' + (v.codes.length - 4) + ' more</summary>' + v.codes.slice(4).map(one).join(' ') + '</details>' : '') || '–';
     const fresh = edit && edit.fresh && !list.some(v => v.key === edit.key) ? [{ key: edit.key, codes: [edit.key.slice(2)], e: '', to: edit.to, when: '', send: '', team: '', fresh: true }] : [];
     const field = (k, label, big) => big ? '<textarea data-ed="' + k + '" aria-label="' + label + '" maxlength="300">' + e(edit[k]) + '</textarea>' : '<input data-ed="' + k + '" aria-label="' + label + '" maxlength="200"' + (k === 'to' ? ' list="ev-to"' : '') + ' value="' + e(edit[k]) + '">';
+    const s = U.sortOf('events');
     const tr = v => {
-      const on = edit && edit.key === v.key, st = STATE[v.st] ? v.st : 'None';
+      const on = edit && edit.key === v.key, st = stateOf(v);
       const name = on ? field('e', 'Event name') + '<button type="button" class="pb" data-save="1">Save</button><button type="button" class="pb" data-cancel="1">Cancel</button>' + (v.changed ? '<button type="button" class="pb" data-reset="' + e(v.key) + '">' + (v.added ? 'Remove' : 'Back to the starting value') + '</button>' : '')
-        : '<code class="ev-n">' + e(v.e) + '</code>' + (v.step ? '<span class="step">Funnel step ' + e(v.step) + '</span>' : v.funnel ? '<span class="step">Funnel</span>' : '') + (v.was ? '<span class="step">Was: ' + e(v.was) + '</span>' : '') +
+        : '<code class="ev-n">' + e(v.e) + '</code>' + (s ? '<span class="step">' + e(teamName(v.team)) + '</span>' : '') + (v.step ? '<span class="step">Funnel step ' + e(v.step) + '</span>' : v.funnel ? '<span class="step">Funnel</span>' : '') + (v.was ? '<span class="step">Was: ' + e(v.was) + '</span>' : '') +
           (v.proposed ? '<span class="tagp">Proposed name</span><br>' : '') + (can ? '<button type="button" class="pb" data-edit="' + e(v.key) + '"' + dis + '>Edit</button>' + (v.proposed ? '<button type="button" class="pb" data-confirm="' + e(v.key) + '"' + dis + '>Confirm name</button>' : '') : '');
       const open = F.open.has(v.key);
       const more = on ? '' : '<button type="button" class="pb spb" data-spec="' + e(v.key) + '" aria-expanded="' + open + '">' + (open ? 'Hide build spec' : 'Build spec') + '</button>';
-      return '<tr data-key="' + e(v.key) + '"><td data-l="Event">' + name + more + '</td><td data-l="Fires when">' + (on ? field('when', 'Fires when', true) : v.when ? e(v.when) : todo) + '</td><td data-l="Send with it">' + (on ? field('send', 'Send with it', true) : v.send ? chips(v) : SPEC.native[idOf(v)] ? '<span class="mut">nothing to send</span>' : v.when ? '<span class="mut">common only</span>' : todo) + '</td><td data-l="Goes to">' + (on ? field('to', 'Goes to') : v.to ? e(v.to) : todo) +
-        '</td><td data-l="Today"><span class="st st-' + st + '">' + STATE[st] + '</span>' + (v.note ? '<br>' + e(v.note) : '') + '</td><td data-l="Screens">' + where(v) + '</td></tr>' + (open && !on ? '<tr class="sr"><td colspan="6">' + specHtml(v) + '</td></tr>' : '');
+      const cell = (c, html) => '<td data-c="' + c[0] + '" data-l="' + c[1] + '">' + html + '</td>';
+      return '<tr class="m" data-key="' + e(v.key) + '">' + [name + more,
+        on ? field('when', 'Fires when', true) : v.when ? e(v.when) : todo,
+        on ? field('send', 'Send with it', true) : v.send ? chips(v) : SPEC.native[idOf(v)] ? '<span class="mut">nothing to send</span>' : v.when ? '<span class="mut">common only</span>' : todo,
+        on ? field('to', 'Goes to') : v.to ? e(v.to) : todo,
+        '<span class="st st-' + st + '">' + STATE[st] + '</span>' + (v.note ? '<br>' + e(v.note) : ''),
+        where(v)].map((h, i) => cell(EC[i], h)).join('') + '</tr>' + (open && !on ? '<tr class="sr"><td colspan="6">' + specHtml(v) + '</td></tr>' : '');
     };
-    const shown = [...fresh, ...list.filter(match)];
-    const body = TEAMS.map(([k, label]) => { const rows = shown.filter(v => (v.team || '') === k); if (!rows.length) return '';
+    const shown = list.filter(match);
+    let body;
+    if (s) {
+      const val = { screen: v => v.e, when: v => v.when || '', send: v => v.send || '', to: v => v.to || '', today: v => STATE[stateOf(v)], screens: v => v.codes.length ? v.codes[0].replace(/\d+/g, n => n.padStart(3, '0')) : '' };
+      body = [...fresh, ...[...shown].sort((a, b) => cmp(s, val[s.c](a), val[s.c](b)))].map(tr).join('');
+    } else body = TEAMS.map(([k, label]) => { const rows = [...fresh, ...shown].filter(v => (v.team || '') === k); if (!rows.length) return '';
       /* the funnel events of a team come first, in step order */
       rows.sort((a, b) => (b.funnel ? 1 : 0) - (a.funnel ? 1 : 0));
       return '<tr class="j"><th colspan="6">' + e(label) + ' · ' + rows.length + '</th></tr>' + rows.map(tr).join(''); }).join('');
     /* screens no row names, counting a screen shown in several journeys once */
     const named = new Set(list.flatMap(v => v.codes).map(c => byCode[c] && byCode[c].id));
     const seen = new Set(), missing = all.filter(r => { if (seen.has(r.id) || named.has(r.id)) return false; seen.add(r.id); return true; });
-    const qs = ASK.map(id => window.QDATA.questions.find(q => q.id === id)).filter(Boolean);
-    const tabs = '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['1', 'Funnel only'], ['p', 'Properties']].map(([v, l]) => '<button type="button" class="pb" data-funnel="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
-    if (F.tab === 'p') return tabs + propsHtml(list);
-    return tabs +
-      (F.funnel ? '<ol class="fun">' + FUNNEL.map(f => '<li><b>' + f[0] + '</b> ' + e(f[1]) + '<span>' + f[2] + '</span></li>').join('') + '</ol><p class="mut">HubSpot holds one date per person for each milestone from step 2 on. People on Mac or phone have no Pro, so they skip steps 4 and 5.</p>' : '') +
-      '<details class="none" data-d="rules"' + (ruleOpen ? ' open' : '') + '><summary>Rules for every team, and open questions</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl><ul class="ask">' + qs.map(q => '<li><a href="#questions" data-q="' + e(q.id) + '">Q' + Number(q.id.slice(1)) + '. ' + e(q.text) + '</a></li>').join('') + '</ul></details>' +
+    return tabsHtml() +
+      '<details class="none" data-d="rules"><summary>Rules for every team</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
       '<p><b>' + shown.length + '</b> shown · ' + list.length + ' events, ' + list.filter(v => v.funnel).length + ' in the funnel, ' + list.filter(v => v.proposed).length + ' with proposed names. Event names and destinations also show on each screen in All screens.</p>' +
       '<datalist id="ev-to">' + ['GA4, HubSpot', ...DEST].map(d => '<option value="' + e(d) + '">').join('') + '</datalist>' +
-      '<div class="reg-w"><table class="dv"><colgroup><col style="width:21%"><col style="width:16%"><col style="width:15%"><col style="width:18%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr><th>Event</th><th>Fires when</th><th>Send with it</th><th>Goes to</th><th>Today</th><th>Screens</th></tr></thead><tbody>' +
+      '<div class="reg-w"><table class="dv" data-t="events"><colgroup></colgroup><thead><tr>' + headOf('events', EC) + '</tr></thead><tbody>' +
       (body || '<tr><td colspan="6">No events match.</td></tr>') + '</tbody></table></div>' +
-      '<details class="none" data-d="missing"' + (isOpen ? ' open' : '') + '><summary>Screens not in this table (' + missing.length + ')</summary><p class="mut">All screens shows what their screen notes say, where there is anything.</p>' +
+      '<details class="none" data-d="missing"><summary>Screens not in this table (' + missing.length + ')</summary><p class="mut">All screens shows what their screen notes say, where there is anything.</p>' +
       missing.map(r => '<span>' + U.link(r) + ' ' + e(r.name) + (r.events.length ? ' <span class="mut">(' + e(r.events.join(', ')) + ')</span>' : '') + (can ? ' <button type="button" class="pb" data-add="' + e(r.code) + '"' + dis + '>Add event</button>' : '') + '</span>').join('') + '</details>';
   }
 
-  window.PLAN = { apply, draw, rows: eventRows };
+  const TOOL = { hs: 'HubSpot', mp: 'Mixpanel', ga: 'GA4' };
+  /* brings an event's row into view and marks it */
+  function reveal(k) {
+    const row = document.querySelector('#panel tr[data-key="' + CSS.escape(k) + '"]'); if (!row) return;
+    row.classList.add('hit'); row.scrollIntoView({ block: 'start' }); const x = row.querySelector('[data-spec]'); if (x) x.focus({ preventScroll: true });
+  }
+  const unfilter = k => { F.tab = ''; F.q = ''; LISTS.forEach(n => { F[n] = []; }); F.open.add(k); };
+  /* from a screen's notes: All events, nothing filtered, that event's build spec open. Back returns to the screen */
+  function show(k) { unfilter(k); U.open('events'); reveal(k); }
+
+  /* event names become links into this table, wherever they are written. extra: a second pattern with its own link */
+  const EVNAME = '[a-z0-9]+(?:_[a-z0-9]+)+';
+  const evLink = (key, name) => '<a href="#events" class="evl" data-evl="' + e(key) + '" title="Show in Event tracking">' + e(name) + '</a>';
+  function linkify(root, extra) {
+    const keys = {}; eventRows().forEach(v => { keys[v.e] = v.key; });
+    const re = new RegExp('\\b(' + EVNAME + (extra ? '|' + extra.source : '') + ')\\b'), walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), texts = [];
+    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('a,button,select,textarea,code.no')) texts.push(walk.currentNode);
+    texts.forEach(t => {
+      const parts = t.nodeValue.split(re); if (parts.length < 2) return;
+      const box = document.createElement('template');
+      box.innerHTML = parts.map((p, i) => i % 2 && keys[p] ? evLink(keys[p], p) : i % 2 && extra && extra.html(p) || e(p)).join('');
+      t.replaceWith(box.content);
+    });
+  }
+  const linked = text => { const box = document.createElement('div'); box.textContent = text; linkify(box); return box.innerHTML; };
+  document.addEventListener('click', ev => { const a = ev.target.closest('a[data-evl]'); if (a) { ev.preventDefault(); show(a.dataset.evl); } });
+
+  /* what Back restores: the tab, the filters and the open build specs */
+  const LISTS = ['team', 'to', 'state', 'st', 'param', 'scr', 'hstype', 'hsst', 'level', 'ptype', 'gakind', 'by'];
+  const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
+  function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
+
+  window.PLAN = { apply, draw, restore, snapshot, show, linkify, linked, evLink, rows: eventRows };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));
