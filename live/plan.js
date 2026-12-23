@@ -556,9 +556,8 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       w[k].push({ e: v.e, key: v.key, text: stepOf(v.e)[1] }); });
     return TEAMS.map(([k]) => out[k || 'added']).filter(Boolean);
   }
-  const showTeam = name => { F.tab = 'mp'; F.q = ''; LISTS.forEach(k => { F[k] = []; }); F.mpwho = [name]; U.open('events'); };
 
-  window.PLAN = { devWork, showTeam, apply, draw, restore, snapshot, show, fromHash, hash, linkify, linked, evLink, rows: eventRows };
+  window.PLAN = { devWork, apply, draw, restore, snapshot, show, fromHash, hash, linkify, linked, evLink, rows: eventRows };
   const after = document.getElementById('qbtn') || document.getElementById('taskbtn');
   const button = (id, text, view) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.onclick = () => U.open(view); return b; };
   if (after) after.after(button('racibtn', 'RACI', 'raci'), button('evbtn', 'Event tracking', 'events'));

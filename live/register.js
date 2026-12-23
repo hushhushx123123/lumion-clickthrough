@@ -283,7 +283,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const v = VIEWS[k] || {}, w = {};
     Object.entries(v.w || {}).forEach(([c, n]) => { if (n > 0) w[c] = Math.min(900, +n); });
     const sort = v.sort && /^[a-z]+$/.test(v.sort.c) ? { c: v.sort.c, d: v.sort.d < 0 ? -1 : 1 } : null;
-    return { f: v.f && typeof v.f === 'object' ? v.f : null, off: strings(v.off), w, sort };
+    return { f: v.f && typeof v.f === 'object' ? v.f : null, off: strings(v.off), w, sort, shut: strings(v.shut) };
   };
   const keep = (k, part) => { VIEWS[k] = Object.assign({}, VIEWS[k], part); try { localStorage.setItem('lumion-view', JSON.stringify(VIEWS)); } catch (x) {} };
 
@@ -967,6 +967,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   };
   /* shaped like a screen row where dates and lateness are concerned, with one part called x */
   const asRow = (s, d, st) => ({ dt: { x: { s: isDay(s) ? s : '', d: isDay(d) ? d : '' } }, st: { x: st }, roles: {} });
+  const areaName = a => R.slices[a] ? R.slices[a].name : a;
   const otherTasks = () => {
     const out = [];
     (window.PLAN && window.PLAN.devWork ? window.PLAN.devWork() : []).forEach(w => {
@@ -982,7 +983,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
   const otherOk = t => has(T.type, t.type) && has(T.act, t.act) && !T.j.length && !T.k.length && !T.p.length && !T.open &&
     (!T.pl.length || (t.type === 'track' && T.pl.includes('mixpanel'))) && (!T.ev.length || t.events.some(v => T.ev.includes(v))) && (!T.gap || !t.n) &&
     dated(t.r, 'x', T.due, T.start) && (!tq || [t.title, t.n, t.events.join(' ')].join(' ').toLowerCase().includes(tq.toLowerCase()));
-  const shutGroups = new Set(strings(viewOf('tasks').shut));
+  const shutGroups = new Set(viewOf('tasks').shut);
   try { const was = localStorage.getItem('lumion-me') || ''; mine_ = was.startsWith('[') ? JSON.parse(was).map(String) : was ? [was] : []; } catch (x) {}
   const tasksHash = () => '#tasks' + (mine_.length ? '=' + mine_.map(encodeURIComponent).join(',') : '');
   const remember = list => { mine_ = list; try { localStorage.setItem('lumion-me', JSON.stringify(list)); history.replaceState(null, '', tasksHash()); } catch (x) {} };
@@ -1083,14 +1084,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           if (t) items.push(t); });
         const sort = sortOf('tasks');
         const val = {
-          screen: t => codeKey(t.r.code), type: () => '', action: t => t.l, owner: t => t.n || '', journey: t => t.r.journey, platform: t => t.r.platform ? platLabel(t.r.platform) : '',
+          screen: t => codeKey(t.r.code), action: t => t.l, owner: t => t.n || '', journey: t => t.r.journey, platform: t => t.r.platform ? platLabel(t.r.platform) : '',
           status: t => t.k === 'signoff' ? (t.ready ? '4' : '5') : String(STATUS.findIndex(x => x[0] === (t.st || ''))), start: t => dtOf(t.r, t.k).s, due: t => dtOf(t.r, t.k).d
         };
         /* unsorted, a screen's tasks sit together under its name */
         if (sort && val[sort.c]) items.sort(byDate(sort, val[sort.c]));
         else items.sort((a, b) => codeKey(a.r.code).localeCompare(codeKey(b.r.code), undefined, { numeric: true }));
         const xs = extraF.filter(t => want(t));
-        const xval = { screen: t => t.type === 'question' ? codeKey('Q' + t.q.n) : t.title, action: t => t.l, owner: t => t.n, journey: t => t.q ? t.q.area : '', platform: t => t.w ? 'Mixpanel' : '',
+        const xval = { screen: t => t.type === 'question' ? codeKey('Q' + t.q.n) : t.title, action: t => t.l, owner: t => t.n, journey: t => t.q ? areaName(t.q.area) : '', platform: t => t.w ? 'Mixpanel' : '',
           status: t => String(STATUS.findIndex(x => x[0] === t.st)), start: t => t.r.dt.x.s, due: t => t.r.dt.x.d };
         if (sort && xval[sort.c]) xs.sort(byDate(sort, xval[sort.c]));
         const off = loaded ? '' : ' disabled';
@@ -1102,11 +1103,11 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           const owner = t.w && canEdit ? '<select data-mo="' + e(t.w.team) + '" aria-label="' + e('Owner of ' + t.title) + '"' + off + '>' + opt('', 'to assign', t.n) + uniq([...everyone(all), t.n]).filter(Boolean).map(v => opt(v, v, t.n)).join('') + '</select>' : person(t.n);
           const status = t.w && canEdit ? '<select class="state st-' + (t.st || 'todo') + '" data-ms="' + e(t.w.team) + '" aria-label="' + e('Status of ' + t.title) + '"' + off + '>' + STATUS.map(([v, x]) => opt(v, x, t.st)).join('') + '</select>' : e(t.q ? 'To answer' : stLabel(t.st));
           const day = f => !t.w ? (f === 'd' ? e(fmtDay(due)) : '') : canEdit ? DATEPICK.button('data-md="' + f + '" data-mk="' + e(t.w.team) + '"', t.r.dt.x[f], fmtDay(t.r.dt.x[f]), (f === 's' ? 'Start' : 'Due') + ' date, ' + t.title, !loaded) : e(fmtDay(t.r.dt.x[f]));
-          const by = { type: typeCell(t.type), action: e(t.l), owner, journey: t.q ? e(t.q.area) : '<span class="todo">–</span>', platform: t.w ? 'Mixpanel' : '<span class="todo">–</span>', status, start: day('s'), due: day('d') + isLate };
+          const by = { type: typeCell(t.type), action: e(t.l), owner, journey: t.q ? e(areaName(t.q.area)) : '<span class="todo">–</span>', platform: t.w ? 'Mixpanel' : '<span class="todo">–</span>', status, start: day('s'), due: day('d') + isLate };
           let row = '<tr class="x' + (open ? ' cur' : '') + '" data-key="' + e(t.key) + '"><td data-c="screen" data-l="Task">' + name + '</td>' + cols().map(([c, l]) => cell(c, l, by[c])).join('') + '</tr>';
           if (open && t.w) row += '<tr class="det"><td colspan="' + (cols().length + 1) + '">' + [['Build', t.w.build], ['Change', t.w.change], ['Check', t.w.check]].filter(x => x[1].length)
             .map(([v, l]) => '<p><b>' + v + ' (' + l.length + ')</b></p><ul>' + l.map(x => '<li><button type="button" class="evl" data-ev="' + e(x.key) + '" title="Show in the events table"><code>' + e(x.e) + '</code></button> ' + e(x.text) + '</li>').join('') + '</ul>').join('') +
-            '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events" data-mpteam="' + e(t.w.name) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
+            '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events=mp' + (t.w.team === 'added' ? '' : '-' + e(t.w.team)) + '" data-mpteam="' + e(t.w.team) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
           return row;
         };
         const screenRows = items.map((t, i) => {
@@ -1118,7 +1119,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
             '</td><td data-c="start" data-l="Start">' + day('s') + '</td><td data-c="due" data-l="Due">' + day('d') + (late(r, k) ? lateMark : '') + '</td></tr>';
         }).join('');
         const HEADF = { type: ['type', 'type'], action: ['act', 'action'], owner: ['who', 'person'], journey: ['j', 'journey'], platform: ['pl', 'platform'], status: ['st', 'status'], start: ['start', 'start date'], due: ['due', 'due date'] };
-        const th = ([c, l]) => { const f = HEADF[c], x = sortHead('tasks', c, l); return f ? filterHead(x, f[0], f[1], (f[0] === 'who' ? mine_ : T[f[0]]).length) : x; };
+        const th = ([c, l]) => { const f = HEADF[c], x = c === 'type' ? '<th data-c="type">Type</th>' : sortHead('tasks', c, l); return f ? filterHead(x, f[0], f[1], (f[0] === 'who' ? mine_ : T[f[0]]).length) : x; };
         const counts = { track: xs.filter(t => t.type === 'track').length, question: xs.filter(t => t.type === 'question').length, screen: items.length };
         const group = k => {
           if (!counts[k]) return '';
@@ -1154,13 +1155,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       write('settings/mptasks', next);
     };
     root.addEventListener('click', ev => {
-      const g = ev.target.closest('[data-grp]'), x = ev.target.closest('[data-x]'), md = ev.target.closest('[data-md]'), team = ev.target.closest('[data-mpteam]'), evb = ev.target.closest('.reg-t [data-ev]'), row = ev.target.closest('table.mine tbody tr.x');
+      const g = ev.target.closest('[data-grp]'), x = ev.target.closest('[data-x]'), md = ev.target.closest('[data-md]'), evb = ev.target.closest('.reg-t [data-ev]'), team = ev.target.closest('a[data-mpteam]'), row = ev.target.closest('table.mine tbody tr.x');
       if (g) { const k = g.dataset.grp; if (!shutGroups.delete(k)) shutGroups.add(k); keep('tasks', { shut: [...shutGroups] }); fill(); const b = box.querySelector('[data-grp="' + k + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (md && loaded && canEdit) { const k = md.dataset.mk, now = mpOwn(k);
         DATEPICK.open(md, { range: true, s: now.s || '', d: now.d || '', active: md.dataset.md, name: md.getAttribute('aria-label'), find: 'button[data-md="' + md.dataset.md + '"][data-mk="' + CSS.escape(k) + '"]',
           onSave: (s, d) => { const next = Object.assign({}, docOf('settings/mptasks')), one = Object.assign({}, next[k]); if (s) one.s = s; else delete one.s; if (d) one.d = d; else delete one.d; if (Object.keys(one).length) next[k] = one; else delete next[k]; write('settings/mptasks', next); fill(); } });
         return; }
-      if (team) { ev.preventDefault(); hist.push(entry()); ON = false; window.PLAN.showTeam(team.dataset.mpteam); return; }
+      /* through open(), so that Back returns to Tasks */
+      if (team) { ev.preventDefault(); window.PLAN.fromHash(team.dataset.mpteam); open('events'); return; }
       if (evb) { window.PLAN.show(evb.dataset.ev); return; }
       const key = x ? x.dataset.x : row && !ev.target.closest('a,button,input,select') && !String(getSelection()) && row.querySelector('[data-x]') ? row.dataset.key : '';
       if (key) { if (!taskOpen.delete(key)) { taskOpen.clear(); taskOpen.add(key); } fill(); const b = box.querySelector('[data-x="' + CSS.escape(key) + '"]'); if (b) b.focus({ preventScroll: true }); }
@@ -1193,7 +1195,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     root.addEventListener('mouseout', out); root.addEventListener('focusout', out);
     wireRoles(root, () => rows(), fill);
     let from = '';
-    const shut = () => { taskOpen.clear(); fill(); const b = from && box.querySelector(from); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
+    const shut = () => { const x = [...taskOpen].find(k => k.startsWith('mp:')); taskOpen.clear(); fill(); const b = x ? box.querySelector('[data-x="' + CSS.escape(x) + '"]') : from && box.querySelector(from); (b || root.querySelector('[data-f="q"]')).focus({ preventScroll: true }); };
     root.addEventListener('keydown', ev => trapTab(ev, side));
     root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !ev.defaultPrevented && taskOpen.size) { ev.preventDefault(); shut(); } });
     root.addEventListener('input', ev => { if (ev.target.dataset.f !== 'q') return; tq = ev.target.value; clearTimeout(tqWait); tqWait = setTimeout(() => { if (ON && root.isConnected) fill(); }, 150); });
@@ -1225,7 +1227,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     const addTo = kind => {
       const i = q('input[data-m="' + kind + '"]'), v = i.value.trim(), L = lists(), low = v.toLowerCase();
       if (!v || !loaded || !canEdit) { i.focus(); return; }
-      const taken = kind === 'person' ? everyone(all()).some(n => n.toLowerCase() === low) : ROLES.some(([, l]) => l.toLowerCase() === low) || low === 'platform';
+      const taken = kind === 'person' ? everyone(all()).some(n => n.toLowerCase() === low) : ROLES.some(([, l]) => l.toLowerCase() === low) || low === 'platform' || (kind !== 'person' && low === 'tracking');
       if (taken) { q('.reg-msg').textContent = '“' + v + '” is already in the list.'; i.focus(); return; }
       i.value = '';
       if (kind === 'person') saveLists({ people: [...L.people, v.slice(0, 60)], parts: L.parts }); else partFor(v);
