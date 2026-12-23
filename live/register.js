@@ -1107,7 +1107,7 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
           let row = '<tr class="x' + (open ? ' cur' : '') + '" data-key="' + e(t.key) + '"><td data-c="screen" data-l="Task">' + name + '</td>' + cols().map(([c, l]) => cell(c, l, by[c])).join('') + '</tr>';
           if (open && t.w) row += '<tr class="det"><td colspan="' + (cols().length + 1) + '">' + [['Build', t.w.build], ['Change', t.w.change], ['Check', t.w.check]].filter(x => x[1].length)
             .map(([v, l]) => '<p><b>' + v + ' (' + l.length + ')</b></p><ul>' + l.map(x => '<li><button type="button" class="evl" data-ev="' + e(x.key) + '" title="Show in the events table"><code>' + e(x.e) + '</code></button> ' + e(x.text) + '</li>').join('') + '</ul>').join('') +
-            '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events" data-mpteam="' + e(t.w.name) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
+            '<p>Each team also adds platform, plan_state, source_tag and is_internal to all its events.</p><p><a href="#events=mp' + (t.w.team === 'added' ? '' : '-' + e(t.w.team)) + '" data-mpteam="' + e(t.w.team) + '">Open the Mixpanel tab for this team</a></p></td></tr>';
           return row;
         };
         const screenRows = items.map((t, i) => {
@@ -1155,13 +1155,14 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
       write('settings/mptasks', next);
     };
     root.addEventListener('click', ev => {
-      const g = ev.target.closest('[data-grp]'), x = ev.target.closest('[data-x]'), md = ev.target.closest('[data-md]'), team = ev.target.closest('[data-mpteam]'), evb = ev.target.closest('.reg-t [data-ev]'), row = ev.target.closest('table.mine tbody tr.x');
+      const g = ev.target.closest('[data-grp]'), x = ev.target.closest('[data-x]'), md = ev.target.closest('[data-md]'), evb = ev.target.closest('.reg-t [data-ev]'), team = ev.target.closest('a[data-mpteam]'), row = ev.target.closest('table.mine tbody tr.x');
       if (g) { const k = g.dataset.grp; if (!shutGroups.delete(k)) shutGroups.add(k); keep('tasks', { shut: [...shutGroups] }); fill(); const b = box.querySelector('[data-grp="' + k + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (md && loaded && canEdit) { const k = md.dataset.mk, now = mpOwn(k);
         DATEPICK.open(md, { range: true, s: now.s || '', d: now.d || '', active: md.dataset.md, name: md.getAttribute('aria-label'), find: 'button[data-md="' + md.dataset.md + '"][data-mk="' + CSS.escape(k) + '"]',
           onSave: (s, d) => { const next = Object.assign({}, docOf('settings/mptasks')), one = Object.assign({}, next[k]); if (s) one.s = s; else delete one.s; if (d) one.d = d; else delete one.d; if (Object.keys(one).length) next[k] = one; else delete next[k]; write('settings/mptasks', next); fill(); } });
         return; }
-      if (team) { ev.preventDefault(); window.PLAN.showTeam(team.dataset.mpteam); return; }
+      /* through open(), so that Back returns to Tasks */
+      if (team) { ev.preventDefault(); window.PLAN.fromHash(team.dataset.mpteam); open('events'); return; }
       if (evb) { window.PLAN.show(evb.dataset.ev); return; }
       const key = x ? x.dataset.x : row && !ev.target.closest('a,button,input,select') && !String(getSelection()) && row.querySelector('[data-x]') ? row.dataset.key : '';
       if (key) { if (!taskOpen.delete(key)) { taskOpen.clear(); taskOpen.add(key); } fill(); const b = box.querySelector('[data-x="' + CSS.escape(key) + '"]'); if (b) b.focus({ preventScroll: true }); }
@@ -1550,6 +1551,8 @@ th[aria-sort] .si{opacity:1}th[aria-sort] .si path{opacity:.3}th[aria-sort=ascen
     if (t) { VIEW = 'tasks'; if (t[1]) { try { mine_ = uniq(t[1].split(',').map(n => decodeURIComponent(n).slice(0, 60)).filter(Boolean)); } catch (x) {} } return true; }
     if (h === '#screens' || h === '#register') { VIEW = 'screens'; return true; }
     if ((h === '#raci' || h === '#events') && window.PLAN) { VIEW = h.slice(1); return true; }
+    const m = /^#events=mp(?:-([a-z]+))?$/.exec(h);
+    if (m && window.PLAN) { VIEW = 'events'; window.PLAN.fromHash(m[1]); return true; }
     const q = /^#questions(?:=(.*))?$/.exec(h);
     if (q && window.QA) { VIEW = 'questions'; window.QA.fromHash(q[1]); return true; }
     return false;

@@ -3,7 +3,7 @@
   const h1 = document.querySelector('header h1');
   const st = document.createElement('style');
   st.textContent = `
-#find{position:relative;flex:0 1 300px;min-width:180px}
+#find{position:relative;flex:0 1 220px;min-width:180px}
 #findq{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px 6px 30px}
 #find>svg{position:absolute;left:10px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;pointer-events:none}
 #findlist{position:absolute;left:0;top:calc(100% + 4px);width:min(440px,calc(100vw - 24px));max-height:min(420px,60vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:4px;z-index:60}
