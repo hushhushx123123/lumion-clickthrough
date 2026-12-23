@@ -149,7 +149,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   function draw(view) {
     const panel = document.getElementById('panel'), title = view === 'raci' ? 'RACI' : 'Event tracking';
     U.page(title);
-    panel.innerHTML = '<div class="reg">' + (view === 'events' ? '<div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
+    panel.innerHTML = '<div class="reg">' + (view === 'events' ? tabsHtml() + '<div class="reg-f"><span class="q">' + U.ico('search') + '<input type="search" data-f="q" placeholder="Search event, screen, code" size="30" aria-label="Search events" value="' + e(F.q) + '"></span><span class="pills"></span></div>' : '') +
       '<p class="reg-s" aria-live="polite"></p><div class="pl"></div></div>';
     const root = panel.firstElementChild, box = root.querySelector('.pl');
     const uniqSorted = a => [...new Set(a)].sort().map(x => [x, x]);
@@ -175,6 +175,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     }) : null;
     const fill = () => {
       U.hidePv(); apply();
+      root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === F.tab)));
       const at = document.activeElement && box.contains(document.activeElement) ? ['data-cell', 'data-ed', 'data-edit', 'data-add', 'data-sort'].map(a => [a, document.activeElement.getAttribute(a)]).find(x => x[1]) : null;
       const inT = at && at[0] === 'data-sort' ? 'table[data-t="' + document.activeElement.closest('table').dataset.t + '"] ' : '';
       const pos = at && document.activeElement.selectionStart, wrap0 = box.querySelector('.reg-w'), left = wrap0 ? wrap0.scrollLeft : 0, up = wrap0 ? wrap0.scrollTop : 0, opened = [...box.querySelectorAll('details[data-d][open]')].map(d => d.dataset.d);
@@ -371,7 +372,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   function eventsHtml() {
     const all = U.rows(), byCode = {}; all.forEach(r => { byCode[r.code] = r; });
     const list = eventRows(), can = U.canEdit(), dis = U.loaded() ? '' : ' disabled';
-    if (F.tab) return tabsHtml() + propsHtml(list);
+    if (F.tab) return propsHtml(list);
     const match = v => has(F.team, [v.team || 'added']) && has(F.to, tools(v.to).length ? tools(v.to) : ['none']) && has(F.state, [v.proposed ? 'proposed' : 'set']) &&
       has(F.st, [stateOf(v)]) && has(F.param, paramsOf(v)) && has(F.scr, v.codes) &&
       found([v.e, v.was, v.when, v.send, v.to, v.note, v.codes.map(c => c + ' ' + ((byCode[c] || {}).name || '')).join(' ')]);
@@ -407,8 +408,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     /* screens no row names, counting a screen shown in several journeys once */
     const named = new Set(list.flatMap(v => v.codes).map(c => byCode[c] && byCode[c].id));
     const seen = new Set(), missing = all.filter(r => { if (seen.has(r.id) || named.has(r.id)) return false; seen.add(r.id); return true; });
-    return tabsHtml() +
-      '<details class="none" data-d="rules"><summary>Rules for every team</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
+    return       '<details class="none" data-d="rules"><summary>Rules for every team</summary><dl class="rules">' + RULES.map(r => '<dt>' + e(r[0]) + '</dt><dd>' + e(r[1]) + '</dd>').join('') + '</dl></details>' +
       '<p><b>' + shown.length + '</b> shown · ' + list.length + ' events, ' + list.filter(v => v.funnel).length + ' in the funnel, ' + list.filter(v => v.proposed).length + ' with proposed names. Event names and destinations also show on each screen in All screens.</p>' +
       '<datalist id="ev-to">' + ['GA4, HubSpot', ...DEST].map(d => '<option value="' + e(d) + '">').join('') + '</datalist>' +
       '<div class="reg-w"><table class="dv" data-t="events"><colgroup></colgroup><thead><tr>' + headOf('events', EC) + '</tr></thead><tbody>' +
