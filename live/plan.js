@@ -135,13 +135,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
 .reg h3{font-size:15px;margin:18px 0 6px}.reg .teams button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .reg .reg-w>table.dv,.reg .reg-w>table.prop{min-width:0}.reg table.dv tr[data-key]{scroll-margin-top:calc(var(--th,40px) + 44px)}.reg table.dv tr.hit>td{background:rgba(64,120,220,.14)}
 .reg button.evl{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-align:left}.reg button.evl:hover{text-decoration:underline}
-.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
+.reg .ev-n{font-weight:700}.reg .step{display:block;font-size:11px;color:var(--mut)}.reg table.prop tbody tr.m{cursor:auto}.reg ul.mpp{list-style:none;margin:0 0 12px;padding:0}.reg .mpp li{margin:0 0 7px;overflow-wrap:anywhere}.reg td .mpp{margin:0}.reg td .mpp li:last-child{margin:0}.reg .mpp .mut{color:var(--mut)}.reg div+ul.mpp,.reg p+ul.mpp{columns:2 420px;column-gap:32px}.reg .mpp li{break-inside:avoid}.reg .st{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--mut);border-radius:999px;padding:0 7px}.reg .st-Sending{border-color:var(--acc);color:var(--acc)}.reg .st-New{background:var(--ink);border-color:var(--ink);color:var(--card)}.reg .st-Check{border-style:dashed}
 .reg .reg-w table.sp thead th{position:static}a.evl{color:var(--acc);overflow-wrap:anywhere;font-weight:600}.reg button.evl{max-width:100%}.reg button.evl code{white-space:normal;overflow-wrap:anywhere}.reg .teams button[aria-pressed="true"] .lg svg{fill:currentColor!important}.reg ul.how,.reg ol.how{margin:6px 0;padding-left:20px;max-width:760px}.reg ol.how li{margin:0 0 4px}
 @media(max-width:900px){.reg table.dv,.reg table.dv tbody,.reg table.dv tr,.reg table.dv td{display:block;width:auto}.reg table.dv colgroup{display:none}.reg table.dv td{border:0;padding:3px 9px}.reg table.dv td::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut)}.reg dl.rules{display:block}.reg dl.rules dd{margin:0 0 6px}}
 `;
   document.head.appendChild(st);
 
-  const F = { q: '', tab: '', open: new Set(), team: [], to: [], state: [], st: [], param: [], scr: [], hstype: [], hsst: [], level: [], ptype: [], gakind: [], by: [], mpnext: [], mpwho: [] };
+  const F = { q: '', tab: '', open: new Set(), team: [], to: [], state: [], st: [], param: [], scr: [], hstype: [], hsst: [], gakind: [], by: [], mpnext: [], mpwho: [] };
   let edit = null;
   /* what was typed and not saved, per row, so opening another row loses nothing */
   const drafts = {};
@@ -157,7 +157,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const uniqSorted = a => [...new Set(a)].sort().map(x => [x, x]);
     const onEvents = () => !F.tab, not = t => F.tab !== t;
     const fb = view === 'events' ? U.filterBar(root, root.querySelector('.pills'), {
-      key: 'events3', initial: ['team', 'to', 'st', 'param', 'hstype', 'hsst', 'level', 'gakind', 'by', 'mpnext', 'mpwho'],
+      key: 'events3', initial: ['team', 'to', 'st', 'param', 'hstype', 'hsst', 'gakind', 'by', 'mpnext', 'mpwho'],
       defs: () => [
         { k: 'team', label: 'Team', none: 'any', hidden: !onEvents(), options: () => TEAMS.map(([k, l]) => [k || 'added', l]) },
         { k: 'to', label: 'Sent to', none: 'any', hidden: !onEvents(), options: () => [...DEST.map(d => [d, d]), ['none', 'Not set']] },
@@ -167,15 +167,13 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
         { k: 'state', label: 'Names', none: 'any', hidden: !onEvents(), options: () => [['set', 'Confirmed'], ['proposed', 'Proposed']] },
         { k: 'hstype', label: 'HubSpot field type', none: 'any', hidden: not('hs'), options: () => uniqSorted(Object.values(SPEC.hubspot).map(h => h.type)) },
         { k: 'hsst', label: 'HubSpot property', none: 'any', hidden: not('hs'), options: () => [['Exists', 'Exists'], ['Create', 'Create']] },
-        { k: 'level', label: 'Mixpanel stored on', none: 'any', hidden: not('mp'), options: () => ['Event', 'User profile', 'Every event, reserved'].map(x => [x, x]) },
-        { k: 'ptype', label: 'Mixpanel type', none: 'any', hidden: not('mp'), options: () => uniqSorted(Object.values(SPEC.params).map(d => d.t).concat('date')) },
         { k: 'gakind', label: 'GA4 register as', none: 'any', hidden: not('ga'), options: () => ['dimension', 'metric', 'do not register'].map(x => [x, x]) },
         { k: 'mpnext', label: 'Next step', none: 'any', hidden: not('mp'), options: () => Object.values(STEP).map(x => [x, x]) },
         { k: 'mpwho', label: 'Who', none: 'any', hidden: not('mp'), options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes('Mixpanel')).map(whoOf)) },
-        { k: 'by', label: 'Event', none: 'any', hidden: onEvents(), options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes(TOOL[F.tab]) && (F.tab !== 'hs' || SPEC.eventProps[idOf(v)])).map(v => v.e)) }
+        { k: 'by', label: 'Event', none: 'any', hidden: onEvents() || F.tab === 'mp', options: () => uniqSorted(eventRows().filter(v => tools(v.to).includes(TOOL[F.tab]) && (F.tab !== 'hs' || SPEC.eventProps[idOf(v)])).map(v => v.e)) }
       ],
       get: k => F[k], set: (k, v) => { F[k] = v; }, changed: () => fill(),
-      columns: () => { const key = F.tab ? F.tab + 'props' : 'events'; return U.colApi(key, COLS_OF[key].slice(1).map(c => [c[0], c[1]]), () => fill()); }
+      columns: () => { const key = F.tab === 'mp' ? 'mpsteps' : F.tab ? F.tab + 'props' : 'events'; return U.colApi(key, COLS_OF[key].slice(1).map(c => [c[0], c[1]]), () => fill()); }
     }) : null;
     const fill = () => {
       U.hidePv(); apply();
@@ -330,10 +328,9 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   /* columns: [id, heading, default width, header filter] */
   const EC = [['screen', 'Event', 21, 'team'], ['when', 'Fires when', 16], ['send', 'Send with it', 15, 'param'], ['to', 'Goes to', 18, 'to'], ['today', 'Today', 18, 'st'], ['screens', 'Screens', 12, 'scr']];
   const HSC = [['screen', 'Property', 20], ['type', 'Field type', 16, 'hstype'], ['values', 'Values', 30], ['rule', 'Write rule', 19], ['by', 'Set by', 15, 'by']];
-  const MPC = [['screen', 'Property', 17], ['level', 'Stored on', 11, 'level'], ['type', 'Type', 8, 'ptype'], ['now', 'In Mixpanel today', 16], ['next', 'Next step', 15], ['values', 'Allowed values or format', 18], ['meaning', 'Meaning', 14], ['by', 'Sent by', 9, 'by']];
   const GAC = [['screen', 'Parameter', 18], ['kind', 'Register as', 14, 'gakind'], ['now', 'In GA4 today', 13], ['values', 'Allowed values or format', 30], ['meaning', 'Meaning', 23], ['by', 'Sent by', 15, 'by']];
-  const MSC = [['screen', 'Our event', 17], ['inmp', 'In Mixpanel today', 17], ['differs', 'What differs', 29], ['next', 'Next step', 26, 'mpnext'], ['who', 'Who', 11, 'mpwho']];
-  const COLS_OF = { events: EC, hsprops: HSC, mpsteps: MSC, mpprops: MPC, gaprops: GAC };
+  const MSC = [['screen', 'Our event', 15], ['inmp', 'In Mixpanel today', 21], ['next', 'Next step', 19, 'mpnext'], ['who', 'Who', 9, 'mpwho'], ['props', 'Properties to send', 36]];
+  const COLS_OF = { events: EC, hsprops: HSC, mpsteps: MSC, gaprops: GAC };
   /* what each Mixpanel row asks for, in the order it needs attention */
   const STEP = { hush: 'Decision for Hush', check: 'Team check', change: 'Developer change', build: 'Developer build', done: 'Spec changed to match', none: 'Nothing to do' };
   const stepOf = n => SPEC.mp.steps[n] || (SPEC.mp.events[n] ? ['check', ''] : ['build', 'Add the event.']);
@@ -377,31 +374,42 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       '<p>Adding ours would make ' + (G.dimensions.length + need(false)) + ' dimensions and ' + (G.metrics.length + need(true)) + ' metrics, with a limit of 50 each. Parameters that are sent but not registered cannot be seen here.</p></details>';
   }
   const mpState = n => SPEC.mp.params[n] || 'Not found';
+  const mpNext = n => SPEC.mp.step[n] || ['build', 'Developer adds it'];
+  /* one property as a developer needs it: name, what to do about it, what it holds */
+  function mpProp(n, d, profile) {
+    const [k, t] = mpNext(n), today = mpState(n);
+    const todo = k === 'build' ? 'Add' : k === 'none' ? 'Already there' : k === 'done' ? t : STEP[k] + ': ' + t;
+    return '<li><code>' + e(n) + '</code> <span class="mut">' + e(d.t) + (profile ? ', on the user profile' : '') + '</span> <b>' + qlink(todo) + '</b>' +
+      (['check', 'change', 'hush'].includes(k) && today !== 'Not found' ? ' <span class="mut">Today: ' + e(today) + '</span>' : '') +
+      '<br><span class="mut">' + e([d.d, d.v].filter(Boolean).map(x => String(x).replace(/\.$/, '')).join('. ')) + '</span></li>';
+  }
+  const propList = items => '<ul class="mpp">' + items.join('') + '</ul>';
   function mpHas(events) {
     const M = SPEC.mp, code = t => String(t).split(', ').map(n => '<code>' + e(n) + '</code>').join(' ');
-    const byName = {}; events.forEach(v => { byName[v.e] = byName[v.e] || v; });
+    const byName = {}, sent = {}; events.forEach(v => { byName[v.e] = byName[v.e] || v; const x = sent[v.e] || (sent[v.e] = { own: new Set(), ids: new Set() }); x.ids.add(idOf(v)); paramsOf(v).filter(n => SPEC.params[n] && !SPEC.common.includes(n)).forEach(n => x.own.add(n)); });
     const all = Object.values(byName), count = k => all.filter(v => stepOf(v.e)[0] === k).length, order = Object.keys(STEP);
+    const profileOf = v => PROFILE.filter(p => p[4].some(id => sent[v.e].ids.has(id)));
     const rows = [...all].sort((a, b) => order.indexOf(stepOf(a.e)[0]) - order.indexOf(stepOf(b.e)[0]) || whoOf(a).localeCompare(whoOf(b)))
-      .map(v => { const m = M.events[v.e], k = stepOf(v.e)[0], asks = paramsOf(v).includes('upgrade_prompt') ? ' The property name upgrade_prompt is still a proposal (Q161).' : '';
-        return { v, m, k, who: whoOf(v), text: stepOf(v.e)[1] + asks }; })
-      .filter(x => has(F.mpnext, [STEP[x.k]]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who]))
-      .map(x => [[x.v.e, evl(x.v)], [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + '<br><span class="mut">' + e(x.m[1]) + '</span>' : '<span class="mut">Not found</span>'], [x.m ? x.m[2] : '', x.m ? e(x.m[2]) : '–'],
-        [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)]]);
+      .map(v => ({ v, m: M.events[v.e], k: stepOf(v.e)[0], who: whoOf(v), text: stepOf(v.e)[1], own: [...sent[v.e].own], prof: profileOf(v) }))
+      .filter(x => has(F.mpnext, [STEP[x.k]]) && has(F.mpwho, [x.who]) && found([x.v.e, x.m ? x.m[0] : 'Not found', x.m ? x.m[2] : '', STEP[x.k], x.text, x.who,
+        ...x.own.flatMap(n => [n, mpState(n), mpNext(n)[1], SPEC.params[n].v, SPEC.params[n].d]), ...x.prof.flatMap(p => [p[0], p[2], p[3]])]))
+      .map(x => {
+        const props = [...x.own.map(n => mpProp(n, SPEC.params[n])), ...x.prof.map(p => mpProp(p[0], { t: p[1], v: p[2], d: p[3] }, true))];
+        return [[x.v.e, evl(x.v)],
+          [x.m ? x.m[0] : '', x.m ? code(x.m[0]) + ' <span class="mut">' + e(x.m[1]) + '</span><br>' + e(x.m[2]) : '<span class="mut">Not found</span>'],
+          [order.indexOf(x.k), '<b>' + e(STEP[x.k]) + '</b><br>' + qlink(x.text)], [x.who, e(x.who)],
+          [props.length, props.length ? propList(props) : '<span class="mut">None of its own</span>']];
+      });
+    const every = [...SPEC.common.map(n => mpProp(n, SPEC.params[n])), ...RESERVED.map(([n, t, v, d]) => mpProp(n, { t, v, d }))];
     return '<h3 id="mp-steps">What to do, event by event (' + all.length + ')</h3>' +
       (rows.length < all.length ? '<p><b>' + rows.length + ' of ' + all.length + ' events shown' + (F.mpwho.length ? ' for ' + e(F.mpwho.join(', ')) : '') + '.</b> The counts below are for all ' + all.length + '.</p>' : '') +
       '<p>Compared with Mixpanel on ' + e(M.checked) + '. ' + order.filter(k => count(k)).map(k => '<b>' + count(k) + '</b> ' + e(STEP[k].toLowerCase())).join(' · ') + '. A developer build or change waits for the team named under Who.</p>' +
-      '<p><b>Also on every event, the finished ones included:</b> each team still adds platform, plan_state, source_tag and is_internal.</p>' +
       '<p><b>One decision for Hush:</b> ' + qlink('whether to rename the property prompt to upgrade_prompt (Q161). The spec on staging already does, as a proposal.') + '</p>' +
       '<p><b>Before any of the Lumion Pro events count:</b> the production project, Pro-Prod, has received nothing yet. Only development, alpha, preview and release builds send, to Pro-Dev.</p>' +
-      '<p class="mut">The Next step and Who filters apply to this table. Stored on, Type and Event apply to the properties table below.</p>' + sorted('mpsteps', rows) +
+      '<p><b>Send these on every event</b>, the finished ones included. Each team adds them, so the table does not repeat them.</p>' + propList(every) +
+      sorted('mpsteps', rows) +
       '<details class="none" data-d="has-mp"><summary>Which projects were read</summary><p class="mut">' + M.projects.map(p => '<b>' + e(p[0]) + '</b>: ' + e(p[1]) + (p[2] === null ? '' : ', ' + p[2] + ' event names') + ', ' + e(p[3]) + '.').join(' ') + ' Counts cover the 30 days up to ' + e(M.checked) + '.</p></details>';
   }
-  const mpNext = n => SPEC.mp.step[n] || ['build', 'Developer adds it'];
-  const mpTeams = x => {
-    if (!['check', 'change', 'build'].includes(mpNext(x.n)[0])) return '';
-    const t = [...new Set(x.rows.map(v => teamName(v.team)).filter(Boolean))];
-    return t.length ? '<br><span class="mut">Who: ' + e(x.all || SPEC.common.includes(x.n) || t.length > 2 ? 'every sending team' : t.join(', ')) + '</span>' : '';
-  };
   function propsHtml(list) {
     const inTool = t => list.filter(v => tools(v.to).includes(t));
     const sends = (rows, n) => SPEC.common.includes(n) ? rows : rows.filter(v => paramsOf(v).includes(n));
@@ -415,15 +423,6 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
       .filter(x => has(F.hstype, [x.h.type]) && has(F.hsst, [x.h.exists ? 'Exists' : 'Create']) && byOk(x.by) && found([x.i, x.h.label, x.h.type, x.h.v, x.h.rule, ...x.by.map(v => v.e)]))
       .map(x => { const c = hsRow(x.i); return [[x.h.label.replace('★ ', ''), c[0]], [x.h.type, c[1]], [x.h.v, c[2]], [x.h.rule, c[3]], [x.by.map(v => v.e).join(' '), links(x.by, 'hs-' + x.i)]]; });
 
-    const mpEv = inTool('Mixpanel');
-    const mpAll = [
-      ...paramNames(mpEv).map(n => ({ n, level: 'Event', d: SPEC.params[n], rows: sends(mpEv, n) })),
-      ...PROFILE.map(([n, t, v, d, from]) => ({ n, level: 'User profile', d: { t, v, d }, rows: mpEv.filter(x => from.includes(idOf(x))) })),
-      ...RESERVED.map(([n, t, v, d]) => ({ n, level: 'Every event, reserved', d: { t, v, d }, rows: mpEv, all: true }))
-    ];
-    const mpRows = mpAll.filter(x => has(F.level, [x.level]) && has(F.ptype, [x.d.t]) && byOk(x.rows) && found([x.n, x.level, x.d.t, mpState(x.n), mpNext(x.n)[1], x.d.v, x.d.d, ...x.rows.map(v => v.e)]))
-      .map(x => [[x.n, code(x.n)], [x.level, x.level], [x.d.t, x.d.t], [mpState(x.n), e(mpState(x.n))], [STEP[mpNext(x.n)[0]], '<b>' + e(STEP[mpNext(x.n)[0]]) + '</b><br>' + qlink(mpNext(x.n)[1]) + mpTeams(x)], [x.d.v, e(x.d.v)], [x.d.d, e(x.d.d)], x.all ? ['Every event', '<span class="mut">Every event</span>'] : by(x.rows, x.level === 'Event' ? x.n : '')]);
-
     const gaEv = inTool('GA4'), gaNames = paramNames(gaEv);
     const kindOf = n => NO_REG.includes(n) ? 'do not register' : SPEC.params[n].t === 'number' ? 'metric' : 'dimension';
     const gaRows = gaNames.map(n => ({ n, d: SPEC.params[n], k: kindOf(n), rows: sends(gaEv, n) }))
@@ -432,7 +431,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
     const count = k => gaNames.filter(n => kindOf(n) === k).length;
 
     if (F.tab === 'hs') return '<h3>HubSpot contact properties (' + made + ' to create, ' + (hsIds.length - made) + ' exist)</h3>' + howto('hs') + BAR + sorted('hsprops', hsRows);
-    if (F.tab === 'mp') return howto('mp') + BAR + mpHas(mpEv) + '<h3>Mixpanel properties (' + mpAll.length + ')</h3>' + sorted('mpprops', mpRows);
+    if (F.tab === 'mp') return howto('mp') + BAR + mpHas(inTool('Mixpanel'));
     return '<h3>GA4 parameters (' + count('dimension') + ' dimensions and ' + count('metric') + ' metrics to register)</h3>' + howto('ga') + ga4Has(gaEv, gaNames) + BAR + sorted('gaprops', gaRows);
   }
   const tabsHtml = () => '<p class="teams" role="group" aria-label="What to show">' + [['', 'All events'], ['hs', 'HubSpot'], ['mp', 'Mixpanel'], ['ga', 'GA4']].map(([v, l]) => '<button type="button" class="pb" data-tab="' + v + '" aria-pressed="' + (F.tab === v) + '">' + l + '</button>').join('') + '</p>';
@@ -537,7 +536,7 @@ header button#racibtn{--i:${icon('M2 3h12v10H2ZM2 6.5h12M6 3v10M10 3v10')}}heade
   document.addEventListener('click', ev => { const a = ev.target.closest('a[data-evl]'); if (a) { ev.preventDefault(); show(a.dataset.evl); } });
 
   /* what Back restores: the tab, the filters and the open build specs */
-  const LISTS = ['team', 'to', 'state', 'st', 'param', 'scr', 'hstype', 'hsst', 'level', 'ptype', 'gakind', 'by', 'mpnext', 'mpwho'];
+  const LISTS = ['team', 'to', 'state', 'st', 'param', 'scr', 'hstype', 'hsst', 'gakind', 'by', 'mpnext', 'mpwho'];
   const snapshot = () => { const o = { tab: F.tab, q: F.q, open: [...F.open] }; LISTS.forEach(k => { o[k] = [...F[k]]; }); return o; };
   function restore(o) { F.tab = o.tab; F.q = o.q; F.open = new Set(o.open); LISTS.forEach(k => { F[k] = [...o[k]]; }); }
 
