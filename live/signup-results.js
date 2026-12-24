@@ -7,6 +7,21 @@ window.addEventListener('load',function(){try{
   var box=function(x,y,w,h,t,l){return [x/1440,y/978,w/1440,h/978,t,l]};
   var link=function(id,area){D.hot[id]=(D.hot[id]||[]).concat([area]);var L=LIVE[id];if(L.l&&L.l.length)L.l.push([area[5],area[4]])};
 
+  /* Trial already used: same browser bar, left side and card style as Create account (taken from new-04f before it gets its chips) */
+  var A=LIVE['new-04f'].h,T=LIVE['new-14'];
+  T.h=A.slice(0,A.indexOf('<div class=card')).split('</b>/register<').join('</b>/register/trial-used<')+
+    '<div class=card style="left:828px;top:280px;width:480px"><h2>This account has used its trial</h2>'+
+    '<div class=sub style="font-size:15px">Your trial projects are still here. Carry on with Lumion Pro, or keep creating with AI for free.</div>'+
+    '<div class=btn>Buy Lumion Pro &middot; &euro;999</div><div class="btn g">Request an extension</div>'+
+    '<div class=small style="text-align:center;margin-top:8px">Extensions are for trials with at least one render.</div>'+
+    '<div class=sub style="text-align:center;font-size:14px;margin-top:22px"><span class=lk>Keep creating with Lumion AI, free</span></div>'+
+    '<div class=small style="text-align:center;margin-top:14px">14-day money-back guarantee on Lumion Pro</div></div>'+
+    '<div class=badge>Proposed mockup</div></body></html>';
+  D.hot['new-14']=[box(857,414,422,48,'new-15','Buy Lumion Pro')];
+
+  /* the Create account hot area on sign-in started to the right of its first word */
+  D.hot['new-11'].forEach(function(a){if(a[5]==='Create account'){a[0]=1086/1440;a[2]=118/1440}});
+
   var U=LIVE['tn-108-23079'],add=' <span class=lk>Choose another country</span> and try again.';
   U.h=U.h.replace('Check back soon.',function(){return 'Check back soon.'+add});
   link('tn-108-23079',box(865,712,480,48,'new-04f','Choose another country'));
