@@ -20,5 +20,9 @@ window.addEventListener('load',function(){try{
   var labs=['Email already registered','School email (student)','Disposable email','Country with a local partner','Country not available','Trial already used'];
   F.h=F.h.replace('</body>',function(){return '<div style="position:absolute;left:56px;top:162px;width:632px;box-sizing:border-box;z-index:5;border:1.5px dashed #8e8e93;border-radius:8px;padding:10px 14px 14px;background:rgba(20,20,22,.88);font-size:13px;color:#c7c7cc;font-family:Arial,sans-serif">Prototype only, not part of the design. What the check can answer:<br>'+labs.map(function(t){return '<span class=chip style="display:inline-block;height:38px;line-height:36px;padding:0 12px;margin:10px 8px 0 0;border:1px solid #48484a;border-radius:6px;background:#2c2c2e;font-size:14px;color:#fff;cursor:pointer">'+t+'</span>'}).join('')+'</div></body>'});
 
+  /* the Sign in under the form: links are matched by text, so it is matched by its whole line */
+  LIVE['tn-108-22973'].l.push(['Already have an account','tn-108-22925']);
+  LIVE['tn-108-23026'].l.push(['Already have an account','new-11']);
+
   if(draw&&f>=0&&s>=0)draw();
 }catch(e){console.error('signup results',e)}});
