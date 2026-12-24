@@ -48,7 +48,15 @@ header button[aria-current="page"],header button[aria-current="page"]:hover{back
     const b = document.getElementById(id);
     if (!b) return;
     if (title.textContent.startsWith(name)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    if (title.textContent.startsWith(name) && copy) copy.hidden = false;   // every page can be linked to, not only screens
   });
+  /* Copy link on a page copies the address of that page as it is open now; on a screen or a journey it stays as it was */
+  const copy = document.getElementById('copy'), copyScreen = copy && copy.onclick;
+  if (copy) copy.onclick = e => {
+    if (!header.querySelector('button[aria-current="page"]')) { copyScreen.call(copy, e); return; }
+    const base = document.title.includes('(staging)') ? 'https://claude.ai/artifact/JSoDndsZag33vAfeKrrWnB' : BASE;
+    jrCopy(base + location.hash, copy);
+  };
   new MutationObserver(markPage).observe(title, { childList: true, characterData: true, subtree: true });
   markPage();
 
