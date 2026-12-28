@@ -28,8 +28,8 @@
   function doc(inner) { return '<html><head><meta charset="utf-8">' + CSS + '</head><body>' + inner + '</body></html>'; }
   var LOGO = '<div class=a style="left:16px;top:58px;width:118px;height:46px;background:#212123;z-index:1"></div><img class=a src="live/lumion-white.png" style="left:26px;top:67px;height:29px;z-index:1">';
   var TAG = '<div class=tag>Proposed mockup</div>';
-  var PILL = '<div class=pill>Lumion AI Free · <b>9 of 10</b> AI actions left</div>';
-  var SIDE = sideH(90, '9');
+  var PILL = '<div class=pill>Lumion AI Free · <b>10 of 10</b> AI actions left</div>';
+  var SIDE = sideH(100, '10');
   function sideH(w, n) { return '<div class=sb><div class=k>LUMION AI FREE</div><div class=t>' + n + ' of 10 free AI actions left</div><div class=bar><i style="width:' + w + '%"></i></div><div class=s>Back to 10 on 1 Jan</div><div class="btn">Upgrade to Lumion AI</div></div>'; }
   var R = function (x, y, w, h, t, l) { return [x / W, y / H, w / W, h / H, t, l]; };
   var PRICING = 'new-15', COMPARE = 'new-19', USAGE = 'mac-u1';
@@ -46,12 +46,12 @@
   def('mac-ca-05', '<img class=bg src="live/rival-ca-05.jpg">' + PILL + SIDE + TAG, []);
   def('mac-ca-06', '<img class=bg src="live/rival-ca-06.jpg">' + TAG, []);
   def('mac-u1', home + '<div class=dim></div><div class=md style="left:380px;top:120px;width:680px"><div class=x>&times;</div><div class=k>YOUR PLAN</div><h2>Lumion AI Free</h2>' +
-    '<p style="height:48px">You have used <b style="color:#fff">1 of 10</b> free AI actions this month. They come back on 1 Jan.</p>' +
-    '<div class=row><div><div class=l><span>AI actions this month</span><b>9 of 10 left</b></div><div class=br><i style="width:10%;background:#2f6df0"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
+    '<p style="height:48px">You have used <b style="color:#fff">0 of 10</b> free AI actions this month. Your first guided edit was free.</p>' +
+    '<div class=row><div><div class=l><span>AI actions this month</span><b>10 of 10 left</b></div><div class=br><i style="width:0%;background:#2f6df0"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
     '<div class=offer><div class=pr>€29 <span>a month</span></div><p>Upgrade to the full Lumion AI. Your work stays saved.</p></div>' +
     '<div class=bt><div class=btn style="width:250px;padding:0;text-align:center">Upgrade to Lumion AI</div><div class="btn g" style="width:170px;padding:0;text-align:center">Compare plans</div><u>Not now</u></div><div class=fn>Prices exclude VAT.</div></div>' + TAG,
     [R(421, 548, 250, 46, PRICING, 'Upgrade to Lumion AI'), R(685, 548, 170, 46, COMPARE, 'Compare plans'), R(945, 555, 76, 30, 'mac-ca-01', 'Not now'), R(979, 141, 42, 42, 'mac-ca-01', 'Close')]);
-  def('mac-u2', '<img class=bg src="live/rival-ca-05.jpg">' + PILL.replace('<b>9 of 10</b>', '<b style="color:#f5a623">2 of 10</b>') + sideH(20, '2') +
+  def('mac-u2', '<img class=bg src="live/rival-ca-05.jpg">' + PILL.replace('<b>10 of 10</b>', '<b style="color:#f5a623">2 of 10</b>') + sideH(20, '2') +
     '<div class=ban><b>2 free AI actions left this month.</b> Upgrade to Lumion AI to keep going.<div class=btn>Upgrade to Lumion AI</div><div class=c>&times;</div></div>' + TAG,
     [R(1090, 116, 190, 32, PRICING, 'Upgrade to Lumion AI'), R(1318, 116, 24, 36, 'mac-ca-05', 'Dismiss'), R(23, 548, 197, 168, USAGE, 'Lumion AI Free card')]);
   def('mac-u3', '<img class=bg src="live/rival-ca-06.jpg"><div class=dim style="z-index:5"></div>' +
@@ -69,7 +69,7 @@
       questions: ['Is 10 free AI actions a month the final free allowance?', 'Should the pill show at all times, or only after the first AI edit?'] },
     mac_u1: { title: 'Usage: Lumion AI Free (proposed)', data: [['AI actions used and left, reset date', 'Licensing service and account'], ['Events: usage_viewed, upgrade_clicked, plans_viewed', 'GA4']],
       numbers: ['Opens from the header pill and the sidebar card. Modelled on the Pro trial status page (T1-45).'],
-      rules: ['Shows what was used and what is left, and when the actions come back.', 'Upgrade to Lumion AI opens the pricing page (T1-02). Compare plans opens the plans pop-up (T1-46).', 'No card is asked for here and nothing is charged until the user confirms on the pricing page.'],
+      rules: ['Shows what was used and what is left, and when the actions come back.', 'The free first edit from onboarding is not counted as used.', 'Upgrade to Lumion AI opens the pricing page (T1-02). Compare plans opens the plans pop-up (T1-46).', 'No card is asked for here and nothing is charged until the user confirms on the pricing page.'],
       questions: ['Compare plans reuses T1-46, which highlights the Pro trial plan. It should highlight Lumion AI Free for this user.', 'Does Upgrade go to the pricing page or straight to checkout?'] },
     mac_u2: { title: '2 free AI actions left (proposed)', data: [['Event: ai_low_shown, upgrade_clicked (source: low_banner), banner_dismissed', 'GA4 and HubSpot']],
       numbers: ['Shown when 2 or fewer free AI actions are left.'],

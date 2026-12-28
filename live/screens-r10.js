@@ -54,7 +54,7 @@
       '<div class=a style="left:0;top:0;width:560px;height:224px;background:url(live/new-k3.jpg) -114px -247px/1081px 734px"></div>' +
       '<div class=a style="right:16px;top:26px;background:rgba(20,20,24,.85);border-radius:6px;padding:6px 12px;font-size:14.5px">About 2 min</div>' +
       '<div class=a style="left:32px;top:244px;font-size:25px;font-weight:600">Enhance an image with AI</div>' +
-      '<div class=a style="left:32px;top:284px;width:496px;font-size:16.5px;line-height:24px;color:#a5a5ad">Start with a sample image, pick an AI edit, enhance it and share the result. Your first 10 AI actions every month are free.</div>' +
+      '<div class=a style="left:32px;top:284px;width:496px;font-size:16.5px;line-height:24px;color:#a5a5ad">Pick a sample image, enhance it with AI and share it. This first edit is free: you keep all 10 of your AI actions.</div>' +
       '<div class=a style="left:32px;top:348px;width:496px">' + chips + '</div>' +
       '<div class=a style="left:32px;top:400px;width:496px;height:48px;background:#2f6df0;border-radius:6px;text-align:center;line-height:48px;font-size:17px;font-weight:600">Start with a sample image</div></div>' +
       '<div class=a style="left:0;top:818px;width:1440px;text-align:center;font-size:17px;color:#a5a5ad;z-index:3">Not now. <u style="color:#fff">Go to Home</u></div>' + TAG;
@@ -86,7 +86,7 @@
   function over(id, pic, o, hot) { def(id, doc('<img class=bg src="' + pic + '" style="height:' + H + 'px">' + card(o)), hot.concat([skip(o, HOME)])); }
   var o2 = { x: 158, y: 176, w: 336, h: 196, n: 2, t: 'Enhance it with AI', b: 'Your image is open. Click AI Edits to improve it in one go.', ar: ['r', 31] };
   over('ai-g2', 'live/new-k1.jpg', o2, [[0.3563, 0.1953, 0.0903, 0.0368, 'ai-g3', 'AI Edits']]);
-  var o3 = { x: 598, y: 320, w: 336, h: 162, n: 3, t: 'Choose Enhance', b: 'Enhance improves light, colour and detail in one go. It uses 1 of your 10 free AI actions.', ar: ['r', 51] };
+  var o3 = { x: 598, y: 320, w: 336, h: 172, n: 3, t: 'Choose Enhance', b: 'Enhance improves light, colour and detail in one go. This first one is free: it uses none of your 10.', ar: ['r', 51] };
   over('ai-g3', 'live/new-k2.jpg', o3, [[0.6681, 0.3272, 0.2257, 0.1022, 'ai-g4', 'Enhance']]);
   var o4 = { x: 956, y: 594, w: 336, h: 164, n: 4, t: 'Check the image', b: 'Your image passes the checks. Fix it is optional. Click Continue.', ar: ['b', 272] };
   over('ai-g4', 'live/new-k3.jpg', o4, [[0.8111, 0.8231, 0.0826, 0.0429, 'ai-g5', 'Continue']]);
@@ -97,7 +97,7 @@
 
   /* 6. the first moment of value: the enhanced image */
   (function () {
-    var o = { x: 158, y: 176, w: 336, h: 196, n: 6, t: 'Your first AI edit is ready', b: 'Version 2 is saved next to your original. You used 1 of your 10 free AI actions. Now share it.', ar: ['l', 92] };
+    var o = { x: 158, y: 176, w: 336, h: 196, n: 6, t: 'Your first AI edit is ready', b: 'Version 2 is saved next to your original. That one was free: you still have all 10. Now share it.', ar: ['l', 92] };
     var h = '<img class=bg src="live/new-k1.jpg" style="height:' + H + 'px">' +
       '<div class=a style="left:488px;top:178px;width:172px;height:54px;background:url(live/new-k7.jpg) -488px -178px"></div>' +
       '<div class=a style="left:8px;top:236px;width:94px;height:112px;background:#212123"></div>' +
@@ -125,7 +125,7 @@
       '<div class=a style="left:726px;top:18px;width:36px;height:36px;border:1px solid #555;border-radius:6px;background:#111;text-align:center;line-height:34px;font-size:20px">&times;</div>' +
       '<div class=a style="left:36px;top:126px;display:flex;align-items:center;gap:10px"><span style="background:#16a34a;border-radius:3px;padding:4px 10px;font-size:12.5px;font-weight:700;letter-spacing:.1em">FIRST AI EDIT GUIDE COMPLETE</span><span>' + dash + '</span></div>' +
       '<div class=a style="left:36px;top:186px;font-size:32px;font-weight:700;line-height:40px">You did it, Alex! <span style="background:linear-gradient(90deg,#f5a623,#ec4899,#a855f7);-webkit-background-clip:text;color:transparent">Your first AI edit is done.</span></div>' +
-      '<div class=a style="left:36px;top:246px;width:708px;font-size:16.5px;line-height:23px;color:#b8b8c0">From a plain image to an enhanced one in one go. You have <b style="color:#fff">9 of 10 free AI actions</b> left this month, and they come back every month.</div>' +
+      '<div class=a style="left:36px;top:246px;width:708px;font-size:16.5px;line-height:23px;color:#b8b8c0">From a plain image to an enhanced one in one go. You have <b style="color:#fff">10 of 10 free AI actions</b> left this month, and they come back every month.</div>' +
       '<div class=a style="left:36px;top:312px;width:345px;height:280px;background:#222227;border:1px solid #3a3a42;border-radius:8px;padding:24px"><div style="font-size:21px;font-weight:600;line-height:26px">Keep going with Lumion AI</div><div style="font-size:15.5px;line-height:23px;color:#a5a5ad;margin-top:12px">Upscale, restyle and generate images in your browser. Your first 10 actions every month stay free and you can upgrade at any time.</div><div class=a style="left:24px;bottom:24px;width:297px;height:46px;background:#2563eb;border-radius:6px;text-align:center;line-height:46px;font-size:16.5px;font-weight:600">Open AI Tools</div></div>' +
       '<div class=a style="left:398px;top:312px;width:345px;height:280px;background:#1d2233;border:1px solid #2f6df0;border-radius:8px;padding:24px"><div style="font-size:12.5px;font-weight:700;letter-spacing:.12em;color:#7aa2ff">ON A WINDOWS PC</div><div style="font-size:21px;font-weight:600;line-height:26px;margin-top:8px">Try Lumion Pro free for 14 days</div><div style="font-size:15.5px;line-height:23px;color:#a5a5ad;margin-top:10px">Build and render your own 3D scenes. We email you the link, and your 14 days start at your first sign-in on the PC.</div><div class=a style="left:24px;bottom:24px;width:297px;height:46px;background:#f5a623;color:#111;border-radius:6px;text-align:center;line-height:46px;font-size:16.5px;font-weight:600">Email me the Pro link</div></div>' +
       '<div class=a style="left:0;top:614px;width:780px;text-align:center;font-size:15.5px;color:#a5a5ad"><u>Go to Home</u></div></div>' + TAG;
@@ -141,14 +141,14 @@
     aig_welcome: { title: 'Lumion AI welcome (proposed)', data: [['AI actions left', 'Licensing service and account'], ['Event: ai_guide_started', 'GA4 and HubSpot']],
       numbers: ['Proposed screen. Built like the Lumion Pro welcome screen.'],
       rules: ['Shown once, the first time a Lumion AI account opens the web app after the questions.', 'One choice only: start with a sample image. The guide takes about 2 minutes and ends at the first enhanced image.', 'Not now. Go to Home leaves the guide. The guide can be started again from Help (not drawn).', 'Renders already holds a few sample renders, so nobody needs a file at hand. The user can still add their own image with Add render.'],
-      questions: ['The welcome only offers the samples. The guide card on step 1 says the user can add their own image; should the welcome say it too?', 'Does the sample image use one of the 10 free AI actions? Proposal: yes, so the user learns what an action costs.'] },
+      questions: ['The welcome only offers the samples. The guide card on step 1 says the user can add their own image; should the welcome say it too?'] },
     aig_steps: { title: 'First AI edit guide (proposed)', data: [['Guide progress', 'Account'], ['Events: ai_guide_step, ai_guide_skipped', 'GA4']],
       numbers: ['Seven steps: open a sample render, open AI Edits, choose Enhance, check the image, settings and Enhance, your first AI edit is ready, share it.'],
-      rules: ['The guide is the same idea as the First render guide in Lumion Pro: one card on the real screen, one click per step, Step n of 7, a progress bar and Skip guide.', 'It runs on the web app. The screens are the Alpha capture and the Pro web mockups with a guide card laid over them.', 'Each card highlights the one thing to click and says what it costs: Enhance uses 1 of the 10 free AI actions.', 'Skip guide leaves to the web home at any step.', 'While the image is enhancing the card says While you wait and offers Continue in the background.'],
+      rules: ['The guide is the same idea as the First render guide in Lumion Pro: one card on the real screen, one click per step, Step n of 7, a progress bar and Skip guide.', 'It runs on the web app. The screens are the Alpha capture and the Pro web mockups with a guide card laid over them.', 'Each card highlights the one thing to click and says what it costs: this first Enhance is free and uses none of the 10 AI actions.', 'Skip guide leaves to the web home at any step.', 'While the image is enhancing the card says While you wait and offers Continue in the background.'],
       questions: ['Is Fix it on the image check shown or skipped in the guide?', 'Does the guide run on phones and tablets?'] },
     aig_value: { title: 'First AI edit ready (proposed)', data: [['Versions', 'Render and AI edit'], ['AI actions left', 'Licensing service and account']],
       numbers: ['First moment of value: the enhanced image, saved as Version 2 next to the original.'],
-      rules: ['The card points to the new version and says how many AI actions are left.', 'Share is the next step. The guide counts the edit as done even if the user skips sharing.'],
+      rules: ['The card points to the new version and says the edit was free, with all 10 AI actions still left.', 'The first AI action a user completes in onboarding is free: it takes none of the 10. It is free once per account, and every AI action after it counts.', 'Share is the next step. The guide counts the edit as done even if the user skips sharing.'],
       questions: ['A before and after compare is not drawn. Should the result open in compare mode?'] },
     aig_done: { title: 'First AI edit guide complete (proposed)', data: [['AI actions left', 'Licensing service and account'], ['Event: ai_guide_completed', 'GA4 and HubSpot']],
       numbers: ['Built like the First render guide complete screen in Lumion Pro.'],
