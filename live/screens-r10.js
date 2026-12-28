@@ -86,7 +86,7 @@
   function over(id, pic, o, hot) { def(id, doc('<img class=bg src="' + pic + '" style="height:' + H + 'px">' + card(o)), hot.concat([skip(o, HOME)])); }
   var o2 = { x: 158, y: 176, w: 336, h: 196, n: 2, t: 'Enhance it with AI', b: 'Your image is open. Click AI Edits to improve it in one go.', ar: ['r', 31] };
   over('ai-g2', 'live/new-k1.jpg', o2, [[0.3563, 0.1953, 0.0903, 0.0368, 'ai-g3', 'AI Edits']]);
-  var o3 = { x: 598, y: 320, w: 336, h: 172, n: 3, t: 'Choose Enhance', b: 'Enhance improves light, colour and detail in one go. This first one is free: it uses none of your 10.', ar: ['r', 51] };
+  var o3 = { x: 606, y: 328, w: 334, h: 172, n: 3, t: 'Choose Enhance', b: 'Enhance improves light, colour and detail in one go. This first one is free: it uses none of your 10.', ar: ['r', 51] };
   over('ai-g3', 'live/new-k2.jpg', o3, [[0.6681, 0.3272, 0.2257, 0.1022, 'ai-g4', 'Enhance']]);
   var o4 = { x: 956, y: 594, w: 336, h: 164, n: 4, t: 'Check the image', b: 'Your image passes the checks. Fix it is optional. Click Continue.', ar: ['b', 272] };
   over('ai-g4', 'live/new-k3.jpg', o4, [[0.8111, 0.8231, 0.0826, 0.0429, 'ai-g5', 'Continue']]);

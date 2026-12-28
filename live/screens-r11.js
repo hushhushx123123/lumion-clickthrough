@@ -47,7 +47,7 @@
   def('mac-ca-06', '<img class=bg src="live/rival-ca-06.jpg">' + TAG, []);
   def('mac-u1', home + '<div class=dim></div><div class=md style="left:380px;top:120px;width:680px"><div class=x>&times;</div><div class=k>YOUR PLAN</div><h2>Lumion AI Free</h2>' +
     '<p style="height:48px">You have used <b style="color:#fff">0 of 10</b> free AI actions this month. Your first guided edit was free.</p>' +
-    '<div class=row><div><div class=l><span>AI actions this month</span><b>10 of 10 left</b></div><div class=br><i style="width:0%;background:#2f6df0"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
+    '<div class=row><div><div class=l><span>AI actions this month</span><b>10 of 10 left</b></div><div class=br><i style="width:100%;background:#2f6df0"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
     '<div class=offer><div class=pr>€29 <span>a month</span></div><p>Upgrade to the full Lumion AI. Your work stays saved.</p></div>' +
     '<div class=bt><div class=btn style="width:250px;padding:0;text-align:center">Upgrade to Lumion AI</div><div class="btn g" style="width:170px;padding:0;text-align:center">Compare plans</div><u>Not now</u></div><div class=fn>Prices exclude VAT.</div></div>' + TAG,
     [R(421, 548, 250, 46, PRICING, 'Upgrade to Lumion AI'), R(685, 548, 170, 46, COMPARE, 'Compare plans'), R(945, 555, 76, 30, 'mac-ca-01', 'Not now'), R(979, 141, 42, 42, 'mac-ca-01', 'Close')]);
@@ -57,7 +57,7 @@
   def('mac-u3', '<img class=bg src="live/rival-ca-06.jpg"><div class=dim style="z-index:5"></div>' +
     '<div class=md style="left:380px;top:200px;width:680px"><div class=x>&times;</div><div class=k style="color:#f5a623">10 OF 10 FREE AI ACTIONS USED</div><h2>You have used your free AI actions.</h2>' +
     '<p>Your last result is saved. Your 10 free actions come back on <b style="color:#fff">1 Jan</b>, or upgrade to Lumion AI now.</p>' +
-    '<div class=row><div><div class=l><span>AI actions this month</span><b>0 of 10 left</b></div><div class=br><i style="width:100%;background:#f5a623"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
+    '<div class=row><div><div class=l><span>AI actions this month</span><b>0 of 10 left</b></div><div class=br><i style="width:0%;background:#f5a623"></i></div><div class=n>Resets on 1 Jan</div></div></div>' +
     '<div class=offer><div class=pr>€29 <span>a month</span></div><p>Upgrade to the full Lumion AI. Your work stays saved.</p></div>' +
     '<div class=bt><div class=btn>Upgrade to Lumion AI</div><div class="btn g">Compare plans</div><u>Keep exploring</u></div><div class=fn>Prices exclude VAT.</div></div>' + TAG,
     [R(420, 640, 270, 46, PRICING, 'Upgrade to Lumion AI'), R(704, 640, 190, 46, COMPARE, 'Compare plans'), R(900, 650, 130, 24, 'mac-ca-05', 'Keep exploring'), R(1000, 220, 44, 44, 'mac-ca-05', 'Close')]);
